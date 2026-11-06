@@ -35,9 +35,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Scan tracked files for secret patterns
+      - name: Fail if any real .env file is tracked
         run: |
-          if git grep -nIE 'npg_[A-Za-z0-9]{6,}|postgres(ql)?://[^ ]*:[^ @]*@|-----BEGIN [A-Z ]*PRIVATE KEY-----|xox[baprs]-|ghp_[A-Za-z0-9]{20,}' -- . ':(exclude).env*'; then
+          tracked=$(git ls-files | grep -E '(^|/)\.env' | grep -vE '(^|/)\.env\.example$' || true)
+          if [ -n "$tracked" ]; then echo "::error::Tracked env file(s): $tracked"; exit 1; fi
+      - name: Scan tracked files for secret patterns (incl. JWTs)
+        run: |
+          if git grep -nIE 'npg_[A-Za-z0-9]{6,}|postgres(ql)?://[^ ]*:[^ @]*@|-----BEGIN [A-Z ]*PRIVATE KEY-----|xox[baprs]-|ghp_[A-Za-z0-9]{20,}|eyJ[A-Za-z0-9_-]{8,}\.eyJ[A-Za-z0-9_-]{8,}' -- . ':(exclude).env.example'; then
             echo "::error::Secret pattern found in a tracked file"; exit 1
           else
             echo "No secret patterns in tracked files"
