@@ -1,0 +1,44 @@
+name: CI
+
+# Runs on every push and pull request. These checks are the pre-deploy gate:
+# nothing should be promoted to production unless this workflow is green.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: typecheck · lint · test · audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+      - run: npm ci
+      - name: Typecheck
+        run: npm run typecheck
+      - name: Lint
+        run: npm run lint
+      - name: Unit tests
+        run: npm run test
+      - name: Dependency audit
+        run: npm audit --audit-level=high
+
+  secret-scan:
+    name: secret scan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Scan tracked files for secret patterns
+        run: |
+          if git grep -nIE 'npg_[A-Za-z0-9]{6,}|postgres(ql)?://[^ ]*:[^ @]*@|-----BEGIN [A-Z ]*PRIVATE KEY-----|xox[baprs]-|ghp_[A-Za-z0-9]{20,}' -- . ':(exclude).env*'; then
+            echo "::error::Secret pattern found in a tracked file"; exit 1
+          else
+            echo "No secret patterns in tracked files"
+          fi

@@ -1,0 +1,16 @@
+# Gitleaks configuration for the mani repository.
+# Extends the maintained default ruleset so the secret-scanning gate actually
+# runs (a missing config previously made gitleaks abort with no scan).
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Non-secret example and template values"
+paths = [
+  '''\.env\.example$''',
+]
+regexes = [
+  # the env template ships empty placeholder keys, not real values
+  '''DATABASE_URL(_UNPOOLED)?=\s*$''',
+  '''CRON_SECRET=\s*$''',
+]

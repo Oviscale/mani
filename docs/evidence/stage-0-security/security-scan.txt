@@ -1,0 +1,100 @@
+
+=== Bandit (Python SAST) ===
+[main]	INFO	profile include tests: None
+[main]	INFO	profile exclude tests: None
+[main]	INFO	cli include tests: None
+[main]	INFO	cli exclude tests: None
+[main]	INFO	running on Python 3.12.10
+Run started:2026-11-06 13:50:19.310983+00:00
+
+Test results:
+	No issues identified.
+
+Code scanned:
+	Total lines of code: 0
+	Total lines skipped (#nosec): 0
+	Total potential issues skipped due to specifically being disabled (e.g., #nosec BXXX): 0
+
+Run metrics:
+	Total issues (by severity):
+		Undefined: 0
+		Low: 0
+		Medium: 0
+		High: 0
+	Total issues (by confidence):
+		Undefined: 0
+		Low: 0
+		Medium: 0
+		High: 0
+Files skipped (0):
+Bandit (Python SAST) exit code: 0 (clean)
+
+=== ESLint (security plugin, JS/TS SAST) ===
+ESLint (security plugin, JS/TS SAST) failed to run: spawnSync npx ENOENT
+
+=== Trivy (deps + secrets + misconfig) ===
+2026-11-06T13:50:19Z	INFO	[vuln] Vulnerability scanning is enabled
+2026-11-06T13:50:19Z	INFO	[misconfig] Misconfiguration scanning is enabled
+2026-11-06T13:50:19Z	INFO	[checks-client] Using existing checks from cache	path="C:\\Users\\eetad\\AppData\\Local\\trivy\\policy\\content"
+2026-11-06T13:50:20Z	INFO	[secret] Secret scanning is enabled
+2026-11-06T13:50:20Z	INFO	[secret] If your scanning is slow, please try '--scanners vuln,misconfig' to disable secret scanning
+2026-11-06T13:50:20Z	INFO	[secret] Please see https://trivy.dev/docs/v0.74/guide/scanner/secret#recommendation for faster secret detection
+2026-11-06T13:50:21Z	INFO	[npm] Run "npm install" to collect the license information of packages	dir="node_modules"
+2026-11-06T13:50:21Z	INFO	Suppressing dependencies for development and testing. To display them, try the '--include-dev-deps' flag.
+2026-11-06T13:50:21Z	INFO	Number of language-specific files	num=1
+2026-11-06T13:50:21Z	INFO	[npm] Detecting vulnerabilities...
+2026-11-06T13:50:21Z	INFO	Detected config files	num=0
+
+Report Summary
+
+┌───────────────────┬──────┬─────────────────┬─────────┬───────────────────┐
+│      Target       │ Type │ Vulnerabilities │ Secrets │ Misconfigurations │
+├───────────────────┼──────┼─────────────────┼─────────┼───────────────────┤
+│ package-lock.json │ npm  │        0        │    -    │         -         │
+├───────────────────┼──────┼─────────────────┼─────────┼───────────────────┤
+│ .env.local        │ text │        -        │    0    │         -         │
+└───────────────────┴──────┴─────────────────┴─────────┴───────────────────┘
+Legend:
+- '-': Not scanned
+- '0': Clean (no security findings detected)
+
+
+📣 [34mNotices:[0m
+  - Version 0.76.2 of Trivy is now available, current version is 0.74.0
+
+To suppress version checks, run Trivy scans with the --skip-version-check flag
+
+Trivy (deps + secrets + misconfig) exit code: 0 (clean)
+
+=== Gitleaks (secret scanning, second opinion) ===
+
+    ○
+    │╲
+    │ ○
+    ○ ░
+    ░    gitleaks
+
+[90m1:50PM[0m [31mERR[0m [1mCould not load baseline. The path must point of a gitleaks report generated using the default format: could not open .gitleaks-baseline.json[0m
+[90m1:50PM[0m [32mINF[0m [1mscanned ~290935 bytes (290.93 KB) in 228ms[0m
+[90m1:50PM[0m [33mWRN[0m [1mleaks found: 1[0m
+Gitleaks (secret scanning, second opinion) exit code: 1 (FINDINGS)
+
+=== npm audit (Node dependency vulns) ===
+found 0 vulnerabilities
+npm audit (Node dependency vulns) exit code: 0 (clean)
+
+=== pip-audit (Python dependency vulns) ===
+Skipped — no requirements.txt at repo root (Python code lives in sub-projects; run pip-audit there directly).
+
+=== Summary ===
+Bandit (Python SAST): clean
+ESLint (security plugin, JS/TS SAST): FINDINGS — review output above
+Trivy (deps + secrets + misconfig): clean
+Gitleaks (secret scanning, second opinion): FINDINGS — review output above
+npm audit (Node dependency vulns): clean
+
+=== Scan evidence ===
+program: unknown
+run_id: scan-20261106135023-d626958c
+findings_sha256: 96cf060bc12ec1304fc7f479006a1babef01598ecb8e6d2c44e923aa9b046e92
+report: C:\Users\eetad\Apps 2\Oviscale\Mani\docs\qa-reports\.latest-unknown-scan.json
