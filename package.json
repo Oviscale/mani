@@ -15,7 +15,8 @@
     "test": "vitest run",
     "test:integration": "vitest run --config vitest.integration.config.ts",
     "test:e2e": "playwright test",
-    "migrate": "node --env-file=.env.local scripts/migrate.ts"
+    "migrate": "node --env-file=.env.local scripts/migrate.ts",
+    "seed": "node --env-file=.env.local scripts/seed.ts"
   },
   "dependencies": {
     "@neondatabase/serverless": "1.2.0",
