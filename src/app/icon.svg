@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Manchester Mark Two">
+  <rect width="32" height="32" rx="6" fill="#0e1d24"/>
+  <rect x="5" y="22" width="22" height="4" rx="2" fill="#f4c300"/>
+  <circle cx="11" cy="13" r="3.4" fill="#f4c300"/>
+  <circle cx="21" cy="13" r="3.4" fill="#2fb8a6"/>
+  <path d="M11 13 L21 13" stroke="#9db0b8" stroke-width="1.6"/>
+</svg>

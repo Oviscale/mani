@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Manchester Mark Two website
+    url: https://manchesteraiguild.org
+    about: Questions, the web submission form, and general information.
+  - name: Report a security vulnerability
+    url: https://github.com/Oviscale/manchester-mark-two/security/policy
+    about: Read the security policy. Do not open a public issue for a vulnerability.

@@ -1,0 +1,91 @@
+name: New entry
+description: Propose a new entry for Manchester Mark Two
+title: "[Entry]: "
+labels: ["entry"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Entries are **public and permanent**. Do not put personal contact details in this form.
+        Contributors are anonymous in public and contactable privately; your contact route is kept
+        separately and is never shared.
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      description: Choose the one category that fits best.
+      options:
+        - Manchester AI & Technology
+        - Words & Phrases
+        - Books
+        - Academia
+        - Research Papers
+        - Why You Love Manchester
+        - Businesses
+        - Community Groups
+        - Political & Community Leaders
+        - Picture Archive
+        - Music
+        - Art
+        - Football
+        - Sport
+        - Engineering
+        - Fashion
+        - Film
+        - Theatre
+        - Food & Drink
+        - Owt Else
+    validations:
+      required: true
+  - type: input
+    id: name
+    attributes:
+      label: Name or title
+      description: The name of the thing, person, organisation, work, phrase or event.
+    validations:
+      required: true
+  - type: textarea
+    id: what-it-is
+    attributes:
+      label: What it is
+      description: A short description, in plain English, of what this entry is and why it matters to Greater Manchester.
+    validations:
+      required: true
+  - type: input
+    id: place
+    attributes:
+      label: Place (contentLocation)
+      description: An ONS geography code (for example ONS:E05011368), a Wikidata id (for example Q1234), or free text. Optional. Entries with no identifier are still published.
+    validations:
+      required: false
+  - type: input
+    id: temporal-coverage
+    attributes:
+      label: When it was true (temporalCoverage)
+      description: A year or a range in ISO 8601, for example 1950 or 1950/1979.
+      placeholder: "1950/1979"
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source (isBasedOn)
+      description: "Where this comes from: a link, book, record or archive reference."
+    validations:
+      required: true
+  - type: input
+    id: media-link
+    attributes:
+      label: Media link (optional)
+      description: A link to an image, audio or video that illustrates the entry. Only link to media you have the right to share under CC BY-SA 4.0.
+    validations:
+      required: false
+  - type: checkboxes
+    id: agreements
+    attributes:
+      label: Agreements
+      options:
+        - label: I agree this contribution is licensed under CC BY-SA 4.0 and may be published permanently.
+          required: true
+        - label: This entry contains no personal data about a private individual.
+          required: true
