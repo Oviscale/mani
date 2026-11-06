@@ -1,0 +1,31 @@
+# mani — unit tests, typecheck, lint
+Fri Nov  6 13:50:10 UTC 2026
+
+## vitest
+
+> mani@0.1.0 test
+> vitest run
+
+
+ RUN  v5.0.5 C:/Users/eetad/Apps 2/Oviscale/Mani
+
+
+ Test Files  3 passed (3)
+      Tests  46 passed (46)
+   Start at  13:50:11
+   Duration  342ms (import 54%, tests 24%, transform 16%, worker 5%)
+
+
+## typecheck
+
+> mani@0.1.0 typecheck
+> tsc --noEmit
+
+tsc: 0 errors
+
+## lint
+
+> mani@0.1.0 lint
+> eslint .
+
+eslint: 0 problems
