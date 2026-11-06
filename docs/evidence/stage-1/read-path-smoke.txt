@@ -1,0 +1,14 @@
+{
+  "level": "info",
+  "msg": "read-path smoke ok",
+  "nodes": 78,
+  "communities": 13,
+  "edges": 83,
+  "sampleTypedEdges": [
+    "Art & letters —held at→ The Whitworth",
+    "Mancunian words —of→ Owt",
+    "Manchester City —of→ Manchester",
+    "Factory Records —founded→ Tony Wilson",
+    "Mancunian words —of→ Dead good"
+  ]
+}
