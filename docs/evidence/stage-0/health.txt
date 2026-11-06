@@ -1,0 +1,16 @@
+HTTP/1.1 302 Found
+Cache-Control: no-store, max-age=0
+Content-Type: text/plain
+Date: Fri, 06 Nov 2026 11:45:53 GMT
+Location: https://vercel.com/sso-api?url=https%3A%2F%2Fmani-p19mztw9w-2026oviscaleai.vercel.app%2Fapi%2Fhealth&nonce=d8eed767369cf44c10cc089e3818f0354434de57d3b1190a931f1923c2a10590
+Server: Vercel
+Set-Cookie: _vercel_sso_nonce=9ef03214e6e82f61e3a28f368b3e1d92875d412ff56e4842; Max-Age=3600; Path=/; Secure; HttpOnly; SameSite=Lax
+Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
+X-Frame-Options: DENY
+X-Robots-Tag: noindex
+X-Vercel-Id: lhr1::gjb9c-1793965553225-05a8cbc2def6
+Transfer-Encoding: chunked
+
+Protected by Vercel Authentication
+To access this deployment with an authenticated Vercel CLI, run: vercel curl <deployment-url>
+With an authorized Vercel MCP connection (https://mcp.vercel.com), call web_fetch_vercel_url with url set to the full deployment URL.

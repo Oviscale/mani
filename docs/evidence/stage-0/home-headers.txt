@@ -1,0 +1,13 @@
+HTTP/1.1 302 Found
+Cache-Control: no-store, max-age=0
+Content-Type: text/plain
+Date: Fri, 06 Nov 2026 11:45:53 GMT
+Location: https://vercel.com/sso-api?url=https%3A%2F%2Fmani-p19mztw9w-2026oviscaleai.vercel.app%2F&nonce=d227248f322473783976d622e29e4a072833df167eab3155640e6f0c481dc1ad
+Server: Vercel
+Set-Cookie: _vercel_sso_nonce=9ca41a6211bdedfb74d71a19ae1053fb0e9a1534e75b4613; Max-Age=3600; Path=/; Secure; HttpOnly; SameSite=Lax
+Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
+X-Frame-Options: DENY
+X-Robots-Tag: noindex
+X-Vercel-Id: lhr1::r8d7v-1793965553674-56daffdd76fe
+Transfer-Encoding: chunked
+
