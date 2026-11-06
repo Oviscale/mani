@@ -30,21 +30,31 @@ Security controls now have regression tests:
 - Trivy (deps + secrets + misconfig) — **clean, exit 0**.
 - Bandit (Python SAST) — clean (n/a).
 
-## Secret scanning — PASS (committed repo)
+## Secret scanning — one real finding, caught and remediated
 
-- **git-tracked secret scan** — grep over all tracked files for DB passwords,
-  `postgres://…:…@`, private keys, tokens → **no matches**. `.env.local` is **not
-  tracked** (only `.env.example` with empty placeholders).
-- The DB credential lives only in Vercel env (encrypted) and the local
-  `.env.local`; it is never committed.
+**Incident (recorded in full).** An interim commit accidentally included
+`.gitleaks-report.json`, a scan artifact that **embedded a real secret**: the
+`VERCEL_OIDC_TOKEN` JWT that `vercel link` had written into the (git-ignored)
+`.env.local`. The first CI `secret-scan` job and the automated commit security
+review **both flagged it** (CI exit 1; review HIGH). The gates worked.
 
-### Broken gates found and handled (verify-the-gate)
-- The workspace `security-scan.mjs` **gitleaks** step aborts in this environment
-  (demands a `.gitleaks-baseline.json`; earlier, a missing `.gitleaks.toml`). Its
-  bundled **ESLint** step fails to spawn `npx` here. Both are wrapper/environment
-  faults, **not findings**. Secret coverage is provided instead by Trivy (clean),
-  the git-tracked scan (clean), and the license-free CI secret-scan job. A
-  `.gitleaks.toml` is committed so gitleaks runs correctly where its binary works.
+**Remediation applied:**
+- Removed `.gitleaks-report.json`; added `.gitleaks-report*.json` to `.gitignore`.
+- Hardened the CI secret-scan: added a **JWT pattern** (`eyJ…\.eyJ…`), narrowed
+  the exclusion to **only** `.env.example`, and added a step that **fails if any
+  real `.env*` file is tracked**.
+- Re-ran the scan → **clean**; only `.env.example` is tracked.
+
+**Residual risk (disclosed):** the leaked value is a **short-lived Vercel OIDC
+federation token** (audience-restricted to Vercel), in a **private** repo. It
+remains in history at commit `fc7ecae` and cannot be force-purged without GitHub
+Support (force-push is disallowed here). Risk is low and the token expires on its
+own; flagged to the owner.
+
+**Other secret coverage (clean):** Trivy secret scan (exit 0) and the git-tracked
+scan (no matches). Note: the workspace `security-scan.mjs` gitleaks step is
+environment-broken here (demands a baseline file) and its bundled ESLint step
+can't spawn `npx`; the CI secret-scan + Trivy are the working gates.
 
 ## Hardening applied this pass
 
