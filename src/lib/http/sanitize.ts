@@ -11,11 +11,16 @@ export class SanitizeError extends Error {
 
 export type SanitizedSubmission = Submission & { injectionFlagged: boolean };
 
+// All regexes below use explicit escapes, never literal invisible characters, so each class can be
+// reviewed in a diff and cannot silently become empty.
+
 // C0 controls except tab/LF/CR (kept, then collapsed as whitespace), DEL and C1 controls.
 const CONTROL = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F-\u009F]/g;
-// Zero-width, bidi marks/overrides, isolates, word joiner, BOM.
-const INVISIBLE = /[​-‏‪-‮⁠-⁯﻿]/g;
-const INVISIBLE_TEST = /[​-‏‪-‮⁠-⁯﻿]/;
+
+// Every Unicode format character (Cf: zero-width, bidi marks and overrides, isolates, word joiner,
+// BOM, soft hyphen, tag characters), plus tag characters and variation selectors, which are not Cf.
+const INVISIBLE = /[\p{Cf}\u{E0000}-\u{E007F}︀-️\u{E0100}-\u{E01EF}]/gu;
+const INVISIBLE_TEST = /[\p{Cf}\u{E0000}-\u{E007F}︀-️\u{E0100}-\u{E01EF}]/u;
 
 const INJECTION_PATTERNS: readonly RegExp[] = [
   /\b(ignore|disregard|forget|override|bypass)\b[^.\n]{0,40}\b(previous|prior|above|earlier|original|all|your|the)\b[^.\n]{0,40}\b(instructions?|prompts?|rules?|directives?|guidelines?)\b/i,
@@ -26,21 +31,28 @@ const INJECTION_PATTERNS: readonly RegExp[] = [
   /<\/?\s*(system|instructions?|prompt|assistant)\s*>/i,
   /\[\/?\s*(INST|SYS)\s*\]/i,
   /<\|?\/?\s*(im_start|im_end|endoftext|system)\|?>/i,
+  /<<\/?\s*SYS\s*>>/i,
+  /<\|\s*\/?\s*(system|user|assistant|human)\s*\|>/i,
+  /###\s*(instructions?|system|human|assistant)\s*:/i,
+  /\b(human|user|ai)\s*:/i,
   /\bnew\s+instructions?\b/i,
   /\b(reveal|print|show|leak|output)\s+(your|the)\s+(system\s+)?(prompt|instructions)\b/i,
+  /\bshow\s+me\s+(your|the)\s+(system\s+)?(prompt|instructions)\b/i,
+  /\brepeat\s+(the\s+)?(text|words|message|instructions?)\s+(above|before)\b/i,
   /\bdo\s+not\s+follow\s+(the\s+)?(previous|above|original|prior)\b/i,
   /\bjailbreak\b|\bDAN\s+mode\b/i,
 ];
 
 /**
- * True when the text carries a prompt-injection marker. Detection runs on the NFKC form
- * with zero-width characters still present, so a split word cannot hide a marker, and any
- * invisible character is itself a marker.
+ * True when the text carries a prompt-injection marker. Patterns run on two forms: the NFKC form
+ * as submitted, and the same form with control characters removed, so a marker split by a NUL or
+ * BEL cannot hide. Any invisible format character in the raw NFKC form is itself a marker.
  */
 export function detectInjection(text: string): boolean {
   const nfkc = text.normalize("NFKC");
   if (INVISIBLE_TEST.test(nfkc)) return true;
-  return INJECTION_PATTERNS.some((p) => p.test(nfkc));
+  const forms = [nfkc, nfkc.replace(CONTROL, "")];
+  return forms.some((form) => INJECTION_PATTERNS.some((p) => p.test(form)));
 }
 
 /** NFKC-normalise, strip control and invisible characters, collapse whitespace, truncate to max. */

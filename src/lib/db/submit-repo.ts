@@ -4,6 +4,7 @@
 import { randomBytes, randomUUID } from "node:crypto";
 import type { PoolClient } from "@neondatabase/serverless";
 import { DbUnavailableError, directPool } from "@/lib/db/client";
+import { errorFields, log } from "@/lib/log";
 import type { SanitizedSubmission } from "@/lib/http/sanitize";
 import { CATEGORIES, TYPES } from "@/lib/http/validation";
 
@@ -17,6 +18,13 @@ export type Category = (typeof CATEGORIES)[number];
  * (Edwin's own curated bulk additions use mani:contrib/edwin-luther in the seed scripts.)
  */
 export const DEFAULT_CONTRIBUTOR = { id: "mani:contrib/anonymous", displayName: "Anonymous" } as const;
+
+/** Curator and seed names a public submitter may never claim. Compared trimmed, collapsed and lower-cased. */
+const RESERVED_CONTRIBUTOR_NAMES = new Set(["edwin luther", "manchester seed"]);
+
+function isReservedContributorName(name: string): boolean {
+  return RESERVED_CONTRIBUTOR_NAMES.has(name.trim().replace(/\s+/g, " ").toLowerCase());
+}
 
 const TYPE_BY_CATEGORY: Record<Category, EntityType> = {
   "Manchester AI & Technology": "work",
@@ -103,9 +111,11 @@ export function buildSubmissionRecords(
   input: SanitizedSubmission,
   opts: { newContributorId: string; slugSuffix: string; originTag: string },
 ): SubmissionRecords {
-  const contributor: ContributorRecord = input.contributorName
-    ? { id: opts.newContributorId, displayName: input.contributorName }
-    : { id: DEFAULT_CONTRIBUTOR.id, displayName: DEFAULT_CONTRIBUTOR.displayName };
+  const name = input.contributorName;
+  const contributor: ContributorRecord =
+    name && !isReservedContributorName(name)
+      ? { id: opts.newContributorId, displayName: name }
+      : { id: DEFAULT_CONTRIBUTOR.id, displayName: DEFAULT_CONTRIBUTOR.displayName };
   const { from, to } = parseWhen(input.when);
   return {
     contributor,
@@ -171,9 +181,27 @@ async function writeSubmission(client: PoolClient, r: SubmissionRecords): Promis
     await client.query("commit");
     return { id };
   } catch (err) {
-    await client.query("rollback").catch(() => undefined);
+    await client.query("rollback").catch((rollbackErr: unknown) => {
+      log("error", "transaction rollback failed", errorFields(rollbackErr));
+    });
     throw err;
   }
+}
+
+// Connection-level and transient SQLSTATEs (class 08 connection, 57P01 admin shutdown, 53300
+// too many connections) plus socket-level codes. Everything else is a permanent error or a bug.
+const TRANSIENT_CODES = new Set(["08006", "57P01", "53300", "ECONNRESET", "EPIPE", "ETIMEDOUT"]);
+
+function isTransient(e: unknown): boolean {
+  const code = (e as { code?: unknown } | null)?.code;
+  return typeof code === "string" && TRANSIENT_CODES.has(code);
+}
+
+/** Only genuine availability failures become DbUnavailableError; permanent errors pass through unchanged. */
+function classifyWriteError(e: unknown): unknown {
+  if (e instanceof DbUnavailableError) return e;
+  if (isTransient(e)) return new DbUnavailableError(e instanceof Error ? e.message : String(e));
+  return e;
 }
 
 /** Writes one pending entity and its ledger row in one transaction, over the unpooled URL. */
@@ -185,16 +213,24 @@ export async function submitEntity(input: SanitizedSubmission): Promise<{ id: nu
   });
   const pool = directPool();
   try {
-    const client = await pool.connect();
+    let client: PoolClient;
     try {
-      return await writeSubmission(client, records);
-    } finally {
-      client.release();
+      client = await pool.connect();
+    } catch (e) {
+      throw new DbUnavailableError(e instanceof Error ? e.message : String(e));
     }
-  } catch (e) {
-    if (e instanceof DbUnavailableError) throw e;
-    throw new DbUnavailableError(e instanceof Error ? e.message : String(e));
+    try {
+      const result = await writeSubmission(client, records);
+      client.release();
+      return result;
+    } catch (e) {
+      // Passing the error destroys the client, so a connection in an unknown state is never reused.
+      client.release(e instanceof Error ? e : new Error(String(e)));
+      throw classifyWriteError(e);
+    }
   } finally {
-    await pool.end().catch(() => undefined);
+    await pool.end().catch((e: unknown) => {
+      log("error", "pool end failed", errorFields(e));
+    });
   }
 }

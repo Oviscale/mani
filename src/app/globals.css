@@ -1,10 +1,14 @@
 :root {
+  color-scheme: dark;
   --bg: #0b0f17;
   --panel: #141b27;
   --panel-bd: #222c3c;
+  --field-bd: #5a657a;
   --text: #e6eaf0;
   --dim: #8894a6;
   --teal: #22d3aa;
+  --ok: #22d3aa;
+  --warn: #ffb4a8;
   --ui: var(--font-ui), system-ui, -apple-system, sans-serif;
   --mono: var(--font-mono), ui-monospace, monospace;
 }
@@ -25,7 +29,9 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 button:focus-visible,
-input:focus-visible {
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
   outline: 2px solid var(--teal);
   outline-offset: 2px;
 }
@@ -195,6 +201,12 @@ input:focus-visible {
   font-weight: 600;
   cursor: pointer;
 }
+.oa-contribute-btn:hover {
+  filter: brightness(1.08);
+}
+.oa-contribute-btn:active {
+  transform: translateY(1px);
+}
 .oa-contribute {
   position: fixed;
   right: 20px;
@@ -228,23 +240,31 @@ input:focus-visible {
 .oa-contribute form {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 0;
 }
 .oa-contribute label {
   font-size: 12px;
   color: var(--dim);
-  margin-top: 6px;
+  margin: 14px 0 4px;
+}
+.oa-contribute label:first-child {
+  margin-top: 0;
 }
 .oa-contribute input,
 .oa-contribute select,
 .oa-contribute textarea {
   background: var(--bg);
   color: var(--text);
-  border: 1px solid var(--panel-bd);
+  border: 1px solid var(--field-bd);
   border-radius: 8px;
   padding: 8px 10px;
   font-size: 14px;
   font-family: var(--ui);
+}
+.oa-contribute textarea {
+  resize: vertical;
+  line-height: 1.4;
+  min-height: 72px;
 }
 .oa-contribute input:focus-visible,
 .oa-contribute select:focus-visible,
@@ -261,7 +281,7 @@ input:focus-visible {
   height: 36px;
   padding: 0 14px;
   border-radius: 8px;
-  border: 1px solid var(--panel-bd);
+  border: 1px solid var(--field-bd);
   background: var(--bg);
   color: var(--text);
   font-family: var(--ui);
@@ -284,6 +304,16 @@ input:focus-visible {
   margin: 10px 0 0;
   color: var(--text);
 }
+.oa-status[data-kind="ok"] {
+  color: var(--text);
+  border-left: 2px solid var(--ok);
+  padding-left: 10px;
+}
+.oa-status[data-kind="error"] {
+  color: var(--warn);
+  border-left: 2px solid var(--warn);
+  padding-left: 10px;
+}
 
 .sr-only {
   position: absolute;
@@ -294,11 +324,30 @@ input:focus-visible {
   white-space: nowrap;
 }
 
+@media (min-width: 641px) {
+  /* Left-hand placement keeps the Contribute panel clear of the node-detail
+     panel, which sits in the right-hand column and holds its own close button. */
+  .oa-contribute {
+    left: 20px;
+    right: auto;
+  }
+}
+
 @media (max-width: 640px) {
   .oa-sub {
     display: none;
   }
   .oa-search {
     width: 150px;
+  }
+  .oa-foot {
+    padding-right: 140px;
+  }
+}
+
+@media (pointer: coarse) {
+  .oa-contribute .oa-actions button,
+  .oa-contribute-btn {
+    height: 44px;
   }
 }
