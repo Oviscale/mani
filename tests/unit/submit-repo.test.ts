@@ -176,4 +176,35 @@ describe("SQL statement builders", () => {
     expect(s.values).toContain(42);
     expect(s.values).toContain("submitted");
   });
+
+  it("binds a hostile name as a value and never splices it into the SQL text", () => {
+    const hostile = "x'); drop table entities; --";
+    const s = entityInsertSql(buildSubmissionRecords({ ...base, name: hostile }, opts).entity);
+    expect(s.values).toContain(hostile);
+    expect(s.text).not.toContain("drop table");
+    expect(s.text).not.toContain("x'");
+  });
+
+  it("numbers exactly one placeholder per column for a hostile name", () => {
+    const s = entityInsertSql(buildSubmissionRecords({ ...base, name: "x'); drop table entities; --" }, opts).entity);
+    const placeholders = s.text.match(/\$\d+/g) ?? [];
+    expect(placeholders).toHaveLength(s.columns.length);
+    expect(s.values).toHaveLength(s.columns.length);
+  });
+});
+
+describe("contributor impersonation guard", () => {
+  it.each(["Edwin Luther", "  edwin   luther ", "EDWIN LUTHER", "Manchester seed", "manchester SEED"])(
+    "falls back to the Anonymous principal for reserved name %j",
+    (name) => {
+      const r = buildSubmissionRecords({ ...base, contributorName: name }, opts);
+      expect(r.contributor).toEqual(DEFAULT_CONTRIBUTOR);
+      expect(r.entity.contributor_id).toBe(DEFAULT_CONTRIBUTOR.id);
+    },
+  );
+
+  it("does not reserve a name that merely contains a reserved name", () => {
+    const r = buildSubmissionRecords({ ...base, contributorName: "Edwin Luther Fan Club" }, opts);
+    expect(r.contributor).toEqual({ id: "mani:contrib/abc123", displayName: "Edwin Luther Fan Club" });
+  });
 });

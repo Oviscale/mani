@@ -6,7 +6,7 @@ import { CATEGORIES, LIMITS, TYPES } from "@/lib/http/validation";
 type Status =
   | { kind: "idle" }
   | { kind: "saving" }
-  | { kind: "ok"; id: number }
+  | { kind: "ok" }
   | { kind: "error"; message: string };
 
 /** Plain-language message for each outcome of POST /api/submit. */
@@ -34,6 +34,7 @@ export default function ContributePanel() {
   const [status, setStatus] = useState<Status>({ kind: "idle" });
   const buttonRef = useRef<HTMLButtonElement>(null);
   const firstFieldRef = useRef<HTMLSelectElement>(null);
+  const refocusRef = useRef(false);
   const uid = useId();
   const panelId = `${uid}-panel`;
   const titleId = `${uid}-title`;
@@ -43,12 +44,28 @@ export default function ContributePanel() {
     if (open) firstFieldRef.current?.focus();
   }, [open]);
 
+  // "Add another" remounts the form, so focus the Category field once it exists again.
+  useEffect(() => {
+    if (open && status.kind === "idle" && refocusRef.current) {
+      refocusRef.current = false;
+      firstFieldRef.current?.focus();
+    }
+  }, [open, status.kind]);
+
   function close() {
     setOpen(false);
+    setStatus({ kind: "idle" });
     buttonRef.current?.focus();
   }
 
+  function addAnother() {
+    refocusRef.current = true;
+    setStatus({ kind: "idle" });
+  }
+
   function onKeyDown(e: KeyboardEvent<HTMLElement>) {
+    // Dismissing an open native select should not close the whole panel.
+    if (e.target instanceof HTMLSelectElement) return;
     if (e.key === "Escape") close();
   }
 
@@ -63,9 +80,7 @@ export default function ContributePanel() {
         body: JSON.stringify(toPayload(new FormData(form))),
       });
       if (res.status === 201) {
-        const body = (await res.json()) as { id: number };
-        form.reset();
-        setStatus({ kind: "ok", id: body.id });
+        setStatus({ kind: "ok" });
         return;
       }
       setStatus({ kind: "error", message: messageFor(res.status, res.headers.get("retry-after")) });
@@ -89,70 +104,86 @@ export default function ContributePanel() {
 
       {open && (
         <section id={panelId} role="dialog" aria-labelledby={titleId} className="oa-contribute" onKeyDown={onKeyDown}>
-          <div className="oa-t">Add to the archive</div>
-          <h2 id={titleId}>Contribute an entry</h2>
-          <p className="oa-hint">Submissions are reviewed before they appear on the graph.</p>
+          <h2 id={titleId}>Add to the graph</h2>
+          <p className="oa-hint">Reviewed before it appears.</p>
 
-          <form onSubmit={onSubmit}>
-            <label htmlFor={fid("category")}>Category</label>
-            <select id={fid("category")} name="category" required ref={firstFieldRef} defaultValue="">
-              <option value="" disabled>
-                Choose a category
-              </option>
-              {CATEGORIES.map((c) => (
-                <option key={c} value={c}>
-                  {c}
-                </option>
-              ))}
-            </select>
-
-            <label htmlFor={fid("type")}>Type (optional)</label>
-            <select id={fid("type")} name="type" defaultValue="">
-              <option value="">Let the category decide</option>
-              {TYPES.map((t) => (
-                <option key={t} value={t}>
-                  {t}
-                </option>
-              ))}
-            </select>
-
-            <label htmlFor={fid("name")}>Name</label>
-            <input id={fid("name")} name="name" required maxLength={LIMITS.name} autoComplete="off" />
-
-            <label htmlFor={fid("where")}>Where</label>
-            <input id={fid("where")} name="where" required maxLength={LIMITS.where} autoComplete="off" />
-
-            <label htmlFor={fid("when")}>When (for example 1982/1997)</label>
-            <input id={fid("when")} name="when" required maxLength={LIMITS.when} autoComplete="off" />
-
-            <label htmlFor={fid("source")}>Source (a link or a citation)</label>
-            <input id={fid("source")} name="source" required maxLength={LIMITS.source} autoComplete="off" />
-
-            <label htmlFor={fid("contributorName")}>Your name (optional, shown publicly)</label>
-            <input
-              id={fid("contributorName")}
-              name="contributorName"
-              maxLength={LIMITS.contributorName}
-              autoComplete="name"
-            />
-
-            <label htmlFor={fid("note")}>Note (optional)</label>
-            <textarea id={fid("note")} name="note" maxLength={LIMITS.note} rows={3} />
-
-            <div className="oa-actions">
-              <button type="submit" disabled={status.kind === "saving"}>
-                {status.kind === "saving" ? "Sending" : "Submit"}
-              </button>
-              <button type="button" onClick={close}>
-                Close
-              </button>
+          {status.kind === "ok" ? (
+            <div className="oa-done">
+              <p role="status" aria-live="polite" className="oa-status" data-kind="ok">
+                Thanks — your submission is in the queue for review.
+              </p>
+              <div className="oa-actions">
+                <button type="button" onClick={addAnother}>
+                  Add another
+                </button>
+                <button type="button" onClick={close}>
+                  Close
+                </button>
+              </div>
             </div>
-          </form>
+          ) : (
+            <>
+              <form onSubmit={onSubmit} aria-busy={status.kind === "saving"}>
+                <label htmlFor={fid("category")}>Category</label>
+                <select id={fid("category")} name="category" required ref={firstFieldRef} defaultValue="">
+                  <option value="" disabled>
+                    Choose a category
+                  </option>
+                  {CATEGORIES.map((c) => (
+                    <option key={c} value={c}>
+                      {c}
+                    </option>
+                  ))}
+                </select>
 
-          <p role="status" aria-live="polite" className="oa-status">
-            {status.kind === "ok" && `Thank you. Your submission is pending review (reference ${status.id}).`}
-            {status.kind === "error" && status.message}
-          </p>
+                <label htmlFor={fid("type")}>Type (optional)</label>
+                <select id={fid("type")} name="type" defaultValue="">
+                  <option value="">Let the category decide</option>
+                  {TYPES.map((t) => (
+                    <option key={t} value={t}>
+                      {t}
+                    </option>
+                  ))}
+                </select>
+
+                <label htmlFor={fid("name")}>Name</label>
+                <input id={fid("name")} name="name" required maxLength={LIMITS.name} autoComplete="off" />
+
+                <label htmlFor={fid("where")}>Where</label>
+                <input id={fid("where")} name="where" required maxLength={LIMITS.where} autoComplete="off" />
+
+                <label htmlFor={fid("when")}>When (a year, or a range such as 1982–1997)</label>
+                <input id={fid("when")} name="when" required maxLength={LIMITS.when} autoComplete="off" />
+
+                <label htmlFor={fid("source")}>Source (a link or a citation)</label>
+                <input id={fid("source")} name="source" required maxLength={LIMITS.source} autoComplete="off" />
+
+                <label htmlFor={fid("contributorName")}>Your name (optional, shown publicly)</label>
+                <input
+                  id={fid("contributorName")}
+                  name="contributorName"
+                  maxLength={LIMITS.contributorName}
+                  autoComplete="name"
+                />
+
+                <label htmlFor={fid("note")}>Note (optional)</label>
+                <textarea id={fid("note")} name="note" maxLength={LIMITS.note} rows={3} />
+
+                <div className="oa-actions">
+                  <button type="submit" disabled={status.kind === "saving"}>
+                    {status.kind === "saving" ? "Sending…" : "Submit"}
+                  </button>
+                  <button type="button" onClick={close}>
+                    Close
+                  </button>
+                </div>
+              </form>
+
+              <p role="status" aria-live="polite" className="oa-status" data-kind={status.kind === "error" ? "error" : undefined}>
+                {status.kind === "error" && status.message}
+              </p>
+            </>
+          )}
         </section>
       )}
     </>

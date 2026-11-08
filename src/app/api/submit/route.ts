@@ -1,5 +1,6 @@
 import { submissionSchema } from "@/lib/http/validation";
 import { SanitizeError, sanitizeSubmission } from "@/lib/http/sanitize";
+import { DbUnavailableError } from "@/lib/db/client";
 import { submitEntity } from "@/lib/db/submit-repo";
 import { clientIp } from "@/lib/http/rate-limit";
 import { createSubmitLimiter, submitRateDecision } from "@/lib/http/submit-limit";
@@ -10,6 +11,9 @@ export const dynamic = "force-dynamic";
 
 // Per instance, in memory: best-effort only (see rate-limit.ts).
 const limiter = createSubmitLimiter();
+
+/** Seconds a client should wait before retrying a transient database outage. */
+const RETRY_AFTER_SEC = 30;
 
 /**
  * Public write endpoint. Pipeline: rate limit, schema, sanitise (text is data, injection is
@@ -41,9 +45,12 @@ export async function POST(request: Request) {
 
   try {
     const { id } = await submitEntity(clean);
-    return json({ id, status: "pending" }, 201, requestId);
+    return json({ id, status: "pending", requestId }, 201, requestId);
   } catch (e) {
     log("error", "submission failed", { requestId, ...errorFields(e) });
-    return json({ error: "unavailable", requestId }, 503, requestId);
+    if (e instanceof DbUnavailableError) {
+      return json({ error: "unavailable", requestId }, 503, requestId, { "retry-after": String(RETRY_AFTER_SEC) });
+    }
+    return json({ error: "internal", requestId }, 500, requestId);
   }
 }

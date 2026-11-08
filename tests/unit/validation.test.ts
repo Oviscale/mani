@@ -37,7 +37,8 @@ describe("submissionSchema optional type and note", () => {
 
   it("accepts a submission without type or note", () => {
     const r = submissionSchema.safeParse(good);
-    expect(r.success && r.data.type).toBeFalsy();
+    expect(r.success).toBe(true);
+    expect(r.data?.type).toBeUndefined();
   });
 
   it("rejects an unknown entity type", () => {
@@ -61,5 +62,51 @@ describe("graphQuerySchema", () => {
 
   it.each([{ limit: 99999 }, { limit: 0 }, { nope: 1 }])("rejects %j", (q) => {
     expect(graphQuerySchema.safeParse(q).success).toBe(false);
+  });
+
+  it.each([1, 5000])("accepts the limit boundary %i", (limit) => {
+    expect(graphQuerySchema.safeParse({ limit }).success).toBe(true);
+  });
+
+  it.each([5001, 1.5])("rejects limit %p (above the maximum or not an integer)", (limit) => {
+    expect(graphQuerySchema.safeParse({ limit }).success).toBe(false);
+  });
+
+  it("accepts a query string of exactly 100 characters", () => {
+    expect(graphQuerySchema.safeParse({ q: "x".repeat(100) }).success).toBe(true);
+  });
+
+  it("rejects a query string of 101 characters", () => {
+    expect(graphQuerySchema.safeParse({ q: "x".repeat(101) }).success).toBe(false);
+  });
+});
+
+describe("submissionSchema field boundaries", () => {
+  it.each([
+    ["name", LIMITS.name],
+    ["where", LIMITS.where],
+    ["when", LIMITS.when],
+    ["source", LIMITS.source],
+    ["contributorName", LIMITS.contributorName],
+  ])("accepts %s at exactly its limit", (field, max) => {
+    expect(submissionSchema.safeParse({ ...good, [field]: "x".repeat(max) }).success).toBe(true);
+  });
+
+  it.each([
+    ["name", LIMITS.name],
+    ["where", LIMITS.where],
+    ["when", LIMITS.when],
+    ["source", LIMITS.source],
+    ["contributorName", LIMITS.contributorName],
+  ])("rejects %s one character over its limit", (field, max) => {
+    expect(submissionSchema.safeParse({ ...good, [field]: "x".repeat(max + 1) }).success).toBe(false);
+  });
+
+  it.each(["name", "where", "when", "source"])("rejects a whitespace-only %s", (field) => {
+    expect(submissionSchema.safeParse({ ...good, [field]: "   \t  " }).success).toBe(false);
+  });
+
+  it("pins the exact limits the sanitiser shares", () => {
+    expect(LIMITS).toEqual({ name: 200, where: 200, when: 40, source: 500, contributorName: 120, note: 500 });
   });
 });
