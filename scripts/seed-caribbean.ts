@@ -5,7 +5,7 @@ import { Pool } from "@neondatabase/serverless";
 
 const COMMUNITY = "caribbean-manchester";
 const ORIGIN = "caribbean-2026-11";
-const CONTRIB = "mk2:contrib/edwin-luther";
+const CONTRIB = "mani:contrib/edwin-luther";
 
 // [label, type, category, sourceUrl]
 const E: [string, string, string, string][] = [

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { submissionSchema, graphQuerySchema, CATEGORIES } from "@/lib/http/validation";
+import { submissionSchema, graphQuerySchema, CATEGORIES, LIMITS } from "@/lib/http/validation";
 
 const good = {
   category: "Music",
@@ -27,6 +27,29 @@ describe("submissionSchema", () => {
     { ...good, extra: "nope" },
   ])("rejects an invalid submission %#", (payload) => {
     expect(submissionSchema.safeParse(payload).success).toBe(false);
+  });
+});
+
+describe("submissionSchema optional type and note", () => {
+  it("accepts an optional entity type and a note", () => {
+    expect(submissionSchema.safeParse({ ...good, type: "org", note: "Founded 1977" }).success).toBe(true);
+  });
+
+  it("accepts a submission without type or note", () => {
+    const r = submissionSchema.safeParse(good);
+    expect(r.success && r.data.type).toBeFalsy();
+  });
+
+  it("rejects an unknown entity type", () => {
+    expect(submissionSchema.safeParse({ ...good, type: "planet" }).success).toBe(false);
+  });
+
+  it("rejects a note longer than the note limit", () => {
+    expect(submissionSchema.safeParse({ ...good, note: "x".repeat(LIMITS.note + 1) }).success).toBe(false);
+  });
+
+  it("still rejects unknown keys (strict)", () => {
+    expect(submissionSchema.safeParse({ ...good, admin: true }).success).toBe(false);
   });
 });
 

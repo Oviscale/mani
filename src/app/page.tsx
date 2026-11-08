@@ -1,4 +1,5 @@
 import NodeAscentGraph from "./_components/NodeAscentGraph";
+import ContributePanel from "./_components/ContributePanel";
 import { fetchGraph } from "@/lib/db/graph-repo";
 import { jsonLdScript } from "@/lib/graph/jsonld";
 
@@ -39,6 +40,7 @@ export default async function Home() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript(ld) }} />
 
       <NodeAscentGraph nodes={graph.nodes} edges={graph.edges} />
+      <ContributePanel />
 
       <header className="oa-brand">
         <svg className="oa-logo" viewBox="0 0 64 64" aria-hidden="true">
