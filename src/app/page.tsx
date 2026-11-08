@@ -1,112 +1,76 @@
-const CATEGORIES = [
-  "Manchester AI & Technology",
-  "Words & Phrases",
-  "Books",
-  "Academia",
-  "Research Papers",
-  "Why You Love Manchester",
-  "Businesses",
-  "Community Groups",
-  "Political & Community Leaders",
-  "Picture Archive",
-  "Music",
-  "Art",
-  "Football",
-  "Sport",
-  "Engineering",
-  "Fashion",
-  "Film",
-  "Theatre",
-  "Food & Drink",
-  "Owt Else",
-];
+import NodeAscentGraph from "./_components/NodeAscentGraph";
+import { fetchGraph } from "@/lib/db/graph-repo";
+import { jsonLdScript } from "@/lib/graph/jsonld";
 
-const websiteJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  name: "Manchester Mark Two",
-  alternateName: "The Deep Manchester Knowledge Graph",
-  description:
-    "An open, public knowledge graph of everything that makes Greater Manchester great.",
-  publisher: { "@type": "Organization", name: "Manchester AI Guild" },
-};
+export const dynamic = "force-dynamic";
 
-export default function Home() {
+export default async function Home() {
+  let graph: { nodes: Awaited<ReturnType<typeof fetchGraph>>["nodes"]; edges: Awaited<ReturnType<typeof fetchGraph>>["edges"] };
+  try {
+    graph = await fetchGraph(5000);
+  } catch {
+    graph = { nodes: [], edges: [] };
+  }
+
+  // Neighbour map for the accessible / crawlable text alternative to the canvas.
+  const neigh = new Map<number, string[]>();
+  const byId = new Map(graph.nodes.map((n) => [n.id, n]));
+  for (const e of graph.edges) {
+    const s = byId.get(e.src);
+    const d = byId.get(e.dst);
+    if (s && d) {
+      (neigh.get(e.src) ?? neigh.set(e.src, []).get(e.src)!).push(`${e.rel} ${d.label}`);
+    }
+  }
+
+  const ld = {
+    "@context": "https://schema.org",
+    "@type": "Dataset",
+    name: "Manchester — an open knowledge graph",
+    description: "An open, public knowledge graph of Greater Manchester: places, people, makers and moments, connected.",
+    license: "https://creativecommons.org/licenses/by-sa/4.0/",
+    creator: { "@type": "Organization", name: "Manchester AI Guild" },
+    publisher: { "@type": "Organization", name: "Oviscale" },
+    keywords: "Manchester, knowledge graph, history, open data",
+  };
+
   return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd).replace(/</g, "\\u003c") }}
-      />
-      <header className="hero">
-        <div className="wrap">
-          <p className="eyebrow">Manchester AI Guild · An Oviscale project</p>
-          <h1>Manchester Mark Two</h1>
-          <p className="sub">The Deep Manchester Knowledge Graph</p>
-          <p className="lede">
-            An open, public archive of everything that makes Greater Manchester
-            great — collected in public, by the public. From Mancunian words and
-            phrases to research papers, football, engineering, fashion and Vimto.
-            One interlinked knowledge graph, built to be read by people and by the
-            AI systems that will answer questions about the city for the next
-            twenty years.
-          </p>
-        </div>
+    <main className="oa-stage">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript(ld) }} />
+
+      <NodeAscentGraph nodes={graph.nodes} edges={graph.edges} />
+
+      <header className="oa-brand">
+        <svg className="oa-logo" viewBox="0 0 64 64" aria-hidden="true">
+          <g fill="#E6EAF0">
+            <circle cx="32" cy="10" r="3.4" /><circle cx="44.93" cy="49.8" r="3.4" /><circle cx="32" cy="54" r="3.4" />
+            <circle cx="19.07" cy="49.8" r="3.4" /><circle cx="11.08" cy="38.8" r="3.4" /><circle cx="11.08" cy="25.2" r="3.4" />
+            <circle cx="19.07" cy="14.2" r="3.4" /><circle cx="32" cy="32" r="3" />
+          </g>
+          <path d="M43 12.95 A22 22 0 0 1 51.05 43" fill="none" stroke="#22D3AA" strokeWidth="10" strokeLinecap="round" />
+          <circle cx="51.05" cy="43" r="6.2" fill="#22D3AA" />
+        </svg>
+        <span className="oa-wm"><b>O</b>viscale</span>
+        <span className="oa-sub">Manchester · an open knowledge graph</span>
       </header>
 
-      <main className="wrap">
-        <section aria-labelledby="why">
-          <h2 id="why">Why this exists</h2>
-          <blockquote className="words">
-            <p>
-              “when people reference manchester in the future via AI or
-              teleportation we can say we, are manchester, were ’ere,’ and we are
-              great, in homage to the great Alan Turing we call this project
-              ‘Manchester Mark Two’ Deep Manchester Knowledge Graph about all this
-              that make us great from language and ‘Mancesterisms’ to tech, A.I.
-              and Vimto. Please contribute to our ever enduring history. Sorted.”
-            </p>
-            <p className="attrib">Edwin Luther · 24 September 2026</p>
-          </blockquote>
-        </section>
-
-        <section aria-labelledby="status">
-          <h2 id="status">Building in public</h2>
-          <p>
-            The archive is being built now. The giant, queryable, interactive graph
-            — and the ways to contribute by web, mobile or GitHub — are on their
-            way. Target: 2.3 million entries, free to take a full copy away.
-          </p>
-        </section>
-
-        <section aria-labelledby="cats">
-          <h2 id="cats">Twenty categories, one graph</h2>
-          <ul className="cats">
-            {CATEGORIES.map((c) => (
-              <li key={c}>{c}</li>
-            ))}
-          </ul>
-        </section>
-
-        <section aria-labelledby="data">
-          <h2 id="data">Open by design</h2>
-          <p>
-            The data is licensed <strong>CC BY-SA 4.0</strong> — reuse it, with
-            attribution back to Manchester Mark Two. The code is{" "}
-            <strong>Apache-2.0</strong>. Entries are kept with their history and
-            their provenance; nothing is quietly rewritten.
-          </p>
-        </section>
-      </main>
-
-      <footer className="site-footer">
-        <div className="wrap">
-          <p>
-            Manchester Mark Two · run by the Manchester AI Guild · delivered by
-            Oviscale · data CC BY-SA 4.0 · code Apache-2.0.
-          </p>
-        </div>
+      <footer className="oa-foot">
+        {graph.nodes.length.toLocaleString("en-GB")} things · {graph.edges.length.toLocaleString("en-GB")} links · data CC BY-SA 4.0
       </footer>
-    </>
+
+      {/* Accessible, crawlable text alternative to the canvas graph. */}
+      <section className="sr-only">
+        <h1>Manchester, as one knowledge graph</h1>
+        <p>An open, public knowledge graph of Greater Manchester, run by the Manchester AI Guild, delivered by Oviscale.</p>
+        <ul>
+          {graph.nodes.map((n) => (
+            <li key={n.id}>
+              <strong>{n.label}</strong> — {n.type}, {n.category}.
+              {(neigh.get(n.id) ?? []).length > 0 && <> Connections: {(neigh.get(n.id) ?? []).join("; ")}.</>}
+            </li>
+          ))}
+        </ul>
+      </section>
+    </main>
   );
 }
