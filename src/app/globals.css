@@ -179,6 +179,112 @@ input:focus-visible {
   color: var(--dim);
 }
 
+.oa-contribute-btn {
+  position: fixed;
+  right: 20px;
+  bottom: 12px;
+  z-index: 31;
+  height: 38px;
+  padding: 0 16px;
+  border-radius: 9px;
+  border: 1px solid var(--teal);
+  background: var(--teal);
+  color: #0b0f17;
+  font-family: var(--ui);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.oa-contribute {
+  position: fixed;
+  right: 20px;
+  bottom: 60px;
+  z-index: 33;
+  width: min(360px, calc(100vw - 40px));
+  max-height: calc(100vh - 140px);
+  overflow-y: auto;
+  background: var(--panel);
+  border: 1px solid var(--panel-bd);
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+.oa-contribute .oa-t {
+  font-family: var(--mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--dim);
+}
+.oa-contribute h2 {
+  font-size: 19px;
+  margin: 6px 0 4px;
+}
+.oa-contribute .oa-hint {
+  font-size: 12.5px;
+  color: var(--dim);
+  margin: 0 0 10px;
+}
+.oa-contribute form {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.oa-contribute label {
+  font-size: 12px;
+  color: var(--dim);
+  margin-top: 6px;
+}
+.oa-contribute input,
+.oa-contribute select,
+.oa-contribute textarea {
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--panel-bd);
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 14px;
+  font-family: var(--ui);
+}
+.oa-contribute input:focus-visible,
+.oa-contribute select:focus-visible,
+.oa-contribute textarea:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 1px;
+}
+.oa-contribute .oa-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+.oa-contribute .oa-actions button {
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 8px;
+  border: 1px solid var(--panel-bd);
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--ui);
+  font-size: 14px;
+  cursor: pointer;
+}
+.oa-contribute .oa-actions button[type="submit"] {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: #0b0f17;
+  font-weight: 600;
+}
+.oa-contribute .oa-actions button:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+.oa-contribute .oa-status {
+  font-size: 13px;
+  min-height: 1.2em;
+  margin: 10px 0 0;
+  color: var(--text);
+}
+
 .sr-only {
   position: absolute;
   width: 1px;

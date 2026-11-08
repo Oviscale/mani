@@ -67,12 +67,12 @@ async function main() {
   let ents = 0, edges = 0;
   try {
     await client.query(
-      "insert into contributors (id, display_name) values ('mk2:contrib/seed', 'Mark Two seed') on conflict (id) do nothing",
+      "insert into contributors (id, display_name) values ('mani:contrib/seed', 'Manchester seed') on conflict (id) do nothing",
     );
     const addEntity = async (s: string, label: string, type: string, category: string, community: string) => {
       const r = await client.query(
         `insert into entities (slug, label, type, category, community, content_location, origin_tag, contributor_id, status)
-         values ($1,$2,$3,$4,$5,$6,'seed-2026-11-06','mk2:contrib/seed','published')
+         values ($1,$2,$3,$4,$5,$6,'seed-2026-11-06','mani:contrib/seed','published')
          on conflict (slug) do nothing returning id`,
         [s, label, type, category, community, type === "place" ? label : "Manchester"],
       );
