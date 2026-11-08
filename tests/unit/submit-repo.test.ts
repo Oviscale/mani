@@ -82,11 +82,11 @@ describe("slugFor", () => {
 });
 
 describe("buildSubmissionRecords", () => {
-  it("defaults the contributor to Edwin Luther when no contributorName is given", () => {
+  it("defaults an anonymous public submission to the Anonymous principal (not a curator)", () => {
     const r = buildSubmissionRecords(base, opts);
     expect(r.contributor).toEqual(DEFAULT_CONTRIBUTOR);
-    expect(DEFAULT_CONTRIBUTOR.id).toBe("mani:contrib/edwin-luther");
-    expect(DEFAULT_CONTRIBUTOR.displayName).toBe("Edwin Luther");
+    expect(DEFAULT_CONTRIBUTOR.id).toBe("mani:contrib/anonymous");
+    expect(DEFAULT_CONTRIBUTOR.displayName).toBe("Anonymous");
   });
 
   it("creates a new contributor with the supplied display name", () => {
@@ -111,7 +111,7 @@ describe("buildSubmissionRecords", () => {
       origin_tag: "public-submission:1",
       supersedes: null,
       superseded_at: null,
-      contributor_id: "mani:contrib/edwin-luther",
+      contributor_id: "mani:contrib/anonymous",
     });
     expect(e.slug).toBe("the-hacienda-f00d");
   });
@@ -128,7 +128,7 @@ describe("buildSubmissionRecords", () => {
   it("writes exactly one ledger row, action submitted, actor the contributor", () => {
     const r = buildSubmissionRecords(base, opts);
     expect(r.ledger.action).toBe("submitted");
-    expect(r.ledger.actor).toBe("mani:contrib/edwin-luther");
+    expect(r.ledger.actor).toBe("mani:contrib/anonymous");
   });
 
   it("records the injection flag and note in the ledger reason as JSON", () => {
