@@ -10,8 +10,13 @@ import { CATEGORIES, TYPES } from "@/lib/http/validation";
 export type EntityType = (typeof TYPES)[number];
 export type Category = (typeof CATEGORIES)[number];
 
-/** Default author when a submission gives no contributorName. */
-export const DEFAULT_CONTRIBUTOR = { id: "mani:contrib/edwin-luther", displayName: "Edwin Luther" } as const;
+/**
+ * Default principal for an anonymous PUBLIC submission that gives no contributorName.
+ * A stranger's web submission must never be attributed to a curator or seed identity —
+ * the append-only ledger actor would then falsely claim a named person performed the write.
+ * (Edwin's own curated bulk additions use mani:contrib/edwin-luther in the seed scripts.)
+ */
+export const DEFAULT_CONTRIBUTOR = { id: "mani:contrib/anonymous", displayName: "Anonymous" } as const;
 
 const TYPE_BY_CATEGORY: Record<Category, EntityType> = {
   "Manchester AI & Technology": "work",
