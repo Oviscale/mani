@@ -207,4 +207,20 @@ describe("contributor impersonation guard", () => {
     const r = buildSubmissionRecords({ ...base, contributorName: "Edwin Luther Fan Club" }, opts);
     expect(r.contributor).toEqual({ id: "mani:contrib/abc123", displayName: "Edwin Luther Fan Club" });
   });
+
+  it.each([
+    ["Cyrillic homoglyphs", "Еdwin Luthеr"],
+    ["accents and diacritics", "Édwin Lüther"],
+    ["hyphen punctuation", "Edwin-Luther"],
+    ["dot punctuation", "Edwin.Luther"],
+  ])("falls back to the Anonymous principal for a %s evasion of the reserved name", (_label, name) => {
+    const r = buildSubmissionRecords({ ...base, contributorName: name }, opts);
+    expect(r.contributor).toEqual(DEFAULT_CONTRIBUTOR);
+    expect(r.entity.contributor_id).toBe(DEFAULT_CONTRIBUTOR.id);
+  });
+
+  it.each(["Edwina Luthers", "Ed"])("keeps a named contributor for the ordinary name %j", (name) => {
+    const r = buildSubmissionRecords({ ...base, contributorName: name }, opts);
+    expect(r.contributor).toEqual({ id: "mani:contrib/abc123", displayName: name });
+  });
 });

@@ -1,0 +1,34 @@
+Ledger immutability — live verification against Neon (project muddy-cake-91410310)
+Date: 2026-11-08, orchestrator (Neon MCP), after applying migration 002_ledger_immutable.sql.
+
+Migration recorded:
+  schema_migrations: version=002, name=002_ledger_immutable.sql,
+  checksum=0f625ece7cee4d89c43213213981201890c50f10db2a4443790a1f293efd46ba
+
+UPDATE blocked (one transaction: insert a ledger row, then update it; the trigger
+raises and the whole transaction rolls back, leaving the ledger unchanged):
+  insert into decision_ledger (entity_id, action, reason, actor)
+    values (1,'submitted','{}','mani:contrib/anonymous');
+  update decision_ledger set action='tampered' where entity_id=1;
+  -> NeonDbError: decision_ledger is append-only: UPDATE is not allowed
+     SQLSTATE: P0001
+     CONTEXT: PL/pgSQL function decision_ledger_block_mutation() line 3 at RAISE
+
+DELETE blocked (same pattern):
+  insert into decision_ledger (entity_id, action, reason, actor)
+    values (1,'submitted','{}','mani:contrib/anonymous');
+  delete from decision_ledger where entity_id=1;
+  -> NeonDbError: decision_ledger is append-only: DELETE is not allowed
+     SQLSTATE: P0001
+     CONTEXT: PL/pgSQL function decision_ledger_block_mutation() line 3 at RAISE
+
+TRUNCATE: a BEFORE TRUNCATE statement-level trigger calling the same function is
+present (migration 002); covered by the migration SQL and the static test, not
+exercised here to avoid risk to the table.
+
+CAVEAT (honest): the application connects as neondb_owner, which OWNS decision_ledger.
+A table owner (or superuser) can still bypass these triggers via
+ALTER TABLE ... DISABLE TRIGGER or SET session_replication_role = replica. True,
+unbypassable immutability requires a least-privilege application role with only
+INSERT/SELECT on decision_ledger and no ownership — tracked as a Stage-6 hardening.
+The triggers do, today, block all standard UPDATE/DELETE/TRUNCATE paths the app uses.

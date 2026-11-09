@@ -69,3 +69,60 @@ deployed by the orchestrator. Live-verified against production.
 Moderation + governance: an approve/reject surface over the pending queue (close-and-link,
 never delete), injection-flagged triage, the 48h takedown + appeal clock, transparency
 stats — all reading the append-only ledger this stage writes.
+
+## QA & remediation round (2026-11-08/09)
+
+**Reviews run.** Nine independent review passes: completion QA, silent-failure hunt, test-quality,
+type-design, code review, Fable design review, live production security tests, and a free-tier Groq
+council. The free tier was exercised cloud-direct. The review agents' output is not stored in the
+repo, so the findings below are the orchestrator's account. Each fix is traceable to commit `16abecb`
+or to a named test.
+
+**Fixes landed.**
+- **Two sanitiser injection bypasses closed** (`src/lib/http/sanitize.ts`). Detection now also runs on
+  the control-stripped form, so a NUL or BEL inside a marker no longer hides it. The invisible-character
+  set covers all Unicode format characters, tag characters U+E0000 to U+E007F and variation selectors.
+  Tests: `sanitize.test.ts` "control characters cannot split an injection marker" and "unicode format
+  characters are stripped and flagged".
+- **DB error classification** (`src/lib/db/submit-repo.ts`). Only transient SQLSTATEs (08006, 57P01,
+  53300) and socket codes become `DbUnavailableError` (503 with `Retry-After`). Permanent errors (23502,
+  23514, 22001, 42501) are rethrown unchanged and return 500. Tests: `submit-transaction.test.ts` "error
+  classification"; `submit-route.test.ts` "write failures".
+- **Impersonation guard** (`submit-repo.ts`). Public names matching a reserved curator name fall back to
+  the Anonymous principal. Tests: `submit-repo.test.ts` "contributor impersonation guard". **Confusable
+  folding is not yet committed.** The Cyrillic and Greek look-alike map, accent stripping and punctuation
+  stripping are in the working tree (file changed 2026-11-09 18:43) and have their own tests there. They
+  are not in `16abecb`.
+- **DB-enforced ledger immutability** (`migrations/002_ledger_immutable.sql`). BEFORE UPDATE, DELETE and
+  TRUNCATE triggers on `decision_ledger`. The commit message records a live check that returned P0001.
+  No captured output is in the repo. `tests/unit/ledger-immutable.test.ts` checks the SQL text only.
+- **Design and accessibility fixes** (`ContributePanel.tsx`, `globals.css`). Field borders for WCAG 1.4.11,
+  dark `color-scheme`, a success state that replaces the form, the public sequential-id display removed,
+  ARIA on the dialog and live region. No automated test covers these. Browser visual QA is not recorded.
+
+**Measured 2026-11-09** (`npx vitest run`, then `--coverage` with the v8 provider):
+- Tests: 13 files, **295 passed**. The earlier figure was 177. The `16abecb` message says 289. The 295
+  includes the uncommitted confusable cases.
+- Coverage: statements 80.78%, branches 76.21%, functions 84.88%, lines 81.99%. The "80.5%" in the
+  commit message does not match this run.
+- Stage-3 files: `sanitize.ts` 100% statements, `submit-repo.ts` 98.61%, `rate-limit.ts` 92.85%. The
+  "95 to 100%" range in the commit message does not hold for `rate-limit.ts`.
+
+**Residual caveats (honest).**
+- **(a) Ledger bypass by owner.** The app connects as the table owner. An owner-level
+  `ALTER TABLE decision_ledger DISABLE TRIGGER` bypasses immutability until a least-privilege app role
+  exists (Stage 6).
+- **(b) Rate limit is best-effort.** The limiter is in memory per serverless instance, for both the
+  submit limit and the proxy's 60 per minute. It is not a global limit until a shared store (Stage 6).
+- **(c) Deferred backlog.** Branded types, idempotency keys, the Neon HTTP driver for writes, splitting
+  zod out of the client bundle, and non-English injection patterns.
+- **Corrections to this report.** The 12 injection patterns quoted above were the pre-QA count. The
+  current source has 18.
+- **Found while building `docs/audit/requirements-matrix.md`.** The ledger tests are static SQL checks,
+  and no `tests/integration` files exist. `src/proxy.ts` has no test. `scripts/migrate.ts` (22.5%) and
+  `src/lib/db/client.ts` (9.5%) are not unit-tested. `/api/graph` accepts `q` and ignores it. Nothing
+  calls `checkBearer`. `sitemap.xml` and `llms.txt` are not built. Playwright targets `tests/e2e`, which
+  does not exist.
+
+Full traceability: `docs/audit/requirements-matrix.md` (114 rows: 56 tested, 15 partial, 14 untested,
+28 gaps).
