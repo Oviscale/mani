@@ -19,11 +19,53 @@ export type Category = (typeof CATEGORIES)[number];
  */
 export const DEFAULT_CONTRIBUTOR = { id: "mani:contrib/anonymous", displayName: "Anonymous" } as const;
 
-/** Curator and seed names a public submitter may never claim. Compared trimmed, collapsed and lower-cased. */
-const RESERVED_CONTRIBUTOR_NAMES = new Set(["edwin luther", "manchester seed"]);
+/** Curator and seed names a public submitter may never claim. Compared by skeleton, see nameSkeleton. */
+const RESERVED_CONTRIBUTOR_NAMES = ["edwin luther", "manchester seed"];
+
+/**
+ * Latin look-alikes folded to Latin. Only the letters the reserved names need, plus the
+ * common Cyrillic and Greek confusables of them. Keys are lower-case because folding runs
+ * after lower-casing.
+ */
+const CONFUSABLE_TO_LATIN = new Map<string, string>([
+  ["а", "a"], // Cyrillic а
+  ["α", "a"], // Greek α
+  ["с", "c"], // Cyrillic с
+  ["ԁ", "d"], // Cyrillic ԁ
+  ["е", "e"], // Cyrillic е
+  ["ε", "e"], // Greek ε
+  ["і", "i"], // Cyrillic і
+  ["ı", "i"], // Latin dotless ı
+  ["ι", "i"], // Greek ι
+  ["ӏ", "l"], // Cyrillic ӏ
+  ["о", "o"], // Cyrillic о
+  ["ο", "o"], // Greek ο
+  ["р", "p"], // Cyrillic р
+  ["ѕ", "s"], // Cyrillic ѕ
+  ["τ", "t"], // Greek τ
+  ["х", "x"], // Cyrillic х
+  ["ԝ", "w"], // Cyrillic ԝ
+  ["һ", "h"], // Cyrillic һ
+]);
+
+/**
+ * Best-effort skeleton for impersonation checks: accents and punctuation are stripped, case is
+ * folded and common look-alikes are mapped to Latin. Defence-in-depth only. Moderation (Stage 4)
+ * is the authoritative gate, since the stored contributor id is already the anonymous principal.
+ */
+function nameSkeleton(name: string): string {
+  return name
+    .normalize("NFKD")
+    .replace(/\p{M}/gu, "")
+    .toLowerCase()
+    .replace(/./gu, (ch) => CONFUSABLE_TO_LATIN.get(ch) ?? ch)
+    .replace(/[^\p{L}]/gu, "");
+}
+
+const RESERVED_SKELETONS = new Set(RESERVED_CONTRIBUTOR_NAMES.map(nameSkeleton));
 
 function isReservedContributorName(name: string): boolean {
-  return RESERVED_CONTRIBUTOR_NAMES.has(name.trim().replace(/\s+/g, " ").toLowerCase());
+  return RESERVED_SKELETONS.has(nameSkeleton(name));
 }
 
 const TYPE_BY_CATEGORY: Record<Category, EntityType> = {

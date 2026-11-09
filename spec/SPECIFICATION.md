@@ -52,7 +52,7 @@ free-text box):
 2. `temporalCoverage` — when it was true (ISO 8601, ranges allowed, e.g. `1950/1979`).
 3. `dateCreated` — when the entry was recorded.
 4. `isBasedOn` — the source / provenance.
-5. `contributor` — a Person with an internal opaque id (`mk2:contrib/…`), anonymous
+5. `contributor` — a Person with an internal opaque id (`mani:contrib/…`), anonymous
    in public, contactable privately.
 
 **An entry with no external join is still published.** Demanding perfect metadata
