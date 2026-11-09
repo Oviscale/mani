@@ -1,8 +1,8 @@
 # Requirements matrix
 
 Traceability for [spec/SPECIFICATION.md](../../spec/SPECIFICATION.md) (v0.1), limited to what is built in Stages 0 to 3.
-Measured 2026-11-09 against committed HEAD `16abecb` plus the uncommitted working-tree changes noted in R65.
-`npx vitest run`: 13 files, 295 tests, all passing (run 2026-11-09 18:44).
+Measured 2026-11-09 against committed HEAD `2ba9d8e`; R64 is committed there.
+`npx vitest run`: 13 files, 295 tests, all passing (run 2026-11-09 19:03).
 
 **Columns.** Test names are abbreviated; the file is in the column. Evidence is the captured stage report where one
 exists, otherwise the test file. A `—` means no evidence file exists.
@@ -113,7 +113,7 @@ Not traced: "nothing costs money per submission" (§2) is a commercial policy, n
 | **R61** A named contributor gets a fresh opaque ID `mani:contrib/<uuid>` and a stored display name | §4, §8 | `submit-repo.ts` (`buildSubmissionRecords`) | Tested: `submit-repo.test.ts` "creates a new contributor with the supplied display name"; "links the entity to the new contributor". The spec §4 example still reads `mk2:contrib/`; the code uses `mani:` | `tests/unit/submit-repo.test.ts` |
 | **R62** Ledger actor matches the contributor, so a stranger's write never names a curator | §7, §8 | `submit-repo.ts` (`ledgerInsertSql` actor) | Tested: `submit-repo.test.ts` "writes exactly one ledger row, action submitted, actor the contributor" | `docs/evidence/stage-3/REPORT.md` |
 | **R63** Impersonation guard: a public name matching a reserved curator name ("Edwin Luther", "Manchester seed") falls back to Anonymous, whatever its case or spacing | §8, §13 | `submit-repo.ts` (`isReservedContributorName`) | Tested: `submit-repo.test.ts` "contributor impersonation guard": 5 reserved-name variants; "does not reserve a name that merely contains a reserved name"; "keeps a named contributor for the ordinary name" | `docs/evidence/stage-3/REPORT.md` |
-| **R64** Impersonation guard covers confusables, diacritics and punctuation (Cyrillic and Greek look-alikes, `Édwin Lüther`, `Edwin-Luther`, `Edwin.Luther`) | §8, §13 | `submit-repo.ts` (`nameSkeleton`, `CONFUSABLE_TO_LATIN`). **Uncommitted** in the working tree (file changed 2026-11-09 18:43). Not in HEAD `16abecb` | Tested in working tree only: `submit-repo.test.ts` "falls back ... for a Cyrillic homoglyphs evasion"; "accents and diacritics"; "hyphen punctuation"; "dot punctuation". Passing in the 295-test run. Defence in depth; moderation is the authoritative gate (code comment) | `git diff` of `src/lib/db/submit-repo.ts` (working tree) |
+| **R64** Impersonation guard covers confusables, diacritics and punctuation (Cyrillic and Greek look-alikes, `Édwin Lüther`, `Edwin-Luther`, `Edwin.Luther`) | §8, §13 | `submit-repo.ts` (`nameSkeleton`, `CONFUSABLE_TO_LATIN`). Committed in `2ba9d8e` (2026-11-09) | Tested: `submit-repo.test.ts` "falls back ... for a Cyrillic homoglyphs evasion"; "accents and diacritics"; "hyphen punctuation"; "dot punctuation". Passing in the 295-test run. Defence in depth; moderation is the authoritative gate (code comment) | commit `2ba9d8e`, `src/lib/db/submit-repo.ts` |
 | **R65** Contact route for each contributor is held apart from the public entry and is never shared | §8 | None. The `contributors` table comment says it is held elsewhere; no store exists | GAP — unassigned | — |
 
 ## 8. Append-only ledger and DB-enforced immutability
@@ -122,9 +122,9 @@ Not traced: "nothing costs money per submission" (§2) is a commercial policy, n
 |---|---|---|---|---|
 | **R66** Every submission writes exactly one ledger row (`action: submitted`, actor, JSON reason) | §7 | `submit-repo.ts` (`buildSubmissionRecords`, `ledgerInsertSql`) | Tested: `submit-repo.test.ts` "writes exactly one ledger row, action submitted, actor the contributor"; "stores a null note in the ledger reason when none was given" | `docs/evidence/stage-3/REPORT.md` |
 | **R67** Application code only inserts into the ledger | §7 | `submit-repo.ts` (`ledgerInsertSql`) | Tested: `submit-repo.test.ts` "appends the ledger row as an insert only". Covers the one builder, not the whole repo | `tests/unit/submit-repo.test.ts` |
-| **R68** The database rejects UPDATE on `decision_ledger` | §7, §14 | `migrations/002_ledger_immutable.sql` (`decision_ledger_no_update`) | PARTIAL: `ledger-immutable.test.ts` "installs a BEFORE update trigger on decision_ledger" checks the SQL text only. The live P0001 check is recorded in commit `16abecb`'s message; no captured output is in the repo | `docs/evidence/stage-3/REPORT.md` |
-| **R69** The database rejects DELETE on `decision_ledger` | §7, §14 | `002_ledger_immutable.sql` (`decision_ledger_no_delete`) | PARTIAL: `ledger-immutable.test.ts` "installs a BEFORE delete trigger" (SQL text only). Live check as R68 | `docs/evidence/stage-3/REPORT.md` |
-| **R70** The database rejects TRUNCATE on `decision_ledger` (statement level) | §7, §14 | `002_ledger_immutable.sql` (`decision_ledger_no_truncate`) | PARTIAL: `ledger-immutable.test.ts` "installs a BEFORE truncate trigger" (SQL text only). Live check as R68 | `docs/evidence/stage-3/REPORT.md` |
+| **R68** The database rejects UPDATE on `decision_ledger` | §7, §14 | `migrations/002_ledger_immutable.sql` (`decision_ledger_no_update`) | PARTIAL: `ledger-immutable.test.ts` "installs a BEFORE update trigger on decision_ledger" checks the SQL text only. Live verification is captured: UPDATE blocked with SQLSTATE P0001 (`docs/evidence/stage-3/ledger-immutability-live.txt`, 2026-11-08). The remaining caveat is the owner-level bypass (R73), not missing evidence | `docs/evidence/stage-3/ledger-immutability-live.txt`; `docs/evidence/stage-3/REPORT.md` |
+| **R69** The database rejects DELETE on `decision_ledger` | §7, §14 | `002_ledger_immutable.sql` (`decision_ledger_no_delete`) | PARTIAL: `ledger-immutable.test.ts` "installs a BEFORE delete trigger" (SQL text only). Live DELETE block captured (P0001) in `docs/evidence/stage-3/ledger-immutability-live.txt` | `docs/evidence/stage-3/ledger-immutability-live.txt`; `docs/evidence/stage-3/REPORT.md` |
+| **R70** The database rejects TRUNCATE on `decision_ledger` (statement level) | §7, §14 | `002_ledger_immutable.sql` (`decision_ledger_no_truncate`) | PARTIAL: `ledger-immutable.test.ts` "installs a BEFORE truncate trigger" (SQL text only). TRUNCATE was not exercised live (the captured file says so) | `docs/evidence/stage-3/ledger-immutability-live.txt`; `docs/evidence/stage-3/REPORT.md` |
 | **R71** The trigger function raises an exception that names the operation | §7 | `002_ledger_immutable.sql` (`decision_ledger_block_mutation`) | Tested: `ledger-immutable.test.ts` "defines the trigger function as a plpgsql trigger that raises an exception" (SQL text) | `tests/unit/ledger-immutable.test.ts` |
 | **R72** Migration 002 is forward-only: it does not drop or alter `decision_ledger` | §12 | `002_ledger_immutable.sql` | Tested: `ledger-immutable.test.ts` "does not drop or alter the decision_ledger table"; "runs after 001_init.sql" | `tests/unit/ledger-immutable.test.ts` |
 | **R73** Table owner cannot bypass the triggers (the app connects as owner, which can `DISABLE TRIGGER`) | §7, §13 | None. Least-privilege app role not built | GAP — Stage 6 (`docs/evidence/stage-3/REPORT.md` residual (a)) | — |
@@ -209,11 +209,11 @@ These rows are spec requirements that a built stage touches but that are not imp
 
 ## Summary
 
-Requirement rows: **114** (R01 to R114).
+Requirement rows: **114** (R01 to R114): 56 tested + 15 partial + 15 non-tested (14 untested + R111 manual) + 28 gap = 114.
 
 - **Tested:** 56 rows have a named unit test for the whole requirement.
 - **PARTIAL:** 15 rows have some unit test and a stated untested or unbuilt part.
-- **Untested:** 14 rows are built with no automated test (13 `UNTESTED`, plus R111 which is a manual document check).
+- **Untested:** 14 rows are built with no automated test (`UNTESTED` prefix). R111 is a manual document check, so the non-tested total is 15 (14 untested plus R111).
 - **GAP:** 28 rows are not built. By stage: Stage 4 has 5 (R07, R35, R36, R37, R74); Stage 2 has 3 (R16, R106, R107); Stage 6 has 3 (R59, R73, R114); 17 are unassigned by any repo report. The Stage 4 correction write path is inside R01 (PARTIAL).
 
 Rows with at least one automated test (Tested or PARTIAL): 71. The counts are from `Tested:`, `PARTIAL:` and `UNTESTED:` prefixes in the Test column, measured 2026-11-09.

@@ -37,10 +37,10 @@ deployed by the orchestrator. Live-verified against production.
   the "Mark Two seed" identity; the public graph count was unchanged (120) throughout.
 
 ## Evidence (all captured, green)
-- `npm run test` (vitest) → **Test Files 10 passed, Tests 177 passed** (103 new, incl. a
+- `npm run test` (vitest), first build only: **Test Files 10 passed, Tests 177 passed** (superseded by the 2026-11-09 re-run under Measured below) (103 new, incl. a
   20-string prompt-injection suite all flagged + 9 benign unflagged; rate-limit 429 +
   Retry-After; submit-repo row/ledger shape, defaults, status pending).
-- `npm run typecheck` → 0. `npm run lint` → 0. `npm audit --omit=dev` → 0 vulnerabilities.
+- `npm run typecheck` → 0. `npm run lint` → 0. `npm audit --omit=dev` → 0 vulnerabilities (first build; the 2026-11-09 re-run is under Measured below).
 - `npm run build` → compiled; route `ƒ /api/submit` present.
 - Secret scan (`git grep` JWT pattern) → clean.
 - **Schema parity proven against live Neon:** `entities` columns and the `type` / `status`
@@ -72,11 +72,7 @@ stats — all reading the append-only ledger this stage writes.
 
 ## QA & remediation round (2026-11-08/09)
 
-**Reviews run.** Nine independent review passes: completion QA, silent-failure hunt, test-quality,
-type-design, code review, Fable design review, live production security tests, and a free-tier Groq
-council. The free tier was exercised cloud-direct. The review agents' output is not stored in the
-repo, so the findings below are the orchestrator's account. Each fix is traceable to commit `16abecb`
-or to a named test.
+**Reviews run.** 8 independent review agents plus the automated security-review plugin: oviscale-reviewer (completion QA), silent-failure-hunter, pr-test-analyzer (test quality), type-design-analyzer, code-reviewer, Fable design review, oviscale-research (live production security tests), and a free-tier Groq council (cloud-direct). The review agents' output is not stored in the repo, so the findings below are the orchestrator's account. Each fix is traceable to commit `16abecb`, to commit `2ba9d8e`, or to a named test.
 
 **Fixes landed.**
 - **Two sanitiser injection bypasses closed** (`src/lib/http/sanitize.ts`). Detection now also runs on
@@ -89,20 +85,16 @@ or to a named test.
   23514, 22001, 42501) are rethrown unchanged and return 500. Tests: `submit-transaction.test.ts` "error
   classification"; `submit-route.test.ts` "write failures".
 - **Impersonation guard** (`submit-repo.ts`). Public names matching a reserved curator name fall back to
-  the Anonymous principal. Tests: `submit-repo.test.ts` "contributor impersonation guard". **Confusable
-  folding is not yet committed.** The Cyrillic and Greek look-alike map, accent stripping and punctuation
-  stripping are in the working tree (file changed 2026-11-09 18:43) and have their own tests there. They
-  are not in `16abecb`.
+  the Anonymous principal. Tests: `submit-repo.test.ts` "contributor impersonation guard". **Confusable folding is committed in `2ba9d8e` (2026-11-09).** The Cyrillic and Greek look-alike map, accent stripping and punctuation stripping, with their own tests. It was uncommitted in the working tree at the first QA measurement.
 - **DB-enforced ledger immutability** (`migrations/002_ledger_immutable.sql`). BEFORE UPDATE, DELETE and
-  TRUNCATE triggers on `decision_ledger`. The commit message records a live check that returned P0001.
-  No captured output is in the repo. `tests/unit/ledger-immutable.test.ts` checks the SQL text only.
+  TRUNCATE triggers on `decision_ledger`. The live check that returned P0001 is captured in `docs/evidence/stage-3/ledger-immutability-live.txt` (2026-11-08). `tests/unit/ledger-immutable.test.ts` checks the SQL text only.
 - **Design and accessibility fixes** (`ContributePanel.tsx`, `globals.css`). Field borders for WCAG 1.4.11,
   dark `color-scheme`, a success state that replaces the form, the public sequential-id display removed,
   ARIA on the dialog and live region. No automated test covers these. Browser visual QA is not recorded.
 
 **Measured 2026-11-09** (`npx vitest run`, then `--coverage` with the v8 provider):
-- Tests: 13 files, **295 passed**. The earlier figure was 177. The `16abecb` message says 289. The 295
-  includes the uncommitted confusable cases.
+- Tests: 13 files, **295 passed** (re-run 2026-11-09 19:03 with `npm run test`). The first-build figure was 177 and the `16abecb` commit message says 289. The 295 includes the confusable cases now committed in `2ba9d8e`.
+- Gates (re-run 2026-11-09 19:03): `npm run typecheck` 0 errors; `npm run lint` 0 problems; `npm audit --omit=dev` 0 vulnerabilities.
 - Coverage: statements 80.78%, branches 76.21%, functions 84.88%, lines 81.99%. The "80.5%" in the
   commit message does not match this run.
 - Stage-3 files: `sanitize.ts` 100% statements, `submit-repo.ts` 98.61%, `rate-limit.ts` 92.85%. The
