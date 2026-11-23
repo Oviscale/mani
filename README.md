@@ -67,6 +67,8 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md) first. Entries are public and permanent.
 - [Code of Conduct](CODE_OF_CONDUCT.md): Contributor Covenant 3.0
 - [Security](SECURITY.md): how to report a vulnerability, privately
 - [Specification](spec/SPECIFICATION.md): what is built, and why
+- [Phase 2 build specification](docs/plans/PHASE-2-BUILD-SPEC.md): staged next-phase scope, Layer 0 boundary, research-agent contract, and acceptance gates
+- [Phase 2 design guide](docs/design/PHASE-2-DESIGN-GUIDE.md): frontend layout, component rules, responsive matrix, and visual QA
 - [Decision log](docs/DECISIONS.md): architecture decisions, dated
 - [Requirements matrix](docs/audit/requirements-matrix.md): each requirement, its implementation and its test
 - [Changelog](CHANGELOG.md)
