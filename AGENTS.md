@@ -42,6 +42,35 @@ for how entries are tagged.
   platform environment. Never printed, never committed. See `.env.example` for the
   variable names.
 
+## Required agent workflow
+
+Before any Mani implementation is planned or built, agents must follow this
+order:
+
+1. Read the active Oviscale engineering standards in the
+   [engineering-standards control repository](https://github.com/Oviscale/oviscale-engineering-standards/blob/main/standards/core-engineering-standards.md).
+2. Read the applicable records in that repository's
+   [research control](https://github.com/Oviscale/oviscale-engineering-standards/tree/main/research),
+   including provenance, licence, security, and approval state.
+3. Use web research only when the task explicitly asks for additional external
+   sources. Record the source, retrieval date, scope, licence, evidence, and
+   human review state; do not treat web results as permission to install,
+   copy, or deploy anything.
+4. Produce a development/build specification and implementation plan before
+   changing application code. The plan must state scope, exclusions, inputs,
+   outputs, dependencies, security/privacy controls, tests, evidence,
+   rollback or quarantine, owners, reviewers, and approval gates.
+5. Build only after the applicable plan and approval gates are satisfied.
+6. Run the required deterministic tests, typecheck, lint, build, dependency,
+   secret, path, accessibility, and integration checks appropriate to the
+   change, and capture evidence before claiming completion.
+7. Obtain independent review and human release approval before merge,
+   publication, deployment, destructive action, or credential use.
+
+If the standards, applicable research record, approval, provenance, security,
+licence, test, or rollback evidence is missing, stop and report the blocker.
+Do not silently invent an owner decision or proceed with an unapproved design.
+
 ## Running it
 
 ```bash
