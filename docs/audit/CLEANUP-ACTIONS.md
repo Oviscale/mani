@@ -16,6 +16,14 @@ commit `96fc601`.
 - Preserved the phase-2 build specification and design guide in the canonical
   branch.
 - Kept `.env.local` ignored and out of Git.
+- Published `main` and removed the obsolete remote `dev/stability-discoverability`
+  and `stage/phase-2-build-spec` branches. `origin/master` was already absent
+  when the cleanup push was performed and was pruned locally.
+- Removed the redundant phase-2 checkout and pruned its worktree metadata.
+- The former linked dev checkout could not be fully removed because Windows
+  denied access to one remaining Git object after the worktree content was
+  removed. Its worktree registration and branch refs were removed; the
+  remaining path is an OS-level cleanup limitation, not an active source.
 
 ## Validation requirements
 
@@ -37,10 +45,10 @@ dependency audit, tracked-secret scanning, and the repository path scan.
 
 ## Branch policy
 
-After the canonical commit is published, the duplicate development pointer,
-phase-2 staging pointer, and obsolete master pointer are to be removed from the
-remote. Local duplicate worktrees and their corresponding local branch refs are
-to be removed only after their contents are represented on `main`.
+Only `main` is retained as the live Mani branch. Duplicate development and
+phase-2 pointers, plus the obsolete master pointer, are not retained remotely.
+The canonical repository is the only active source; any remaining OS-locked
+metadata outside it is not an active checkout or branch.
 
 ## Product status
 
