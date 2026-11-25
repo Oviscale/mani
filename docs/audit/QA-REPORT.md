@@ -39,3 +39,12 @@ that the reviewer was Claude.
 This review verifies repository state and recorded command results. It does not
 claim that the product requirements are complete; the requirements matrix and
 the cleanup log remain authoritative for outstanding implementation work.
+
+## Dependency follow-up
+
+The seven moderate development-tooling advisories recorded at the time of this
+review were subsequently remediated. `eslint-config-next` is aligned to
+`16.4.6`, the transitive `typescript-eslint` toolchain is `8.74.0`, and the
+nested `minimatch` is `11.0.9`. A clean install, typecheck, lint, production
+build, 295 tests, and moderate-threshold audit all pass with zero reported
+vulnerabilities.

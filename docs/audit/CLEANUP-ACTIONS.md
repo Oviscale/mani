@@ -74,3 +74,16 @@ MCP, accessibility, rate-limit, upload, recovery, and governance work.
   were made during this verification.
 - Phase-2 implementation remains gated pending the approvals listed in the
   phase-2 build specification; no implementation was started.
+
+## Dependency remediation (2026-11-25)
+
+- Aligned `eslint-config-next` with the installed Next.js `16.4.6` release.
+- Refreshed the transitive `typescript-eslint` toolchain from `8.72.1` to
+  `8.74.0`; its nested `minimatch` moved from `10.2.6` to `11.0.9`.
+- `npm.cmd ci --ignore-scripts` completed successfully after the lockfile
+  update.
+- Final validation passed: typecheck, lint, build, 13 test files / 295 tests,
+  and `npm.cmd audit --audit-level=moderate` with zero vulnerabilities.
+- The finding was development-tooling only; `npm.cmd audit --omit=dev` was
+  clean before remediation. No direct `minimatch` dependency or override was
+  added.
