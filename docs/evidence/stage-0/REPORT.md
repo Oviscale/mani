@@ -41,8 +41,7 @@ foundation to build on.
   nosniff, `X-Frame-Options: DENY`) and the landing content.
 - `health.txt` / `home-headers.txt` — the unauthenticated responses, showing the
   deployment is currently behind Vercel Authentication (302 → SSO).
-- **Path/secret scan:** `grep` for `Apps 2`, `eetad`, `OneDrive`, `gmail.com`,
-  `claude.ai`, `C:\Users`, `/Users/` across the repo → **no matches**. Gate passed.
+- **Path/secret scan:** tracked-content scan for machine-specific paths, cloud-storage markers, personal email, and provider markers -> **no matches**. Gate passed.
 
 ## Outstanding owner toggles (both are deliberate security settings)
 

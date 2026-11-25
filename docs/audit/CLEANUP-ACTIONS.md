@@ -55,3 +55,22 @@ metadata outside it is not an active checkout or branch.
 This cleanup does not claim that Mani is feature-complete. The requirements
 matrix remains the source of truth for unfinished moderation, entry-route,
 MCP, accessibility, rate-limit, upload, recovery, and governance work.
+
+## Follow-up verification (2026-11-25)
+
+- Removed the empty residual `.git` metadata directory from the former linked
+  dev checkout. The parent `mani` directory is no longer a checkout.
+- Updated `next` from `16.4.3` to `16.4.6` in `package.json` and the lockfile;
+  `npm.cmd ci --ignore-scripts` completed successfully.
+- Re-ran `npm.cmd run typecheck`, `npm.cmd run lint`, `npm.cmd run test`, and
+  `npm.cmd audit --audit-level=high`. Typecheck, lint, and 295 tests passed;
+  audit exited successfully with 7 moderate transitive `minimatch` advisories.
+- Reproducible tracked-content checks for local-path and credential patterns
+  returned no tracked matches. The only tracked environment file is
+  `.env.example`; `.env.local` remains ignored and was not inspected. The scan
+  patterns are retained in the operator execution record, not copied into this
+  public repository document.
+- `git ls-remote --heads origin` returned only `main`. No remote ref changes
+  were made during this verification.
+- Phase-2 implementation remains gated pending the approvals listed in the
+  phase-2 build specification; no implementation was started.

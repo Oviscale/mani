@@ -7,7 +7,7 @@ Fri Nov  6 13:50:10 UTC 2026
 > vitest run
 
 
- RUN  v5.0.5 C:/Users/eetad/Apps 2/Oviscale/Mani
+ RUN  v5.0.5 <repository-root>
 
 
  Test Files  3 passed (3)

@@ -35,7 +35,7 @@ ESLint (security plugin, JS/TS SAST) failed to run: spawnSync npx ENOENT
 === Trivy (deps + secrets + misconfig) ===
 2026-11-06T13:50:19Z	INFO	[vuln] Vulnerability scanning is enabled
 2026-11-06T13:50:19Z	INFO	[misconfig] Misconfiguration scanning is enabled
-2026-11-06T13:50:19Z	INFO	[checks-client] Using existing checks from cache	path="C:\\Users\\eetad\\AppData\\Local\\trivy\\policy\\content"
+2026-11-06T13:50:19Z	INFO	[checks-client] Using existing checks from cache	path="<local cache path>"
 2026-11-06T13:50:20Z	INFO	[secret] Secret scanning is enabled
 2026-11-06T13:50:20Z	INFO	[secret] If your scanning is slow, please try '--scanners vuln,misconfig' to disable secret scanning
 2026-11-06T13:50:20Z	INFO	[secret] Please see https://trivy.dev/docs/v0.74/guide/scanner/secret#recommendation for faster secret detection
@@ -97,4 +97,4 @@ npm audit (Node dependency vulns): clean
 program: unknown
 run_id: scan-20261106135023-d626958c
 findings_sha256: 96cf060bc12ec1304fc7f479006a1babef01598ecb8e6d2c44e923aa9b046e92
-report: C:\Users\eetad\Apps 2\Oviscale\Mani\docs\qa-reports\.latest-unknown-scan.json
+report: docs/qa-reports/.latest-unknown-scan.json
