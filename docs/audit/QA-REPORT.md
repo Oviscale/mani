@@ -20,11 +20,10 @@ cleanup state. The reviewer made no repository changes.
 
 ## Residual limitation
 
-The former linked duplicate checkout at
-`C:\Users\eetad\Apps 2\Clients\Manchester AI Guild\MAIG - Github-Live\mani`
-was emptied and its worktree registration and branch refs were removed. Windows
+The former linked duplicate checkout outside the canonical repository was
+emptied and its worktree registration and branch refs were removed. Windows
 kept the now-empty directory locked by an active editor process, so the
-directory itself could not be removed during this session. It contains no
+directory itself could not be removed during that session. It contains no
 remaining files according to the final recursive inventory and is not an active
 Git worktree.
 
