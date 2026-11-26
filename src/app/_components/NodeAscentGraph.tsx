@@ -441,8 +441,8 @@ export default function NodeAscentGraph({ nodes, edges }: { nodes: GNode[]; edge
           Motion {motionEnabled ? "on" : "off"}
         </button>
       </div>
-      <section id={listId} className={viewMode === "list" ? "oa-list-view" : "oa-list-view oa-list-view--alternative"} aria-labelledby="graph-list-heading">
-        <h2 id="graph-list-heading">Graph results</h2>
+      <section id={listId} className={viewMode === "list" ? "oa-list-view" : "oa-list-view oa-list-view--alternative"} aria-label="Manchester knowledge graph list">
+        <h1 id="graph-list-heading">Manchester, as one knowledge graph</h1>
         <p className="oa-list-intro">Use the list to browse every result with a keyboard or screen reader. Select a result to inspect its connections.</p>
         <ul>
           {visibleNodes.map((node) => (

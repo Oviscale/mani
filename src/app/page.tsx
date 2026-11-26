@@ -47,7 +47,6 @@ export default async function Home() {
       </header>
 
       <main id="graph-main" className="oa-main">
-        <h1 className="sr-only">Manchester, as one knowledge graph</h1>
         <p className="sr-only">An open, public knowledge graph of Greater Manchester, run by the Manchester AI Guild, delivered by Oviscale.</p>
         <section aria-label="Graph exploration" className="oa-graph-region">
           <NodeAscentGraph nodes={graph.nodes} edges={graph.edges} />
