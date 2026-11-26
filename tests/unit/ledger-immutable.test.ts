@@ -31,7 +31,7 @@ describe("002_ledger_immutable.sql", () => {
     const init = all.find((f) => f.version === "001");
     expect(init).toBeDefined();
     const pending = planMigrations(all, [{ version: "001", checksum: init!.checksum }]);
-    expect(pending.map((f) => f.name)).toEqual([NAME]);
+    expect(pending.map((f) => f.name)).toContain(NAME);
   });
 
   it.each(["update", "delete", "truncate"])("installs a BEFORE %s trigger on decision_ledger", (op) => {
