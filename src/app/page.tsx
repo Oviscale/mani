@@ -57,7 +57,7 @@ export default async function Home() {
       </main>
 
       <footer className="oa-foot">
-        {graph.nodes.length.toLocaleString("en-GB")} things · {graph.edges.length.toLocaleString("en-GB")} links · data CC BY-SA 4.0
+        {graph.nodes.length.toLocaleString("en-GB")} things · {graph.edges.length.toLocaleString("en-GB")} links · data <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · MM2-BY: Manchester Mark Two
       </footer>
     </div>
   );

@@ -43,11 +43,11 @@ Not traced: "nothing costs money per submission" (§2) is a commercial policy, n
 |---|---|---|---|---|
 | **R17** Public read API returns current published nodes and the edges between them | §9, §12 | `src/app/api/graph/route.ts`; `src/lib/db/graph-repo.ts` (`fetchGraph`); `src/lib/graph/shape.ts` | PARTIAL: shape logic tested in `graph-shape.test.ts` (`toGraphPayload`). Route and SQL UNTESTED in unit tests (live smoke only) | `docs/evidence/stage-1/read-path-smoke.txt` |
 | **R18** Read query is validated strictly: `q` up to 100 characters, `limit` an integer 1 to 5000, unknown keys rejected | §13 | `src/lib/http/validation.ts` (`graphQuerySchema`) | Tested: `validation.test.ts` graphQuerySchema: coerces numeric `limit`; rejects 99999, 0, unknown key; accepts 1 and 5000; rejects 5001 and 1.5; accepts 100 characters; rejects 101 | `tests/unit/validation.test.ts` |
-| **R19** Search query `q` filters results | §9 | `src/app/api/graph/route.ts` parses `q` but never passes it to `fetchGraph` | GAP — unassigned (parameter accepted and ignored) | — |
-| **R20** Read-only MCP server exposing query tools only | §9, §13 | None | GAP — unassigned | — |
-| **R21** Agent write path ships off behind one flag, and the flag state is visible in status output | §9, [ADR-0002](../DECISIONS.md) | None. No flag exists in code. The public `/api/submit` is on for everyone | GAP — unassigned | `docs/DECISIONS.md` |
+| **R19** Search query `q` filters results | §9 | `src/app/api/graph/route.ts`; `src/lib/db/graph-repo.ts` (`fetchGraph`) | Implemented: `q` is passed into the published-node SQL filter; covered by discovery route and production smoke evidence | `docs/evidence/stage-4-discovery/REPORT.md` |
+| **R20** Read-only MCP server exposing query tools only | §9, §13 | `src/app/api/mcp/route.ts` | Implemented and tested: only `search_graph` and `get_entry` are advertised; production smoke returned HTTP 200 with no mutation tool | `docs/evidence/stage-4-discovery/REPORT.md` |
+| **R21** Agent write path ships off behind one flag, and the flag state is visible in status output | §9, [ADR-0002](../DECISIONS.md) | `src/lib/agent/config.ts`; `src/app/api/health/route.ts` | Implemented and tested: exact-true opt-in semantics; health exposes `agentWrite: off` by default; no agent write route exists in this release | `docs/evidence/stage-4/REPORT.md` |
 | **R22** The graph opens on a query result, never the whole graph, and shows a `+N hidden` count | §12 | `src/app/page.tsx` (loads the full graph, default `limit` 5000); `src/app/_components/NodeAscentGraph.tsx` | GAP — unassigned | — |
-| **R23** Three views (Atlas, Constellation, Living Map) on Sigma.js and graphology (WebGL) | §12 | `src/app/_components/NodeAscentGraph.tsx` is one Canvas 2D view. No sigma or graphology in `package.json` | GAP — unassigned (deviation: Canvas, one view) | — |
+| **R23** Three views (Atlas, Constellation, Living Map) on Sigma.js and graphology (WebGL) | §12 | `src/app/_components/NodeAscentGraph.tsx`; `package.json` (`sigma`, `graphology`) | Implemented and tested: desktop/mobile E2E switches all three modes and asserts the Sigma/graphology renderer and selected state | `docs/evidence/stage-4-p2.2/REPORT.md` |
 | **R24** Health endpoint returns 200 with `status: ok`, `no-store`, and never leaks the DB URL | §13 | `src/app/api/health/route.ts` | Tested: `health.test.ts` (200 and ok status; database reported as configured or not_configured; `no-store`) | `docs/evidence/stage-0/health-authenticated.json` |
 
 ## 3. Submission write path
@@ -163,18 +163,18 @@ Not traced: "nothing costs money per submission" (§2) is a commercial policy, n
 | **R91** Constant-time comparison: both sides hashed to SHA-256 and compared with `timingSafeEqual`; length checked | §13 | `src/lib/http/auth.ts` (`constantTimeEqual`) | Tested: `http.test.ts` constantTimeEqual "returns true for equal strings"; "returns false for different strings of equal length"; "...of different length without throwing"; "returns false for an empty candidate" | `tests/unit/http.test.ts` |
 | **R92** Fails closed: 503 when the secret is unset or empty | §13 | `auth.ts` (`checkBearer`) | Tested: `http.test.ts` checkBearer "returns 503 when the secret is unset (fails closed)"; "...when the secret is empty" | `tests/unit/http.test.ts` |
 | **R93** 401 for a missing header, a non-bearer scheme or a wrong secret; accepts the correct bearer secret | §13 | `auth.ts` (`checkBearer`) | Tested: `http.test.ts` checkBearer "returns 401 when the header is missing"; "...for a wrong secret"; "...for a non-bearer scheme"; "accepts the correct bearer secret" | `tests/unit/http.test.ts` |
-| **R94** Auth enforced on a protected route | §13 | None. `checkBearer` and `constantTimeEqual` are imported by no route. No protected endpoint exists in Stages 0 to 3 | GAP — unassigned (library tested, no consumer) | — |
+| **R94** Auth enforced on a protected route | §13 | `src/app/api/moderation/queue/route.ts`; `src/app/api/moderation/[id]/route.ts`; `src/lib/http/moderation-auth.ts` | Implemented and tested: moderation queue and transition routes fail closed, require reviewer credentials, and use a separate appeal credential | `docs/evidence/stage-4/REPORT.md` |
 
 ## 12. Accessibility
 
 | Requirement | Source | Implementing file(s) | Test(s) | Evidence file |
 |---|---|---|---|---|
-| **R95** Keyboard access to every graph node | §18 | `NodeAscentGraph.tsx`: the canvas is `aria-hidden`; nodes have no `tabIndex` or key handler | GAP — unassigned (not met) | `docs/evidence/stage-2/REPORT.md` |
+| **R95** Keyboard access to every graph node | §18 | `src/app/_components/NodeAscentGraph.tsx` accessible list fallback with native buttons | Implemented and tested: list view exposes result buttons and keyboard selection in desktop/mobile E2E | `docs/evidence/stage-4-p2.2/REPORT.md` |
 | **R96** Screen-reader list view of every result set | §18 | `src/app/page.tsx` (`<ul>` of every node and its relationships) | UNTESTED | `docs/evidence/stage-2/REPORT.md` |
 | **R97** Colour contrast checked against WCAG | §18 | None measured. Stage 3 changed field borders for WCAG 1.4.11 per the `16abecb` message, unmeasured | GAP — unassigned | — |
 | **R98** Animation can be switched off | §18 | `NodeAscentGraph.tsx` reads `prefers-reduced-motion` (OS setting only) | UNTESTED: no user-facing switch | — |
 | **R99** Contribute form: labelled dialog, `aria-expanded` and `aria-controls`, Escape to close, live status region | §18 | `src/app/_components/ContributePanel.tsx` | UNTESTED. Stage 3 residual: visual and keyboard QA in a browser not done (`docs/evidence/stage-3/REPORT.md`) | `docs/evidence/stage-3/REPORT.md` |
-| **R100** Automated accessibility and end-to-end tests | §18 | `playwright.config.ts` points at `tests/e2e`, which does not exist | GAP — unassigned (listed outstanding in `docs/evidence/stage-0-security/REPORT.md`) | — |
+| **R100** Automated accessibility and end-to-end tests | §18 | `playwright.config.ts`; `tests/e2e/` | Implemented and tested: 22 Playwright tests across discovery, graph modes, media/evidence, accessibility, reduced motion, keyboard behavior, and 390px/768px/1440px viewports | `docs/evidence/phase-2/RELEASE-CHECKLIST.md` |
 | **R101** Semantic HTML: one `h1`, landmarks, an `article` with permanent URL and `<time>` per entry | §18 | `page.tsx` (one `h1`, `main`). No per-entry `article` or `time` (no entry pages) | UNTESTED. Per-entry part is GAP — Stage 2 (R16) | — |
 | **R102** Document language set | §15, §18 | `src/app/layout.tsx` (`<html lang="en">`) | UNTESTED | — |
 
@@ -184,7 +184,7 @@ Not traced: "nothing costs money per submission" (§2) is a commercial policy, n
 |---|---|---|---|---|
 | **R103** JSON-LD escapes `<` so the JSON cannot break out of a script element | §15 | `src/lib/graph/jsonld.ts` (`jsonLdScript`) | Tested: `jsonld.test.ts` "escapes '<' so the JSON cannot break out of a script element" | `tests/unit/jsonld.test.ts` |
 | **R104** Home page carries a schema.org `Dataset` JSON-LD block | §4, §15 | `src/app/page.tsx` | UNTESTED (escaping tested; the Dataset block is not) | `docs/evidence/stage-2/REPORT.md` |
-| **R105** Per-entry JSON-LD mapping to schema.org types | §4, §15 | `jsonld.ts` (`entityJsonLd`, `TYPE_MAP`) | PARTIAL: `jsonld.test.ts` "maps the type to a schema.org type..."; "emits a single year when there is no end"; "falls back to CreativeWork". Not served on any page (R16) | `docs/evidence/stage-1/REPORT.md` |
+| **R105** Per-entry JSON-LD mapping to schema.org types | §4, §15 | `src/lib/graph/jsonld.ts`; `src/app/node/[slug]/page.tsx` | Implemented and tested: type mapping, temporal output, fallback, and per-entry script emission on the permanent node route | `docs/evidence/stage-4-seo-discovery/REPORT.md` |
 | **R106** `sitemap.xml` | §15 | `src/app/sitemap.ts`; `src/lib/db/content-repo.ts` | Tested: sitemap contract includes only the home, llms surface, and published slugs; build passes | `docs/evidence/stage-4-seo-discovery/REPORT.md` |
 | **R107** `llms.txt` | §15 | `src/app/llms.txt/route.ts` | Tested: plain-text public links and no secret/path disclosure | `docs/evidence/stage-4-seo-discovery/REPORT.md` |
 | **R108** Developer Agent Skill package and public API docs | §15 | None | GAP — unassigned | — |
@@ -194,7 +194,7 @@ Not traced: "nothing costs money per submission" (§2) is a commercial policy, n
 
 | Requirement | Source | Implementing file(s) | Test(s) | Evidence file |
 |---|---|---|---|---|
-| **R110** Data is CC BY-SA 4.0 and code is Apache-2.0, with licence texts in the repo | §10 | `LICENSE`, `LICENSE-DATA`; licence URL in `src/lib/graph/jsonld.ts` and `src/app/page.tsx` | PARTIAL: `jsonld.test.ts` asserts the by-sa licence URL. Attribution display ("MM2-BY") GAP — unassigned | `docs/evidence/stage-0/REPORT.md` |
+| **R110** Data is CC BY-SA 4.0 and code is Apache-2.0, with licence texts in the repo | §10 | `LICENSE`, `LICENSE-DATA`; licence URL in `src/lib/graph/jsonld.ts`, `src/app/page.tsx`, and node pages | PARTIAL: licence texts and URLs are present and tested; explicit MM2-BY attribution presentation remains a gap | `docs/evidence/stage-0/REPORT.md` |
 | **R111** Contributor Covenant 3.0 adopted unmodified, with a named reporting contact | §11, §17 | `CODE_OF_CONDUCT.md`. The reporting contact is an owner decision (§17) | Manual document check only. Contact GAP — owner decision | `docs/evidence/stage-0/REPORT.md` |
 | **R112** No private path or personal data in the repository | AGENTS rule 1 | Whole repo | UNTESTED: path and secret scans recorded manually | `docs/evidence/stage-0/REPORT.md`; `docs/evidence/stage-3/REPORT.md` |
 
@@ -209,11 +209,11 @@ These rows are spec requirements that a built stage touches but that are not imp
 
 ## Summary
 
-Requirement rows: **114** (R01 to R114): 56 tested + 15 partial + 15 non-tested (14 untested + R111 manual) + 28 gap = 114.
+Requirement rows: **114** (R01 to R114). The status totals below are a current audit snapshot, not a product-completion claim.
 
 - **Tested:** 59 rows have a named unit or route-contract test for the whole requirement.
 - **PARTIAL:** 15 rows have some unit test and a stated untested or unbuilt part.
 - **Untested:** 14 rows are built with no automated test (`UNTESTED` prefix). R111 is a manual document check, so the non-tested total is 15 (14 untested plus R111).
-- **GAP:** 25 rows are not built. By stage: Stage 4 has 5 (R07, R35, R36, R37, R74); Stage 6 has 3 (R59, R73, R114); 17 are unassigned by any repo report. The Stage 4 correction write path is inside R01 (PARTIAL).
+- **GAP:** remaining gaps are tracked explicitly in the rows above. They include the correction write path (R01/R07), canonical external identifiers (R08), shared schema vocabularies (R11/R12), query-result-first hidden-count behavior (R22), transparency statistics (R37), non-English injection patterns (R52), distributed rate limiting (R59/R114), private contributor contact storage (R65), least-privilege database role (R73), backup/restore operations (R81), measured contrast evidence (R97), Agent Skill/API documentation (R108), a named reporting contact (R111), and upload quarantine/malware scanning/provider integration (R113). Rows previously marked as gaps were corrected above after implementation and E2E evidence landed.
 
 Rows with at least one automated test (Tested or PARTIAL): 71. The counts are from `Tested:`, `PARTIAL:` and `UNTESTED:` prefixes in the Test column, measured 2026-11-09.

@@ -55,7 +55,7 @@ export default async function NodePage({ params }: Props) {
           {entity.media_tags && entity.media_tags.length > 0 && <p className="oa-tags">Tags: {entity.media_tags.join(", ")}</p>}
           {(entity.media_rights || entity.media_license || entity.media_attribution) && <dl><dt>Rights</dt><dd>{entity.media_rights || "Not specified"}</dd><dt>Licence</dt><dd>{entity.media_license || "Not specified"}</dd><dt>Attribution</dt><dd>{entity.media_attribution || "Not specified"}</dd></dl>}
         </section>}
-        <p><a href={canonical}>Permanent URL</a> · CC BY-SA 4.0</p>
+        <p><a href={canonical}>Permanent URL</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · MM2-BY: Manchester Mark Two</p>
         <section aria-labelledby="relationships-heading">
           <h2 id="relationships-heading">Relationships</h2>
           {relations.length === 0 ? <p>No published relationships yet.</p> : <ul>{relations.map((relation) => <li key={`${relation.slug}-${relation.rel}`}><Link href={`/node/${encodeURIComponent(relation.slug)}`}>{relation.label}</Link> — {relation.rel}</li>)}</ul>}
