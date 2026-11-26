@@ -1,10 +1,10 @@
 # Production release evidence
 
 - Git branch: `feat/discovery-graph-list`
-- Deployed revision: `5f7952e` (production release verification)
+- Application revision: `9ad1fda` (production release evidence update)
 - Production alias: https://mani-omega-nine.vercel.app
-- Vercel deployment: https://mani-na6d8b3zu-2026oviscaleai.vercel.app
-- Vercel inspection: https://vercel.com/2026oviscaleai/mani/HDvj8nRvcctnqqxSUG7Rw6RkwLFL
+- Vercel deployment: https://mani-1qwb9zgf5-2026oviscaleai.vercel.app
+- Vercel inspection: https://vercel.com/2026oviscaleai/mani/A3kxFAv2gL4a8XmUEjV18ifpaNrD
 
 Verified without displaying secrets:
 
