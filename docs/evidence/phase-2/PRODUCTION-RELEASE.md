@@ -1,10 +1,10 @@
 # Production release evidence
 
 - Git branch: `feat/discovery-graph-list`
-- Deployed revision: `d426122` (CSP-compatible graph presentation)
+- Deployed revision: `5f7952e` (production release verification)
 - Production alias: https://mani-omega-nine.vercel.app
-- Vercel deployment: https://mani-hkhm5651c-2026oviscaleai.vercel.app
-- Vercel inspection: https://vercel.com/2026oviscaleai/mani/C1f1x6Xde1gkenqvUyvpdqQdcs8k
+- Vercel deployment: https://mani-na6d8b3zu-2026oviscaleai.vercel.app
+- Vercel inspection: https://vercel.com/2026oviscaleai/mani/HDvj8nRvcctnqqxSUG7Rw6RkwLFL
 
 Verified without displaying secrets:
 
