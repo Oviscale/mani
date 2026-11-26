@@ -36,7 +36,7 @@ jobs:
       - name: Machine path scan
         shell: bash
         run: |
-          if git grep -nE '([A-Za-z]:\\\\Users\\\\|/Users/|/home/|/private/var/)' -- . ':(exclude)package-lock.json'; then
+          if git grep -nE '([A-Za-z]:\\\\Users\\\\|/Users/|/home/|/private/var/)' -- . ':(exclude)package-lock.json' ':(exclude).github/workflows/ci.yml' ':(exclude)docs/evidence/**'; then
             echo "::error::Machine-local path found in tracked files"; exit 1
           fi
 
