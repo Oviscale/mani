@@ -1,7 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { typeColor, clusterCentroids, isHub } from "@/lib/graph/layout";
+import { categorySlug } from "@/lib/content/routes";
 
 export type GNode = {
   id: number;
@@ -25,6 +27,7 @@ export default function NodeAscentGraph({ nodes, edges }: { nodes: GNode[]; edge
   const [selected, setSelected] = useState<number | null>(null);
   const [labelMode, setLabelMode] = useState<"hover" | "always">("hover");
   const [query, setQuery] = useState("");
+  const [viewMode, setViewMode] = useState<"graph" | "list">("graph");
 
   // refs the draw loop reads (so React state changes redraw without re-simulating)
   const ui = useRef({ hover: null as number | null, selected: null as number | null, labelMode, query });
@@ -382,7 +385,9 @@ export default function NodeAscentGraph({ nodes, edges }: { nodes: GNode[]; edge
 
   return (
     <div ref={wrapRef} style={{ position: "absolute", inset: 0 }}>
-      <canvas ref={canvasRef} style={{ position: "absolute", inset: 0, display: "block" }} aria-hidden="true" />
+      <div className={viewMode === "graph" ? "oa-graph-canvas" : "oa-graph-canvas oa-graph-canvas--hidden"}>
+        <canvas ref={canvasRef} style={{ position: "absolute", inset: 0, display: "block" }} aria-hidden={viewMode !== "graph"} />
+      </div>
       <div className="oa-controls">
         <input
           value={query}
@@ -399,7 +404,25 @@ export default function NodeAscentGraph({ nodes, edges }: { nodes: GNode[]; edge
             Always
           </button>
         </div>
+        <div className="oa-toggle" role="group" aria-label="Graph view">
+          <button aria-pressed={viewMode === "graph"} onClick={() => setViewMode("graph")}>Graph</button>
+          <button aria-pressed={viewMode === "list"} onClick={() => setViewMode("list")}>List</button>
+        </div>
       </div>
+      <section className={viewMode === "list" ? "oa-list-view" : "oa-list-view oa-list-view--hidden"} aria-label="Manchester knowledge graph list">
+        <div className="oa-list-inner">
+          <h1>Manchester, as one knowledge graph</h1>
+          <p>Browse the same published nodes shown in the graph.</p>
+          <ul>
+            {nodes.map((node) => (
+              <li key={node.id}>
+                <Link href={`/node/${encodeURIComponent(node.slug)}`}>{node.label}</Link>
+                <span>{node.type} · <Link href={`/category/${categorySlug(node.category as Parameters<typeof categorySlug>[0])}`}>{node.category}</Link> · {node.degree} links</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
       {sel && (
         <aside className="oa-panel" aria-live="polite">
           <div className="oa-t" style={{ color: typeColor(sel.type) }}>
@@ -410,7 +433,7 @@ export default function NodeAscentGraph({ nodes, edges }: { nodes: GNode[]; edge
             {rels.map((r, i) => (
               <li key={i}>
                 <span className="oa-rel">{r.rel}</span>
-                {r.label}
+                <Link href={`/node/${encodeURIComponent(nodes.find((n) => n.label === r.label)?.slug ?? "")}`}>{r.label}</Link>
               </li>
             ))}
           </ul>
