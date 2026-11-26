@@ -1,10 +1,10 @@
 # Production release evidence
 
 - Git branch: `feat/discovery-graph-list`
-- Application revision: `9ad1fda` (production release evidence update)
+- Application revision: `60b9d4a` (agent write lane safety state)
 - Production alias: https://mani-omega-nine.vercel.app
-- Vercel deployment: https://mani-1qwb9zgf5-2026oviscaleai.vercel.app
-- Vercel inspection: https://vercel.com/2026oviscaleai/mani/A3kxFAv2gL4a8XmUEjV18ifpaNrD
+- Vercel deployment: https://mani-ollch66kh-2026oviscaleai.vercel.app
+- Vercel inspection: https://vercel.com/2026oviscaleai/mani/9Txqgrkv79ekp7JFiPGmVtk2cDX7
 
 Verified without displaying secrets:
 
