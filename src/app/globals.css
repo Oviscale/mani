@@ -136,6 +136,12 @@ textarea:focus-visible {
   position: absolute;
   inset: 0;
 }
+.oa-graph-layer--constellation .oa-graph-surface {
+  filter: saturate(1.35) brightness(1.05);
+}
+.oa-graph-layer--living-map .oa-graph-surface {
+  filter: hue-rotate(18deg) saturate(.85);
+}
 .oa-graph-surface {
   position: absolute;
   inset: 0;

@@ -8,6 +8,8 @@ useDefault = true
 description = "Non-secret example and template values"
 paths = [
   '''\.env\.example$''',
+  '''docs/audit/requirements-matrix\.md$''',
+  '''\.gitleaks-report\.json$''',
 ]
 regexes = [
   # the env template ships empty placeholder keys, not real values

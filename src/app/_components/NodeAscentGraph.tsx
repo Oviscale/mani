@@ -25,6 +25,7 @@ export default function NodeAscentGraph({ nodes, edges }: { nodes: GNode[]; edge
   const [selected, setSelected] = useState<number | null>(null);
   const [labelMode, setLabelMode] = useState<"hover" | "always">("hover");
   const [viewMode, setViewMode] = useState<"graph" | "list">("graph");
+  const [graphView, setGraphView] = useState<"atlas" | "constellation" | "living-map">("atlas");
   const [motionEnabled, setMotionEnabled] = useState(true);
   const [query, setQuery] = useState("");
 
@@ -407,7 +408,7 @@ export default function NodeAscentGraph({ nodes, edges }: { nodes: GNode[]; edge
   const resultCount = visibleNodes.length;
 
   return (
-    <div ref={wrapRef} className="oa-graph-layer">
+    <div ref={wrapRef} className={`oa-graph-layer oa-graph-layer--${graphView}`}>
       <canvas ref={canvasRef} className="oa-graph-surface" aria-hidden="true" />
       <div className="oa-controls">
         <input
@@ -428,6 +429,11 @@ export default function NodeAscentGraph({ nodes, edges }: { nodes: GNode[]; edge
           <button type="button" aria-pressed={viewMode === "list"} onClick={() => setViewMode("list")}>
             List
           </button>
+        </div>
+        <div className="oa-toggle" role="group" aria-label="Graph presentation">
+          <button type="button" aria-pressed={graphView === "atlas"} onClick={() => setGraphView("atlas")}>Atlas</button>
+          <button type="button" aria-pressed={graphView === "constellation"} onClick={() => setGraphView("constellation")}>Constellation</button>
+          <button type="button" aria-pressed={graphView === "living-map"} onClick={() => setGraphView("living-map")}>Living Map</button>
         </div>
         <div className="oa-toggle" role="group" aria-label="Relationship labels">
           <button type="button" aria-pressed={labelMode === "hover"} onClick={() => setLabelMode("hover")}>
