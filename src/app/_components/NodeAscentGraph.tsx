@@ -407,8 +407,8 @@ export default function NodeAscentGraph({ nodes, edges }: { nodes: GNode[]; edge
   const resultCount = visibleNodes.length;
 
   return (
-    <div ref={wrapRef} style={{ position: "absolute", inset: 0 }}>
-      <canvas ref={canvasRef} style={{ position: "absolute", inset: 0, display: "block" }} aria-hidden="true" />
+    <div ref={wrapRef} className="oa-graph-layer">
+      <canvas ref={canvasRef} className="oa-graph-surface" aria-hidden="true" />
       <div className="oa-controls">
         <input
           value={query}
@@ -459,7 +459,7 @@ export default function NodeAscentGraph({ nodes, edges }: { nodes: GNode[]; edge
       </section>
       {sel && (
         <aside className="oa-panel" aria-labelledby="selected-node-heading" aria-live="polite">
-          <div className="oa-t" style={{ color: typeColor(sel.type) }}>
+          <div className={`oa-t oa-t--${sel.type}`}>
             {sel.type} · {sel.category}
           </div>
           <h2 id="selected-node-heading">{sel.label}</h2>

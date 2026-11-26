@@ -132,6 +132,15 @@ textarea:focus-visible {
 .oa-graph-canvas--hidden {
   display: none;
 }
+.oa-graph-layer {
+  position: absolute;
+  inset: 0;
+}
+.oa-graph-surface {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
 .oa-list-view {
   position: absolute;
   inset: 70px 20px 50px;
@@ -331,6 +340,13 @@ textarea:focus-visible {
   text-transform: uppercase;
   letter-spacing: 0.09em;
 }
+.oa-t--place { color: #22D3AA; }
+.oa-t--person { color: #F2B705; }
+.oa-t--org { color: #5B8DEF; }
+.oa-t--music { color: #E0559B; }
+.oa-t--work { color: #A77BE0; }
+.oa-t--event { color: #F2714B; }
+.oa-t--media { color: #F49AC2; }
 .oa-panel h2 {
   font-size: 19px;
   margin: 6px 0 10px;
