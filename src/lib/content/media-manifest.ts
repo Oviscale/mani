@@ -1,15 +1,16 @@
 // Media and source manifest: a vetted, licence-safe layer between external open
 // sources and Mani's published media_* fields. Nothing here fetches or uploads;
-// it validates declared records so only provably-attributable media is marked
-// publishable. Rules enforced in code (not trusted to reviewers):
-//   - every URL is http(s) and canonical (no query/tracking parameters);
-//   - only free/open licences are accepted; attribution licences REQUIRE attribution;
-//   - a record is only "approved" with alt text, checksum, licence, attribution
-//     (where the licence needs it), a source page, and a retrieval date;
-//   - anything failing an approval rule is quarantined with a reason, never dropped
-//     silently and never auto-published.
-// This codifies CON-2 (no invented image URLs), SEC-MED-1/2 (metadata-first,
-// unreviewed media stays unavailable) and the Phase 4 TASK-4-2 manifest contract.
+// it validates DECLARED records so only attributable, licence-safe media is marked
+// publishable. "Approved" means the declaration is internally consistent and safe to
+// render — it does NOT by itself prove the checksum matches the real file; a separate
+// fetch-and-hash step (not in this slice) does that. Rules enforced in code:
+//   - URLs are https, canonical (no query/fragment/credentials), and from a trusted
+//     media host (codifies CON-2: no invented/arbitrary image URLs);
+//   - only free/open licences; attribution licences REQUIRE a real (non-blank,
+//     non-placeholder, HTML-free) attribution or author;
+//   - a record is "approved" only with alt text, a well-formed checksum, a real
+//     (non-future) retrieval date, and a source page;
+//   - anything failing a rule is quarantined with a reason, never dropped or auto-published.
 import { z } from "zod";
 
 /** Free/open licences Mani will publish. Machine ids match Wikimedia `extmetadata.License`. */
@@ -25,40 +26,86 @@ export const FREE_LICENCES = {
 } as const;
 
 export type LicenceId = keyof typeof FREE_LICENCES;
-export const isFreeLicence = (v: string): v is LicenceId => Object.prototype.hasOwnProperty.call(FREE_LICENCES, v);
+export const isFreeLicence = (v: string): v is LicenceId =>
+  Object.prototype.hasOwnProperty.call(FREE_LICENCES, v);
 
-/** A URL that is https/http and carries no query or fragment (canonical, no tracking). */
+/** Hosts media may come from. Enforcing this is how "no invented image URLs" is real. */
+export const TRUSTED_MEDIA_HOSTS = new Set<string>([
+  "upload.wikimedia.org",
+  "commons.wikimedia.org",
+  "en.wikipedia.org",
+  "www.geograph.org.uk",
+  "geograph.org.uk",
+]);
+
+/** Attribution/author placeholders that are not real attribution. */
+const PLACEHOLDER_AUTHORS = new Set(["", "unknown", "unknown author", "anonymous", "n/a", "none"]);
+
+const nonBlank = (s: string | undefined): s is string => typeof s === "string" && s.trim().length > 0;
+const hasHtml = (s: string) => /[<>]/.test(s);
+const isRealAttribution = (s: string | undefined): s is string =>
+  nonBlank(s) && !PLACEHOLDER_AUTHORS.has(s.trim().toLowerCase()) && !hasHtml(s);
+
+/** https, canonical (no query/fragment/credentials), HTML-safe, on a trusted host. */
 const canonicalUrl = z
   .string()
   .trim()
-  .url()
-  .refine((u) => /^https?:\/\//i.test(u), { message: "url must be http(s)" })
+  .refine((u) => /^https:\/\//i.test(u), { message: "url must be https" })
   .refine((u) => !/[?#]/.test(u), { message: "url must be canonical (no query string or fragment)" })
-  .refine((u) => !/[<>"']/.test(u), { message: "url must not contain HTML-unsafe characters" });
+  .refine((u) => !/[<>"'\s\\]/.test(u), { message: "url must not contain HTML-unsafe or whitespace characters" })
+  .refine((u) => {
+    try {
+      const parsed = new URL(u);
+      if (parsed.username || parsed.password) return false;
+      return TRUSTED_MEDIA_HOSTS.has(parsed.hostname);
+    } catch {
+      return false;
+    }
+  }, { message: "url host must be a trusted media host" });
 
-const hexChecksum = z.object({
-  algorithm: z.enum(["sha1", "sha256"]),
-  value: z.string().regex(/^[0-9a-f]+$/i, "checksum must be lowercase/uppercase hex"),
-});
+const CHECKSUM_LEN: Record<string, number> = { sha1: 40, sha256: 64 };
+const hexChecksum = z
+  .object({
+    algorithm: z.enum(["sha1", "sha256"]),
+    value: z.string().regex(/^[0-9a-f]+$/i, "checksum must be hex"),
+  })
+  .refine((c) => c.value.length === CHECKSUM_LEN[c.algorithm], {
+    message: "checksum length must match its algorithm (sha1=40, sha256=64 hex chars)",
+  });
+
+/** A real calendar date in the past or today (not malformed, not future). */
+const pastDate = z
+  .string()
+  .regex(/^\d{4}-\d{2}-\d{2}$/, "date must be YYYY-MM-DD")
+  .refine((d) => {
+    const t = Date.parse(d + "T00:00:00Z");
+    if (Number.isNaN(t)) return false;
+    // round-trip guard: Date.parse accepts 2026-02-31 and rolls it over, so compare back
+    if (new Date(t).toISOString().slice(0, 10) !== d) return false;
+    return t <= Date.now();
+  }, { message: "date must be a real calendar date, not in the future" });
+
+const plainText = (max = 400) =>
+  z.string().trim().min(1).max(max).refine((s) => !hasHtml(s), { message: "must not contain HTML" });
 
 /** A declared manifest record, before validation decides if it may be published. */
 export const MediaRecord = z.object({
   id: z.string().min(1),
-  subject: z.string().min(1), // what the image depicts, plain text
-  category: z.string().min(1), // one of Mani's twenty categories
-  image_url: canonicalUrl, // direct file URL
-  source_url: canonicalUrl, // provenance: the describing page (e.g. Commons File: page)
+  subject: plainText(200),
+  category: z.string().min(1),
+  image_url: canonicalUrl,
+  source_url: canonicalUrl,
   checksum: hexChecksum.optional(),
   mime: z.string().regex(/^image\/[a-z0-9.+-]+$/i).optional(),
   width: z.number().int().positive().optional(),
   height: z.number().int().positive().optional(),
   bytes: z.number().int().positive().optional(),
   licence: z.string().min(1),
-  author: z.string().trim().optional(),
-  attribution: z.string().trim().optional(), // explicit attribution string if the source gives one
-  caption: z.string().trim().min(1),
-  alt: z.string().trim().optional(),
-  retrieval_date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "retrieval_date must be YYYY-MM-DD").optional(),
+  author: plainText(300).optional(),
+  attribution: plainText(300).optional(),
+  caption: plainText(600),
+  alt: plainText(600).optional(),
+  retrieval_date: pastDate.optional(),
   source_quality: z.enum(["primary", "secondary", "community"]).default("community"),
 });
 export type MediaRecord = z.infer<typeof MediaRecord>;
@@ -67,8 +114,7 @@ export type ReviewState = "approved" | "quarantined";
 export interface ReviewedRecord {
   record: MediaRecord;
   state: ReviewState;
-  reasons: string[]; // why it was quarantined (empty when approved)
-  /** The attribution line to display; derived from attribution || author for BY/BY-SA. */
+  reasons: string[];
   attribution_line: string | null;
   licence_label: string;
   licence_url: string | null;
@@ -77,7 +123,7 @@ export interface ReviewedRecord {
 export interface ManifestResult {
   approved: ReviewedRecord[];
   quarantined: ReviewedRecord[];
-  invalid: { index: number; errors: string[] }[]; // failed schema parse entirely
+  invalid: { index: number; id: string | null; errors: string[] }[];
 }
 
 /** Approval rules beyond schema shape. Returns the reasons a record cannot be published. */
@@ -85,14 +131,14 @@ function approvalReasons(r: MediaRecord): string[] {
   const reasons: string[] = [];
   if (!isFreeLicence(r.licence)) {
     reasons.push(`licence "${r.licence}" is not a recognised free/open licence`);
-    return reasons; // nothing non-free is publishable; stop here
+    return reasons;
   }
   const lic = FREE_LICENCES[r.licence];
-  if (!r.alt || r.alt.length < 4) reasons.push("alt text is required (min 4 chars) before publication");
+  if (!nonBlank(r.alt) || r.alt.trim().length < 6) reasons.push("alt text is required (min 6 chars) before publication");
   if (!r.checksum) reasons.push("checksum is required so the file can be verified");
   if (!r.retrieval_date) reasons.push("retrieval_date is required for provenance");
-  if (lic.needsAttribution && !r.attribution && !r.author) {
-    reasons.push(`licence ${lic.label} requires attribution, but neither attribution nor author is set`);
+  if (lic.needsAttribution && !isRealAttribution(r.attribution) && !isRealAttribution(r.author)) {
+    reasons.push(`licence ${lic.label} requires real attribution, but neither a usable attribution nor author is set`);
   }
   return reasons;
 }
@@ -100,8 +146,9 @@ function approvalReasons(r: MediaRecord): string[] {
 function attributionLine(r: MediaRecord): string | null {
   if (!isFreeLicence(r.licence)) return null;
   const lic = FREE_LICENCES[r.licence];
-  if (!lic.needsAttribution) return r.attribution ?? r.author ?? null;
-  const who = r.attribution ?? r.author ?? null;
+  const who = isRealAttribution(r.attribution) ? r.attribution : isRealAttribution(r.author) ? r.author : null;
+  if (!lic.needsAttribution) return who;
+  // CC BY / BY-SA: name — Licence (source link rendered separately from source_url)
   return who ? `${who} — ${lic.label}` : null;
 }
 
@@ -109,13 +156,15 @@ function attributionLine(r: MediaRecord): string | null {
 export function validateManifest(raw: unknown): ManifestResult {
   const out: ManifestResult = { approved: [], quarantined: [], invalid: [] };
   if (!Array.isArray(raw)) {
-    out.invalid.push({ index: -1, errors: ["manifest must be an array"] });
+    out.invalid.push({ index: -1, id: null, errors: ["manifest must be an array"] });
     return out;
   }
   raw.forEach((entry, index) => {
     const parsed = MediaRecord.safeParse(entry);
     if (!parsed.success) {
-      out.invalid.push({ index, errors: parsed.error.issues.map((i) => `${i.path.join(".") || "(root)"}: ${i.message}`) });
+      const id = entry && typeof entry === "object" && typeof (entry as { id?: unknown }).id === "string"
+        ? (entry as { id: string }).id : null;
+      out.invalid.push({ index, id, errors: parsed.error.issues.map((i) => `${i.path.join(".") || "(root)"}: ${i.message}`) });
       return;
     }
     const record = parsed.data;
