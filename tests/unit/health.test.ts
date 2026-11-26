@@ -16,6 +16,7 @@ describe("GET /api/health", () => {
     const res = await GET(new Request("http://localhost/api/health"));
     const body = (await res.json()) as Record<string, unknown>;
     expect(["configured", "not_configured"]).toContain(body.database);
+    expect(body.agentWrite).toBe("off");
     expect(JSON.stringify(body)).not.toMatch(/postgres(ql)?:\/\//);
   });
 
