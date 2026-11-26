@@ -132,9 +132,7 @@ export default function NodeAscentGraph({ nodes, edges }: { nodes: GNode[]; edge
       killRenderer(renderer);
       if (rendererRef.current === renderer) rendererRef.current = null;
     };
-  // Graph mode is a presentation state; Sigma is kept stable so switching tabs cannot dispose the client surface.
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [edges, labelMode, visibleNodes]);
+  }, [edges, graphView, labelMode, visibleNodes]);
 
   const selectedNode = selected == null ? null : nodes.find((node) => node.id === selected) ?? null;
   const relations = selectedNode == null ? [] : edges.filter((edge) => edge.src === selectedNode.id || edge.dst === selectedNode.id).slice(0, 10).map((edge) => {
@@ -145,7 +143,8 @@ export default function NodeAscentGraph({ nodes, edges }: { nodes: GNode[]; edge
   const listId = "graph-accessible-list";
 
   return (
-    <div ref={containerRef} data-graph-view={graphView} data-renderer="sigma-graphology" className={`oa-graph-layer oa-graph-layer--${graphView}`}>
+    <div data-graph-view={graphView} data-renderer="sigma-graphology" className={`oa-graph-layer oa-graph-layer--${graphView}`}>
+      <div ref={containerRef} className="oa-graph-surface" aria-hidden={viewMode === "list"} />
       <div className="oa-controls">
         <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search the graph" aria-label="Search the graph" aria-controls={listId} className="oa-search" />
         <p className="oa-result-count" role="status" aria-live="polite">{visibleNodes.length.toLocaleString("en-GB")} result{visibleNodes.length === 1 ? "" : "s"}</p>
