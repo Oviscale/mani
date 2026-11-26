@@ -80,6 +80,61 @@ textarea:focus-visible {
   gap: 10px;
   align-items: center;
 }
+.oa-graph-canvas {
+  position: absolute;
+  inset: 0;
+}
+.oa-graph-canvas--hidden {
+  display: none;
+}
+.oa-list-view {
+  position: absolute;
+  inset: 70px 20px 50px;
+  overflow: auto;
+  background: var(--bg);
+  z-index: 20;
+}
+.oa-list-view--hidden {
+  display: none;
+}
+.oa-list-inner {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 18px 0 40px;
+}
+.oa-list-inner h1 {
+  margin: 0 0 6px;
+  font-size: clamp(24px, 4vw, 40px);
+}
+.oa-list-inner p {
+  color: var(--dim);
+}
+.oa-list-inner ul {
+  list-style: none;
+  padding: 0;
+  margin: 24px 0 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 8px;
+}
+.oa-list-inner li {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 12px;
+  border: 1px solid var(--panel-bd);
+  border-radius: 9px;
+  background: var(--panel);
+}
+.oa-list-inner li > span {
+  color: var(--dim);
+  font-family: var(--mono);
+  font-size: 11px;
+}
+.oa-list-inner a,
+.oa-panel a {
+  color: var(--teal);
+}
 .oa-search {
   height: 38px;
   border-radius: 9px;
