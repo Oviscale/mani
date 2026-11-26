@@ -41,14 +41,27 @@ export default async function Home() {
         <span className="oa-wm"><b>O</b>viscale</span>
         <span className="oa-sub">Manchester · an open knowledge graph</span>
         <nav className="oa-nav" aria-label="Primary navigation">
+          <a href="#landing">About</a>
           <a href="#graph-main">Explore</a>
           <a href="#contribute">Contribute</a>
+          <a href="/profile">Profile</a>
         </nav>
       </header>
 
       <main id="graph-main" className="oa-main">
+        <section id="landing" className="oa-landing" aria-labelledby="landing-heading">
+          <div className="oa-landing-copy">
+            <p className="oa-kicker">The deep Manchester knowledge graph</p>
+            <h1 id="landing-heading">Find the people, places and ideas that make Greater Manchester.</h1>
+            <p className="oa-landing-lede">Mani is an open, evidence-led archive of the city and its communities. Explore the connections, follow the sources, and help preserve what matters.</p>
+            <div className="oa-landing-actions"><a className="oa-button oa-button--primary" href="#graph-main">Explore the graph</a><a className="oa-button" href="#contribute">Add to the archive</a></div>
+            <dl className="oa-trust-stats"><div><dt>{graph.nodes.length.toLocaleString("en-GB")}</dt><dd>published things</dd></div><div><dt>{graph.edges.length.toLocaleString("en-GB")}</dt><dd>known connections</dd></div><div><dt>CC BY-SA</dt><dd>open data</dd></div></dl>
+          </div>
+          <div className="oa-landing-card"><p className="oa-card-label">Archive principle</p><p className="oa-card-quote">“Provenance beats polish.”</p><p>Every entry keeps its source, its history, and a path back to the wider graph.</p><a href="/llms.txt">Read the data and licence notes →</a></div>
+        </section>
+        <section className="oa-graph-region" aria-label="Graph exploration">
         <p className="sr-only">An open, public knowledge graph of Greater Manchester, run by the Manchester AI Guild, delivered by Oviscale.</p>
-        <section aria-label="Graph exploration" className="oa-graph-region">
+          <div className="oa-section-heading"><p className="oa-kicker">Explore the archive</p><h2>Explore the connected archive</h2><p>Search a connected archive, switch perspectives, and open any node for its evidence.</p></div>
           <NodeAscentGraph nodes={graph.nodes} edges={graph.edges} />
         </section>
         <section id="contribute" aria-label="Contribution">

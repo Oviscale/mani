@@ -54,4 +54,25 @@ test.describe("public discovery", () => {
     expect(response.headers()["x-content-type-options"]).toBe("nosniff");
     expect(response.headers()["x-frame-options"]).toBe("DENY");
   });
+
+  test("landing page exposes product, profile, and contribution journeys", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.getByRole("heading", { name: /Find the people, places and ideas/i })).toBeVisible();
+    await expect(page.getByRole("link", { name: "Explore the graph" })).toHaveAttribute("href", "#graph-main");
+    await page.getByRole("link", { name: "Profile" }).click();
+    await expect(page).toHaveURL(/\/profile$/);
+    await expect(page.getByRole("heading", { name: /A place for your contributions/i })).toBeVisible();
+    await page.getByRole("link", { name: "Sign in to continue" }).click();
+    await expect(page).toHaveURL(/\/login$/);
+    await expect(page.getByText("Authentication is not connected in this release.")).toBeVisible();
+  });
+
+  test("node pages expose citation and provenance sections", async ({ page }) => {
+    await page.goto("/node/alan-turing");
+    await expect(page.getByRole("heading", { name: "Evidence and provenance" })).toBeVisible();
+    await expect(page.getByText("Source format")).toBeVisible();
+    await expect(page.getByText("Archive record")).toBeVisible();
+    await expect(page.getByText("Attribution")).toBeVisible();
+    await expect(page.getByText("Follow the evidence trail through the published graph.")).toBeVisible();
+  });
 });

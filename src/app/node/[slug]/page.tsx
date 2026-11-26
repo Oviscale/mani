@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { fetchEntityRelations, fetchPublishedEntity } from "@/lib/db/content-repo";
 import { entityJsonLd, jsonLdScript } from "@/lib/graph/jsonld";
 import { publicUrl } from "@/lib/site";
+import RelatedEntries from "@/app/_components/RelatedEntries";
 
 export const dynamic = "force-dynamic";
 type Props = { params: Promise<{ slug: string }> };
@@ -44,9 +45,13 @@ export default async function NodePage({ params }: Props) {
         {entity.temporal_from != null && <p>True <time dateTime={entity.temporal_to != null ? `${entity.temporal_from}/${entity.temporal_to}` : String(entity.temporal_from)}>{entity.temporal_to != null ? `${entity.temporal_from}–${entity.temporal_to}` : entity.temporal_from}</time></p>}
         <section className="oa-evidence" aria-labelledby="evidence-heading">
           <h2 id="evidence-heading">Evidence and provenance</h2>
-          {entity.source ? <p>{safeSource(entity.source) ? <><span>Source: </span><a href={entity.source} target="_blank" rel="noreferrer">{entity.source}</a></> : <>Citation recorded: {entity.source}</>}</p> : <p className="oa-missing">Evidence unavailable for this entry.</p>}
-          {entity.contributor_id && <p>Contributor: {entity.contributor_id}</p>}
-          <p>Recorded: <time dateTime={entity.recorded_at}>{new Date(entity.recorded_at).toLocaleDateString("en-GB")}</time></p>
+          <div className="oa-evidence-card">
+            <p className="oa-evidence-label">Source record</p>
+            {entity.source ? <p>{safeSource(entity.source) ? <><span>Web source: </span><a href={entity.source} target="_blank" rel="noreferrer">Open the cited source ↗</a></> : <>Citation recorded: {entity.source}</>}</p> : <p className="oa-missing">Evidence unavailable for this entry.</p>}
+            <dl><dt>Source format</dt><dd>{entity.source ? (safeSource(entity.source) ? "External web source" : "Archive citation") : "Not recorded"}</dd><dt>Archive record</dt><dd><time dateTime={entity.recorded_at}>{new Date(entity.recorded_at).toLocaleDateString("en-GB")}</time></dd><dt>Licence</dt><dd><a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> for Mani data</dd></dl>
+          </div>
+          {entity.contributor_id && <p className="oa-provenance-note">Public contributor identifier: <code>{entity.contributor_id}</code></p>}
+          <ol className="oa-provenance-timeline"><li><strong>Recorded</strong><span>{new Date(entity.recorded_at).toLocaleDateString("en-GB")} · current published version</span></li>{entity.supersedes != null && <li><strong>Corrects an earlier record</strong><span>Previous version preserved in the archive</span></li>}<li><strong>Attribution</strong><span>Manchester Mark Two · MM2-BY</span></li></ol>
         </section>
         {entity.type === "media" && <section className="oa-media" aria-labelledby="media-heading">
           <h2 id="media-heading">Media</h2>
@@ -58,7 +63,8 @@ export default async function NodePage({ params }: Props) {
         <p><a href={canonical}>Permanent URL</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · MM2-BY: Manchester Mark Two</p>
         <section aria-labelledby="relationships-heading">
           <h2 id="relationships-heading">Relationships</h2>
-          {relations.length === 0 ? <p>No published relationships yet.</p> : <ul>{relations.map((relation) => <li key={`${relation.slug}-${relation.rel}`}><Link href={`/node/${encodeURIComponent(relation.slug)}`}>{relation.label}</Link> — {relation.rel}</li>)}</ul>}
+          <p className="oa-section-intro">Follow the evidence trail through the published graph. Each relationship opens a permanent entry.</p>
+          <RelatedEntries relations={relations} />
         </section>
       </article>
     </main>
