@@ -53,6 +53,14 @@ export async function searchPublishedEntities(term: string, limit: number): Prom
        where superseded_at is null and status = 'published'
          and (label ilike $1 or category ilike $1 or source ilike $1)
        order by label, id limit $2`,
-    [pattern, limit],
+     [pattern, limit],
+  );
+}
+
+export async function fetchPublishedSlugs(): Promise<Pick<EntityRow, "slug" | "recorded_at">[]> {
+  return query<Pick<EntityRow, "slug" | "recorded_at">>(
+    `select slug, recorded_at from entities
+       where superseded_at is null and status = 'published'
+       order by slug`,
   );
 }
