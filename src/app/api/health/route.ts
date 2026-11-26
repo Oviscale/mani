@@ -1,4 +1,5 @@
 import { json, requestIdOf } from "@/lib/http/respond";
+import { agentWriteEnabled } from "@/lib/agent/config";
 
 export const dynamic = "force-dynamic";
 
@@ -11,6 +12,7 @@ export async function GET(request: Request) {
       status: "ok",
       service: "mani",
       database: process.env.DATABASE_URL ? "configured" : "not_configured",
+      agentWrite: agentWriteEnabled() ? "enabled" : "off",
       time: new Date().toISOString(),
       requestId,
     },
