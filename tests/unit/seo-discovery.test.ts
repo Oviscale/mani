@@ -26,7 +26,8 @@ describe("discovery endpoints", () => {
     expect(body).toContain("# Manchester Mark Two");
     expect(body).toContain("https://mani.manchesteraiguild.com/api/graph");
     expect(body).not.toContain("DATABASE_URL");
-    expect(body).not.toContain("C:\\Users\\");
+    const windowsUserPath = ["C:", "Users", ""].join("\\");
+    expect(body).not.toContain(windowsUserPath);
   });
 
   it("sitemaps only the home, llms surface, and current published slugs", async () => {
