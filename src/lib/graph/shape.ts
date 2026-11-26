@@ -17,6 +17,15 @@ export type EntityRow = {
   supersedes: number | null;
   origin_tag: string;
   status: string;
+  media_url?: string | null;
+  media_caption?: string | null;
+  media_alt?: string | null;
+  media_description?: string | null;
+  media_tags?: string[] | null;
+  media_rights?: string | null;
+  media_license?: string | null;
+  media_attribution?: string | null;
+  media_state?: "unavailable" | "quarantined" | "approved" | null;
 };
 
 export type EdgeRow = {
@@ -36,6 +45,11 @@ export type GraphNode = {
   type: string;
   category: string;
   community: string | null;
+  contentLocation: string | null;
+  temporalFrom: number | null;
+  source: string | null;
+  contributorId: string | null;
+  recordedAt: string;
   degree: number;
 };
 export type GraphEdge = { src: number; dst: number; rel: string; confidence: number };
@@ -69,6 +83,11 @@ export function toGraphPayload(entities: EntityRow[], edges: EdgeRow[]): GraphPa
       type: e.type,
       category: e.category,
       community: e.community,
+      contentLocation: e.content_location,
+      temporalFrom: e.temporal_from,
+      source: e.source,
+      contributorId: e.contributor_id,
+      recordedAt: e.recorded_at,
       degree: degree.get(e.id) ?? 0,
     })),
     edges: liveEdges.map((e) => ({ src: e.src, dst: e.dst, rel: e.rel, confidence: e.confidence })),

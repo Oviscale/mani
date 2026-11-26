@@ -20,6 +20,34 @@ test.describe("public discovery", () => {
     await expect(page.getByRole("button", { name: "Search", exact: true })).toBeVisible();
   });
 
+  test("graph presentation modes use the real renderer and distinct layouts", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.locator('[data-renderer="sigma-graphology"]')).toBeVisible();
+    const graph = page.locator('[data-renderer="sigma-graphology"]');
+    for (const [label, value] of [["Atlas", "atlas"], ["Constellation", "constellation"], ["Living Map", "living-map"]] as const) {
+      await page.getByRole("button", { name: label, exact: true }).click();
+      await expect(graph).toHaveAttribute("data-graph-view", value);
+      await expect(page.getByRole("button", { name: label, exact: true })).toHaveAttribute("aria-pressed", "true");
+    }
+  });
+
+  test("selected nodes expose a permanent entry and evidence state", async ({ page }) => {
+    await page.goto("/");
+    await page.getByRole("button", { name: "List", exact: true }).click();
+    await page.getByRole("button", { name: /Alan Turing person/ }).click();
+    const panel = page.getByRole("complementary");
+    await expect(panel.getByRole("link", { name: "Open entry" })).toHaveAttribute("href", "/node/alan-turing");
+    await expect(panel.getByText("Evidence unavailable")).toBeVisible();
+  });
+
+  test("media entries state reviewed media availability", async ({ page }) => {
+    await page.goto("/node/photograph-no-1001");
+    await expect(page.getByRole("heading", { name: "Evidence and provenance" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Media" })).toBeVisible();
+    await expect(page.getByText(/Media unavailable until it has reviewed rights/i)).toBeVisible();
+    await expect(page.locator("img")).toHaveCount(0);
+  });
+
   test("public pages send baseline security headers", async ({ request }) => {
     const response = await request.get("/");
     expect(response.ok()).toBeTruthy();
