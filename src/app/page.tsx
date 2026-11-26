@@ -13,17 +13,6 @@ export default async function Home() {
     graph = { nodes: [], edges: [] };
   }
 
-  // Neighbour map for the accessible / crawlable text alternative to the canvas.
-  const neigh = new Map<number, string[]>();
-  const byId = new Map(graph.nodes.map((n) => [n.id, n]));
-  for (const e of graph.edges) {
-    const s = byId.get(e.src);
-    const d = byId.get(e.dst);
-    if (s && d) {
-      (neigh.get(e.src) ?? neigh.set(e.src, []).get(e.src)!).push(`${e.rel} ${d.label}`);
-    }
-  }
-
   const ld = {
     "@context": "https://schema.org",
     "@type": "Dataset",
@@ -36,13 +25,10 @@ export default async function Home() {
   };
 
   return (
-    <main className="oa-stage">
+    <div className="oa-stage">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript(ld) }} />
-
-      <NodeAscentGraph nodes={graph.nodes} edges={graph.edges} />
-      <ContributePanel />
-
-      <header className="oa-brand">
+      <a className="oa-skip-link" href="#graph-main">Skip to graph content</a>
+      <header className="oa-brand" aria-label="Manchester Mark Two">
         <svg className="oa-logo" viewBox="0 0 64 64" aria-hidden="true">
           <g fill="#E6EAF0">
             <circle cx="32" cy="10" r="3.4" /><circle cx="44.93" cy="49.8" r="3.4" /><circle cx="32" cy="54" r="3.4" />
@@ -54,25 +40,26 @@ export default async function Home() {
         </svg>
         <span className="oa-wm"><b>O</b>viscale</span>
         <span className="oa-sub">Manchester · an open knowledge graph</span>
+        <nav className="oa-nav" aria-label="Primary navigation">
+          <a href="#graph-main">Explore</a>
+          <a href="#contribute">Contribute</a>
+        </nav>
       </header>
+
+      <main id="graph-main" className="oa-main">
+        <h1 className="sr-only">Manchester, as one knowledge graph</h1>
+        <p className="sr-only">An open, public knowledge graph of Greater Manchester, run by the Manchester AI Guild, delivered by Oviscale.</p>
+        <section aria-label="Graph exploration" className="oa-graph-region">
+          <NodeAscentGraph nodes={graph.nodes} edges={graph.edges} />
+        </section>
+        <section id="contribute" aria-label="Contribution">
+          <ContributePanel />
+        </section>
+      </main>
 
       <footer className="oa-foot">
         {graph.nodes.length.toLocaleString("en-GB")} things · {graph.edges.length.toLocaleString("en-GB")} links · data CC BY-SA 4.0
       </footer>
-
-      {/* Accessible, crawlable text alternative to the canvas graph. */}
-      <section className="sr-only">
-        <h1>Manchester, as one knowledge graph</h1>
-        <p>An open, public knowledge graph of Greater Manchester, run by the Manchester AI Guild, delivered by Oviscale.</p>
-        <ul>
-          {graph.nodes.map((n) => (
-            <li key={n.id}>
-              <strong>{n.label}</strong> — {n.type}, {n.category}.
-              {(neigh.get(n.id) ?? []).length > 0 && <> Connections: {(neigh.get(n.id) ?? []).join("; ")}.</>}
-            </li>
-          ))}
-        </ul>
-      </section>
-    </main>
+    </div>
   );
 }

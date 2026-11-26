@@ -1,9 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
 import { typeColor, clusterCentroids, isHub } from "@/lib/graph/layout";
-import { categorySlug } from "@/lib/content/routes";
 
 export type GNode = {
   id: number;
@@ -26,8 +24,9 @@ export default function NodeAscentGraph({ nodes, edges }: { nodes: GNode[]; edge
   const wrapRef = useRef<HTMLDivElement>(null);
   const [selected, setSelected] = useState<number | null>(null);
   const [labelMode, setLabelMode] = useState<"hover" | "always">("hover");
-  const [query, setQuery] = useState("");
   const [viewMode, setViewMode] = useState<"graph" | "list">("graph");
+  const [motionEnabled, setMotionEnabled] = useState(true);
+  const [query, setQuery] = useState("");
 
   // refs the draw loop reads (so React state changes redraw without re-simulating)
   const ui = useRef({ hover: null as number | null, selected: null as number | null, labelMode, query });
@@ -40,7 +39,7 @@ export default function NodeAscentGraph({ nodes, edges }: { nodes: GNode[]; edge
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduce = !motionEnabled || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     const byId = new Map<number, GNode>(nodes.map((n) => [n.id, n]));
     let maxDeg = 1;
@@ -361,7 +360,15 @@ export default function NodeAscentGraph({ nodes, edges }: { nodes: GNode[]; edge
       canvas.removeEventListener("wheel", onWheel);
       window.removeEventListener("resize", resize);
     };
-  }, [nodes, edges]);
+  }, [nodes, edges, motionEnabled]);
+
+  useEffect(() => {
+    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => setMotionEnabled(!preference.matches);
+    update();
+    preference.addEventListener("change", update);
+    return () => preference.removeEventListener("change", update);
+  }, []);
 
   // mirror UI state into the ref the draw loop reads, then redraw
   useEffect(() => {
@@ -383,61 +390,87 @@ export default function NodeAscentGraph({ nodes, edges }: { nodes: GNode[]; edge
             return { rel: e.rel, label: other?.label ?? "", type: other?.type ?? "work" };
           });
 
+  const neighbours = new Map<number, string[]>();
+  const byId = new Map(nodes.map((n) => [n.id, n]));
+  for (const edge of edges) {
+    const source = byId.get(edge.src);
+    const target = byId.get(edge.dst);
+    if (source && target) {
+      (neighbours.get(source.id) ?? neighbours.set(source.id, []).get(source.id)!).push(`${edge.rel} ${target.label}`);
+    }
+  }
+  const listId = "graph-accessible-list";
+  const normalizedQuery = query.trim().toLowerCase();
+  const visibleNodes = normalizedQuery.length >= 2
+    ? nodes.filter((n) => n.label.toLowerCase().includes(normalizedQuery) || n.type.includes(normalizedQuery))
+    : nodes;
+  const resultCount = visibleNodes.length;
+
   return (
     <div ref={wrapRef} style={{ position: "absolute", inset: 0 }}>
-      <div className={viewMode === "graph" ? "oa-graph-canvas" : "oa-graph-canvas oa-graph-canvas--hidden"}>
-        <canvas ref={canvasRef} style={{ position: "absolute", inset: 0, display: "block" }} aria-hidden={viewMode !== "graph"} />
-      </div>
+      <canvas ref={canvasRef} style={{ position: "absolute", inset: 0, display: "block" }} aria-hidden="true" />
       <div className="oa-controls">
         <input
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Search the graph"
           aria-label="Search the graph"
+          aria-controls={listId}
           className="oa-search"
         />
+        <p className="oa-result-count" role="status" aria-live="polite">
+          {resultCount.toLocaleString("en-GB")} result{resultCount === 1 ? "" : "s"}
+        </p>
+        <div className="oa-toggle" role="group" aria-label="Graph or list view">
+          <button type="button" aria-pressed={viewMode === "graph"} onClick={() => setViewMode("graph")}>
+            Graph
+          </button>
+          <button type="button" aria-pressed={viewMode === "list"} onClick={() => setViewMode("list")}>
+            List
+          </button>
+        </div>
         <div className="oa-toggle" role="group" aria-label="Relationship labels">
-          <button aria-pressed={labelMode === "hover"} onClick={() => setLabelMode("hover")}>
+          <button type="button" aria-pressed={labelMode === "hover"} onClick={() => setLabelMode("hover")}>
             Labels on hover
           </button>
-          <button aria-pressed={labelMode === "always"} onClick={() => setLabelMode("always")}>
+          <button type="button" aria-pressed={labelMode === "always"} onClick={() => setLabelMode("always")}>
             Always
           </button>
         </div>
-        <div className="oa-toggle" role="group" aria-label="Graph view">
-          <button aria-pressed={viewMode === "graph"} onClick={() => setViewMode("graph")}>Graph</button>
-          <button aria-pressed={viewMode === "list"} onClick={() => setViewMode("list")}>List</button>
-        </div>
+        <button className="oa-motion" type="button" aria-pressed={!motionEnabled} onClick={() => setMotionEnabled((enabled) => !enabled)}>
+          Motion {motionEnabled ? "on" : "off"}
+        </button>
       </div>
-      <section className={viewMode === "list" ? "oa-list-view" : "oa-list-view oa-list-view--hidden"} aria-label="Manchester knowledge graph list">
-        <div className="oa-list-inner">
-          <h1>Manchester, as one knowledge graph</h1>
-          <p>Browse the same published nodes shown in the graph.</p>
-          <ul>
-            {nodes.map((node) => (
-              <li key={node.id}>
-                <Link href={`/node/${encodeURIComponent(node.slug)}`}>{node.label}</Link>
-                <span>{node.type} · <Link href={`/category/${categorySlug(node.category as Parameters<typeof categorySlug>[0])}`}>{node.category}</Link> · {node.degree} links</span>
-              </li>
-            ))}
-          </ul>
-        </div>
+      <section id={listId} className={viewMode === "list" ? "oa-list-view" : "oa-list-view oa-list-view--alternative"} aria-labelledby="graph-list-heading">
+        <h2 id="graph-list-heading">Graph results</h2>
+        <p className="oa-list-intro">Use the list to browse every result with a keyboard or screen reader. Select a result to inspect its connections.</p>
+        <ul>
+          {visibleNodes.map((node) => (
+            <li key={node.id}>
+              <button type="button" className="oa-node-button" onClick={() => setSelected(node.id)}>
+                <strong>{node.label}</strong>
+                <span>{node.type}, {node.category}.</span>
+                {(neighbours.get(node.id) ?? []).length > 0 && <span>Connections: {(neighbours.get(node.id) ?? []).join("; ")}.</span>}
+              </button>
+            </li>
+          ))}
+        </ul>
       </section>
       {sel && (
-        <aside className="oa-panel" aria-live="polite">
+        <aside className="oa-panel" aria-labelledby="selected-node-heading" aria-live="polite">
           <div className="oa-t" style={{ color: typeColor(sel.type) }}>
             {sel.type} · {sel.category}
           </div>
-          <h2>{sel.label}</h2>
+          <h2 id="selected-node-heading">{sel.label}</h2>
           <ul>
             {rels.map((r, i) => (
               <li key={i}>
                 <span className="oa-rel">{r.rel}</span>
-                <Link href={`/node/${encodeURIComponent(nodes.find((n) => n.label === r.label)?.slug ?? "")}`}>{r.label}</Link>
+                {r.label}
               </li>
             ))}
           </ul>
-          <button className="oa-close" onClick={() => setSelected(null)} aria-label="Close">
+          <button type="button" className="oa-close" onClick={() => setSelected(null)} aria-label="Close selected node">
             ×
           </button>
         </aside>
