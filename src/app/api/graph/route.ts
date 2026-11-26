@@ -14,7 +14,7 @@ export async function GET(request: Request) {
     return json({ error: "bad_request", requestId }, 400, requestId);
   }
   try {
-    const graph = await fetchGraph(parsed.data.limit ?? 5000);
+    const graph = await fetchGraph(parsed.data.limit ?? 5000, parsed.data.q);
     return json({ ...graph, requestId }, 200, requestId);
   } catch (e) {
     log("error", "graph fetch failed", { requestId, error: e instanceof Error ? e.message : String(e) });

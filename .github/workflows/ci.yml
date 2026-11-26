@@ -27,8 +27,18 @@ jobs:
         run: npm run lint
       - name: Unit tests
         run: npm run test
+      - name: Integration tests
+        run: npm run test:integration
+      - name: Production build
+        run: npm run build
       - name: Dependency audit
         run: npm audit --audit-level=high
+      - name: Machine path scan
+        shell: bash
+        run: |
+          if git grep -nE '([A-Za-z]:\\\\Users\\\\|/Users/|/home/|/private/var/)' -- . ':(exclude)package-lock.json'; then
+            echo "::error::Machine-local path found in tracked files"; exit 1
+          fi
 
   secret-scan:
     name: secret scan

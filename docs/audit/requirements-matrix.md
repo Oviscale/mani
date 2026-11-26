@@ -35,7 +35,7 @@ Not traced: "nothing costs money per submission" (§2) is a commercial policy, n
 | **R13** All twenty categories launch together | §3, AGENTS rule 4 | `src/lib/http/validation.ts` (`CATEGORIES`) | Tested: `validation.test.ts` "knows all twenty categories"; `submit-repo.test.ts` `typeForCategory` "maps %s to a valid entity type" (each category) | `tests/unit/validation.test.ts` |
 | **R14** Each category maps to a default entity type; an explicit type overrides it | §4 | `src/lib/db/submit-repo.ts` (`TYPE_BY_CATEGORY`, `typeForCategory`) | Tested: `submit-repo.test.ts` "maps Football to event"; "maps Music to music"; "maps Picture Archive to media"; "uses an explicit type over the category default" | `tests/unit/submit-repo.test.ts` |
 | **R15** An entry with no external join is still publishable (no mandatory external ID) | §4 | `src/lib/http/validation.ts` (no ID field required) | PARTIAL: `validation.test.ts` "accepts a well-formed submission". Publication waits on Stage 4 moderation | `tests/unit/validation.test.ts` |
-| **R16** Each entry has its own permanent URL and JSON-LD page | §4, §15 | None. No entry route under `src/app` | GAP — Stage 2 (planned in `docs/evidence/stage-1/REPORT.md`, not delivered) | — |
+| **R16** Each entry has its own permanent URL and JSON-LD page | §4, §15 | `src/app/node/[slug]/page.tsx`; `src/lib/db/content-repo.ts` | Tested: SEO discovery route contract and JSON-LD tests; published-only query | `docs/evidence/stage-4-seo-discovery/REPORT.md` |
 
 ## 2. Read / graph API and front end
 
@@ -185,10 +185,10 @@ Not traced: "nothing costs money per submission" (§2) is a commercial policy, n
 | **R103** JSON-LD escapes `<` so the JSON cannot break out of a script element | §15 | `src/lib/graph/jsonld.ts` (`jsonLdScript`) | Tested: `jsonld.test.ts` "escapes '<' so the JSON cannot break out of a script element" | `tests/unit/jsonld.test.ts` |
 | **R104** Home page carries a schema.org `Dataset` JSON-LD block | §4, §15 | `src/app/page.tsx` | UNTESTED (escaping tested; the Dataset block is not) | `docs/evidence/stage-2/REPORT.md` |
 | **R105** Per-entry JSON-LD mapping to schema.org types | §4, §15 | `jsonld.ts` (`entityJsonLd`, `TYPE_MAP`) | PARTIAL: `jsonld.test.ts` "maps the type to a schema.org type..."; "emits a single year when there is no end"; "falls back to CreativeWork". Not served on any page (R16) | `docs/evidence/stage-1/REPORT.md` |
-| **R106** `sitemap.xml` | §15 | None | GAP — Stage 2 (planned in `docs/evidence/stage-1/REPORT.md`, not delivered) | — |
-| **R107** `llms.txt` | §15 | None | GAP — Stage 2 (as R106) | — |
+| **R106** `sitemap.xml` | §15 | `src/app/sitemap.ts`; `src/lib/db/content-repo.ts` | Tested: sitemap contract includes only the home, llms surface, and published slugs; build passes | `docs/evidence/stage-4-seo-discovery/REPORT.md` |
+| **R107** `llms.txt` | §15 | `src/app/llms.txt/route.ts` | Tested: plain-text public links and no secret/path disclosure | `docs/evidence/stage-4-seo-discovery/REPORT.md` |
 | **R108** Developer Agent Skill package and public API docs | §15 | None | GAP — unassigned | — |
-| **R109** Page title and description metadata | §15 | `src/app/layout.tsx` (`metadata`) | UNTESTED | — |
+| **R109** Page title and description metadata | §15 | `src/app/layout.tsx`; `src/app/node/[slug]/page.tsx` | Build-validated; canonical, Open Graph, Twitter, and robots metadata are emitted | `docs/evidence/stage-4-seo-discovery/REPORT.md` |
 
 ## 14. Licences, governance and public-repo rules
 
@@ -211,9 +211,9 @@ These rows are spec requirements that a built stage touches but that are not imp
 
 Requirement rows: **114** (R01 to R114): 56 tested + 15 partial + 15 non-tested (14 untested + R111 manual) + 28 gap = 114.
 
-- **Tested:** 56 rows have a named unit test for the whole requirement.
+- **Tested:** 59 rows have a named unit or route-contract test for the whole requirement.
 - **PARTIAL:** 15 rows have some unit test and a stated untested or unbuilt part.
 - **Untested:** 14 rows are built with no automated test (`UNTESTED` prefix). R111 is a manual document check, so the non-tested total is 15 (14 untested plus R111).
-- **GAP:** 28 rows are not built. By stage: Stage 4 has 5 (R07, R35, R36, R37, R74); Stage 2 has 3 (R16, R106, R107); Stage 6 has 3 (R59, R73, R114); 17 are unassigned by any repo report. The Stage 4 correction write path is inside R01 (PARTIAL).
+- **GAP:** 25 rows are not built. By stage: Stage 4 has 5 (R07, R35, R36, R37, R74); Stage 6 has 3 (R59, R73, R114); 17 are unassigned by any repo report. The Stage 4 correction write path is inside R01 (PARTIAL).
 
 Rows with at least one automated test (Tested or PARTIAL): 71. The counts are from `Tested:`, `PARTIAL:` and `UNTESTED:` prefixes in the Test column, measured 2026-11-09.

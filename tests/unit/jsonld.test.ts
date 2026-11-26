@@ -40,6 +40,13 @@ describe("entityJsonLd", () => {
     expect(entityJsonLd(ent({ temporal_to: null })).temporalCoverage).toBe("1948");
   });
 
+  it("emits a permanent URL, creation date, and opaque contributor identifier", () => {
+    const j = entityJsonLd(ent({ contributor_id: "mani:contrib/abc123" }));
+    expect(j.url).toBe("https://mani.manchesteraiguild.com/node/alan-turing");
+    expect(j.dateCreated).toBe("2026-11-06T00:00:00Z");
+    expect(j.contributor).toEqual({ "@type": "Person", identifier: "mani:contrib/abc123" });
+  });
+
   it("falls back to CreativeWork for an unknown type", () => {
     expect(entityJsonLd(ent({ type: "weird" }))["@type"]).toBe("CreativeWork");
   });
