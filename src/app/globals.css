@@ -1300,3 +1300,79 @@ button.gw-card:hover {
     height: 44px;
   }
 }
+
+/* ===================================================================
+   Node detail — immersive deep-dive (Version 3). Dark; honest empty
+   states until an entry is hydrated with media, books and links.
+   =================================================================== */
+.nd { background: var(--bg); color: var(--ink); min-height: 100vh; padding-bottom: 64px; }
+.nd .nd-crumbs { max-width: 1240px; margin: 0 auto; padding: 16px; display: flex; flex-wrap: wrap; gap: 0.5em; font-size: 0.84rem; color: var(--muted); }
+.nd .nd-crumbs a { color: var(--muted); text-decoration: none; }
+.nd .nd-crumbs a:hover { color: var(--ink); text-decoration: underline; }
+.nd .nd-crumbs [aria-current="page"] { color: var(--ink); }
+
+.nd-stage { position: relative; background: #060a10; }
+.nd-hero { margin: 0; position: relative; aspect-ratio: 16 / 9; }
+@media (min-width: 1100px) { .nd-hero { aspect-ratio: auto; height: min(62vh, 560px); } }
+.nd-hero img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.nd-hero figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 8px 16px; font-size: 0.8rem; color: var(--muted); background: rgba(6, 10, 16, 0.78); }
+.nd-hero--empty { display: grid; place-content: center; justify-items: center; gap: 6px; text-align: center; padding: 28px 16px;
+  border-bottom: 1px solid var(--line); background: repeating-linear-gradient(135deg, var(--panel-ink) 0 14px, var(--surface) 14px 28px); }
+.nd-hero--empty .nd-glyph { font-size: 2rem; color: var(--muted); line-height: 1; }
+.nd-hero--empty strong { font-family: "Space Grotesk", Inter, sans-serif; font-size: 1.1rem; }
+.nd-hero--empty span { font-size: 0.86rem; color: var(--muted); max-width: 40ch; }
+
+.nd-title-over { position: absolute; inset: auto 0 0 0; padding: 48px 16px 20px; z-index: 2;
+  background: linear-gradient(180deg, rgba(6,10,16,0) 0%, rgba(6,10,16,0.82) 70%); }
+.nd-title-over .nd-kick { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+.nd-title-over h1 { font-family: "Space Grotesk", Inter, sans-serif; font-weight: 700; letter-spacing: -0.02em;
+  font-size: clamp(2rem, 5.5vw, 4rem); line-height: 1.0; margin: 0; max-width: 16ch; }
+.nd-chip { display: inline-flex; align-items: center; gap: 0.4em; font-size: 0.76rem; font-weight: 600;
+  padding: 0.25em 0.7em; border-radius: 999px; border: 1px solid var(--line); background: rgba(16, 24, 40, 0.7); color: var(--ink); }
+.nd-chip--ok { color: var(--accent-2); border-color: color-mix(in srgb, var(--accent-2) 45%, transparent); }
+.nd-chip--warn { color: var(--muted); border-style: dashed; }
+
+.nd-wrap { max-width: 1240px; margin: 0 auto; padding: 0 16px; }
+@media (min-width: 768px) { .nd-wrap { padding: 0 32px; } }
+.nd-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; margin-top: 28px; }
+.nd-layout > * { min-width: 0; }
+@media (min-width: 960px) { .nd-layout { grid-template-columns: 300px minmax(0, 1fr); gap: 48px; }
+  .nd-rail { position: sticky; top: 24px; align-self: start; max-height: calc(100vh - 48px); overflow: auto; } }
+
+.nd-rail { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 20px; }
+.nd-big { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 12px; margin: 0 0 18px; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+.nd-big dd { margin: 0; font-family: "Space Grotesk", Inter, sans-serif; font-weight: 700; font-size: 1.7rem; line-height: 1; color: var(--seed); letter-spacing: -0.02em; }
+.nd-big dt { font-size: 0.74rem; color: var(--muted); margin-top: 5px; }
+.nd-eyebrow { font-size: 0.74rem; font-family: Inter, sans-serif; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); font-weight: 600; margin: 18px 0 10px; }
+.nd-rail .nd-eyebrow:first-of-type { margin-top: 0; }
+.nd-facts { display: grid; grid-template-columns: auto 1fr; gap: 7px 14px; font-size: 0.88rem; margin: 0; }
+.nd-facts dt { color: var(--muted); }
+.nd-facts dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.nd-facts a { color: var(--accent-2); }
+.nd-id { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 0.82rem; }
+.nd-missing { color: var(--muted); }
+
+.nd-body > section, .nd-body > .nd-two { margin-bottom: 44px; }
+.nd-body h2 { font-family: "Space Grotesk", Inter, sans-serif; font-size: 1.4rem; margin: 0 0 16px; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.nd-body h2 small { font-family: Inter, sans-serif; font-size: 0.8rem; font-weight: 400; color: var(--muted); letter-spacing: 0; }
+.nd-summary { font-family: "Space Grotesk", Inter, sans-serif; font-weight: 500; font-size: clamp(1.1rem, 1.2vw + 0.9rem, 1.45rem); line-height: 1.45; letter-spacing: -0.01em; max-width: 40rem; margin: 0 0 8px; }
+.nd-note { color: var(--muted); font-size: 0.86rem; margin: 0; }
+.nd-empty { color: var(--muted); font-size: 0.92rem; border: 1px dashed var(--line); border-radius: 10px; padding: 14px 16px; margin: 0; }
+
+.nd-strip { display: flex; gap: 12px; overflow-x: auto; padding: 4px 2px 14px; scroll-snap-type: x proximity; }
+.nd-strip li { list-style: none; }
+.nd-card { flex: none; width: 230px; display: block; background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--accent); border-radius: 12px; padding: 14px 16px; text-decoration: none; color: var(--ink); scroll-snap-align: start; }
+.nd-card:hover { border-color: var(--accent-2); }
+.nd-edge { display: flex; align-items: center; gap: 6px; font-size: 0.74rem; color: var(--muted); margin-bottom: 8px; font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; }
+.nd-card strong { display: block; font-family: "Space Grotesk", Inter, sans-serif; font-size: 1.02rem; line-height: 1.25; }
+
+.nd-two { display: grid; gap: 32px; }
+@media (min-width: 700px) { .nd-two { grid-template-columns: 1fr 1fr; } }
+.nd-links { margin: 0; padding: 0; list-style: none; }
+.nd-links li { border-top: 1px solid var(--line); padding: 12px 0; }
+.nd-links li:last-child { border-bottom: 1px solid var(--line); }
+.nd-links a { color: var(--accent-2); font-weight: 600; text-decoration: none; }
+.nd-links a:hover { text-decoration: underline; }
+.nd-links small { display: block; color: var(--muted); font-size: 0.82rem; margin-top: 2px; }
+.nd-foot { color: var(--muted); font-size: 0.84rem; border-top: 1px solid var(--line); padding-top: 16px; }
+.nd-foot a { color: var(--accent-2); }
