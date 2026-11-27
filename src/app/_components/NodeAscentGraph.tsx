@@ -41,6 +41,7 @@ function safeSource(value: string | null): URL | null {
   if (!value) return null;
   try {
     const url = new URL(value);
+    if (url.username || url.password) return null; // reject embedded credentials
     return url.protocol === "http:" || url.protocol === "https:" ? url : null;
   } catch {
     return null;
@@ -166,6 +167,8 @@ export default function NodeAscentGraph({ nodes, edges }: { nodes: GNode[]; edge
   const graphRef = useRef<Graph | null>(null);
   const tokensRef = useRef<GraphTokens>(FALLBACK_TOKENS);
   const firstRelatedRef = useRef<HTMLButtonElement>(null);
+  const entryHeadingRef = useRef<HTMLHeadingElement>(null);
+  const userSelectedRef = useRef(false);
   const [selected, setSelected] = useState<number | null>(() => {
     // Open on the most connected entry so the workspace is never an empty shell.
     let best: GNode | null = null;
@@ -195,7 +198,7 @@ export default function NodeAscentGraph({ nodes, edges }: { nodes: GNode[]; edge
 
   const visibleNodes = useMemo(() => {
     const normalized = query.trim().toLowerCase();
-    return normalized.length < 2 ? nodes : nodes.filter((node) => node.label.toLowerCase().includes(normalized) || node.type.includes(normalized) || node.category.toLowerCase().includes(normalized));
+    return normalized.length < 2 ? nodes : nodes.filter((node) => node.label.toLowerCase().includes(normalized) || node.type.toLowerCase().includes(normalized) || node.category.toLowerCase().includes(normalized));
   }, [nodes, query]);
 
   const visibleEdgeCount = useMemo(() => {
@@ -251,7 +254,7 @@ export default function NodeAscentGraph({ nodes, edges }: { nodes: GNode[]; edge
         }
         const ids = new Set(visibleNodes.map((node) => node.id));
         edges.forEach((edge, index) => {
-          if (graph && ids.has(edge.src) && ids.has(edge.dst) && graph.hasNode(String(edge.src)) && graph.hasNode(String(edge.dst))) {
+          if (graph && edge.src !== edge.dst && ids.has(edge.src) && ids.has(edge.dst) && graph.hasNode(String(edge.src)) && graph.hasNode(String(edge.dst))) {
             graph.addEdgeWithKey(`${edge.src}-${edge.dst}-${index}`, String(edge.src), String(edge.dst), { label: edge.rel, size: 1, color: tokens.edge, s: edge.src, t: edge.dst });
           }
         });
@@ -302,6 +305,12 @@ export default function NodeAscentGraph({ nodes, edges }: { nodes: GNode[]; edge
   // Selection changes restyle the live graph in place, so the camera is not reset.
   useEffect(() => {
     selectedRef.current = selected;
+    // Keep keyboard focus from being lost when a card/close unmounts (WCAG 2.4.3):
+    // move it to the entry heading after a user-initiated selection or close.
+    if (userSelectedRef.current) {
+      userSelectedRef.current = false;
+      entryHeadingRef.current?.focus();
+    }
     const graph = graphRef.current;
     const renderer = rendererRef.current;
     if (!graph || !renderer) return;
@@ -340,6 +349,11 @@ export default function NodeAscentGraph({ nodes, edges }: { nodes: GNode[]; edge
   const animationMs = motionEnabled ? 200 : 1;
 
   function selectNode(id: number | null): void {
+    userSelectedRef.current = true;
+    // If the filter is hiding the chosen entry, clear it so the graph shows it.
+    if (id != null && query.trim().length >= 2 && !visibleNodes.some((node) => node.id === id)) {
+      setQuery("");
+    }
     setSelected(id);
     setCopyState("idle");
   }
@@ -400,7 +414,7 @@ export default function NodeAscentGraph({ nodes, edges }: { nodes: GNode[]; edge
           <input value={query} onChange={(event) => setQuery(event.target.value)} type="search" placeholder="Filter entries" aria-label="Search the graph" aria-controls={listId} className="gw-search" />
           <div className="gw-segmented" role="group" aria-label="Graph or list view"><button type="button" aria-pressed={viewMode === "graph"} onClick={() => setViewMode("graph")}>Graph</button><button type="button" aria-pressed={viewMode === "list"} onClick={() => setViewMode("list")}>List</button></div>
           <div className="gw-segmented" role="group" aria-label="Relationship labels"><button type="button" aria-pressed={labelMode === "hover"} onClick={() => setLabelMode("hover")}>Labels on hover</button><button type="button" aria-pressed={labelMode === "always"} onClick={() => setLabelMode("always")}>Always</button></div>
-          <button className="gw-ghost" type="button" aria-pressed={!motionEnabled} onClick={() => setMotionEnabled((enabled) => !enabled)}>Motion {motionEnabled ? "on" : "off"}</button>
+          <button className="gw-ghost" type="button" aria-pressed={motionEnabled} onClick={() => setMotionEnabled((enabled) => !enabled)}>Motion {motionEnabled ? "on" : "off"}</button>
         </div>
       </div>
 
@@ -483,7 +497,7 @@ export default function NodeAscentGraph({ nodes, edges }: { nodes: GNode[]; edge
               <span className="gw-cat-tag"><CategoryDot category={selectedNode.category} />{selectedNode.category}</span>
               <EvidenceChip state={evidenceState(selectedNode)} />
             </div>
-            <h2 id="selected-node-heading">{selectedNode.label}</h2>
+            <h2 id="selected-node-heading" ref={entryHeadingRef} tabIndex={-1}>{selectedNode.label}</h2>
             <p className="gw-entry-line">{entryLine}</p>
             <p className="gw-entry-count"><b>{selectedNode.degree.toLocaleString("en-GB")}</b> relationship{selectedNode.degree === 1 ? "" : "s"}</p>
 
@@ -519,7 +533,7 @@ export default function NodeAscentGraph({ nodes, edges }: { nodes: GNode[]; edge
               <p className="gw-placeholder-note">Built from this entry’s recorded fields only; no written summary is held in this view. Open the entry for its evidence.</p>
             </section>
           </div> : <div className="gw-entry-body">
-            <h2 id="selected-node-heading" className="gw-entry-empty-title">No entry selected</h2>
+            <h2 id="selected-node-heading" ref={entryHeadingRef} tabIndex={-1} className="gw-entry-empty-title">No entry selected</h2>
             <p className="gw-entry-line">Choose an entry from the graph, the list or the most connected entries to see its provenance and relationships.</p>
           </div>}
         </aside>
