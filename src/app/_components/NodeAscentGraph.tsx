@@ -103,6 +103,11 @@ function layoutNodes(nodes: GNode[], view: GraphView): Map<number, { x: number; 
   const groups = Array.from(new Set(nodes.map((node) => node.community ?? node.category))).sort();
   const groupIndex = new Map(groups.map((group, index) => [group, index]));
   const groupCount = Math.max(groups.length, 1);
+  const groupSizes = new Map<string, number>();
+  for (const node of nodes) {
+    const g = node.community ?? node.category;
+    groupSizes.set(g, (groupSizes.get(g) ?? 0) + 1);
+  }
   nodes.forEach((node, index) => {
     const group = node.community ?? node.category;
     const groupNumber = groupIndex.get(group) ?? 0;
@@ -113,9 +118,12 @@ function layoutNodes(nodes: GNode[], view: GraphView): Map<number, { x: number; 
       const radius = 130 + Math.sqrt(inGroup + 1) * 52;
       result.set(node.id, { x: Math.cos(clusterAngle) * 360 + Math.cos(angle) * radius, y: Math.sin(clusterAngle) * 260 + Math.sin(angle) * radius });
     } else if (view === "constellation") {
-      const orbit = 220 + (groupNumber % 4) * 150;
-      const phase = (inGroup / Math.max(nodes.length, 1)) * Math.PI * 2;
-      result.set(node.id, { x: Math.cos(phase + groupNumber) * orbit, y: Math.sin(phase + groupNumber) * orbit });
+      // Each group gets its own orbit radius; nodes spread evenly around it with a
+      // small per-node radial jitter, so categories form distinct, non-overlapping rings.
+      const groupSize = groupSizes.get(group) ?? 1;
+      const orbit = 170 + groupNumber * 78 + hashNumber(node.id) * 46;
+      const a = (inGroup / groupSize) * Math.PI * 2 + groupNumber * 0.55;
+      result.set(node.id, { x: Math.cos(a) * orbit, y: Math.sin(a) * orbit });
     } else {
       const year = node.temporalFrom ?? 1900 + Math.round(hashNumber(node.id) * 126);
       result.set(node.id, { x: groupNumber * 250 - groupCount * 125, y: (year - 1960) * 3 + (inGroup % 7) * 38 });
@@ -151,6 +159,37 @@ function decorateSeed(graph: Graph, selectedId: number | null, tokens: GraphToke
   graph.addNode("seed-halo", { x, y, size: size + 11, color: tokens.halo, label: null, zIndex: 1 });
   graph.addNode("seed-ring", { x, y, size: size + 5.5, color: tokens.seed, label: null, zIndex: 2 });
   graph.addNode("seed-gap", { x, y, size: size + 2.5, color: tokens.bg, label: null, zIndex: 3 });
+}
+
+/**
+ * Draws node labels with a dark rounded background pill so the text stays legible
+ * over coloured nodes and edges (the stock sigma label renderer draws bare text,
+ * which was unreadable on the selected node and in "always" mode).
+ */
+function drawNodeLabelWithBackground(
+  context: CanvasRenderingContext2D,
+  data: { x: number; y: number; size: number; label: string | null },
+  settings: { labelSize: number; labelFont: string; labelWeight: string; labelColor: { color?: string } },
+): void {
+  if (!data.label) return;
+  const size = settings.labelSize;
+  context.font = `${settings.labelWeight} ${size}px ${settings.labelFont}`;
+  const width = context.measureText(data.label).width;
+  const x = Math.round(data.x + data.size + 4);
+  const y = Math.round(data.y + size / 3);
+  const padX = 6;
+  const padY = 3;
+  const bx = x - padX;
+  const by = y - size - padY + 3;
+  const bw = width + padX * 2;
+  const bh = size + padY * 2;
+  context.fillStyle = "rgba(9, 14, 21, 0.86)";
+  context.beginPath();
+  if (typeof context.roundRect === "function") context.roundRect(bx, by, bw, bh, 5);
+  else context.rect(bx, by, bw, bh);
+  context.fill();
+  context.fillStyle = settings.labelColor?.color ?? "#e7edf0";
+  context.fillText(data.label, x, y);
 }
 
 function EvidenceChip({ state }: { state: EvidenceState }) {
@@ -267,6 +306,7 @@ export default function NodeAscentGraph({ nodes, edges }: { nodes: GNode[]; edge
           labelRenderedSizeThreshold: labelMode === "always" ? 6 : 100000,
           labelFont,
           labelColor: { color: ink },
+          defaultDrawNodeLabel: drawNodeLabelWithBackground,
           defaultNodeColor: "#8c9bb0",
           defaultEdgeColor: tokens.edge,
           zIndex: true,
