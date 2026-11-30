@@ -41,6 +41,21 @@ describe("toGraphPayload", () => {
     expect(p.edges).toHaveLength(2);
   });
 
+  it("marks a node evidenced from a reference link even when source is not a URL", () => {
+    const [n] = toGraphPayload(
+      [ent(1, { source: "A printed handbook, 1951", references_json: [{ kind: "web", title: "Wikipedia", url: "https://en.wikipedia.org/wiki/X" }] })],
+      [],
+    ).nodes;
+    expect(n?.evidenced).toBe(true);
+    expect(n?.sourceUrl).toBe("https://en.wikipedia.org/wiki/X");
+  });
+
+  it("marks a node unverified when neither source nor references give a URL", () => {
+    const [n] = toGraphPayload([ent(1, { source: null, references_json: null })], []).nodes;
+    expect(n?.evidenced).toBe(false);
+    expect(n?.sourceUrl).toBeNull();
+  });
+
   it("excludes pending and removed nodes, and any edge touching them", () => {
     const p = toGraphPayload([ent(1), ent(2, { status: "pending" })], [edge(1, 2)]);
     expect(p.nodes.map((n) => n.id)).toEqual([1]);
