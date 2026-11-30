@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Hanken_Grotesk, IBM_Plex_Mono } from "next/font/google";
 import { PUBLIC_SITE_URL, SITE_DESCRIPTION, SITE_NAME } from "@/lib/site";
+import { jsonLdScript, siteJsonLd } from "@/lib/graph/jsonld";
 import "./globals.css";
 
 const ui = Hanken_Grotesk({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-ui", display: "swap" });
@@ -20,5 +21,14 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { colorScheme: "dark", themeColor: "#0b0f17" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  return <html lang="en" className={`${ui.variable} ${mono.variable}`}><body>{children}</body></html>;
+  return (
+    <html lang="en" className={`${ui.variable} ${mono.variable}`}>
+      <body>
+        {/* Site-wide WebSite + Organization structured data: a stable, machine-readable
+            identity for AI answer engines to attribute and link back to. */}
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript(siteJsonLd()) }} />
+        {children}
+      </body>
+    </html>
+  );
 }
