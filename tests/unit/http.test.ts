@@ -117,6 +117,13 @@ describe("security headers", () => {
   it("does not allow unsafe-eval in production", () => {
     expect(buildCsp("n", false)).not.toContain("unsafe-eval");
   });
+
+  it("allows reviewed Wikimedia images but no wildcard image host", () => {
+    const csp = buildCsp("n", false);
+    expect(csp).toContain("img-src 'self' data: https://upload.wikimedia.org");
+    expect(csp).not.toContain("img-src * ");
+    expect(csp).not.toMatch(/img-src[^;]*\*/);
+  });
 });
 
 describe("sanitizeRequestId", () => {
