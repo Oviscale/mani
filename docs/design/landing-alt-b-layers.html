@@ -1,0 +1,762 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<!--
+THESIS: Manchester is read as strata. The page is a core sample: full-width colour layers, oldest at the bottom, each a way into the graph. Refuses the centred hero plus three icon cards.
+OWN-WORLD: canal teal, brick and worker-bee amber as page-scale fields on a cool rain-grey ground; square-cut slabs that step sideways like terraces; Bricolage Grotesque display, Public Sans text, mono only for record data.
+STORY: the visitor learns what Mani is, sees one real entry with its evidence exposed, believes the record can be checked, then explores, searches or contributes.
+FIRST VIEWPORT: headline left at display scale with "evidence-led" on an amber slab; four actions beneath; five dated strata stepping to the right edge.
+FORM: brief-pinned Direction B ("Manchester in layers"); staging is the stepped core sample. No seed roll: the direction was pinned by the brief.
+-->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mani: Manchester in layers</title>
+<meta name="description" content="Mani is an open, evidence-led knowledge graph of Greater Manchester. Data is CC BY-SA 4.0.">
+<script>
+  /* Light is the default. Dark only when the visitor has chosen it. */
+  try { if (localStorage.getItem("mani-theme") === "dark") document.documentElement.setAttribute("data-theme", "dark"); } catch (e) {}
+  document.documentElement.classList.add("js");
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Public+Sans:ital,wght@0,400;0,600;0,700;1,400&family=Red+Hat+Mono:wght@400;600&display=swap">
+<style>
+/* Layout concept: a core sample. Full-width colour strata, content stepping sideways layer by layer. */
+:root {
+  color-scheme: light;
+
+  /* Colour: required tokens */
+  --canvas: #EEF2EF;
+  --surface: #FFFFFF;
+  --surface-2: #DDE5E1;
+  --border: #BECAC5;
+  --ink: #10201F;
+  --muted: #4A5B58;
+  --accent: #0B5F66;        /* canal teal */
+  --accent-hover: #084A50;
+  --on-accent: #FFFFFF;
+  --accent-2: #A63A22;      /* brick */
+  --warning: #8A5A00;
+  --verified: #1F6B3A;
+  --citation: #2F4E8C;
+  --focus: #10201F;
+  --cat-0: #8A5A00;
+  --cat-1: #0B5F66;
+  --cat-2: #A63A22;
+  --cat-3: #2C5F9E;
+  --cat-4: #6B4BA8;
+  --cat-5: #1F6B3A;
+  --cat-6: #9C2F62;
+  --cat-7: #55602A;
+
+  /* Colour: page-scale fields */
+  --bee: #F5B301;           /* worker-bee amber */
+  --on-bee: #10201F;
+  --on-bee-soft: #3D2E00;
+  --field-teal: #0B5F66;
+  --on-field-teal: #FFFFFF;
+  --on-field-teal-soft: #CFE7E6;
+  --field-brick: #A63A22;
+  --on-field-brick: #FFFFFF;
+  --field-ink: #10201F;
+  --on-field-ink: #EEF2EF;
+  --field-deep: #10201F;
+  --on-field-deep: #EAF1EE;
+  --on-field-deep-soft: #A9BCB8;
+
+  /* Type */
+  --font-display: "Bricolage Grotesque", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Public Sans", "Segoe UI", Helvetica, Arial, sans-serif;
+  --font-data: "Red Hat Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --text-xs: 0.8125rem;
+  --text-sm: 0.9375rem;
+  --text-base: 1.0625rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.5rem;
+  --text-2xl: clamp(1.75rem, 1.3rem + 1.9vw, 2.5rem);
+  --text-3xl: clamp(2rem, 1.2rem + 3.6vw, 3.75rem);
+  --text-4xl: clamp(2rem, 1rem + 4.6vw, 4.5rem);
+  --text-hero: clamp(2.5rem, 0.9rem + 5.4vw, 5.5rem);
+
+  /* Space */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+  --space-9: clamp(4rem, 2rem + 7vw, 8rem);
+  --gutter: clamp(16px, 4vw, 40px);
+  --maxw: 1280px;
+  --measure: 62ch;
+
+  /* Radius */
+  --radius-0: 0;
+  --radius-1: 2px;
+  --radius-2: 6px;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --canvas: #0C1716;
+  --surface: #132322;
+  --surface-2: #1B302E;
+  --border: #2F4744;
+  --ink: #EAF1EE;
+  --muted: #A3B5B1;
+  --accent: #5CC8CF;
+  --accent-hover: #86D9DE;
+  --on-accent: #062226;
+  --accent-2: #F08A6C;
+  --warning: #F0B94A;
+  --verified: #7BD69A;
+  --citation: #A9BEF5;
+  --focus: #F5B301;
+  --cat-0: #F5B301;
+  --cat-1: #5CC8CF;
+  --cat-2: #F08A6C;
+  --cat-3: #8FB4F0;
+  --cat-4: #B9A2F0;
+  --cat-5: #7BD69A;
+  --cat-6: #F08DB8;
+  --cat-7: #C2CC7E;
+  --bee: #F5B301;
+  --on-bee: #10201F;
+  --on-bee-soft: #3D2E00;
+  --field-teal: #0E4A50;
+  --on-field-teal: #EAF1EE;
+  --on-field-teal-soft: #B5D8D8;
+  --field-brick: #8F3220;
+  --on-field-brick: #FFF3EE;
+  --field-ink: #EAF1EE;
+  --on-field-ink: #0C1716;
+  --field-deep: #07100F;
+  --on-field-deep: #EAF1EE;
+  --on-field-deep-soft: #A3B5B1;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: 1.6;
+  overflow-wrap: break-word;
+}
+img, svg { max-width: 100%; }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; }
+a { color: inherit; text-underline-offset: 0.18em; text-decoration-thickness: 0.08em; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: var(--radius-1); }
+
+.wrap {
+  width: 100%;
+  max-width: calc(var(--maxw) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-left: max(var(--gutter), env(safe-area-inset-left, 0px));
+  padding-right: max(var(--gutter), env(safe-area-inset-right, 0px));
+}
+.band { padding-block: var(--space-9); }
+.section-title { font-size: var(--text-3xl); font-weight: 700; line-height: 1; letter-spacing: -0.03em; }
+.lede { font-size: var(--text-lg); line-height: 1.5; max-width: var(--measure); }
+.data { font-family: var(--font-data); font-size: var(--text-xs); letter-spacing: 0; }
+
+.skip {
+  position: absolute; left: var(--space-4); top: -4rem; z-index: 20;
+  background: var(--ink); color: var(--canvas);
+  padding: var(--space-3) var(--space-4); font-weight: 700;
+}
+.skip:focus { top: var(--space-4); }
+
+/* ---------- Header ---------- */
+.site-header { border-bottom: 1px solid var(--border); }
+.site-header .wrap {
+  display: flex; align-items: center; flex-wrap: wrap;
+  gap: var(--space-3) var(--space-5);
+  padding-block: var(--space-4);
+}
+.brand { display: flex; align-items: baseline; gap: var(--space-3); text-decoration: none; margin-right: auto; }
+.brand-name { font-family: var(--font-display); font-weight: 800; font-size: 1.75rem; line-height: 1; letter-spacing: -0.03em; }
+.brand-full { font-size: var(--text-sm); color: var(--muted); }
+.site-nav ul { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-5); }
+.site-nav a { display: inline-block; padding-block: var(--space-2); font-weight: 600; font-size: var(--text-sm); text-decoration: none; }
+.site-nav a:hover { text-decoration: underline; }
+.tool {
+  font: inherit; font-size: var(--text-sm); font-weight: 600;
+  min-height: 2.75rem; padding: 0 var(--space-4);
+  background: transparent; color: var(--ink);
+  border: 1px solid var(--ink); border-radius: var(--radius-1);
+  cursor: pointer;
+}
+.tool:hover { background: var(--ink); color: var(--canvas); }
+.menu-toggle { display: none; }
+
+/* ---------- Hero ---------- */
+.hero { overflow-x: clip; }
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  align-items: end;
+  gap: var(--space-7);
+  padding-top: clamp(2.5rem, 1rem + 5vw, 5.5rem);
+  padding-bottom: var(--space-9);
+  padding-left: max(var(--gutter), env(safe-area-inset-left, 0px), calc((100% - var(--maxw)) / 2));
+}
+.hero-copy { min-width: 0; display: flex; flex-direction: column; gap: var(--space-6); }
+.hero h1 {
+  font-size: var(--text-hero); font-weight: 800;
+  line-height: 0.96; letter-spacing: -0.035em;
+  text-wrap: pretty;
+}
+.hero h1 mark {
+  background: var(--bee); color: var(--on-bee);
+  padding: 0 0.12em; margin: 0 -0.04em;
+  box-decoration-break: clone; -webkit-box-decoration-break: clone;
+}
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-4); }
+.btn {
+  display: inline-flex; align-items: center; gap: var(--space-2);
+  min-height: 3.25rem; padding: 0 var(--space-5);
+  font-weight: 700; font-size: var(--text-base); text-decoration: none;
+  border: 2px solid var(--accent); border-radius: var(--radius-1);
+  transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out);
+}
+.btn-primary { background: var(--accent); color: var(--on-accent); }
+.btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+.btn-secondary { background: transparent; color: var(--accent); }
+.btn-secondary:hover { background: var(--accent); color: var(--on-accent); }
+.link-action { font-weight: 700; padding-block: var(--space-3); }
+.link-action::after, .btn::after { content: "\2192"; display: inline-block; margin-left: 0.4em; transition: transform 200ms var(--ease-out); }
+.link-action:hover::after, .btn:hover::after { transform: translateX(4px); }
+
+.strata { min-width: 0; display: flex; flex-direction: column; }
+.strata ol { display: flex; flex-direction: column; }
+.slab {
+  --i: 0;
+  margin-left: calc(var(--i) * 8%);
+  padding: var(--space-4) var(--space-5);
+  padding-right: max(var(--gutter), env(safe-area-inset-right, 0px));
+  display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); align-items: baseline; gap: var(--space-4);
+  min-height: 5.5rem;
+}
+.slab-year { font-family: var(--font-display); font-weight: 800; font-size: 2.25rem; line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.slab-what { font-size: var(--text-sm); line-height: 1.4; font-weight: 600; }
+.slab-ink   { background: var(--field-ink);   color: var(--on-field-ink); }
+.slab-bee   { background: var(--bee);         color: var(--on-bee); }
+.slab-teal  { background: var(--field-teal);  color: var(--on-field-teal); }
+.slab-rain  { background: var(--surface-2);   color: var(--ink); }
+.slab-brick { background: var(--field-brick); color: var(--on-field-brick); }
+.strata figcaption { margin-top: var(--space-4); padding-right: var(--gutter); font-size: var(--text-sm); color: var(--muted); max-width: 44ch; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .slab { animation: settle 900ms var(--ease-out) both; animation-delay: calc((4 - var(--i)) * 70ms); }
+  @keyframes settle { from { transform: translateX(calc(18% + var(--i) * 6%)); } to { transform: none; } }
+}
+
+/* ---------- What's inside (teal field) ---------- */
+.inside { background: var(--field-teal); color: var(--on-field-teal); --focus: var(--on-field-teal); }
+.inside-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-6); align-items: end; margin-bottom: var(--space-7); }
+.inside .lede { color: var(--on-field-teal-soft); }
+.kinds { border-top: 1px solid var(--on-field-teal-soft); }
+.kind {
+  --i: 0;
+  display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: var(--space-2) var(--space-6);
+  align-items: baseline;
+  padding-block: var(--space-5);
+  padding-left: calc(var(--i) * 2.4%);
+  border-bottom: 1px solid var(--on-field-teal-soft);
+}
+.kind h3 { font-size: var(--text-4xl); font-weight: 800; line-height: 0.95; letter-spacing: -0.035em; }
+.kind p { color: var(--on-field-teal-soft); max-width: 52ch; }
+.kind p strong { color: var(--on-field-teal); font-weight: 600; }
+
+/* ---------- Featured entry ---------- */
+.entry-grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: var(--space-8); align-items: start; margin-top: var(--space-7); }
+.plate {
+  aspect-ratio: 4 / 5; max-width: 100%;
+  background: var(--surface-2); border: 1px solid var(--border);
+  display: flex; flex-direction: column; justify-content: space-between;
+  padding: var(--space-5);
+}
+.plate-title { font-family: var(--font-display); font-weight: 700; font-size: var(--text-xl); line-height: 1.1; max-width: 12ch; }
+.plate-note { color: var(--warning); font-weight: 600; font-size: var(--text-sm); max-width: 28ch; }
+.plate-bars { display: grid; gap: 0; }
+.plate-bars span { display: block; height: 0.75rem; }
+.plate-bars span:nth-child(1) { background: var(--field-ink); width: 40%; }
+.plate-bars span:nth-child(2) { background: var(--bee); width: 55%; }
+.plate-bars span:nth-child(3) { background: var(--field-teal); width: 70%; }
+.plate-bars span:nth-child(4) { background: var(--field-brick); width: 85%; }
+.licence { margin-top: var(--space-4); display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-1) var(--space-4); }
+.licence dt { color: var(--muted); }
+.licence dd { overflow-wrap: anywhere; }
+.entry-body { min-width: 0; display: flex; flex-direction: column; gap: var(--space-5); }
+.entry-name { font-size: var(--text-4xl); font-weight: 800; line-height: 0.95; letter-spacing: -0.035em; }
+.entry-meta { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); font-weight: 600; }
+.entry-meta .type { color: var(--cat-2); }
+.entry-body > p { max-width: var(--measure); }
+.evidence { border-top: 2px solid var(--ink); padding-top: var(--space-5); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5) var(--space-6); }
+.evidence h4 { margin: 0 0 var(--space-2); font-family: var(--font-body); font-size: var(--text-sm); font-weight: 700; color: var(--muted); }
+.evidence a.cite { color: var(--citation); font-weight: 600; }
+.edge { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2); }
+.edge .rel { color: var(--muted); }
+
+/* ---------- How it works ---------- */
+.how { background: var(--surface); border-block: 1px solid var(--border); }
+.steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-6); margin-top: var(--space-7); counter-reset: step; }
+.step { --i: 0; margin-top: calc(var(--i) * 2.5rem); border-top: 0.75rem solid var(--step-colour, var(--accent)); padding-top: var(--space-4); display: flex; flex-direction: column; gap: var(--space-3); counter-increment: step; }
+.step::before { content: counter(step); font-family: var(--font-display); font-weight: 800; font-size: 3rem; line-height: 1; font-variant-numeric: tabular-nums; }
+.step h3 { font-size: var(--text-xl); font-weight: 700; line-height: 1.1; letter-spacing: -0.02em; }
+.step p { color: var(--muted); }
+.step:nth-child(1) { --step-colour: var(--field-brick); }
+.step:nth-child(2) { --step-colour: var(--field-teal); }
+.step:nth-child(3) { --step-colour: var(--bee); }
+.step:nth-child(4) { --step-colour: var(--field-ink); }
+
+/* ---------- Graph workspace ---------- */
+.workspace-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-7); align-items: center; }
+.workspace-copy { display: flex; flex-direction: column; gap: var(--space-5); align-items: flex-start; }
+.views { display: grid; gap: var(--space-3); }
+.views dt { font-weight: 700; }
+.views dd { color: var(--muted); }
+.views div { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: var(--space-3); }
+.graph-panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-2); min-width: 0; }
+.graph-scroll { overflow-x: auto; }
+.graph-scroll svg { display: block; width: 100%; min-width: 600px; height: auto; }
+.graph-panel figcaption { border-top: 1px solid var(--border); padding: var(--space-3) var(--space-4); font-size: var(--text-sm); color: var(--muted); display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); }
+.key { display: inline-flex; align-items: center; gap: var(--space-2); color: var(--ink); font-weight: 600; }
+.key svg { width: 0.9rem; height: 0.9rem; min-width: 0; }
+.g-edge { stroke: var(--border); stroke-width: 1.5; }
+.g-label { font-family: var(--font-body); font-size: 14px; font-weight: 600; fill: var(--ink); paint-order: stroke; stroke: var(--surface); stroke-width: 5px; stroke-linejoin: round; }
+.g-rel { font-family: var(--font-body); font-size: 12px; fill: var(--muted); paint-order: stroke; stroke: var(--surface); stroke-width: 5px; stroke-linejoin: round; }
+.g-person { fill: var(--cat-2); }
+.g-org { fill: var(--cat-1); }
+.g-work { fill: var(--cat-0); }
+
+/* ---------- Trust (amber field) ---------- */
+.trust { background: var(--bee); color: var(--on-bee); --focus: var(--on-bee); }
+.trust-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-6); align-items: end; }
+.trust .lede { color: var(--on-bee-soft); }
+.promises { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-7) var(--space-8); margin-top: var(--space-8); }
+.promises dt { font-family: var(--font-display); font-size: var(--text-2xl); font-weight: 700; line-height: 1.05; letter-spacing: -0.025em; border-top: 2px solid var(--on-bee); padding-top: var(--space-3); margin-bottom: var(--space-3); }
+.promises dd { color: var(--on-bee-soft); max-width: 50ch; }
+.promises dd a { color: var(--on-bee); font-weight: 700; }
+.history { margin-top: var(--space-8); background: var(--surface); color: var(--ink); padding: var(--space-5); border-radius: var(--radius-2); --focus: var(--ink); }
+.history h3 { font-family: var(--font-body); font-size: var(--text-base); font-weight: 700; }
+.history p { color: var(--muted); font-size: var(--text-sm); margin-top: var(--space-1); }
+.versions { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: var(--space-4); align-items: center; margin-top: var(--space-4); }
+.version { border: 1px solid var(--border); border-radius: var(--radius-1); padding: var(--space-4); display: grid; gap: var(--space-1); }
+.version b { font-weight: 700; }
+.state-closed { color: var(--warning); font-weight: 700; }
+.state-current { color: var(--verified); font-weight: 700; }
+.versions .arrow { font-family: var(--font-display); font-size: var(--text-xl); font-weight: 700; }
+
+/* ---------- Footer ---------- */
+.site-footer { background: var(--field-deep); color: var(--on-field-deep); --focus: var(--bee); padding-block: var(--space-8) var(--space-6); }
+.footer-mark { font-family: var(--font-display); font-weight: 800; font-size: var(--text-4xl); line-height: 0.95; letter-spacing: -0.035em; }
+.footer-cols { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--space-6); margin-top: var(--space-7); }
+.footer-cols h2 { font-family: var(--font-body); font-size: var(--text-sm); font-weight: 700; color: var(--on-field-deep-soft); margin-bottom: var(--space-3); }
+.footer-cols li + li { margin-top: var(--space-1); }
+.footer-cols a { display: inline-block; padding-block: var(--space-1); text-decoration: none; font-weight: 600; }
+.footer-cols a:hover { text-decoration: underline; }
+.footer-note { margin-top: var(--space-7); padding-top: var(--space-5); border-top: 1px solid var(--on-field-deep-soft); color: var(--on-field-deep-soft); font-size: var(--text-sm); max-width: 80ch; }
+.footer-note a { color: var(--on-field-deep); }
+
+/* ---------- 1024 and below ---------- */
+@media (max-width: 1024px) {
+  .hero-grid { grid-template-columns: minmax(0, 1fr); padding-right: 0; }
+  .hero-copy { padding-right: max(var(--gutter), env(safe-area-inset-right, 0px)); }
+  .slab { margin-left: calc(var(--i) * 5%); }
+  .entry-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-6); }
+  .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .step { margin-top: 0; }
+  .workspace-grid { grid-template-columns: minmax(0, 1fr); }
+  .footer-cols { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* ---------- Tablet portrait and below ---------- */
+@media (max-width: 860px) {
+  .js .menu-toggle { display: inline-block; }
+  .js .site-nav { flex-basis: 100%; }
+  .js .site-nav[hidden] { display: none; }
+  .site-nav ul { flex-direction: column; gap: 0; border-top: 1px solid var(--border); padding-top: var(--space-2); }
+  .site-nav a { padding-block: var(--space-3); font-size: var(--text-base); }
+  .inside-head, .trust-head { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
+  .kind { grid-template-columns: minmax(0, 1fr); padding-left: 0; }
+}
+
+/* ---------- Phone ---------- */
+@media (max-width: 620px) {
+  .brand-full { display: none; }
+  .actions { flex-direction: column; align-items: stretch; }
+  .btn { justify-content: space-between; }
+  .slab { grid-template-columns: 4.75rem minmax(0, 1fr); gap: var(--space-3); padding-left: var(--space-4); min-height: 0; }
+  .slab-year { font-size: 1.75rem; }
+  .entry-grid { grid-template-columns: minmax(0, 1fr); }
+  .plate { aspect-ratio: 4 / 3; }
+  .evidence { grid-template-columns: minmax(0, 1fr); }
+  .steps { grid-template-columns: minmax(0, 1fr); }
+  .views div { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .promises { grid-template-columns: minmax(0, 1fr); gap: var(--space-6); }
+  .versions { grid-template-columns: minmax(0, 1fr); }
+  .versions .arrow { transform: rotate(90deg); justify-self: start; }
+  .footer-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-delay: 0ms !important; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="https://mani-omega-nine.vercel.app/" aria-label="Mani, Manchester Mark Two: home">
+      <span class="brand-name">Mani</span>
+      <span class="brand-full">Manchester Mark Two</span>
+    </a>
+    <button class="tool menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="#inside">Explore</a></li>
+        <li><a href="https://mani-omega-nine.vercel.app/search">Search</a></li>
+        <li><a href="#workspace">Living map</a></li>
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#trust">Trust</a></li>
+        <li><a href="#contribute">Contribute</a></li>
+      </ul>
+    </nav>
+    <button class="tool" id="theme-toggle" type="button" aria-pressed="false">Dark theme</button>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <h1 id="hero-title">Mani is an open, <mark>evidence-led</mark> knowledge graph of Greater Manchester</h1>
+        <p class="lede">People, places, organisations, events and ideas, joined by the connections between them. Every entry shows where it came from, and anyone can reuse the data under CC BY-SA 4.0.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://mani-omega-nine.vercel.app/">Explore the archive</a>
+          <a class="btn btn-secondary" href="https://mani-omega-nine.vercel.app/search">Search Manchester</a>
+          <a class="link-action" href="#workspace">View the living map</a>
+          <a class="link-action" href="#contribute">Contribute an entry</a>
+        </div>
+      </div>
+
+      <figure class="strata">
+        <ol aria-label="Five layers of Manchester, newest first">
+          <li class="slab slab-ink" style="--i:4"><span class="slab-year">Now</span><span class="slab-what">Manchester AI and Technology leads the twenty categories</span></li>
+          <li class="slab slab-bee" style="--i:3"><span class="slab-year">1978</span><span class="slab-what">Factory Records is founded</span></li>
+          <li class="slab slab-teal" style="--i:2"><span class="slab-year">1948</span><span class="slab-what">The Baby runs the first stored program at the University of Manchester</span></li>
+          <li class="slab slab-rain" style="--i:1"><span class="slab-year">1903</span><span class="slab-what">Emmeline Pankhurst founds the WSPU at her home on Nelson Street</span></li>
+          <li class="slab slab-brick" style="--i:0"><span class="slab-year">1877</span><span class="slab-what">Manchester Town Hall opens on Albert Square</span></li>
+        </ol>
+        <figcaption>One city, read as layers. Each one is a way into the graph, and each one leads to the others.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- What's inside -->
+  <section class="inside band" id="inside" aria-labelledby="inside-title">
+    <div class="wrap">
+      <div class="inside-head">
+        <h2 class="section-title" id="inside-title">Six kinds of thing, one graph</h2>
+        <p class="lede">Mani is one joined record across twenty categories, from football to theatre to research papers. These are the kinds of entry you will meet.</p>
+      </div>
+      <ul class="kinds">
+        <li class="kind" style="--i:0">
+          <h3>People</h3>
+          <p>The ones who made, led, played and argued. <strong>Alan Turing, Emmeline Pankhurst, Tony Wilson.</strong></p>
+        </li>
+        <li class="kind" style="--i:1">
+          <h3>Places</h3>
+          <p>Buildings, streets, boroughs and grounds, each pinned to a location. <strong>Manchester Town Hall, Salford, the Pankhurst Centre.</strong></p>
+        </li>
+        <li class="kind" style="--i:2">
+          <h3>Organisations</h3>
+          <p>Institutions, labels, clubs and businesses. <strong>University of Manchester, Factory Records, The Co-operative.</strong></p>
+        </li>
+        <li class="kind" style="--i:3">
+          <h3>Events</h3>
+          <p>What happened, with the dates it was true. An entry records when something held, and when Mani came to know it.</p>
+        </li>
+        <li class="kind" style="--i:4">
+          <h3>Ideas</h3>
+          <p>Works, words, papers and inventions. <strong>The Baby, Manchester Mark 1, Ferranti Mark 1.</strong></p>
+        </li>
+        <li class="kind" style="--i:5">
+          <h3>Connections</h3>
+          <p>The named links that turn a list into a graph. <strong>Worked at, built at, signed to, founded, designed for.</strong></p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Featured entry -->
+  <section class="band" id="entry" aria-labelledby="entry-title">
+    <div class="wrap">
+      <h2 class="section-title" id="entry-title">One entry, with its evidence showing</h2>
+      <article class="entry-grid" aria-labelledby="entry-name">
+        <figure>
+          <div class="plate" role="img" aria-label="Studio portrait photograph of Alan Turing, 1951.">
+            <p class="plate-title">Alan Turing, photographed in 1951</p>
+            <p class="plate-note">Image box. The photograph is held at Wikimedia Commons and is not embedded in this design file.</p>
+            <div class="plate-bars" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+          </div>
+          <figcaption>
+            <dl class="licence data">
+              <dt>Credit</dt><dd>Elliott &amp; Fry</dd>
+              <dt>Licence</dt><dd>Public domain</dd>
+              <dt>Source</dt><dd><a href="https://commons.wikimedia.org/wiki/File:Alan_Turing_(1951).jpg">Wikimedia Commons: Alan Turing (1951)</a></dd>
+              <dt>Retrieved</dt><dd>2026-11-30</dd>
+              <dt>SHA-1</dt><dd>286a77a7e24b31397ee8ec17811198490ada4862</dd>
+            </dl>
+          </figcaption>
+        </figure>
+
+        <div class="entry-body">
+          <h3 class="entry-name" id="entry-name">Alan Turing</h3>
+          <p class="entry-meta"><span class="type">Person</span><span>1912 to 1954</span></p>
+          <p>Alan Turing (1912–1954) was an English mathematician and logician, widely regarded as the father of theoretical computer science. He formalised the concepts of algorithm and computation with the Turing machine, and his wartime cryptanalysis at Bletchley Park helped the Allies break the German Enigma cipher.</p>
+          <p>In 1948 he joined Max Newman's Computing Machine Laboratory at the University of Manchester, where he contributed to the early Manchester computers and later worked on mathematical biology. In 1952 he was prosecuted for gross indecency and chemically castrated under the terms of his probation. He died in 1954; an inquest recorded suicide. He received a government apology in 2009 and a royal pardon in 2013.</p>
+
+          <div class="evidence">
+            <div>
+              <h4>Reference</h4>
+              <p><a class="cite" href="https://en.wikipedia.org/wiki/Alan_Turing">Wikipedia: Alan Turing</a></p>
+            </div>
+            <div>
+              <h4>Connection</h4>
+              <p class="edge"><span>Alan Turing</span><span class="rel">worked at</span><a href="https://mani-omega-nine.vercel.app/node/university-of-manchester">University of Manchester</a></p>
+            </div>
+          </div>
+          <p><a class="link-action" href="https://mani-omega-nine.vercel.app/node/alan-turing">Open the full entry</a></p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="how band" id="how" aria-labelledby="how-title">
+    <div class="wrap">
+      <h2 class="section-title" id="how-title">From a name to its sources in four moves</h2>
+      <ol class="steps">
+        <li class="step" style="--i:0">
+          <h3>Discover</h3>
+          <p>Search for a name, a street or a year, or start from one of the twenty categories.</p>
+        </li>
+        <li class="step" style="--i:1">
+          <h3>Follow connections</h3>
+          <p>Every entry links to the people, places and organisations it touches. Follow one and the next layer opens.</p>
+        </li>
+        <li class="step" style="--i:2">
+          <h3>Inspect evidence</h3>
+          <p>Check the references, the image credit and licence, and the date each source was retrieved.</p>
+        </li>
+        <li class="step" style="--i:3" id="contribute">
+          <h3>Contribute corrections</h3>
+          <p>Add an entry or correct one. A correction closes the old version and links the new one, so the history stays readable.</p>
+          <p><a class="link-action" href="https://mani-omega-nine.vercel.app/">Contribute an entry</a></p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Graph workspace (downstream) -->
+  <section class="band" id="workspace" aria-labelledby="workspace-title">
+    <div class="wrap workspace-grid">
+      <div class="workspace-copy">
+        <h2 class="section-title" id="workspace-title">Then open the graph</h2>
+        <p class="lede">The graph workspace is the next step after this page. It opens on what you asked for, never on the whole graph at once.</p>
+        <dl class="views">
+          <div><dt>Atlas</dt><dd>The core view of entries and their links.</dd></div>
+          <div><dt>Constellation</dt><dd>The same graph, drawn as a sky of related entries.</dd></div>
+          <div><dt>Living Map</dt><dd>Entries by borough, moving through time.</dd></div>
+        </dl>
+        <a class="btn btn-primary" href="https://mani-omega-nine.vercel.app/node/university-of-manchester">View the living map</a>
+      </div>
+
+      <figure class="graph-panel">
+        <div class="graph-scroll" tabindex="0" role="region" aria-label="Graph of the University of Manchester and seven connected entries. Scrolls sideways on small screens.">
+          <svg viewBox="0 0 640 410" role="img" aria-labelledby="graph-title graph-desc">
+            <title id="graph-title">University of Manchester and its connections</title>
+            <desc id="graph-desc">Alan Turing, Tom Kilburn, Freddie Williams and Ernest Rutherford worked at the University of Manchester. The Baby and the Manchester Mark 1 were built at it. The Ferranti Mark 1 came from it.</desc>
+            <g class="g-edge">
+              <line x1="320" y1="205" x2="320" y2="52"/>
+              <line x1="320" y1="205" x2="499" y2="112"/>
+              <line x1="320" y1="205" x2="540" y2="240"/>
+              <line x1="320" y1="205" x2="421" y2="335"/>
+              <line x1="320" y1="205" x2="219" y2="335"/>
+              <line x1="320" y1="205" x2="100" y2="240"/>
+              <line x1="320" y1="205" x2="141" y2="112"/>
+            </g>
+            <g class="g-rel" text-anchor="middle">
+              <text x="320" y="124">worked at</text>
+              <text x="418" y="150">built at</text>
+              <text x="440" y="230">built at</text>
+              <text x="378" y="282">from</text>
+              <text x="262" y="282">worked at</text>
+              <text x="200" y="230">worked at</text>
+              <text x="222" y="150">worked at</text>
+            </g>
+            <rect class="g-org" x="304" y="189" width="32" height="32"/>
+            <circle class="g-person" cx="320" cy="52" r="11"/>
+            <rect class="g-work" x="489" y="102" width="20" height="20" transform="rotate(45 499 112)"/>
+            <rect class="g-work" x="530" y="230" width="20" height="20" transform="rotate(45 540 240)"/>
+            <rect class="g-work" x="411" y="325" width="20" height="20" transform="rotate(45 421 335)"/>
+            <circle class="g-person" cx="219" cy="335" r="11"/>
+            <circle class="g-person" cx="100" cy="240" r="11"/>
+            <circle class="g-person" cx="141" cy="112" r="11"/>
+            <g class="g-label" text-anchor="middle">
+              <text x="320" y="246">University of Manchester</text>
+              <text x="320" y="28">Alan Turing</text>
+              <text x="499" y="88">The Baby</text>
+              <text x="540" y="276">Manchester Mark 1</text>
+              <text x="421" y="372">Ferranti Mark 1</text>
+              <text x="219" y="372">Tom Kilburn</text>
+              <text x="100" y="276">Freddie Williams</text>
+              <text x="141" y="88">Ernest Rutherford</text>
+            </g>
+          </svg>
+        </div>
+        <figcaption>
+          <span class="key"><svg viewBox="0 0 16 16" aria-hidden="true"><circle class="g-person" cx="8" cy="8" r="7"/></svg>Person</span>
+          <span class="key"><svg viewBox="0 0 16 16" aria-hidden="true"><rect class="g-org" x="1" y="1" width="14" height="14"/></svg>Organisation</span>
+          <span class="key"><svg viewBox="0 0 16 16" aria-hidden="true"><rect class="g-work" x="3" y="3" width="10" height="10" transform="rotate(45 8 8)"/></svg>Work</span>
+          <span>Static drawing of real seed connections. The workspace itself is interactive.</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Trust -->
+  <section class="trust band" id="trust" aria-labelledby="trust-title">
+    <div class="wrap">
+      <div class="trust-head">
+        <h2 class="section-title" id="trust-title">Nothing is overwritten</h2>
+        <p class="lede">An archive is only useful if you can check it. These four rules apply to every entry in Mani.</p>
+      </div>
+      <dl class="promises">
+        <div>
+          <dt>Provenance</dt>
+          <dd>Every entry carries an origin tag and names the source it is based on, so anything can be traced back and, if needed, revoked.</dd>
+        </div>
+        <div>
+          <dt>CC BY-SA 4.0</dt>
+          <dd>The data is open under <a href="https://creativecommons.org/licenses/by-sa/4.0/">Creative Commons Attribution-ShareAlike 4.0</a>. Reuse it with credit to Manchester Mark Two and a link to the entry. The code is Apache-2.0.</dd>
+        </div>
+        <div>
+          <dt>Moderation</dt>
+          <dd>Every moderation action is written to an append-only decision ledger. If an entry is taken down, the record that it came down, and why, stays.</dd>
+        </div>
+        <div>
+          <dt>Correction history</dt>
+          <dd>Each fact keeps two timelines: when it was true, and when Mani came to believe it. A correction closes the old version and links the new one.</dd>
+        </div>
+      </dl>
+
+      <div class="history" aria-labelledby="history-title">
+        <h3 id="history-title">How a correction is kept</h3>
+        <p>An illustration of the model. It is not a real record.</p>
+        <div class="versions">
+          <div class="version"><b>Version 1</b><span class="state-closed">Closed, still readable</span><span class="data">Linked forward to version 2</span></div>
+          <span class="arrow" aria-hidden="true">&rarr;</span>
+          <div class="version"><b>Version 2</b><span class="state-current">Current</span><span class="data">Linked back to version 1</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="footer-mark">Mani</p>
+    <nav class="footer-cols" aria-label="Footer">
+      <div>
+        <h2>About</h2>
+        <ul>
+          <li><a href="#hero-title">What Mani is</a></li>
+          <li><a href="#how">How it works</a></li>
+          <li><a href="#trust">Trust and moderation</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Explore</h2>
+        <ul>
+          <li><a href="https://mani-omega-nine.vercel.app/">Explore the archive</a></li>
+          <li><a href="https://mani-omega-nine.vercel.app/search">Search Manchester</a></li>
+          <li><a href="#workspace">Graph workspace</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Contribute</h2>
+        <ul>
+          <li><a href="https://mani-omega-nine.vercel.app/">Contribute an entry</a></li>
+          <li><a href="https://mani-omega-nine.vercel.app/">Suggest a correction</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Data and licence</h2>
+        <ul>
+          <li><a href="https://creativecommons.org/licenses/by-sa/4.0/">Data: CC BY-SA 4.0</a></li>
+          <li><a href="https://www.apache.org/licenses/LICENSE-2.0">Code: Apache-2.0</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Login and profile</h2>
+        <ul>
+          <li><a href="https://mani-omega-nine.vercel.app/">Log in</a></li>
+          <li><a href="https://mani-omega-nine.vercel.app/">Your profile</a></li>
+        </ul>
+      </div>
+    </nav>
+    <p class="footer-note">Manchester Mark Two is run by the Manchester AI Guild and delivered by Oviscale. Data is licensed CC BY-SA 4.0; reuse needs attribution to Manchester Mark Two and a link to the entry.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var themeBtn = document.getElementById("theme-toggle");
+  function syncTheme() {
+    var dark = root.getAttribute("data-theme") === "dark";
+    themeBtn.setAttribute("aria-pressed", dark ? "true" : "false");
+    themeBtn.textContent = dark ? "Light theme" : "Dark theme";
+  }
+  themeBtn.addEventListener("click", function () {
+    var dark = root.getAttribute("data-theme") === "dark";
+    if (dark) root.removeAttribute("data-theme"); else root.setAttribute("data-theme", "dark");
+    try { localStorage.setItem("mani-theme", dark ? "light" : "dark"); } catch (e) {}
+    syncTheme();
+  });
+  syncTheme();
+
+  var menuBtn = document.getElementById("menu-toggle");
+  var nav = document.getElementById("site-nav");
+  var narrow = window.matchMedia("(max-width: 860px)");
+  function setMenu(open) {
+    nav.hidden = narrow.matches && !open;
+    menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+  menuBtn.addEventListener("click", function () { setMenu(menuBtn.getAttribute("aria-expanded") !== "true"); });
+  nav.addEventListener("click", function (e) { if (e.target.closest("a")) setMenu(false); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && menuBtn.getAttribute("aria-expanded") === "true") { setMenu(false); menuBtn.focus(); } });
+  narrow.addEventListener("change", function () { setMenu(false); });
+  setMenu(false);
+})();
+</script>
+</body>
+</html>

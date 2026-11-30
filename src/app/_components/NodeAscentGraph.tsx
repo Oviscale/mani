@@ -11,13 +11,195 @@ export type GNode = {
   category: string;
   community: string | null;
   degree: number;
+  evidenced: boolean;
+  sourceUrl: string | null;
 };
 export type GEdge = { src: number; dst: number; rel: string; confidence: number };
 type Pos = { x: number; y: number; vx: number; vy: number };
 
+<<<<<<< Updated upstream
 const BG = "#0B0F17";
 const TEXT = "#E6EAF0";
 const DIM = "#8894A6";
+=======
+type GraphView = "atlas" | "constellation" | "living-map";
+type EvidenceState = "evidenced" | "unverified";
+type GraphTokens = { bg: string; seed: string; halo: string; edge: string; edgeDirect: string };
+
+const CATEGORY_SLOTS = 20;
+const RELATED_LIMIT = 12;
+const SEED_DECORATION_KEYS = ["seed-halo", "seed-ring", "seed-gap"] as const;
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"] as const;
+const FALLBACK_TOKENS: GraphTokens = { bg: "#0b1017", seed: "#22D3AA", halo: "rgba(34,211,170,0.14)", edge: "#3a4964", edgeDirect: "#3ee3bd" };
+const MODE_NOTES: Record<GraphView, string> = {
+  atlas: "Atlas — clusters by community",
+  constellation: "Constellation — orbits by community",
+  "living-map": "Living Map — time-ordered flow",
+};
+
+function safeSource(value: string | null): URL | null {
+  if (!value) return null;
+  try {
+    const url = new URL(value);
+    if (url.username || url.password) return null; // reject embedded credentials
+    return url.protocol === "http:" || url.protocol === "https:" ? url : null;
+  } catch {
+    return null;
+  }
+}
+
+/** Evidence state from the payload: evidenced if a cited source OR a reference link exists. */
+function evidenceState(node: GNode): EvidenceState {
+  return node.evidenced ? "evidenced" : "unverified";
+}
+
+function hashNumber(value: number): number {
+  const x = Math.sin(value * 12.9898) * 43758.5453;
+  return x - Math.floor(x);
+}
+
+/** Stable palette slot (0-19) for a category; the colours themselves live in globals.css as --cat-N. */
+function categorySlot(category: string): number {
+  const known = (CATEGORIES as readonly string[]).indexOf(category);
+  if (known >= 0) return known % CATEGORY_SLOTS;
+  let hash = 0;
+  for (let index = 0; index < category.length; index += 1) hash = (hash * 31 + category.charCodeAt(index)) >>> 0;
+  return hash % CATEGORY_SLOTS;
+}
+
+function capitalise(value: string): string {
+  return value.length === 0 ? value : value.charAt(0).toUpperCase() + value.slice(1);
+}
+
+/** Timezone-independent date so server and client render the same text. */
+function formatRecorded(iso: string): string {
+  const date = new Date(iso);
+  if (Number.isNaN(date.getTime())) return iso;
+  return `${date.getUTCDate()} ${MONTHS[date.getUTCMonth()] ?? ""} ${date.getUTCFullYear()}`;
+}
+
+function parseHex(value: string): [number, number, number] | null {
+  const match = /^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(value.trim());
+  if (!match) return null;
+  return [parseInt(match[1] ?? "0", 16), parseInt(match[2] ?? "0", 16), parseInt(match[3] ?? "0", 16)];
+}
+
+/** Opaque mix of a colour toward the canvas background (age encoding: older entries are paler). */
+function mixHex(color: string, background: string, strength: number): string {
+  const a = parseHex(color);
+  const b = parseHex(background);
+  if (!a || !b) return color;
+  const channel = (index: 0 | 1 | 2) => Math.round(b[index] + (a[index] - b[index]) * strength).toString(16).padStart(2, "0");
+  return `#${channel(0)}${channel(1)}${channel(2)}`;
+}
+
+function readToken(style: CSSStyleDeclaration, name: string, fallback: string): string {
+  const value = style.getPropertyValue(name).trim();
+  return value.length > 0 ? value : fallback;
+}
+
+function layoutNodes(nodes: GNode[], view: GraphView): Map<number, { x: number; y: number }> {
+  const result = new Map<number, { x: number; y: number }>();
+  const groups = Array.from(new Set(nodes.map((node) => node.community ?? node.category))).sort();
+  const groupIndex = new Map(groups.map((group, index) => [group, index]));
+  const groupCount = Math.max(groups.length, 1);
+  const groupSizes = new Map<string, number>();
+  for (const node of nodes) {
+    const g = node.community ?? node.category;
+    groupSizes.set(g, (groupSizes.get(g) ?? 0) + 1);
+  }
+  nodes.forEach((node, index) => {
+    const group = node.community ?? node.category;
+    const groupNumber = groupIndex.get(group) ?? 0;
+    const inGroup = nodes.slice(0, index).filter((candidate) => (candidate.community ?? candidate.category) === group).length;
+    const angle = hashNumber(node.id) * Math.PI * 2;
+    if (view === "atlas") {
+      const clusterAngle = (groupNumber / groupCount) * Math.PI * 2;
+      const radius = 130 + Math.sqrt(inGroup + 1) * 52;
+      result.set(node.id, { x: Math.cos(clusterAngle) * 360 + Math.cos(angle) * radius, y: Math.sin(clusterAngle) * 260 + Math.sin(angle) * radius });
+    } else if (view === "constellation") {
+      // Each group gets its own orbit radius; nodes spread evenly around it with a
+      // small per-node radial jitter, so categories form distinct, non-overlapping rings.
+      const groupSize = groupSizes.get(group) ?? 1;
+      const orbit = 170 + groupNumber * 78 + hashNumber(node.id) * 46;
+      const a = (inGroup / groupSize) * Math.PI * 2 + groupNumber * 0.55;
+      result.set(node.id, { x: Math.cos(a) * orbit, y: Math.sin(a) * orbit });
+    } else {
+      const year = node.temporalFrom ?? 1900 + Math.round(hashNumber(node.id) * 126);
+      result.set(node.id, { x: groupNumber * 250 - groupCount * 125, y: (year - 1960) * 3 + (inGroup % 7) * 38 });
+    }
+  });
+  return result;
+}
+
+function killRenderer(renderer: Sigma | null): void {
+  try {
+    renderer?.kill();
+  } catch {
+    // Sigma can already be disposed when a control changes during async startup.
+  }
+}
+
+/**
+ * Draws the mint seed ring as three plain discs stacked under the selected node
+ * (halo, ring, background-coloured gap). Sigma's stock node program has no border,
+ * so this keeps the ring inside the existing renderer with no extra dependency.
+ */
+function decorateSeed(graph: Graph, selectedId: number | null, tokens: GraphTokens): void {
+  for (const key of SEED_DECORATION_KEYS) {
+    if (graph.hasNode(key)) graph.dropNode(key);
+  }
+  if (selectedId == null) return;
+  const key = String(selectedId);
+  if (!graph.hasNode(key)) return;
+  const x = Number(graph.getNodeAttribute(key, "x"));
+  const y = Number(graph.getNodeAttribute(key, "y"));
+  const size = Number(graph.getNodeAttribute(key, "size"));
+  if (!Number.isFinite(x) || !Number.isFinite(y) || !Number.isFinite(size)) return;
+  graph.addNode("seed-halo", { x, y, size: size + 11, color: tokens.halo, label: null, zIndex: 1 });
+  graph.addNode("seed-ring", { x, y, size: size + 5.5, color: tokens.seed, label: null, zIndex: 2 });
+  graph.addNode("seed-gap", { x, y, size: size + 2.5, color: tokens.bg, label: null, zIndex: 3 });
+}
+
+/**
+ * Draws node labels with a dark rounded background pill so the text stays legible
+ * over coloured nodes and edges (the stock sigma label renderer draws bare text,
+ * which was unreadable on the selected node and in "always" mode).
+ */
+function drawNodeLabelWithBackground(
+  context: CanvasRenderingContext2D,
+  data: { x: number; y: number; size: number; label: string | null },
+  settings: { labelSize: number; labelFont: string; labelWeight: string; labelColor: { color?: string } },
+): void {
+  if (!data.label) return;
+  const size = settings.labelSize;
+  context.font = `${settings.labelWeight} ${size}px ${settings.labelFont}`;
+  const width = context.measureText(data.label).width;
+  const x = Math.round(data.x + data.size + 4);
+  const y = Math.round(data.y + size / 3);
+  const padX = 6;
+  const padY = 3;
+  const bx = x - padX;
+  const by = y - size - padY + 3;
+  const bw = width + padX * 2;
+  const bh = size + padY * 2;
+  context.fillStyle = "rgba(9, 14, 21, 0.86)";
+  context.beginPath();
+  if (typeof context.roundRect === "function") context.roundRect(bx, by, bw, bh, 5);
+  else context.rect(bx, by, bw, bh);
+  context.fill();
+  context.fillStyle = settings.labelColor?.color ?? "#e7edf0";
+  context.fillText(data.label, x, y);
+}
+
+function EvidenceChip({ state }: { state: EvidenceState }) {
+  return <span className={`gw-chip gw-chip--${state}`}>{state === "evidenced" ? "Evidenced" : "Unverified"}</span>;
+}
+
+function CategoryDot({ category }: { category: string }) {
+  return <i className={`gw-cat-dot gw-cat-${categorySlot(category)}`} aria-hidden="true" />;
+}
+>>>>>>> Stashed changes
 
 export default function NodeAscentGraph({ nodes, edges }: { nodes: GNode[]; edges: GEdge[] }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -368,6 +550,7 @@ export default function NodeAscentGraph({ nodes, edges }: { nodes: GNode[]; edge
     drawRef.current();
   }, [labelMode, selected, query]);
 
+<<<<<<< Updated upstream
   const sel = selected != null ? nodes.find((n) => n.id === selected) ?? null : null;
   const rels =
     sel == null
@@ -379,6 +562,91 @@ export default function NodeAscentGraph({ nodes, edges }: { nodes: GNode[]; edge
             const other = nodes.find((n) => n.id === (e.src === sel.id ? e.dst : e.src));
             return { rel: e.rel, label: other?.label ?? "", type: other?.type ?? "work" };
           });
+=======
+  const selectedNode = selected == null ? null : nodeById.get(selected) ?? null;
+
+  const { related, relatedTotal } = useMemo(() => {
+    if (!selectedNode) return { related: [] as { node: GNode; shared: number }[], relatedTotal: 0 };
+    const shared = new Map<number, number>();
+    for (const edge of edges) {
+      const other = edge.src === selectedNode.id ? edge.dst : edge.dst === selectedNode.id ? edge.src : null;
+      if (other == null || other === selectedNode.id) continue;
+      shared.set(other, (shared.get(other) ?? 0) + 1);
+    }
+    const ranked = Array.from(shared.entries())
+      .flatMap(([id, count]) => {
+        const node = nodeById.get(id);
+        return node ? [{ node, shared: count }] : [];
+      })
+      .sort((a, b) => b.shared - a.shared || b.node.degree - a.node.degree || a.node.label.localeCompare(b.node.label));
+    return { related: ranked.slice(0, RELATED_LIMIT), relatedTotal: ranked.length };
+  }, [edges, nodeById, selectedNode]);
+
+  // With nothing selected the rail still offers a way in: the most connected entries.
+  const mostConnected = useMemo(() => (selectedNode ? [] : [...nodes].sort((a, b) => b.degree - a.degree || a.label.localeCompare(b.label)).slice(0, RELATED_LIMIT)), [nodes, selectedNode]);
+
+  const sourceUrl = safeSource(selectedNode?.sourceUrl ?? selectedNode?.source ?? null);
+  const listId = "graph-accessible-list";
+  const animationMs = motionEnabled ? 200 : 1;
+
+  function selectNode(id: number | null): void {
+    userSelectedRef.current = true;
+    // If the filter is hiding the chosen entry, clear it so the graph shows it.
+    if (id != null && query.trim().length >= 2 && !visibleNodes.some((node) => node.id === id)) {
+      setQuery("");
+    }
+    setSelected(id);
+    setCopyState("idle");
+  }
+
+  function zoom(direction: "in" | "out"): void {
+    const camera = rendererRef.current?.getCamera();
+    if (!camera) return;
+    void (direction === "in" ? camera.animatedZoom({ duration: animationMs }) : camera.animatedUnzoom({ duration: animationMs }));
+  }
+
+  function recentre(): void {
+    const renderer = rendererRef.current;
+    if (!renderer) return;
+    const camera = renderer.getCamera();
+    const display = selected == null ? undefined : renderer.getNodeDisplayData(String(selected));
+    if (display) void camera.animate({ x: display.x, y: display.y }, { duration: animationMs });
+    else void camera.animatedReset({ duration: animationMs });
+  }
+
+  async function copyCitation(): Promise<void> {
+    if (!selectedNode) return;
+    const parts = [
+      `${selectedNode.label}.`,
+      "Manchester Mark Two (Manchester AI Guild).",
+      `Recorded ${formatRecorded(selectedNode.recordedAt)}.`,
+      `${window.location.origin}/node/${encodeURIComponent(selectedNode.slug)}`,
+      sourceUrl ? `Source: ${sourceUrl.href}` : "Source: none recorded.",
+      "Licence: CC BY-SA 4.0.",
+    ];
+    try {
+      await navigator.clipboard.writeText(parts.join(" "));
+      setCopyState("copied");
+    } catch {
+      setCopyState("failed");
+    }
+  }
+
+  function continueExploring(): void {
+    const target = firstRelatedRef.current;
+    if (!target) return;
+    target.scrollIntoView({ block: "nearest", behavior: motionEnabled ? "smooth" : "auto" });
+    target.focus({ preventScroll: true });
+  }
+
+  function onAsk(event: FormEvent<HTMLFormElement>): void {
+    event.preventDefault();
+    setAskNotice(true);
+  }
+
+  const entryLine = selectedNode ? [capitalise(selectedNode.type), selectedNode.contentLocation, selectedNode.temporalFrom == null ? null : String(selectedNode.temporalFrom)].filter((part): part is string => Boolean(part)).join(" · ") : "";
+  const railEntries = selectedNode ? related.map((entry) => entry.node) : mostConnected;
+>>>>>>> Stashed changes
 
   return (
     <div ref={wrapRef} style={{ position: "absolute", inset: 0 }}>

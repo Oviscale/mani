@@ -37,8 +37,26 @@ export type GraphNode = {
   category: string;
   community: string | null;
   degree: number;
+  /** True if the entry has a usable evidence URL — a cited source or a reference link. */
+  evidenced: boolean;
+  /** The first usable https(s) evidence URL, for the "Source" row; null when none. */
+  sourceUrl: string | null;
 };
 export type GraphEdge = { src: number; dst: number; rel: string; confidence: number };
+
+/** First candidate that parses as a credential-free http(s) URL; null if none do. */
+export function firstHttpUrl(candidates: (string | null | undefined)[]): string | null {
+  for (const c of candidates) {
+    if (!c) continue;
+    try {
+      const u = new URL(c);
+      if ((u.protocol === "http:" || u.protocol === "https:") && !u.username && !u.password) return u.toString();
+    } catch {
+      /* not a URL; skip */
+    }
+  }
+  return null;
+}
 export type GraphPayload = { nodes: GraphNode[]; edges: GraphEdge[] };
 
 /** Current = not superseded (the live half of the bitemporal record). */
@@ -62,6 +80,7 @@ export function toGraphPayload(entities: EntityRow[], edges: EdgeRow[]): GraphPa
   }
 
   return {
+<<<<<<< Updated upstream
     nodes: live.map((e) => ({
       id: e.id,
       slug: e.slug,
@@ -71,6 +90,29 @@ export function toGraphPayload(entities: EntityRow[], edges: EdgeRow[]): GraphPa
       community: e.community,
       degree: degree.get(e.id) ?? 0,
     })),
+=======
+    nodes: live.map((e) => {
+      const refs = Array.isArray(e.references_json) ? e.references_json : [];
+      const refUrls = refs.map((r) => (r && typeof r.url === "string" ? r.url : null));
+      const sourceUrl = firstHttpUrl([e.source, ...refUrls]);
+      return {
+        id: e.id,
+        slug: e.slug,
+        label: e.label,
+        type: e.type,
+        category: e.category,
+        community: e.community,
+        contentLocation: e.content_location,
+        temporalFrom: e.temporal_from,
+        source: e.source,
+        contributorId: e.contributor_id,
+        recordedAt: e.recorded_at,
+        degree: degree.get(e.id) ?? 0,
+        evidenced: sourceUrl != null,
+        sourceUrl,
+      };
+    }),
+>>>>>>> Stashed changes
     edges: liveEdges.map((e) => ({ src: e.src, dst: e.dst, rel: e.rel, confidence: e.confidence })),
   };
 }
