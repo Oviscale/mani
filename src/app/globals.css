@@ -1376,3 +1376,14 @@ button.gw-card:hover {
 .nd-links small { display: block; color: var(--muted); font-size: 0.82rem; margin-top: 2px; }
 .nd-foot { color: var(--muted); font-size: 0.84rem; border-top: 1px solid var(--line); padding-top: 16px; }
 .nd-foot a { color: var(--accent-2); }
+
+/* Hydrated wiki content: image gallery + reference lists */
+.nd-gallery { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; grid-template-columns: 1fr; }
+@media (min-width: 560px) { .nd-gallery { grid-template-columns: 1fr 1fr; } }
+.nd-gallery figure { margin: 0; }
+.nd-gallery img { width: 100%; height: auto; display: block; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); }
+.nd-gallery figcaption { color: var(--muted); font-size: 0.8rem; margin-top: 6px; line-height: 1.4; }
+.nd-reflist { margin: 0; padding: 0; list-style: none; }
+.nd-reflist li { border-top: 1px solid var(--line); padding: 12px 0; color: var(--ink); font-size: 0.92rem; line-height: 1.5; }
+.nd-reflist li:last-child { border-bottom: 1px solid var(--line); }
+.nd-reflist cite { font-style: italic; color: var(--ink); }

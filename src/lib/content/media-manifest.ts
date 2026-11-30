@@ -22,6 +22,7 @@ export const FREE_LICENCES = {
   "cc-by-4.0": { label: "CC BY 4.0", url: "https://creativecommons.org/licenses/by/4.0/", needsAttribution: true },
   "cc-by-sa-2.0": { label: "CC BY-SA 2.0", url: "https://creativecommons.org/licenses/by-sa/2.0/", needsAttribution: true },
   "cc-by-sa-3.0": { label: "CC BY-SA 3.0", url: "https://creativecommons.org/licenses/by-sa/3.0/", needsAttribution: true },
+  "cc-by-sa-3.0-de": { label: "CC BY-SA 3.0 DE", url: "https://creativecommons.org/licenses/by-sa/3.0/de/", needsAttribution: true },
   "cc-by-sa-4.0": { label: "CC BY-SA 4.0", url: "https://creativecommons.org/licenses/by-sa/4.0/", needsAttribution: true },
 } as const;
 

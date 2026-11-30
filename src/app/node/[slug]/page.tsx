@@ -5,12 +5,12 @@ import { notFound } from "next/navigation";
 import { fetchEntityRelations, fetchPublishedEntity } from "@/lib/db/content-repo";
 import { entityJsonLd, jsonLdScript } from "@/lib/graph/jsonld";
 import { publicUrl } from "@/lib/site";
-import type { EntityRow } from "@/lib/graph/shape";
+import type { EntityRow, GalleryImage, WikiReference } from "@/lib/graph/shape";
 
 export const dynamic = "force-dynamic";
 type Props = { params: Promise<{ slug: string }> };
 
-function safeSource(value: string | null): URL | null {
+function safeSource(value: string | null | undefined): URL | null {
   if (!value) return null;
   try {
     const url = new URL(value);
@@ -19,6 +19,11 @@ function safeSource(value: string | null): URL | null {
   } catch {
     return null;
   }
+}
+
+function paragraphs(text: string | null | undefined): string[] {
+  if (!text) return [];
+  return text.split(/\n{2,}/).map((p) => p.trim()).filter(Boolean);
 }
 
 function capitalise(value: string): string {
@@ -48,6 +53,15 @@ export default async function NodePage({ params }: Props) {
   const evidenced = source != null;
   const period = periodLabel(entity);
   const hasImage = entity.media_state === "approved" && Boolean(entity.media_url);
+
+  const summaryParas = paragraphs(entity.summary);
+  const refs = (Array.isArray(entity.references_json) ? entity.references_json : [])
+    .filter((r): r is WikiReference => !!r && typeof r.kind === "string" && typeof r.title === "string");
+  const printRefs = refs.filter((r) => r.kind === "book" || r.kind === "primary");
+  const linkRefs = refs.filter((r) => (r.kind === "web" || r.kind === "article") && safeSource(r.url));
+  const gallery = (Array.isArray(entity.gallery) ? entity.gallery : [])
+    .filter((g): g is GalleryImage => !!g && typeof g.url === "string");
+  const extraImages = gallery.filter((g) => g.url !== entity.media_url && safeSource(g.url));
 
   return (
     <main className="nd" aria-labelledby="nd-title">
@@ -108,12 +122,18 @@ export default async function NodePage({ params }: Props) {
             <div className="nd-body">
               <section aria-labelledby="nd-sum-h">
                 <h2 className="sr-only" id="nd-sum-h">Summary</h2>
-                <p className="nd-summary">
-                  {entity.label} is recorded in the Manchester Mark Two archive as a {entity.type} entry in {entity.category}
-                  {entity.content_location ? `, at ${entity.content_location}` : ""}
-                  {period ? `, dated ${period}` : ""}, with {relations.length} recorded relationship{relations.length === 1 ? "" : "s"}.
-                </p>
-                <p className="nd-note">Built from this entry&rsquo;s recorded fields. A written summary, images and references are added when the entry is hydrated.</p>
+                {summaryParas.length > 0 ? (
+                  summaryParas.map((para, i) => <p className="nd-summary" key={i}>{para}</p>)
+                ) : (
+                  <>
+                    <p className="nd-summary">
+                      {entity.label} is recorded in the Manchester Mark Two archive as a {entity.type} entry in {entity.category}
+                      {entity.content_location ? `, at ${entity.content_location}` : ""}
+                      {period ? `, dated ${period}` : ""}, with {relations.length} recorded relationship{relations.length === 1 ? "" : "s"}.
+                    </p>
+                    <p className="nd-note">Built from this entry&rsquo;s recorded fields. A written summary, images and references are added when the entry is hydrated.</p>
+                  </>
+                )}
               </section>
 
               <section aria-labelledby="nd-conn-h">
@@ -134,6 +154,24 @@ export default async function NodePage({ params }: Props) {
                 )}
               </section>
 
+              {extraImages.length > 0 && (
+                <section aria-labelledby="nd-gal-h">
+                  <h2 id="nd-gal-h">Gallery</h2>
+                  <ul className="nd-gallery">
+                    {extraImages.map((g, i) => (
+                      <li key={i}>
+                        <figure>
+                          <img src={g.url} alt={g.alt || g.caption || entity.label} loading="lazy" />
+                          {(g.caption || g.attribution) && (
+                            <figcaption>{g.caption}{g.attribution ? ` — ${g.attribution}` : ""}{g.license ? `, ${g.license}` : ""}</figcaption>
+                          )}
+                        </figure>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              )}
+
               {(entity.media_description || entity.media_tags?.length) && (
                 <section aria-labelledby="nd-media-h">
                   <h2 id="nd-media-h">Media notes</h2>
@@ -145,13 +183,29 @@ export default async function NodePage({ params }: Props) {
               <div className="nd-two">
                 <section aria-labelledby="nd-books-h">
                   <h2 id="nd-books-h">Books and print</h2>
-                  <p className="nd-empty">No print references recorded yet.</p>
+                  {printRefs.length > 0 ? (
+                    <ul className="nd-reflist">
+                      {printRefs.map((r, i) => (
+                        <li key={i}>{r.author ? `${r.author}, ` : ""}<cite>{r.title}</cite>{r.year ? ` (${r.year})` : ""}{r.note ? ` — ${r.note}` : ""}</li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <p className="nd-empty">No print references recorded yet.</p>
+                  )}
                 </section>
                 <nav aria-labelledby="nd-links-h">
                   <h2 id="nd-links-h">External links</h2>
-                  {source ? (
+                  {linkRefs.length > 0 || source ? (
                     <ul className="nd-links">
-                      <li><a href={source.href} target="_blank" rel="noreferrer">{source.hostname}<span aria-hidden="true"> ↗</span><span className="sr-only"> (opens in a new tab)</span></a><small>Cited source for this entry</small></li>
+                      {linkRefs.map((r, i) => {
+                        const href = safeSource(r.url)?.href;
+                        return href ? (
+                          <li key={`r-${i}`}><a href={href} target="_blank" rel="noreferrer">{r.title}<span aria-hidden="true"> ↗</span><span className="sr-only"> (opens in a new tab)</span></a>{r.note && <small>{r.note}</small>}</li>
+                        ) : null;
+                      })}
+                      {source && !linkRefs.some((r) => safeSource(r.url)?.href === source.href) && (
+                        <li key="src"><a href={source.href} target="_blank" rel="noreferrer">{source.hostname}<span aria-hidden="true"> ↗</span><span className="sr-only"> (opens in a new tab)</span></a><small>Cited source for this entry</small></li>
+                      )}
                     </ul>
                   ) : (
                     <p className="nd-empty">No external links recorded yet.</p>
