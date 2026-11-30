@@ -1,5 +1,26 @@
 // Pure graph-shaping logic. No DB access here, so it is fully unit-testable.
 
+/** A print or online reference backing a hydrated entry. */
+export type WikiReference = {
+  kind: "book" | "web" | "primary" | "article";
+  title: string;
+  author?: string | null;
+  year?: number | null;
+  url?: string | null;
+  note?: string | null;
+};
+
+/** A reviewed, licence-safe image attached to a hydrated entry. */
+export type GalleryImage = {
+  url: string;
+  source_url: string;
+  alt: string;
+  caption?: string | null;
+  license: string;
+  attribution?: string | null;
+  sha1?: string | null;
+};
+
 export type EntityRow = {
   id: number;
   slug: string;
@@ -26,6 +47,10 @@ export type EntityRow = {
   media_license?: string | null;
   media_attribution?: string | null;
   media_state?: "unavailable" | "quarantined" | "approved" | null;
+  summary?: string | null;
+  references_json?: WikiReference[] | null;
+  gallery?: GalleryImage[] | null;
+  hydrated_at?: string | null;
 };
 
 export type EdgeRow = {

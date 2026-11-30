@@ -1,0 +1,166 @@
+[
+  {
+    "slug": "manchester",
+    "summary": "Manchester is a city and metropolitan borough in North West England, at the centre of the Greater Manchester conurbation. It lies between the Pennines to the north and east and the Cheshire Plain to the south, with Salford across the River Irwell to the west. The Roman fort of Mamucium, established around AD 79, gave the settlement its name.\n\nTextile manufacturing during the Industrial Revolution transformed Manchester into a leading industrial city, earning it the nickname Cottonopolis, and it was granted city status in 1853. The Manchester Ship Canal, opened in 1894, connected the inland city to the Irish Sea. Its civic centre is the Gothic Revival Manchester Town Hall on Albert Square.",
+    "references": [
+      { "kind": "web", "title": "Wikipedia: Manchester", "url": "https://en.wikipedia.org/wiki/Manchester" },
+      { "kind": "book", "author": "Alan Kidd", "title": "Manchester: A History", "year": 2006, "note": "Carnegie Publishing" }
+    ],
+    "gallery": [
+      { "url": "https://upload.wikimedia.org/wikipedia/commons/c/c4/Manchester_town_hall.jpg", "source_url": "https://commons.wikimedia.org/wiki/File:Manchester_town_hall.jpg", "sha1": "141217bbc87e9fea2f8f768e4e2d427afed8310c", "license": "cc-by-sa-3.0", "attribution": "Julius (User:Juliux)", "alt": "Manchester Town Hall, a Gothic Revival building with a clock tower, seen from a distance.", "caption": "Manchester Town Hall, the Gothic Revival civic centre on Albert Square." }
+    ]
+  },
+  {
+    "slug": "salford",
+    "summary": "Salford is a city in Greater Manchester, on the western bank of the River Irwell, which forms its boundary with Manchester city centre. It is the main settlement of the City of Salford metropolitan borough, which also takes in Eccles, Pendlebury, Swinton and Walkden. The name derives from Old English for a ford by the willows.\n\nSalford was the seat of the ancient Hundred of Salford and was made a free borough by charter in the 13th century. In the 18th and 19th centuries it became a major cotton and silk spinning and weaving district, and an inland port after Salford Docks opened in 1894. It was granted city status in 1926, and since 2007 media organisations including the BBC and ITV have moved to MediaCityUK at Salford Quays.",
+    "references": [
+      { "kind": "web", "title": "Wikipedia: Salford", "url": "https://en.wikipedia.org/wiki/Salford" },
+      { "kind": "book", "author": "Glynis Cooper", "title": "Salford: An Illustrated History", "year": 2005, "note": "Breedon Books" }
+    ],
+    "gallery": [
+      { "url": "https://upload.wikimedia.org/wikipedia/commons/0/0c/Blackfriars%2C_Salford.jpg", "source_url": "https://commons.wikimedia.org/wiki/File:Blackfriars,_Salford.jpg", "sha1": "388839243b5db02e3e26cccbc1c764ef51c3bd20", "license": "cc-by-3.0", "attribution": "Towerblocktom at English Wikipedia", "alt": "Tall residential blocks in the Blackfriars area of Salford, seen from ground level.", "caption": "High-rise buildings in the Blackfriars area of Salford." }
+    ]
+  },
+  {
+    "slug": "hulme",
+    "summary": "Hulme is an inner-city area and electoral ward of Manchester, immediately south of the city centre beyond the River Medlock. Its name comes from an Old Norse word for a small island or land surrounded by water or marsh. Historically a township in the parish of Manchester, it was a separate civil parish from 1866 until 1896.\n\nThe Industrial Revolution brought cotton mills and railways, and Hulme's population multiplied many times over in the first half of the 19th century. Henry Royce began manufacturing nearby, and the first Rolls-Royce workshop followed his 1904 partnership with Charles Rolls. Post-war slum clearance produced the Hulme Crescents, a vast deck-access housing scheme that became notorious for damp and crime and was largely demolished in the early 1990s.",
+    "references": [
+      { "kind": "web", "title": "Wikipedia: Hulme", "url": "https://en.wikipedia.org/wiki/Hulme" },
+      { "kind": "book", "author": "Chris Makepeace", "title": "Looking Back at Hulme, Moss Side, Chorlton on Medlock & Ardwick", "year": 1995 }
+    ],
+    "gallery": [
+      { "url": "https://upload.wikimedia.org/wikipedia/commons/5/56/Hulme_Arch_Beetham_in_sunset.jpg", "source_url": "https://commons.wikimedia.org/wiki/File:Hulme_Arch_Beetham_in_sunset.jpg", "sha1": "94c43cdb9fd59513a5927ab9fa233f6b48e71f8a", "license": "cc-by-2.0", "attribution": "Mikey from Wythenshawe, Manchester, UK", "alt": "The Hulme Arch bridge in the foreground with Beetham Tower behind it at sunset.", "caption": "The Hulme Arch (1997) with Beetham Tower beyond, over Princess Road." }
+    ]
+  },
+  {
+    "slug": "moss-side",
+    "summary": "Moss Side is an inner-city area of Manchester, about 1.9 miles south of the city centre, bounded by Hulme, Rusholme, Whalley Range and Old Trafford. It contains part of Whitworth Park and Alexandra Park, and had a population of 20,745 at the 2021 census.\n\nOnce a rural township first recorded in 1533, Moss Side was built up with red-brick terraces in the late 19th century and absorbed into Manchester by 1904. From the 1950s and 1960s it became a hub of Manchester's African-Caribbean community, and was one of the areas affected by the 1981 riots. Manchester City played at Maine Road in the area from 1923 until 2003.",
+    "references": [
+      { "kind": "web", "title": "Wikipedia: Moss Side", "url": "https://en.wikipedia.org/wiki/Moss_Side" },
+      { "kind": "book", "author": "Ed Glinert", "title": "The Manchester Compendium", "year": 2008 }
+    ],
+    "gallery": [
+      { "url": "https://upload.wikimedia.org/wikipedia/commons/d/d5/Princess_Road_in_Moss_Side%2C_Manchester.jpg", "source_url": "https://commons.wikimedia.org/wiki/File:Princess_Road_in_Moss_Side,_Manchester.jpg", "sha1": "b1409be02d0e73d0ec63080f5a6ffa1eb7e7f851", "license": "cc-by-sa-3.0", "attribution": "Jtpbradbury", "alt": "Princess Road in Moss Side, a wide view of a tree-lined road running alongside a park.", "caption": "Princess Road in Moss Side, alongside Princess Road Park." }
+    ]
+  },
+  {
+    "slug": "old-trafford",
+    "summary": "Old Trafford is a football stadium in the Old Trafford area of Greater Manchester and the home of Manchester United since 1910. Designed by the Scottish engineer Archibald Leitch and opened on 19 February 1910, it is the largest club football ground in the United Kingdom, with a capacity of 74,158.\n\nMuch of the stadium was destroyed by German bombing in March 1941, and United played at Manchester City's Maine Road during the rebuild. Its record attendance of 76,962 was set at a 1939 FA Cup semi-final. Nicknamed the Theatre of Dreams by Bobby Charlton, it has hosted the 2003 Champions League final and matches at the 1966 World Cup, Euro 96 and the 2012 Olympics.",
+    "references": [
+      { "kind": "web", "title": "Wikipedia: Old Trafford", "url": "https://en.wikipedia.org/wiki/Old_Trafford" },
+      { "kind": "book", "author": "Simon Inglis", "title": "Football Grounds of Britain", "year": 1996 }
+    ],
+    "gallery": [
+      { "url": "https://upload.wikimedia.org/wikipedia/commons/d/de/East_Stand%2C_Old_Trafford_-_geograph.org.uk_-_5866415.jpg", "source_url": "https://commons.wikimedia.org/wiki/File:East_Stand,_Old_Trafford_-_geograph.org.uk_-_5866415.jpg", "sha1": "92937c052d5219c40570005d1aca649edc6b5993", "license": "cc-by-sa-2.0", "attribution": "G Laird", "alt": "Exterior view of the East Stand at Old Trafford football stadium.", "caption": "The East Stand at Old Trafford." }
+    ]
+  },
+  {
+    "slug": "maine-road",
+    "summary": "Maine Road was a football stadium in Moss Side, Manchester, home to Manchester City from 1923 to 2003. Built in about 300 days at a cost of £100,000 to a design by Charles Swain, it opened on 25 August 1923 after the club left Hyde Road.\n\nIn 1934 it set a record for an English club ground when 84,569 spectators attended an FA Cup tie against Stoke City. Manchester United shared the ground after Old Trafford was bombed during the war. City's last match there was in May 2003 before the move to the City of Manchester Stadium, and Maine Road was demolished in 2004, the site later redeveloped for housing.",
+    "references": [
+      { "kind": "web", "title": "Wikipedia: Maine Road", "url": "https://en.wikipedia.org/wiki/Maine_Road" },
+      { "kind": "book", "author": "Gary James", "title": "Farewell To Maine Road: The Official History of Manchester City's Grounds", "year": 2003 }
+    ],
+    "gallery": [
+      { "url": "https://upload.wikimedia.org/wikipedia/commons/9/99/Maine_Road_Stadium_1985.jpg", "source_url": "https://commons.wikimedia.org/wiki/File:Maine_Road_Stadium_1985.jpg", "sha1": "63fa52db166ac7fe2078404b07518b22bf4ac1ad", "license": "cc-by-sa-3.0", "attribution": "Cjc13", "alt": "Maine Road football stadium in Manchester as seen in 1985.", "caption": "Maine Road Stadium, Manchester, in 1985." }
+    ]
+  },
+  {
+    "slug": "etihad-stadium",
+    "summary": "The Etihad Stadium, formerly the City of Manchester Stadium, stands on the Etihad Campus in east Manchester and is the home of Manchester City. Designed and engineered by Arup, it was built as the main venue for the 2002 Commonwealth Games, where it hosted the athletics, then converted to a football stadium that City moved into in 2003.\n\nA third tier was added to the South Stand by 2015, and a major redevelopment of the North Stand, with a hotel and covered fan park, has since expanded its capacity above 60,000. The stadium has also hosted the 2008 UEFA Cup final, England internationals, rugby and summer concerts, and its design won a RIBA inclusive-design award in 2004.",
+    "references": [
+      { "kind": "web", "title": "Wikipedia: Etihad Stadium", "url": "https://en.wikipedia.org/wiki/Etihad_Stadium" }
+    ],
+    "gallery": [
+      { "url": "https://upload.wikimedia.org/wikipedia/commons/2/27/City_of_Manchester_Stadium_2023_cropped.jpg", "source_url": "https://commons.wikimedia.org/wiki/File:City_of_Manchester_Stadium_2023_cropped.jpg", "sha1": "d62960ba8932683bb2a0257934f246714eee202a", "license": "cc-by-sa-3.0-de", "attribution": "Arne Müseler, cropped by Blackcat", "alt": "Aerial view of the City of Manchester Stadium, a football and athletics stadium in east Manchester.", "caption": "Aerial view of the Etihad Stadium (City of Manchester Stadium), 2023." }
+    ]
+  },
+  {
+    "slug": "cis-tower",
+    "summary": "The CIS Tower is a high-rise office building on Miller Street, Manchester, designed for the Co-operative Insurance Society by Gordon Tait and G. S. Hay. Built between 1959 and 1962 at a cost of £3.98 million, it was opened by the Duke of Edinburgh on 22 October 1962 and, at 118 metres, briefly became the tallest building in the United Kingdom.\n\nThe tower has been Grade II listed since 1995. After mosaic tiles on its service tower began to fail, the façade was reclad in 2004–2005 with blue photovoltaic cells — at the time the largest commercial solar façade in Europe — which began feeding the National Grid in November 2005.",
+    "references": [
+      { "kind": "web", "title": "Wikipedia: CIS Tower", "url": "https://en.wikipedia.org/wiki/CIS_Tower" },
+      { "kind": "web", "title": "Historic England list entry 1270494 (Grade II)", "url": "https://historicengland.org.uk/listing/the-list/list-entry/1270494", "note": "Co-operative Insurance Society (CIS) Building" }
+    ],
+    "gallery": [
+      { "url": "https://upload.wikimedia.org/wikipedia/commons/e/e2/Co-operative_Insurance_Society_Tower%2C_Miller_Street%2C_Manchester_%282%29_%28geograph_2757249%29.jpg", "source_url": "https://commons.wikimedia.org/wiki/File:Co-operative_Insurance_Society_Tower,_Miller_Street,_Manchester_(2)_(geograph_2757249).jpg", "sha1": "1db143c22551ec33aacc7a84ecbd467347c5e680", "license": "cc-by-sa-2.0", "attribution": "Stephen Richards", "alt": "Tall glazed office tower on Miller Street, Manchester, photographed from street level.", "caption": "The CIS Tower on Miller Street, Manchester." }
+    ]
+  },
+  {
+    "slug": "the-whitworth",
+    "summary": "The Whitworth is an art gallery in Whitworth Park, Manchester, part of the University of Manchester, holding more than 60,000 items. It was founded in 1889 by Robert Dukinfield Darbishire with a donation from Sir Joseph Whitworth, as the Whitworth Institute and Park, and its main gallery was built between 1895 and 1900 to designs by J. W. Beaumont.\n\nGrade II listed since 1974, its collections include works by Turner, Van Gogh, Picasso and Henry Moore, and Jacob Epstein's marble Genesis. A £15 million redevelopment by MUMA added a glass-and-brick extension opening onto the park in February 2015, and the gallery won Art Fund Museum of the Year that year.",
+    "references": [
+      { "kind": "web", "title": "Wikipedia: The Whitworth", "url": "https://en.wikipedia.org/wiki/The_Whitworth" },
+      { "kind": "book", "author": "Edward Morris", "title": "Public Art Collections in North-West England: A History and Guide", "year": 2001, "note": "Liverpool University Press" }
+    ],
+    "gallery": [
+      { "url": "https://upload.wikimedia.org/wikipedia/commons/d/d9/Whitworth_Gallery.JPG", "source_url": "https://commons.wikimedia.org/wiki/File:Whitworth_Gallery.JPG", "sha1": "633a9305f3b796a2df77a32305c753f5dfc112aa", "license": "pd", "attribution": "Charlesdrakew", "alt": "Exterior of the Whitworth Art Gallery building in Manchester.", "caption": "The Whitworth art gallery, Whitworth Park, Manchester." }
+    ]
+  },
+  {
+    "slug": "pankhurst-centre",
+    "summary": "The Pankhurst Centre is a pair of Victorian villas at 60–62 Nelson Street, Manchester. Number 62 was the home of Emmeline Pankhurst and her daughters, and is regarded as the birthplace of the suffragette movement: it was there, in 1903, that she founded the Women's Social and Political Union.\n\nBuilt around 1840 and Grade II* listed since 1974, the building was saved from demolition in the late 1970s and opened as a centre by Barbara Castle and Helen Pankhurst in 1987. It now houses a museum dedicated to the fight for women's suffrage and is the headquarters of Manchester Women's Aid, run by volunteers.",
+    "references": [
+      { "kind": "web", "title": "Wikipedia: Pankhurst Centre", "url": "https://en.wikipedia.org/wiki/Pankhurst_Centre" },
+      { "kind": "book", "author": "Clare Hartwell", "title": "Manchester (Pevsner Architectural Guides)", "year": 2001, "note": "Penguin" }
+    ],
+    "gallery": [
+      { "url": "https://upload.wikimedia.org/wikipedia/commons/8/83/Pankhurst_Centre_1.jpg", "source_url": "https://commons.wikimedia.org/wiki/File:Pankhurst_Centre_1.jpg", "sha1": "692b975cd5481aa81563580d317d5f5e915143b6", "license": "cc-by-sa-3.0", "attribution": "Kurt Adkins (WebHamster)", "alt": "Victorian brick villa building that houses the Pankhurst Centre in Manchester.", "caption": "The Pankhurst Centre, Nelson Street, Manchester." }
+    ]
+  },
+  {
+    "slug": "chorlton-on-medlock-town-hall",
+    "summary": "Chorlton-on-Medlock Town Hall is a former municipal building on Cavendish Street in Chorlton-on-Medlock, Manchester. Designed by Richard Lane in a neoclassical style and built in ashlar stone, it opened on 14 October 1831, with a nine-bay front and a central Doric portico.\n\nIt ceased to be a local seat of government when the borough of Manchester was formed in 1838, and later served as a divisional police headquarters. The Fifth Pan-African Congress was held here from 15 to 21 October 1945, attended by Kwame Nkrumah and Jomo Kenyatta among others. Only the Grade II listed façade is original; the interior was rebuilt for Manchester Metropolitan University, reopening in December 2020.",
+    "references": [
+      { "kind": "web", "title": "Wikipedia: Chorlton-on-Medlock Town Hall", "url": "https://en.wikipedia.org/wiki/Chorlton-on-Medlock_Town_Hall" },
+      { "kind": "book", "author": "Jo Parkinson-Bailey", "title": "Manchester: an Architectural History", "year": 2000, "note": "Manchester University Press" }
+    ],
+    "gallery": [
+      { "url": "https://upload.wikimedia.org/wikipedia/commons/5/5d/Facade_to_former_town_hall%2C_Chorlton-on-Medlock.jpg", "source_url": "https://commons.wikimedia.org/wiki/File:Facade_to_former_town_hall,_Chorlton-on-Medlock.jpg", "sha1": "a5a0f18e8f777943c2be2ec5abda93ea7e878091", "license": "cc-by-sa-2.0", "attribution": "Stephen Richards", "alt": "Neoclassical stone façade of the former Chorlton-on-Medlock Town Hall on Cavendish Street.", "caption": "The surviving façade of Chorlton-on-Medlock Town Hall." }
+    ]
+  },
+  {
+    "slug": "ancoats-mills",
+    "summary": "Ancoats, immediately north-east of Manchester city centre, has been called the world's first industrial suburb. Its first cotton mills were built from around 1790, and the opening of the Rochdale Canal in 1804 drove a wave of mill building that made Ancoats the most populous district in Manchester by 1815.\n\nMurrays' Mills, begun in 1797 for brothers Adam and George Murray, includes the Old Mill of 1798 — described as the world's oldest surviving urban steam-powered cotton-spinning factory — and was among the largest mill complexes in the world by 1806. Nearby stand the Edwardian Royal Mill, renamed after a royal visit in 1942, and the Grade II* listed Beehive Mill. Many of the surviving mills are now converted to offices and housing.",
+    "references": [
+      { "kind": "web", "title": "Wikipedia: Ancoats", "url": "https://en.wikipedia.org/wiki/Ancoats" },
+      { "kind": "book", "author": "Ian Miller and Chris Wild", "title": "A & G Murray and the Cotton Mills of Ancoats", "year": 2007, "note": "Oxford Archaeology North" }
+    ],
+    "gallery": [
+      { "url": "https://upload.wikimedia.org/wikipedia/commons/6/64/Murrays_Mills_2008.jpg", "source_url": "https://commons.wikimedia.org/wiki/File:Murrays_Mills_2008.jpg", "sha1": "9d44b5d7d816752a544c1a758d8968017f67b23f", "license": "cc-by-sa-2.0", "attribution": "Chris Allen", "alt": "Brick mill buildings of Murrays' Mills in Ancoats, with a tall chimney.", "caption": "Murrays' Mills, Ancoats — New Mill (1804) with the Old Mill behind the chimney." }
+    ]
+  },
+  {
+    "slug": "quarry-bank-mill",
+    "summary": "Quarry Bank Mill, also known as Styal Mill, stands on the River Bollin at Styal, Cheshire, and is one of the best-preserved textile factories of the Industrial Revolution. It was built in 1784 by Samuel Greg, whose labour practices were shaped in part by his wife, Hannah Lightbody.\n\nChild apprentices worked at the mill, housed in the Apprentice House of 1790, and the mill was attacked during the Plug Plot riots of 1842. Powered first by a great water wheel and later by turbines, it produced cotton into the 20th century. The National Trust acquired the site in 1939 and runs the Grade II* listed mill and the surrounding Styal Estate as a museum.",
+    "references": [
+      { "kind": "web", "title": "Wikipedia: Quarry Bank Mill", "url": "https://en.wikipedia.org/wiki/Quarry_Bank_Mill" },
+      { "kind": "book", "author": "Mary B. Rose", "title": "The Gregs of Quarry Bank Mill: The Rise and Decline of a Family Firm, 1750–1914", "year": 1986 }
+    ],
+    "gallery": [
+      { "url": "https://upload.wikimedia.org/wikipedia/commons/7/74/Quarry_Bank_Mill_2016_020.jpg", "source_url": "https://commons.wikimedia.org/wiki/File:Quarry_Bank_Mill_2016_020.jpg", "sha1": "541b35ec27a40d031799631c64b3a38fe4e8b79e", "license": "cc-by-sa-4.0", "attribution": "Photograph by Mike Peel (www.mikepeel.net)", "alt": "Front view of the Quarry Bank Mill buildings, a brick mill complex with rows of windows.", "caption": "Quarry Bank Mill, Styal, Cheshire, in 2016." }
+    ]
+  },
+  {
+    "slug": "toad-lane",
+    "summary": "Toad Lane in Rochdale is where the Rochdale Society of Equitable Pioneers opened their co-operative store on 21 December 1844. Having raised £28 of starting capital over four months, a group of tradesmen rented premises at 31 Toad Lane and began selling butter, sugar, flour and oatmeal.\n\nWidely seen as the basis of the modern co-operative movement and the origin of the Rochdale Principles, the society had 80 members and £182 of capital by the end of its first year. The Pioneers moved out in 1867, and the building opened as a museum in 1931; it is now the Rochdale Pioneers Museum.",
+    "references": [
+      { "kind": "web", "title": "Wikipedia: Rochdale Society of Equitable Pioneers", "url": "https://en.wikipedia.org/wiki/Rochdale_Society_of_Equitable_Pioneers" },
+      { "kind": "book", "author": "George Jacob Holyoake", "title": "The History of the Rochdale Pioneers", "year": 1893, "note": "Swan Sonnenschein" }
+    ],
+    "gallery": [
+      { "url": "https://upload.wikimedia.org/wikipedia/commons/7/76/ToadLane2009.jpg", "source_url": "https://commons.wikimedia.org/wiki/File:ToadLane2009.jpg", "sha1": "71c847e530baf0cff6eec397e6801b4692a84ade", "license": "cc-by-3.0", "attribution": "Scarletharlot69", "alt": "Exterior of the brick Toad Lane building, the former Pioneers store and now a museum.", "caption": "The original Toad Lane store, now the Rochdale Pioneers Museum." }
+    ]
+  },
+  {
+    "slug": "bridgewater-canal",
+    "summary": "The Bridgewater Canal connects Runcorn, Manchester and Leigh in North West England. Commissioned by Francis Egerton, 3rd Duke of Bridgewater, to carry coal from his mines at Worsley to Manchester, it opened in 1761 and is often called the first great achievement of the canal age.\n\nEngineered by James Brindley, the canal crossed the River Irwell on the Barton Aqueduct, and within a year of opening the price of coal in Manchester fell by about half. Its success helped inspire the period of intense canal building known as Canal Mania. One of the few British canals never nationalised, it remains in use as part of the Cheshire Ring.",
+    "references": [
+      { "kind": "web", "title": "Wikipedia: Bridgewater Canal", "url": "https://en.wikipedia.org/wiki/Bridgewater_Canal" },
+      { "kind": "book", "author": "Jo Parkinson-Bailey", "title": "Manchester: An Architectural History", "year": 2000, "note": "Manchester University Press" }
+    ],
+    "gallery": [
+      { "url": "https://upload.wikimedia.org/wikipedia/commons/9/9e/Bridgewater_Canal_-_geograph.org.uk_-_2032427.jpg", "source_url": "https://commons.wikimedia.org/wiki/File:Bridgewater_Canal_-_geograph.org.uk_-_2032427.jpg", "sha1": "0de9defd55d1d4125b3d4bc650d2850ced44606b", "license": "cc-by-sa-2.0", "attribution": "Derek Harper", "alt": "A stretch of the Bridgewater Canal with towpath and moored boats.", "caption": "The Bridgewater Canal." }
+    ]
+  }
+]
