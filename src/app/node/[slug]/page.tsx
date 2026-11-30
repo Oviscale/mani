@@ -82,7 +82,7 @@ export default async function NodePage({ params }: Props) {
           {hasImage ? (
             <figure className="nd-hero">
               <img src={entity.media_url ?? ""} alt={entity.media_alt || entity.media_caption || entity.label} />
-              {entity.media_caption && <figcaption>{entity.media_caption}{entity.media_attribution ? ` — ${entity.media_attribution}` : ""}{entity.media_license ? `, ${entity.media_license}` : ""}</figcaption>}
+              {entity.media_caption && <figcaption>{entity.media_caption}{entity.media_attribution ? ` — ${entity.media_attribution}` : entity.media_license ? ` — ${entity.media_license}` : ""}</figcaption>}
             </figure>
           ) : (
             <div className="nd-hero nd-hero--empty" role="img" aria-label="No reviewed image for this entry yet">
@@ -167,7 +167,7 @@ export default async function NodePage({ params }: Props) {
                         <figure>
                           <img src={g.url} alt={g.alt || g.caption || entity.label} loading="lazy" />
                           {(g.caption || g.attribution) && (
-                            <figcaption>{g.caption}{g.attribution ? ` — ${g.attribution}` : ""}{g.license ? `, ${g.license}` : ""}</figcaption>
+                            <figcaption>{g.caption}{g.attribution ? ` — ${g.attribution}` : g.license ? ` — ${g.license}` : ""}</figcaption>
                           )}
                         </figure>
                       </li>

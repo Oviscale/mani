@@ -19,6 +19,8 @@ export type GNode = {
   contributorId: string | null;
   recordedAt: string;
   degree: number;
+  evidenced: boolean;
+  sourceUrl: string | null;
 };
 export type GEdge = { src: number; dst: number; rel: string; confidence: number };
 
@@ -48,9 +50,9 @@ function safeSource(value: string | null): URL | null {
   }
 }
 
-/** Evidence state comes only from the data: a valid http(s) citation URL, or nothing. */
+/** Evidence state from the payload: evidenced if a cited source OR a reference link exists. */
 function evidenceState(node: GNode): EvidenceState {
-  return safeSource(node.source) ? "evidenced" : "unverified";
+  return node.evidenced ? "evidenced" : "unverified";
 }
 
 function hashNumber(value: number): number {
@@ -384,7 +386,7 @@ export default function NodeAscentGraph({ nodes, edges }: { nodes: GNode[]; edge
   // With nothing selected the rail still offers a way in: the most connected entries.
   const mostConnected = useMemo(() => (selectedNode ? [] : [...nodes].sort((a, b) => b.degree - a.degree || a.label.localeCompare(b.label)).slice(0, RELATED_LIMIT)), [nodes, selectedNode]);
 
-  const sourceUrl = safeSource(selectedNode?.source ?? null);
+  const sourceUrl = safeSource(selectedNode?.sourceUrl ?? selectedNode?.source ?? null);
   const listId = "graph-accessible-list";
   const animationMs = motionEnabled ? 200 : 1;
 
