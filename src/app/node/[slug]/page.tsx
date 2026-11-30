@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import { fetchEntityRelations, fetchPublishedEntity } from "@/lib/db/content-repo";
 import { entityJsonLd, jsonLdScript } from "@/lib/graph/jsonld";
 import { publicUrl } from "@/lib/site";
-import type { EntityRow } from "@/lib/graph/shape";
+import type { EntityRow, GalleryImage, WikiReference } from "@/lib/graph/shape";
 
 export const dynamic = "force-dynamic";
 type Props = { params: Promise<{ slug: string }> };
@@ -55,10 +55,12 @@ export default async function NodePage({ params }: Props) {
   const hasImage = entity.media_state === "approved" && Boolean(entity.media_url);
 
   const summaryParas = paragraphs(entity.summary);
-  const refs = Array.isArray(entity.references_json) ? entity.references_json : [];
+  const refs = (Array.isArray(entity.references_json) ? entity.references_json : [])
+    .filter((r): r is WikiReference => !!r && typeof r.kind === "string" && typeof r.title === "string");
   const printRefs = refs.filter((r) => r.kind === "book" || r.kind === "primary");
   const linkRefs = refs.filter((r) => (r.kind === "web" || r.kind === "article") && safeSource(r.url));
-  const gallery = Array.isArray(entity.gallery) ? entity.gallery : [];
+  const gallery = (Array.isArray(entity.gallery) ? entity.gallery : [])
+    .filter((g): g is GalleryImage => !!g && typeof g.url === "string");
   const extraImages = gallery.filter((g) => g.url !== entity.media_url && safeSource(g.url));
 
   return (

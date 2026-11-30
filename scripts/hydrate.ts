@@ -26,9 +26,9 @@ type NodeEntry = {
 };
 
 const REF_KINDS = new Set(["book", "web", "primary", "article"]);
+const SUMMARY_MAX = 20000; // mirrors migration 005 entities_summary_len_chk
 const here = path.dirname(fileURLToPath(import.meta.url));
 const MANIFEST_DIR = path.resolve(here, "../data/manifests");
-const DEFAULT_RETRIEVAL = "2026-11-27";
 
 function log(obj: Record<string, unknown>) {
   console.log(JSON.stringify(obj));
@@ -52,6 +52,7 @@ function checkEntry(e: NodeEntry): { problems: string[]; references: WikiReferen
   const problems: string[] = [];
   if (!e.slug || typeof e.slug !== "string") problems.push("missing slug");
   if (!e.summary || typeof e.summary !== "string" || e.summary.trim().length < 40) problems.push("summary too short (<40 chars)");
+  else if (e.summary.length > SUMMARY_MAX) problems.push(`summary too long (>${SUMMARY_MAX} chars, exceeds DB CHECK)`);
   const references: WikiReference[] = [];
   for (const r of e.references ?? []) {
     if (!r || typeof r.title !== "string" || !REF_KINDS.has(r.kind)) { problems.push(`bad reference: ${JSON.stringify(r)}`); continue; }
@@ -74,7 +75,7 @@ function reviewGallery(e: NodeEntry): { approved: GalleryImage[]; notes: string[
     attribution: g.attribution ?? undefined,
     caption: g.caption || g.alt || e.slug,
     alt: g.alt,
-    retrieval_date: g.retrieval_date ?? DEFAULT_RETRIEVAL,
+    retrieval_date: g.retrieval_date, // required in the batch file; a missing one is quarantined, never fabricated
   }));
   const result = validateManifest(raw);
   for (const q of result.quarantined) notes.push(`quarantined ${q.record.id}: ${q.reasons.join("; ")}`);
@@ -133,7 +134,7 @@ async function main() {
            where slug = $1 and superseded_at is null and status = 'published'`,
           lead
             ? [e.slug, e.summary.trim(), JSON.stringify(references), JSON.stringify(approved),
-               lead.url, lead.caption ?? null, lead.alt, lead.attribution ?? null, lead.license, lead.source_url]
+               lead.url, lead.caption ?? null, lead.alt, lead.attribution ?? null, lead.license, lead.license]
             : [e.slug, e.summary.trim(), JSON.stringify(references), JSON.stringify(approved)],
         );
         if (res.rowCount === 0) {
@@ -160,6 +161,10 @@ async function main() {
     await pool.end();
   }
   log({ level: "info", msg: "hydration applied", ...summary });
+  if (summary.notFound.length > 0 || summary.skipped.length > 0) {
+    log({ level: "error", msg: "some entries did not hydrate", notFound: summary.notFound, skipped: summary.skipped });
+    process.exitCode = 1;
+  }
 }
 
 main().catch((e: unknown) => {
