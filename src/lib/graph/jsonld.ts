@@ -1,5 +1,5 @@
 import type { EntityRow } from "./shape";
-import { publicUrl } from "@/lib/site";
+import { PUBLIC_SITE_URL, SITE_DESCRIPTION, SITE_NAME, publicUrl } from "@/lib/site";
 
 const TYPE_MAP: Record<string, string> = {
   place: "Place",
@@ -29,7 +29,59 @@ export function entityJsonLd(e: EntityRow): Record<string, unknown> {
   }
   if (e.source) out.isBasedOn = e.source;
   if (e.contributor_id) out.contributor = { "@type": "Person", identifier: e.contributor_id };
+  // Hydrated content: a plain-text description, the lead image, and the references as
+  // schema.org `citation`. These are the signals generative engines extract and quote
+  // (per the GEO study: citations, descriptions and concrete facts improve visibility).
+  if (e.summary) {
+    const firstPara = e.summary.split(/\n{2,}/)[0]?.trim();
+    if (firstPara) out.description = firstPara.length > 500 ? `${firstPara.slice(0, 497)}…` : firstPara;
+  }
+  if (e.media_state === "approved" && e.media_url) {
+    out.image = e.media_url;
+    if (e.media_license) out.image = { "@type": "ImageObject", contentUrl: e.media_url, license: e.media_license, caption: e.media_caption ?? e.media_alt ?? e.label };
+  }
+  if (Array.isArray(e.references_json) && e.references_json.length > 0) {
+    out.citation = e.references_json
+      .filter((r) => r && typeof r.title === "string")
+      .map((r) => {
+        const cite: Record<string, unknown> = { "@type": "CreativeWork", name: r.title };
+        if (r.url) cite.url = r.url;
+        if (r.author) cite.author = r.author;
+        if (r.year != null) cite.datePublished = String(r.year);
+        return cite;
+      });
+  }
   return out;
+}
+
+/**
+ * Site-wide schema.org JSON-LD: a WebSite (with its description and licence) and the
+ * publishing Organization, emitted once on every page. Gives generative engines a stable,
+ * machine-readable identity for the archive to attribute and link back to.
+ */
+export function siteJsonLd(): Record<string, unknown> {
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": `${PUBLIC_SITE_URL}#website`,
+        name: SITE_NAME,
+        alternateName: "Mani",
+        url: PUBLIC_SITE_URL,
+        description: SITE_DESCRIPTION,
+        inLanguage: "en-GB",
+        license: "https://creativecommons.org/licenses/by-sa/4.0/",
+        publisher: { "@id": `${PUBLIC_SITE_URL}#publisher` },
+      },
+      {
+        "@type": "Organization",
+        "@id": `${PUBLIC_SITE_URL}#publisher`,
+        name: "Manchester AI Guild",
+        url: PUBLIC_SITE_URL,
+      },
+    ],
+  };
 }
 
 /**
