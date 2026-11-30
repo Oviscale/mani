@@ -50,7 +50,6 @@ export default async function NodePage({ params }: Props) {
   const relations = await fetchEntityRelations(entity.id);
   const canonical = `/node/${encodeURIComponent(entity.slug)}`;
   const source = safeSource(entity.source);
-  const evidenced = source != null;
   const period = periodLabel(entity);
   const hasImage = entity.media_state === "approved" && Boolean(entity.media_url);
 
@@ -62,6 +61,11 @@ export default async function NodePage({ params }: Props) {
   const gallery = (Array.isArray(entity.gallery) ? entity.gallery : [])
     .filter((g): g is GalleryImage => !!g && typeof g.url === "string");
   const extraImages = gallery.filter((g) => g.url !== entity.media_url && safeSource(g.url));
+  // An entry is evidenced if it has a cited provenance source OR at least one real,
+  // safe reference link — so a hydrated entry with Wikipedia/primary citations reads
+  // "Evidenced", never "Unverified" while a citation link is on the page.
+  const evidenceLink = source ?? safeSource(linkRefs[0]?.url);
+  const evidenced = evidenceLink != null;
 
   return (
     <main className="nd" aria-labelledby="nd-title">
@@ -114,7 +118,7 @@ export default async function NodePage({ params }: Props) {
               <dl className="nd-facts">
                 <dt>Recorded</dt><dd><time dateTime={entity.recorded_at}>{new Date(entity.recorded_at).toLocaleDateString("en-GB")}</time></dd>
                 {entity.contributor_id && <dt>Contributor</dt>}{entity.contributor_id && <dd className="nd-id">{entity.contributor_id}</dd>}
-                <dt>Source</dt><dd>{source ? <a href={source.href} target="_blank" rel="noreferrer">{source.hostname}</a> : <span className="nd-missing">Evidence unavailable</span>}</dd>
+                <dt>Source</dt><dd>{evidenceLink ? <a href={evidenceLink.href} target="_blank" rel="noreferrer">{evidenceLink.hostname}</a> : <span className="nd-missing">Evidence unavailable</span>}</dd>
                 <dt>Licence</dt><dd>CC BY-SA 4.0</dd>
               </dl>
             </aside>
