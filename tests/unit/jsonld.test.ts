@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { entityJsonLd, jsonLdScript } from "@/lib/graph/jsonld";
+import { entityJsonLd, jsonLdScript, siteJsonLd } from "@/lib/graph/jsonld";
 import type { EntityRow } from "@/lib/graph/shape";
 
 function ent(over: Partial<EntityRow> = {}): EntityRow {
@@ -49,6 +49,38 @@ describe("entityJsonLd", () => {
 
   it("falls back to CreativeWork for an unknown type", () => {
     expect(entityJsonLd(ent({ type: "weird" }))["@type"]).toBe("CreativeWork");
+  });
+
+  it("carries hydrated content: description, licensed image and references as citations", () => {
+    const j = entityJsonLd(ent({
+      summary: "First paragraph of real facts.\n\nSecond paragraph.",
+      media_state: "approved",
+      media_url: "https://upload.wikimedia.org/wikipedia/commons/x.jpg",
+      media_license: "CC BY-SA 4.0",
+      references_json: [{ kind: "web", title: "Wikipedia: Alan Turing", url: "https://en.wikipedia.org/wiki/Alan_Turing" }],
+    }));
+    expect(j.description).toBe("First paragraph of real facts.");
+    expect(j.image).toMatchObject({ "@type": "ImageObject", contentUrl: expect.stringContaining("upload.wikimedia.org") });
+    expect(Array.isArray(j.citation)).toBe(true);
+    expect((j.citation as Array<{ url?: string }>)[0]?.url).toBe("https://en.wikipedia.org/wiki/Alan_Turing");
+  });
+
+  it("omits hydrated fields when the entry is not hydrated", () => {
+    const j = entityJsonLd(ent());
+    expect(j.description).toBeUndefined();
+    expect(j.image).toBeUndefined();
+    expect(j.citation).toBeUndefined();
+  });
+});
+
+describe("siteJsonLd", () => {
+  it("emits a WebSite and its publishing Organization with a CC BY-SA licence", () => {
+    const graph = siteJsonLd()["@graph"] as Array<Record<string, unknown>>;
+    const site = graph.find((n) => n["@type"] === "WebSite");
+    const org = graph.find((n) => n["@type"] === "Organization");
+    expect(site?.name).toBe("Manchester Mark Two");
+    expect(String(site?.license)).toContain("by-sa/4.0");
+    expect(site?.publisher).toEqual({ "@id": org?.["@id"] });
   });
 });
 

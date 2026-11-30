@@ -13,10 +13,21 @@ beforeEach(() => {
 
 describe("discovery endpoints", () => {
   it("points crawlers at the public sitemap and excludes APIs", () => {
-    expect(robots()).toEqual({
-      rules: { userAgent: "*", allow: "/", disallow: "/api/" },
-      sitemap: "https://mani.manchesteraiguild.com/sitemap.xml",
-    });
+    const r = robots();
+    expect(r.sitemap).toBe("https://mani.manchesteraiguild.com/sitemap.xml");
+    const rules = Array.isArray(r.rules) ? r.rules : [r.rules];
+    // Every rule opens the site and withholds only /api/.
+    for (const rule of rules) {
+      expect(rule.allow).toBe("/");
+      expect(rule.disallow).toBe("/api/");
+    }
+    // The wildcard default is present.
+    expect(rules.some((rule) => rule.userAgent === "*")).toBe(true);
+    // The documented AI-search crawlers are explicitly welcomed.
+    const named = rules.flatMap((rule) => (Array.isArray(rule.userAgent) ? rule.userAgent : [rule.userAgent]));
+    for (const agent of ["OAI-SearchBot", "Claude-SearchBot", "GPTBot", "ClaudeBot", "Google-Extended", "PerplexityBot"]) {
+      expect(named).toContain(agent);
+    }
   });
 
   it("renders llms.txt as public plain text with stable links", async () => {
