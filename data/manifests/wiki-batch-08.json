@@ -1,0 +1,62 @@
+[
+  {
+    "slug": "owt",
+    "summary": "\"Owt\" is a dialect word meaning \"anything\", widely used across Northern England including Greater Manchester. It descends from the older English word \"aught\".\n\nIt is most often heard in the phrase \"owt or nowt\" (anything or nothing), and sits alongside its partner \"nowt\" as one of the most recognisable markers of North West and Yorkshire speech.",
+    "references": [
+      { "kind": "web", "title": "Wiktionary: owt", "url": "https://en.wiktionary.org/wiki/owt" }
+    ]
+  },
+  {
+    "slug": "nowt",
+    "summary": "\"Nowt\" is a dialect word meaning \"nothing\", common in Greater Manchester and across the North of England. It derives from the older English word \"naught\".\n\nIt frequently appears in sayings such as \"there's nowt so queer as folk\" and pairs with \"owt\" (anything) in everyday Mancunian and wider Northern speech.",
+    "references": [
+      { "kind": "web", "title": "Wiktionary: nowt", "url": "https://en.wiktionary.org/wiki/nowt" }
+    ]
+  },
+  {
+    "slug": "mither",
+    "summary": "To \"mither\" (also spelled moither) is a dialect verb meaning to pester, bother, fuss over, or nag, strongly associated with Greater Manchester and Lancashire. A parent might tell a child to \"stop mithering me\".\n\nIt can also describe someone making a fuss or worrying aloud, as in \"don't mither yourself about it\". The word is one of the everyday terms that mark local speech in and around Manchester.",
+    "references": [
+      { "kind": "web", "title": "Wiktionary: mither", "url": "https://en.wiktionary.org/wiki/mither" }
+    ]
+  },
+  {
+    "slug": "mardy",
+    "summary": "\"Mardy\" is a dialect adjective meaning sulky, bad-tempered, or easily upset, used across Greater Manchester, the North and the Midlands. It is often applied to a child who is grumpy or spoiled.\n\nThe word entered wider popular culture through the Arctic Monkeys song \"Mardy Bum\", but it has long been part of everyday Northern English speech.",
+    "references": [
+      { "kind": "web", "title": "Wiktionary: mardy", "url": "https://en.wiktionary.org/wiki/mardy" }
+    ]
+  },
+  {
+    "slug": "scran",
+    "summary": "\"Scran\" is a dialect and slang word for food or a meal, used in Greater Manchester, across the North of England, in Scotland and in naval slang. \"Get some scran\" simply means to get something to eat.\n\nIt is an informal, everyday term rather than a formal one, and is one of the words Mancunians share with other Northern and maritime communities.",
+    "references": [
+      { "kind": "web", "title": "Wiktionary: scran", "url": "https://en.wiktionary.org/wiki/scran" }
+    ]
+  },
+  {
+    "slug": "dead-good",
+    "summary": "\"Dead good\" uses \"dead\" as an intensifier meaning \"very\" or \"really\", so \"dead good\" means \"very good\". This use of \"dead\" before an adjective is characteristic of North West England, including Greater Manchester.\n\nThe same pattern gives \"dead nice\", \"dead easy\" and \"dead chuffed\". It is an informal spoken usage that marks local Mancunian and wider Northern speech.",
+    "references": [
+      { "kind": "web", "title": "Wiktionary: dead (adverb sense)", "url": "https://en.wiktionary.org/wiki/dead#Adverb" }
+    ]
+  },
+  {
+    "slug": "engineering",
+    "summary": "Engineering runs through Manchester's whole history. The Bridgewater Canal, opened from Worsley in 1761, is often taken as a starting point of the canal age, and the Manchester Ship Canal, opened in 1894, turned an inland city into a working seaport.\n\nThe city's engineering reaches into computing and materials science too: the Manchester Baby (the Small-Scale Experimental Machine) ran the world's first stored program at the University of Manchester in 1948, and graphene was first isolated there in 2004 by Andre Geim and Konstantin Novoselov, work that won the 2010 Nobel Prize in Physics.",
+    "references": [
+      { "kind": "web", "title": "Wikipedia: Manchester Baby", "url": "https://en.wikipedia.org/wiki/Manchester_Baby" },
+      { "kind": "web", "title": "Wikipedia: Bridgewater Canal", "url": "https://en.wikipedia.org/wiki/Bridgewater_Canal" },
+      { "kind": "web", "title": "Wikipedia: Graphene", "url": "https://en.wikipedia.org/wiki/Graphene" }
+    ]
+  },
+  {
+    "slug": "art-and-letters",
+    "summary": "Manchester has a long record in art and letters. Manchester Art Gallery and the Whitworth hold major public collections, and the city and neighbouring Salford are closely tied to the painter L. S. Lowry, whose work is gathered at The Lowry in Salford Quays.\n\nIn letters, the novelist Elizabeth Gaskell lived and wrote in Manchester, setting work such as \"Mary Barton\" in the industrial city, and the writer Anthony Burgess, author of \"A Clockwork Orange\", was born in Manchester in 1917.",
+    "references": [
+      { "kind": "web", "title": "Wikipedia: L. S. Lowry", "url": "https://en.wikipedia.org/wiki/L._S._Lowry" },
+      { "kind": "web", "title": "Wikipedia: Elizabeth Gaskell", "url": "https://en.wikipedia.org/wiki/Elizabeth_Gaskell" },
+      { "kind": "web", "title": "Wikipedia: Anthony Burgess", "url": "https://en.wikipedia.org/wiki/Anthony_Burgess" }
+    ]
+  }
+]
