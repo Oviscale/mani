@@ -26,9 +26,14 @@ export interface SubmitStore {
 
 export interface DurableDecision {
   allowed: boolean;
-  failedOpen: boolean;
+  /** true when the counter store could not be consulted (error/timeout) and the
+   *  request was denied as a degraded fallback rather than allowed. */
+  degraded: boolean;
   retryAfterSec: number;
 }
+
+/** Seconds to ask a client to wait when the limiter store is unhealthy. */
+const DEGRADED_RETRY_SEC = 5;
 
 function withTimeout<T>(p: Promise<T>, ms: number): Promise<T> {
   return new Promise<T>((resolve, reject) => {
@@ -38,8 +43,12 @@ function withTimeout<T>(p: Promise<T>, ms: number): Promise<T> {
 }
 
 /**
- * Increment the IP's counter for the current window and decide. Fails OPEN
- * (allowed, failedOpen:true) on any error or on exceeding timeoutMs.
+ * Increment the IP's counter for the current window and decide. Fails CLOSED
+ * (allowed:false, degraded:true) on any error or on exceeding timeoutMs: a store
+ * fault correlates with DB trouble (the submit insert needs the DB too), and
+ * treating a contention-induced timeout as "allow" would let a flood on one IP
+ * bypass the cap by locking its own hot row. The per-instance in-memory pre-filter
+ * still runs before this, so a single blip never removes all limiting.
  */
 export async function durableSubmitDecision(
   store: SubmitStore,
@@ -53,11 +62,11 @@ export async function durableSubmitDecision(
     const allowed = r.count <= cfg.limit;
     return {
       allowed,
-      failedOpen: false,
+      degraded: false,
       retryAfterSec: allowed ? 0 : Math.max(1, Math.ceil((r.windowStartMs + cfg.windowMs - now) / 1000)),
     };
   } catch {
-    return { allowed: true, failedOpen: true, retryAfterSec: 0 };
+    return { allowed: false, degraded: true, retryAfterSec: DEGRADED_RETRY_SEC };
   }
 }
 

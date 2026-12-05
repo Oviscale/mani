@@ -58,7 +58,7 @@ async function bodyOf(res: Response): Promise<Record<string, unknown>> {
 beforeEach(() => {
   vi.clearAllMocks();
   submitRateDecisionMock.mockReturnValue({ ok: true });
-  durableDecisionMock.mockResolvedValue({ allowed: true, failedOpen: false, retryAfterSec: 0 });
+  durableDecisionMock.mockResolvedValue({ allowed: true, degraded: false, retryAfterSec: 0 });
   submitEntityMock.mockResolvedValue({ id: 7 });
 });
 
@@ -78,10 +78,19 @@ describe("POST /api/submit: pipeline ordering", () => {
 
   it("returns 429 when the global (durable) limit denies, even if the per-instance pre-filter allowed", async () => {
     submitRateDecisionMock.mockReturnValue({ ok: true });
-    durableDecisionMock.mockResolvedValue({ allowed: false, failedOpen: false, retryAfterSec: 300 });
+    durableDecisionMock.mockResolvedValue({ allowed: false, degraded: false, retryAfterSec: 300 });
     const res = await POST(post(valid));
     expect(res.status).toBe(429);
     expect(res.headers.get("retry-after")).toBe("300");
+    expect(submitEntityMock).not.toHaveBeenCalled();
+  });
+
+  it("fails CLOSED with 503 (not 201) when the durable limiter store is unavailable", async () => {
+    submitRateDecisionMock.mockReturnValue({ ok: true });
+    durableDecisionMock.mockResolvedValue({ allowed: false, degraded: true, retryAfterSec: 5 });
+    const res = await POST(post(valid));
+    expect(res.status).toBe(503);
+    expect(res.headers.get("retry-after")).toBe("5");
     expect(submitEntityMock).not.toHaveBeenCalled();
   });
 

@@ -17,22 +17,23 @@ describe("durableSubmitDecision", () => {
     for (let n = 0; n < 6; n++) results.push(await durableSubmitDecision(store, "1.2.3.4", CFG, now));
     expect(results.slice(0, 5).every((r) => r.allowed)).toBe(true);
     expect(results[5]!.allowed).toBe(false);
-    expect(results[5]!.failedOpen).toBe(false);
+    expect(results[5]!.degraded).toBe(false);
     expect(results[5]!.retryAfterSec).toBeGreaterThan(0);
   });
 
-  it("fails OPEN when the store throws (DB error must not block a legitimate submission)", async () => {
+  it("fails CLOSED (degraded) when the store throws, so a DB fault cannot bypass the cap", async () => {
     const store: SubmitStore = { hit: async () => { throw new Error("db down"); } };
     const r = await durableSubmitDecision(store, "1.2.3.4", CFG, now);
-    expect(r.allowed).toBe(true);
-    expect(r.failedOpen).toBe(true);
+    expect(r.allowed).toBe(false);
+    expect(r.degraded).toBe(true);
+    expect(r.retryAfterSec).toBeGreaterThan(0);
   });
 
-  it("fails OPEN when the store hangs past the timeout", async () => {
+  it("fails CLOSED (degraded) when the store hangs past the timeout, not open — a flood that induces contention is denied", async () => {
     const store: SubmitStore = { hit: () => new Promise(() => {}) }; // never resolves
     const r = await durableSubmitDecision(store, "1.2.3.4", CFG, now, 20);
-    expect(r.allowed).toBe(true);
-    expect(r.failedOpen).toBe(true);
+    expect(r.allowed).toBe(false);
+    expect(r.degraded).toBe(true);
   });
 
   it("computes retry-after from the window end using the DB-aligned window start", async () => {

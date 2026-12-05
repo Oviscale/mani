@@ -33,9 +33,14 @@ export async function POST(request: Request) {
   if (!pre.ok) return json({ error: "rate_limited", requestId }, 429, requestId, pre.headers);
   const durable = await durableSubmitDecision(submitStore, ip, SUBMIT_RATE);
   if (!durable.allowed) {
+    if (durable.degraded) {
+      // Store unavailable: fail closed with a short retry rather than allow (a flood
+      // must not bypass the cap by inducing row-lock contention).
+      log("warn", "submit rate-limit store unavailable; denying as degraded", { requestId });
+      return json({ error: "unavailable", requestId }, 503, requestId, { "retry-after": String(durable.retryAfterSec) });
+    }
     return json({ error: "rate_limited", requestId }, 429, requestId, { "retry-after": String(durable.retryAfterSec) });
   }
-  if (durable.failedOpen) log("warn", "submit rate limit failed open; allowing request", { requestId });
   // Prune expired counters off the response path, on a small fraction of requests.
   if (Math.random() < 0.02) after(() => cleanupExpired());
 
