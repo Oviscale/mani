@@ -1,8 +1,9 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-const { submitEntityMock, submitRateDecisionMock, logMock } = vi.hoisted(() => ({
+const { submitEntityMock, submitRateDecisionMock, durableDecisionMock, logMock } = vi.hoisted(() => ({
   submitEntityMock: vi.fn(),
   submitRateDecisionMock: vi.fn(),
+  durableDecisionMock: vi.fn(),
   logMock: vi.fn(),
 }));
 
@@ -10,6 +11,18 @@ vi.mock("@/lib/db/submit-repo", () => ({ submitEntity: submitEntityMock }));
 vi.mock("@/lib/http/submit-limit", () => ({
   createSubmitLimiter: () => ({}),
   submitRateDecision: submitRateDecisionMock,
+  SUBMIT_RATE: { limit: 5, windowMs: 600_000 },
+}));
+// The global (Neon-backed) limiter is a dependency here; its real behaviour is
+// covered by durable-rate-limit.test.ts and a Neon integration proof.
+vi.mock("@/lib/http/durable-rate-limit", () => ({
+  neonSubmitStore: () => ({}),
+  durableSubmitDecision: durableDecisionMock,
+  cleanupExpired: async () => {},
+}));
+vi.mock("next/server", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("next/server")>()),
+  after: (fn: () => void) => { void fn; },
 }));
 vi.mock("@/lib/log", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@/lib/log")>()),
@@ -45,6 +58,7 @@ async function bodyOf(res: Response): Promise<Record<string, unknown>> {
 beforeEach(() => {
   vi.clearAllMocks();
   submitRateDecisionMock.mockReturnValue({ ok: true });
+  durableDecisionMock.mockResolvedValue({ allowed: true, failedOpen: false, retryAfterSec: 0 });
   submitEntityMock.mockResolvedValue({ id: 7 });
 });
 
@@ -59,6 +73,15 @@ describe("POST /api/submit: pipeline ordering", () => {
     const res = await POST(post(valid));
     expect(res.status).toBe(429);
     expect(res.headers.get("retry-after")).toBe("120");
+    expect(submitEntityMock).not.toHaveBeenCalled();
+  });
+
+  it("returns 429 when the global (durable) limit denies, even if the per-instance pre-filter allowed", async () => {
+    submitRateDecisionMock.mockReturnValue({ ok: true });
+    durableDecisionMock.mockResolvedValue({ allowed: false, failedOpen: false, retryAfterSec: 300 });
+    const res = await POST(post(valid));
+    expect(res.status).toBe(429);
+    expect(res.headers.get("retry-after")).toBe("300");
     expect(submitEntityMock).not.toHaveBeenCalled();
   });
 

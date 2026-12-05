@@ -1,0 +1,17 @@
+[
+  {
+    "slug": "picture-archive",
+    "summary": "The Picture Archive is this project's collection of photographs of Greater Manchester — its landmarks, buildings, streets and the people and communities who shaped the city.\n\nEvery image is held with a known source and a free licence (Creative Commons or public domain) so it can be reused with attribution. Entries range from the Town Hall, the John Rylands Library and Castlefield to Heaton Park and the city's railway stations, each linked to the places, events and people it records.",
+    "references": [
+      { "kind": "web", "title": "Wikimedia Commons: Manchester", "url": "https://commons.wikimedia.org/wiki/Category:Manchester" }
+    ]
+  },
+  {
+    "slug": "red-commemorative-plaque-1945-congress",
+    "summary": "The Fifth Pan-African Congress was held in Manchester in October 1945, with its main sessions at Chorlton-on-Medlock Town Hall on Devas Street. It is commemorated at the site, which is now part of Manchester Metropolitan University.\n\nThe congress gathered delegates who went on to lead African independence movements, among them Kwame Nkrumah, Jomo Kenyatta and George Padmore, and Dr Peter Milliard of the Pan-African Federation opened it. It is widely regarded as a turning point in the history of pan-Africanism and decolonisation.",
+    "references": [
+      { "kind": "web", "title": "Wikipedia: Fifth Pan-African Congress", "url": "https://en.wikipedia.org/wiki/Fifth_Pan-African_Congress" },
+      { "kind": "web", "title": "History of the Pan-African Congress (George Padmore, 1947)", "url": "https://www.marxists.org/archive/padmore/1947/pan-african-congress/ch06.htm" }
+    ]
+  }
+]

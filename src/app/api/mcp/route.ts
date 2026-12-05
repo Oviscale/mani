@@ -2,6 +2,7 @@ import { z } from "zod";
 import { fetchPublishedEntity } from "@/lib/db/content-repo";
 import { fetchGraph } from "@/lib/db/graph-repo";
 import { json, requestIdOf } from "@/lib/http/respond";
+import { BODY_LIMITS, BodyTooLargeError, readJsonCapped } from "@/lib/http/body-limit";
 
 /**
  * Read-only MCP-compatible JSON-RPC surface for Layer 0 and other approved
@@ -38,8 +39,9 @@ export async function POST(request: Request) {
   const requestId = requestIdOf(request);
   let parsed: z.infer<typeof requestSchema>;
   try {
-    parsed = requestSchema.parse(await request.json());
-  } catch {
+    parsed = requestSchema.parse(await readJsonCapped(request, BODY_LIMITS.mcp));
+  } catch (e) {
+    if (e instanceof BodyTooLargeError) return json({ jsonrpc: "2.0", id: null, error: { code: -32600, message: "Request too large" }, requestId }, 413, requestId);
     return json({ jsonrpc: "2.0", id: null, error: { code: -32600, message: "Invalid request" }, requestId }, 400, requestId);
   }
 

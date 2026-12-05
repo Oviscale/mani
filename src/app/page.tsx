@@ -1,9 +1,38 @@
+import { headers } from "next/headers";
 import NodeAscentGraph from "./_components/NodeAscentGraph";
 import ContributePanel from "./_components/ContributePanel";
+import LandingHero, { type FeaturedCard } from "./_components/LandingHero";
 import { fetchGraph } from "@/lib/db/graph-repo";
+import { query } from "@/lib/db/client";
 import { jsonLdScript } from "@/lib/graph/jsonld";
 
 export const dynamic = "force-dynamic";
+
+// A curated, iconic set for the landing cards — varied across categories and all
+// image-bearing. If any is not yet hydrated, the hero simply shows fewer cards.
+const FEATURED_SLUGS = ["manchester", "alan-turing", "the-stone-roses", "suffragettes"];
+
+async function fetchLanding(): Promise<{ featured: FeaturedCard[]; cited: number; images: number }> {
+  try {
+    const featured = await query<FeaturedCard>(
+      `select slug, label, category, media_url, media_alt from entities
+         where slug = any($1::text[]) and superseded_at is null and status = 'published'
+           and media_state = 'approved' and media_url is not null`,
+      [FEATURED_SLUGS],
+    );
+    // Preserve the curated order.
+    const bySlug = new Map(featured.map((f) => [f.slug, f]));
+    const ordered = FEATURED_SLUGS.map((s) => bySlug.get(s)).filter((f): f is FeaturedCard => Boolean(f));
+    const counts = await query<{ cited: number; images: number }>(
+      `select count(*) filter (where hydrated_at is not null)::int as cited,
+              count(*) filter (where media_state = 'approved' and media_url is not null)::int as images
+         from entities where superseded_at is null and status = 'published'`,
+    );
+    return { featured: ordered, cited: counts[0]?.cited ?? 0, images: counts[0]?.images ?? 0 };
+  } catch {
+    return { featured: [], cited: 0, images: 0 };
+  }
+}
 
 export default async function Home() {
   let graph: { nodes: Awaited<ReturnType<typeof fetchGraph>>["nodes"]; edges: Awaited<ReturnType<typeof fetchGraph>>["edges"] };
@@ -12,6 +41,11 @@ export default async function Home() {
   } catch {
     graph = { nodes: [], edges: [] };
   }
+  const { featured, cited, images } = await fetchLanding();
+  // The strict nonce-based CSP (script-src 'nonce-…' 'strict-dynamic', no
+  // 'unsafe-inline') blocks any <script> without the per-request nonce, so this
+  // JSON-LD block must carry it or crawlers lose the Dataset structured data.
+  const nonce = (await headers()).get("x-nonce") ?? undefined;
 
   const ld = {
     "@context": "https://schema.org",
@@ -26,7 +60,7 @@ export default async function Home() {
 
   return (
     <div className="oa-stage">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript(ld) }} />
+      <script type="application/ld+json" nonce={nonce} dangerouslySetInnerHTML={{ __html: jsonLdScript(ld) }} />
       <a className="oa-skip-link" href="#graph-main">Skip to graph content</a>
       <header className="oa-brand" aria-label="Manchester Mark Two">
         <svg className="oa-logo" viewBox="0 0 64 64" aria-hidden="true">
@@ -46,7 +80,9 @@ export default async function Home() {
         </nav>
       </header>
 
-      <main id="graph-main" className="oa-main">
+      <LandingHero nodeCount={graph.nodes.length} edgeCount={graph.edges.length} citedCount={cited} imageCount={images} featured={featured} />
+
+      <main id="graph-main" className="oa-screen">
         <p className="sr-only">An open, public knowledge graph of Greater Manchester, run by the Manchester AI Guild, delivered by Oviscale.</p>
         <section aria-label="Graph exploration" className="oa-graph-region">
           <NodeAscentGraph nodes={graph.nodes} edges={graph.edges} />

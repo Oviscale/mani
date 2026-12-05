@@ -1,0 +1,125 @@
+{
+  "community": "black-asian-manchester-2026-12",
+  "origin": "expansion-2026-12",
+  "entities": [
+    {
+      "slug": "wunmi-mosaku",
+      "label": "Wunmi Mosaku",
+      "type": "person",
+      "category": "Film",
+      "location": "Manchester",
+      "source": "https://en.wikipedia.org/wiki/Wunmi_Mosaku"
+    },
+    {
+      "slug": "shobna-gulati",
+      "label": "Shobna Gulati",
+      "type": "person",
+      "category": "Film",
+      "location": "Openshaw, Manchester",
+      "source": "https://en.wikipedia.org/wiki/Shobna_Gulati"
+    },
+    {
+      "slug": "judi-shekoni",
+      "label": "Judi Shekoni",
+      "type": "person",
+      "category": "Film",
+      "location": "Gorton, Manchester",
+      "source": "https://en.wikipedia.org/wiki/Judi_Shekoni"
+    },
+    {
+      "slug": "afshan-azad",
+      "label": "Afshan Azad",
+      "type": "person",
+      "category": "Film",
+      "location": "Longsight, Manchester",
+      "source": "https://en.wikipedia.org/wiki/Afshan_Azad"
+    },
+    {
+      "slug": "marsha-thomason",
+      "label": "Marsha Thomason",
+      "type": "person",
+      "category": "Film",
+      "location": "Moston, Manchester",
+      "source": "https://en.wikipedia.org/wiki/Marsha_Thomason"
+    },
+    {
+      "slug": "qasim-akhtar",
+      "label": "Qasim Akhtar",
+      "type": "person",
+      "category": "Film",
+      "location": "Burnage, Manchester",
+      "source": "https://en.wikipedia.org/wiki/Qasim_Akhtar"
+    },
+    {
+      "slug": "reece-noi",
+      "label": "Reece Noi",
+      "type": "person",
+      "category": "Film",
+      "location": "Manchester",
+      "source": "https://en.wikipedia.org/wiki/Reece_Noi"
+    },
+    {
+      "slug": "roxy-shahidi",
+      "label": "Roxy Shahidi",
+      "type": "person",
+      "category": "Film",
+      "location": "Whalley Range, Manchester",
+      "source": "https://en.wikipedia.org/wiki/Roxy_Shahidi"
+    },
+    {
+      "slug": "naomi-yang",
+      "label": "Naomi Yang",
+      "type": "person",
+      "category": "Film",
+      "location": "Manchester",
+      "source": "https://en.wikipedia.org/wiki/Naomi_Yang_(actress)"
+    }
+  ],
+  "edges": [
+    {
+      "src": "wunmi-mosaku",
+      "rel": "raised in",
+      "dst": "manchester"
+    },
+    {
+      "src": "shobna-gulati",
+      "rel": "grew up in",
+      "dst": "manchester"
+    },
+    {
+      "src": "judi-shekoni",
+      "rel": "from",
+      "dst": "manchester"
+    },
+    {
+      "src": "afshan-azad",
+      "rel": "born in",
+      "dst": "manchester"
+    },
+    {
+      "src": "marsha-thomason",
+      "rel": "born in",
+      "dst": "manchester"
+    },
+    {
+      "src": "qasim-akhtar",
+      "rel": "from",
+      "dst": "manchester"
+    },
+    {
+      "src": "reece-noi",
+      "rel": "actor in",
+      "dst": "manchester"
+    },
+    {
+      "src": "roxy-shahidi",
+      "rel": "grew up in",
+      "dst": "manchester"
+    },
+    {
+      "src": "naomi-yang",
+      "rel": "grew up in",
+      "dst": "manchester"
+    }
+  ]
+}

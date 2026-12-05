@@ -185,11 +185,16 @@ function drawNodeLabelWithBackground(
   const by = y - size - padY + 3;
   const bw = width + padX * 2;
   const bh = size + padY * 2;
-  context.fillStyle = "rgba(9, 14, 21, 0.86)";
   context.beginPath();
   if (typeof context.roundRect === "function") context.roundRect(bx, by, bw, bh, 5);
   else context.rect(bx, by, bw, bh);
+  // Solid pill + light border so the label reads over nodes AND edges, not just
+  // over empty canvas (the near-transparent fill struck through on hover).
+  context.fillStyle = "#162033";
   context.fill();
+  context.lineWidth = 1;
+  context.strokeStyle = "#2f4a55";
+  context.stroke();
   context.fillStyle = settings.labelColor?.color ?? "#e7edf0";
   context.fillText(data.label, x, y);
 }
@@ -309,6 +314,10 @@ export default function NodeAscentGraph({ nodes, edges }: { nodes: GNode[]; edge
           labelFont,
           labelColor: { color: ink },
           defaultDrawNodeLabel: drawNodeLabelWithBackground,
+          // Draw the HOVER label with the same dark pill. Without this, sigma falls
+          // back to its stock hover renderer (pale box + faint text) which was
+          // unreadable on the dark canvas — the "invisible label on hover" bug.
+          defaultDrawNodeHover: drawNodeLabelWithBackground,
           defaultNodeColor: "#8c9bb0",
           defaultEdgeColor: tokens.edge,
           zIndex: true,

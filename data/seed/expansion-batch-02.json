@@ -1,0 +1,185 @@
+{
+  "community": "black-asian-manchester-2026-12",
+  "origin": "expansion-2026-12",
+  "entities": [
+    {
+      "slug": "marcus-rashford",
+      "label": "Marcus Rashford",
+      "type": "person",
+      "category": "Football",
+      "location": "Manchester",
+      "source": "https://en.wikipedia.org/wiki/Marcus_Rashford"
+    },
+    {
+      "slug": "tosin-adarabioyo",
+      "label": "Tosin Adarabioyo",
+      "type": "person",
+      "category": "Football",
+      "location": "Whalley Range, Manchester",
+      "source": "https://en.wikipedia.org/wiki/Tosin_Adarabioyo"
+    },
+    {
+      "slug": "viv-anderson",
+      "label": "Viv Anderson",
+      "type": "person",
+      "category": "Football",
+      "location": "Manchester",
+      "source": "https://en.wikipedia.org/wiki/Viv_Anderson"
+    },
+    {
+      "slug": "raheem-sterling",
+      "label": "Raheem Sterling",
+      "type": "person",
+      "category": "Football",
+      "location": "Manchester",
+      "source": "https://en.wikipedia.org/wiki/Raheem_Sterling"
+    },
+    {
+      "slug": "yaya-toure",
+      "label": "Yaya Touré",
+      "type": "person",
+      "category": "Football",
+      "location": "Manchester",
+      "source": "https://en.wikipedia.org/wiki/Yaya_Tour%C3%A9"
+    },
+    {
+      "slug": "kolo-toure",
+      "label": "Kolo Touré",
+      "type": "person",
+      "category": "Football",
+      "location": "Manchester",
+      "source": "https://en.wikipedia.org/wiki/Kolo_Tour%C3%A9"
+    },
+    {
+      "slug": "patrice-evra",
+      "label": "Patrice Evra",
+      "type": "person",
+      "category": "Football",
+      "location": "Manchester",
+      "source": "https://en.wikipedia.org/wiki/Patrice_Evra"
+    },
+    {
+      "slug": "dwight-yorke",
+      "label": "Dwight Yorke",
+      "type": "person",
+      "category": "Football",
+      "location": "Manchester",
+      "source": "https://en.wikipedia.org/wiki/Dwight_Yorke"
+    },
+    {
+      "slug": "shaun-goater",
+      "label": "Shaun Goater",
+      "type": "person",
+      "category": "Football",
+      "location": "Manchester",
+      "source": "https://en.wikipedia.org/wiki/Shaun_Goater"
+    },
+    {
+      "slug": "alan-tottoh",
+      "label": "Alan Tottoh",
+      "type": "person",
+      "category": "Sport",
+      "location": "Manchester",
+      "source": "https://en.wikipedia.org/wiki/Alan_Tottoh"
+    },
+    {
+      "slug": "eric-noi",
+      "label": "Eric Noi",
+      "type": "person",
+      "category": "Sport",
+      "location": "Moss Side, Manchester",
+      "source": "https://en.wikipedia.org/wiki/Eric_Noi"
+    },
+    {
+      "slug": "abigail-irozuru",
+      "label": "Abigail Irozuru",
+      "type": "person",
+      "category": "Sport",
+      "location": "Manchester",
+      "source": "https://en.wikipedia.org/wiki/Abigail_Irozuru"
+    },
+    {
+      "slug": "stephi-douglas",
+      "label": "Stephi Douglas",
+      "type": "person",
+      "category": "Sport",
+      "location": "Manchester",
+      "source": "https://en.wikipedia.org/wiki/Stephi_Douglas"
+    },
+    {
+      "slug": "haseeb-hameed",
+      "label": "Haseeb Hameed",
+      "type": "person",
+      "category": "Sport",
+      "location": "Bolton, Greater Manchester",
+      "source": "https://en.wikipedia.org/wiki/Haseeb_Hameed"
+    }
+  ],
+  "edges": [
+    {
+      "src": "marcus-rashford",
+      "rel": "played for",
+      "dst": "manchester-united"
+    },
+    {
+      "src": "tosin-adarabioyo",
+      "rel": "played for",
+      "dst": "manchester-city"
+    },
+    {
+      "src": "viv-anderson",
+      "rel": "played for",
+      "dst": "manchester-united"
+    },
+    {
+      "src": "raheem-sterling",
+      "rel": "played for",
+      "dst": "manchester-city"
+    },
+    {
+      "src": "yaya-toure",
+      "rel": "played for",
+      "dst": "manchester-city"
+    },
+    {
+      "src": "kolo-toure",
+      "rel": "played for",
+      "dst": "manchester-city"
+    },
+    {
+      "src": "patrice-evra",
+      "rel": "played for",
+      "dst": "manchester-united"
+    },
+    {
+      "src": "dwight-yorke",
+      "rel": "played for",
+      "dst": "manchester-united"
+    },
+    {
+      "src": "shaun-goater",
+      "rel": "played for",
+      "dst": "manchester-city"
+    },
+    {
+      "src": "alan-tottoh",
+      "rel": "boxer in",
+      "dst": "manchester"
+    },
+    {
+      "src": "eric-noi",
+      "rel": "from",
+      "dst": "moss-side"
+    },
+    {
+      "src": "abigail-irozuru",
+      "rel": "born in",
+      "dst": "manchester"
+    },
+    {
+      "src": "stephi-douglas",
+      "rel": "born in",
+      "dst": "manchester"
+    }
+  ]
+}
