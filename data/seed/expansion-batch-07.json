@@ -1,0 +1,200 @@
+{
+  "community": "gm-schools-2026-12",
+  "origin": "expansion-2026-12",
+  "entities": [
+    {
+      "slug": "william-hulmes-grammar-school",
+      "label": "William Hulme's Grammar School",
+      "type": "org",
+      "category": "Academia",
+      "location": "Whalley Range, Manchester",
+      "source": "https://en.wikipedia.org/wiki/William_Hulme%27s_Grammar_School"
+    },
+    {
+      "slug": "manchester-grammar-school",
+      "label": "The Manchester Grammar School",
+      "type": "org",
+      "category": "Academia",
+      "location": "Manchester",
+      "source": "https://en.wikipedia.org/wiki/Manchester_Grammar_School"
+    },
+    {
+      "slug": "bolton-school",
+      "label": "Bolton School",
+      "type": "org",
+      "category": "Academia",
+      "location": "Bolton, Greater Manchester",
+      "source": "https://en.wikipedia.org/wiki/Bolton_School"
+    },
+    {
+      "slug": "stockport-grammar-school",
+      "label": "Stockport Grammar School",
+      "type": "org",
+      "category": "Academia",
+      "location": "Stockport, Greater Manchester",
+      "source": "https://en.wikipedia.org/wiki/Stockport_Grammar_School"
+    },
+    {
+      "slug": "cheadle-hulme-school",
+      "label": "Cheadle Hulme School",
+      "type": "org",
+      "category": "Academia",
+      "location": "Cheadle Hulme, Greater Manchester",
+      "source": "https://en.wikipedia.org/wiki/Cheadle_Hulme_School"
+    },
+    {
+      "slug": "chethams-school-of-music",
+      "label": "Chetham's School of Music",
+      "type": "org",
+      "category": "Academia",
+      "location": "Manchester",
+      "source": "https://en.wikipedia.org/wiki/Chetham%27s_School_of_Music"
+    },
+    {
+      "slug": "manchester-high-school-for-girls",
+      "label": "Manchester High School for Girls",
+      "type": "org",
+      "category": "Academia",
+      "location": "Fallowfield, Manchester",
+      "source": "https://en.wikipedia.org/wiki/Manchester_High_School_for_Girls"
+    },
+    {
+      "slug": "bury-grammar-school",
+      "label": "Bury Grammar School",
+      "type": "org",
+      "category": "Academia",
+      "location": "Bury, Greater Manchester",
+      "source": "https://en.wikipedia.org/wiki/Bury_Grammar_School"
+    },
+    {
+      "slug": "altrincham-grammar-school-for-boys",
+      "label": "Altrincham Grammar School for Boys",
+      "type": "org",
+      "category": "Academia",
+      "location": "Altrincham, Greater Manchester",
+      "source": "https://en.wikipedia.org/wiki/Altrincham_Grammar_School_for_Boys"
+    },
+    {
+      "slug": "xaverian-college",
+      "label": "Xaverian College",
+      "type": "org",
+      "category": "Academia",
+      "location": "Rusholme, Manchester",
+      "source": "https://en.wikipedia.org/wiki/Xaverian_College"
+    },
+    {
+      "slug": "withington-girls-school",
+      "label": "Withington Girls' School",
+      "type": "org",
+      "category": "Academia",
+      "location": "Fallowfield, Manchester",
+      "source": "https://en.wikipedia.org/wiki/Withington_Girls%27_School"
+    },
+    {
+      "slug": "stretford-grammar-school",
+      "label": "Stretford Grammar School",
+      "type": "org",
+      "category": "Academia",
+      "location": "Stretford, Greater Manchester",
+      "source": "https://en.wikipedia.org/wiki/Stretford_Grammar_School"
+    },
+    {
+      "slug": "philips-high-school",
+      "label": "Philips High School",
+      "type": "org",
+      "category": "Academia",
+      "location": "Whitefield, Greater Manchester",
+      "source": "https://en.wikipedia.org/wiki/Stand_Grammar_School"
+    },
+    {
+      "slug": "burnage-academy-for-boys",
+      "label": "Burnage Academy for Boys",
+      "type": "org",
+      "category": "Academia",
+      "location": "Burnage, Manchester",
+      "source": "https://en.wikipedia.org/wiki/Burnage_Academy_for_Boys"
+    },
+    {
+      "slug": "parrs-wood-high-school",
+      "label": "Parrs Wood High School",
+      "type": "org",
+      "category": "Academia",
+      "location": "East Didsbury, Manchester",
+      "source": "https://en.wikipedia.org/wiki/Parrs_Wood_High_School"
+    },
+    {
+      "slug": "sale-grammar-school",
+      "label": "Sale Grammar School",
+      "type": "org",
+      "category": "Academia",
+      "location": "Sale, Greater Manchester",
+      "source": "https://en.wikipedia.org/wiki/Sale_Grammar_School"
+    },
+    {
+      "slug": "urmston-grammar",
+      "label": "Urmston Grammar",
+      "type": "org",
+      "category": "Academia",
+      "location": "Urmston, Greater Manchester",
+      "source": "https://en.wikipedia.org/wiki/Urmston_Grammar_School"
+    },
+    {
+      "slug": "canon-slade-school",
+      "label": "Canon Slade School",
+      "type": "org",
+      "category": "Academia",
+      "location": "Bradshaw, Bolton",
+      "source": "https://en.wikipedia.org/wiki/Canon_Slade_School"
+    },
+    {
+      "slug": "thornleigh-salesian-college",
+      "label": "Thornleigh Salesian College",
+      "type": "org",
+      "category": "Academia",
+      "location": "Astley Bridge, Bolton",
+      "source": "https://en.wikipedia.org/wiki/Thornleigh_Salesian_College"
+    }
+  ],
+  "edges": [
+    {
+      "src": "william-hulmes-grammar-school",
+      "rel": "in",
+      "dst": "manchester"
+    },
+    {
+      "src": "manchester-grammar-school",
+      "rel": "in",
+      "dst": "manchester"
+    },
+    {
+      "src": "chethams-school-of-music",
+      "rel": "in",
+      "dst": "manchester"
+    },
+    {
+      "src": "manchester-high-school-for-girls",
+      "rel": "in",
+      "dst": "manchester"
+    },
+    {
+      "src": "xaverian-college",
+      "rel": "in",
+      "dst": "manchester"
+    },
+    {
+      "src": "withington-girls-school",
+      "rel": "in",
+      "dst": "manchester"
+    },
+    {
+      "src": "burnage-academy-for-boys",
+      "rel": "in",
+      "dst": "manchester"
+    },
+    {
+      "src": "parrs-wood-high-school",
+      "rel": "in",
+      "dst": "manchester"
+    }
+  ]
+}
