@@ -153,4 +153,25 @@ Gates: tsc clean, eslint 0 errors/0 warnings, vitest 356/356, next build clean. 
 - eslint warning (unused var in hydrate-image.ts) -> now 0 warnings.
 
 ### Privacy note (owner)
-ip_rate_limit stores client IPs transiently (<=20 min, auto-pruned) solely for abuse prevention. IPs are personal data; lawful basis = legitimate interest, minimal retention. Add a line to the privacy policy. Not a blocker.
+ip_rate_limit stores client IPs transiently (<=20 min, auto-pruned) solely for abuse prevention. IPs are personal data; lawful basis = legitimate interest, minimal retention. Documented in SECURITY.md "Rate limiting and IP addresses". Not a blocker.
+
+## Codex review follow-up + RELEASE (2026-12-05)
+Addressed the Codex review's P0 "production/repository drift": all worktree work was uncommitted on branch fix/graph-evidence-v2 while the main checkout was a different branch (feat/discovery-graph-list), which is why Codex saw the old failing media-rights E2E and apparent drift. login/profile pages are not in this line of work (they belong to the other branch) — out of scope here.
+
+Reconciled onto main (per owner: ship straight to main, no feature branches):
+- Committed all work, rebased onto origin/main (integrating bf1e582 = batch-08 data), pushed straight to main. PR #18 closed and branch fix/graph-evidence-v2 deleted — no stray branch.
+- Released commit (main): f4a7fd1e3d684a3b0690846f81d69e30bfcf8df1
+- Production deployment: https://mani-5t7tyk598-2026oviscaleai.vercel.app  (alias https://mani-omega-nine.vercel.app)
+- Migration applied: 006_ip_rate_limit (Neon).
+
+Security fix (automated review, MEDIUM "fail-open rate limit attacker-inducible"): the durable limiter now FAILS CLOSED — on store error/timeout it returns a degraded 503 + Retry-After instead of allowing, so a flood that induces row-lock contention on one IP cannot bypass the cap. Per-instance in-memory pre-filter still runs first. TDD: durable-rate-limit tests updated red->green; submit-route test added for 503-on-degraded.
+
+E2E runnability (Codex P0): playwright.config now runs the production build (next build --webpack + next start) instead of the Turbopack dev server, which crashes resolving a pages-router manifest inside a linked git worktree. E2E now runs standalone from the worktree.
+
+Verification at release:
+- tsc clean; eslint 0 errors/0 warnings; vitest 357/357; integration 1/1; next build clean.
+- Playwright E2E 22/22 (desktop+mobile) standalone from the worktree.
+- Production smoke test (tests/e2e/smoke.spec.ts) 12/12 live: required routes no 404, 3 graph modes, hero image naturalWidth>0, honest empty-media state, no console/CSP errors.
+- Rate limit live: 400x5 then 429; Neon atomicity proof (20 parallel -> distinct 1..20, exactly 5 allowed).
+
+Still owner/legal (not code): living-person consent/objection/takedown before public promotion; ~72 imageless nodes kept honest (no misleading proxies).
