@@ -1,0 +1,374 @@
+{
+  "community": "gm-football-2026-12",
+  "origin": "expansion-2026-12",
+  "entities": [
+    {
+      "slug": "bolton-wanderers",
+      "label": "Bolton Wanderers",
+      "type": "org",
+      "category": "Football",
+      "location": "Bolton, Greater Manchester",
+      "source": "https://en.wikipedia.org/wiki/Bolton_Wanderers_F.C."
+    },
+    {
+      "slug": "wigan-athletic",
+      "label": "Wigan Athletic",
+      "type": "org",
+      "category": "Football",
+      "location": "Wigan, Greater Manchester",
+      "source": "https://en.wikipedia.org/wiki/Wigan_Athletic_F.C."
+    },
+    {
+      "slug": "oldham-athletic",
+      "label": "Oldham Athletic",
+      "type": "org",
+      "category": "Football",
+      "location": "Oldham, Greater Manchester",
+      "source": "https://en.wikipedia.org/wiki/Oldham_Athletic_A.F.C."
+    },
+    {
+      "slug": "bury-fc",
+      "label": "Bury FC",
+      "type": "org",
+      "category": "Football",
+      "location": "Bury, Greater Manchester",
+      "source": "https://en.wikipedia.org/wiki/Bury_F.C."
+    },
+    {
+      "slug": "rochdale-afc",
+      "label": "Rochdale AFC",
+      "type": "org",
+      "category": "Football",
+      "location": "Rochdale, Greater Manchester",
+      "source": "https://en.wikipedia.org/wiki/Rochdale_A.F.C."
+    },
+    {
+      "slug": "stockport-county",
+      "label": "Stockport County",
+      "type": "org",
+      "category": "Football",
+      "location": "Stockport, Greater Manchester",
+      "source": "https://en.wikipedia.org/wiki/Stockport_County_F.C."
+    },
+    {
+      "slug": "salford-city",
+      "label": "Salford City",
+      "type": "org",
+      "category": "Football",
+      "location": "Salford, Greater Manchester",
+      "source": "https://en.wikipedia.org/wiki/Salford_City_F.C."
+    },
+    {
+      "slug": "altrincham-fc",
+      "label": "Altrincham FC",
+      "type": "org",
+      "category": "Football",
+      "location": "Altrincham, Greater Manchester",
+      "source": "https://en.wikipedia.org/wiki/Altrincham_F.C."
+    },
+    {
+      "slug": "fc-united-of-manchester",
+      "label": "FC United of Manchester",
+      "type": "org",
+      "category": "Football",
+      "location": "Manchester",
+      "source": "https://en.wikipedia.org/wiki/F.C._United_of_Manchester"
+    },
+    {
+      "slug": "stalybridge-celtic",
+      "label": "Stalybridge Celtic",
+      "type": "org",
+      "category": "Football",
+      "location": "Stalybridge, Greater Manchester",
+      "source": "https://en.wikipedia.org/wiki/Stalybridge_Celtic_F.C."
+    },
+    {
+      "slug": "ashton-united",
+      "label": "Ashton United",
+      "type": "org",
+      "category": "Football",
+      "location": "Ashton-under-Lyne, Greater Manchester",
+      "source": "https://en.wikipedia.org/wiki/Ashton_United_F.C."
+    },
+    {
+      "slug": "hyde-united",
+      "label": "Hyde United",
+      "type": "org",
+      "category": "Football",
+      "location": "Hyde, Greater Manchester",
+      "source": "https://en.wikipedia.org/wiki/Hyde_United_F.C."
+    },
+    {
+      "slug": "droylsden-fc",
+      "label": "Droylsden FC",
+      "type": "org",
+      "category": "Football",
+      "location": "Droylsden, Greater Manchester",
+      "source": "https://en.wikipedia.org/wiki/Droylsden_F.C."
+    },
+    {
+      "slug": "manchester-united-1999-treble",
+      "label": "Manchester United's 1999 treble",
+      "type": "event",
+      "category": "Football",
+      "location": "Manchester",
+      "source": "https://en.wikipedia.org/wiki/1999_UEFA_Champions_League_final"
+    },
+    {
+      "slug": "manchester-city-2012-title",
+      "label": "Manchester City's 2012 title",
+      "type": "event",
+      "category": "Football",
+      "location": "Manchester",
+      "source": "https://en.wikipedia.org/wiki/2011%E2%80%9312_Premier_League"
+    },
+    {
+      "slug": "manchester-city-2023-treble",
+      "label": "Manchester City's 2023 treble",
+      "type": "event",
+      "category": "Football",
+      "location": "Manchester",
+      "source": "https://en.wikipedia.org/wiki/2022%E2%80%9323_Manchester_City_F.C._season"
+    },
+    {
+      "slug": "wigan-2013-fa-cup",
+      "label": "Wigan Athletic's 2013 FA Cup",
+      "type": "event",
+      "category": "Football",
+      "location": "Wigan, Greater Manchester",
+      "source": "https://en.wikipedia.org/wiki/2013_FA_Cup_final"
+    },
+    {
+      "slug": "bolton-uefa-cup-2005",
+      "label": "Bolton Wanderers in the UEFA Cup",
+      "type": "event",
+      "category": "Football",
+      "location": "Bolton, Greater Manchester",
+      "source": "https://en.wikipedia.org/wiki/Bolton_Wanderers_F.C."
+    },
+    {
+      "slug": "oldham-1991-promotion",
+      "label": "Oldham Athletic's 1991 promotion",
+      "type": "event",
+      "category": "Football",
+      "location": "Oldham, Greater Manchester",
+      "source": "https://en.wikipedia.org/wiki/Oldham_Athletic_A.F.C."
+    },
+    {
+      "slug": "alex-ferguson",
+      "label": "Sir Alex Ferguson",
+      "type": "person",
+      "category": "Football",
+      "location": "Manchester",
+      "source": "https://en.wikipedia.org/wiki/Alex_Ferguson"
+    },
+    {
+      "slug": "pep-guardiola",
+      "label": "Pep Guardiola",
+      "type": "person",
+      "category": "Football",
+      "location": "Manchester",
+      "source": "https://en.wikipedia.org/wiki/Pep_Guardiola"
+    },
+    {
+      "slug": "ryan-giggs",
+      "label": "Ryan Giggs",
+      "type": "person",
+      "category": "Football",
+      "location": "Manchester",
+      "source": "https://en.wikipedia.org/wiki/Ryan_Giggs"
+    },
+    {
+      "slug": "paul-scholes",
+      "label": "Paul Scholes",
+      "type": "person",
+      "category": "Football",
+      "location": "Manchester",
+      "source": "https://en.wikipedia.org/wiki/Paul_Scholes"
+    },
+    {
+      "slug": "david-beckham",
+      "label": "David Beckham",
+      "type": "person",
+      "category": "Football",
+      "location": "Manchester",
+      "source": "https://en.wikipedia.org/wiki/David_Beckham"
+    },
+    {
+      "slug": "eric-cantona",
+      "label": "Eric Cantona",
+      "type": "person",
+      "category": "Football",
+      "location": "Manchester",
+      "source": "https://en.wikipedia.org/wiki/Eric_Cantona"
+    },
+    {
+      "slug": "peter-schmeichel",
+      "label": "Peter Schmeichel",
+      "type": "person",
+      "category": "Football",
+      "location": "Manchester",
+      "source": "https://en.wikipedia.org/wiki/Peter_Schmeichel"
+    },
+    {
+      "slug": "vincent-kompany",
+      "label": "Vincent Kompany",
+      "type": "person",
+      "category": "Football",
+      "location": "Manchester",
+      "source": "https://en.wikipedia.org/wiki/Vincent_Kompany"
+    },
+    {
+      "slug": "sergio-aguero",
+      "label": "Sergio Aguero",
+      "type": "person",
+      "category": "Football",
+      "location": "Manchester",
+      "source": "https://en.wikipedia.org/wiki/Sergio_Ag%C3%BCero"
+    },
+    {
+      "slug": "david-silva",
+      "label": "David Silva",
+      "type": "person",
+      "category": "Football",
+      "location": "Manchester",
+      "source": "https://en.wikipedia.org/wiki/David_Silva"
+    },
+    {
+      "slug": "denis-law",
+      "label": "Denis Law",
+      "type": "person",
+      "category": "Football",
+      "location": "Manchester",
+      "source": "https://en.wikipedia.org/wiki/Denis_Law"
+    },
+    {
+      "slug": "sam-allardyce",
+      "label": "Sam Allardyce",
+      "type": "person",
+      "category": "Football",
+      "location": "Bolton, Greater Manchester",
+      "source": "https://en.wikipedia.org/wiki/Sam_Allardyce"
+    },
+    {
+      "slug": "gary-neville",
+      "label": "Gary Neville",
+      "type": "person",
+      "category": "Football",
+      "location": "Bury, Greater Manchester",
+      "source": "https://en.wikipedia.org/wiki/Gary_Neville"
+    }
+  ],
+  "edges": [
+    {
+      "src": "alex-ferguson",
+      "rel": "managed",
+      "dst": "manchester-united"
+    },
+    {
+      "src": "pep-guardiola",
+      "rel": "managed",
+      "dst": "manchester-city"
+    },
+    {
+      "src": "ryan-giggs",
+      "rel": "played for",
+      "dst": "manchester-united"
+    },
+    {
+      "src": "ryan-giggs",
+      "rel": "co-owns",
+      "dst": "salford-city"
+    },
+    {
+      "src": "paul-scholes",
+      "rel": "played for",
+      "dst": "manchester-united"
+    },
+    {
+      "src": "david-beckham",
+      "rel": "played for",
+      "dst": "manchester-united"
+    },
+    {
+      "src": "david-beckham",
+      "rel": "co-owns",
+      "dst": "salford-city"
+    },
+    {
+      "src": "eric-cantona",
+      "rel": "played for",
+      "dst": "manchester-united"
+    },
+    {
+      "src": "peter-schmeichel",
+      "rel": "played for",
+      "dst": "manchester-united"
+    },
+    {
+      "src": "vincent-kompany",
+      "rel": "played for",
+      "dst": "manchester-city"
+    },
+    {
+      "src": "sergio-aguero",
+      "rel": "played for",
+      "dst": "manchester-city"
+    },
+    {
+      "src": "david-silva",
+      "rel": "played for",
+      "dst": "manchester-city"
+    },
+    {
+      "src": "denis-law",
+      "rel": "played for",
+      "dst": "manchester-city"
+    },
+    {
+      "src": "sam-allardyce",
+      "rel": "played for",
+      "dst": "bolton-wanderers"
+    },
+    {
+      "src": "gary-neville",
+      "rel": "played for",
+      "dst": "manchester-united"
+    },
+    {
+      "src": "gary-neville",
+      "rel": "co-owns",
+      "dst": "salford-city"
+    },
+    {
+      "src": "manchester-united-1999-treble",
+      "rel": "won by",
+      "dst": "manchester-united"
+    },
+    {
+      "src": "manchester-city-2012-title",
+      "rel": "won by",
+      "dst": "manchester-city"
+    },
+    {
+      "src": "manchester-city-2023-treble",
+      "rel": "won by",
+      "dst": "manchester-city"
+    },
+    {
+      "src": "wigan-2013-fa-cup",
+      "rel": "won by",
+      "dst": "wigan-athletic"
+    },
+    {
+      "src": "bolton-uefa-cup-2005",
+      "rel": "achieved by",
+      "dst": "bolton-wanderers"
+    },
+    {
+      "src": "oldham-1991-promotion",
+      "rel": "achieved by",
+      "dst": "oldham-athletic"
+    }
+  ]
+}

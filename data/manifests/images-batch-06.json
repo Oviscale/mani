@@ -1,0 +1,134 @@
+[
+  {
+    "slug": "alex-ferguson",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/1/14/Alex_Ferguson.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File%3AAlex_Ferguson.jpg",
+    "alt": "A photograph of Sir Alex Ferguson.",
+    "caption": "The football manager Sir Alex Ferguson",
+    "license": "cc-by-2.0",
+    "sha1": "6f83a92f8975397273c0e9c49b395e553bf118c4",
+    "retrieval_date": "2026-12-05",
+    "attribution": "Austin Osuide"
+  },
+  {
+    "slug": "pep-guardiola",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/e/e6/Manager_Josep_Guardiola.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File%3AManager_Josep_Guardiola.jpg",
+    "alt": "A photograph of Pep Guardiola.",
+    "caption": "The football manager Pep Guardiola",
+    "license": "cc-by-2.0",
+    "sha1": "40e58d741702b173512240c71a0ea1a1dd7a91fb",
+    "retrieval_date": "2026-12-05",
+    "attribution": "tpower1978"
+  },
+  {
+    "slug": "ryan-giggs",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/e/e5/Ryan_Giggs_GB_Team_2012.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File%3ARyan_Giggs_GB_Team_2012.jpg",
+    "alt": "A photograph of Ryan Giggs.",
+    "caption": "The footballer Ryan Giggs",
+    "license": "cc-by-sa-2.0",
+    "sha1": "440ba18b570de87ad784a1af0d32f73521e0b6a6",
+    "retrieval_date": "2026-12-05",
+    "attribution": "Jon Candy"
+  },
+  {
+    "slug": "paul-scholes",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/c/c3/Paul_Scholes_2017.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File%3APaul_Scholes_2017.jpg",
+    "alt": "A photograph of Paul Scholes.",
+    "caption": "The footballer Paul Scholes",
+    "license": "cc-by-4.0",
+    "sha1": "ad388b895050e02c7b486936a3c29e4a977e8ba6",
+    "retrieval_date": "2026-12-05",
+    "attribution": "Biser Todorov"
+  },
+  {
+    "slug": "david-beckham",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/7/7a/David_Beckham_2009.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File%3ADavid_Beckham_2009.jpg",
+    "alt": "A photograph of David Beckham.",
+    "caption": "The footballer David Beckham",
+    "license": "cc-by-sa-2.0",
+    "sha1": "9f984a187429496866442f5b04b57ce6981b4210",
+    "retrieval_date": "2026-12-05",
+    "attribution": "The Democratic Alliance"
+  },
+  {
+    "slug": "eric-cantona",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/f/f4/Eric_Cantona_Cannes_2009.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File%3AEric_Cantona_Cannes_2009.jpg",
+    "alt": "A photograph of Eric Cantona.",
+    "caption": "The footballer Eric Cantona",
+    "license": "cc-by-sa-3.0",
+    "sha1": "e0949a03aed1facfdeddc8e887d33a8e0f9e7cb8",
+    "retrieval_date": "2026-12-05",
+    "attribution": "Georges Biard"
+  },
+  {
+    "slug": "peter-schmeichel",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/9/99/Peter_Schmeichel_2012-01-03_001.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File%3APeter_Schmeichel_2012-01-03_001.jpg",
+    "alt": "A photograph of Peter Schmeichel.",
+    "caption": "The goalkeeper Peter Schmeichel",
+    "license": "cc-by-3.0",
+    "sha1": "a839ee25ddd9b7b218de0fa162a8e599ba78951f",
+    "retrieval_date": "2026-12-05",
+    "attribution": "Carlsberg Group"
+  },
+  {
+    "slug": "vincent-kompany",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/6/6d/Vincent_Kompany_statue_-_Etihad_Stadium.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File%3AVincent_Kompany_statue_-_Etihad_Stadium.jpg",
+    "alt": "A statue of the footballer Vincent Kompany outside the Etihad Stadium.",
+    "caption": "A statue of Vincent Kompany at the Etihad Stadium, Manchester",
+    "license": "cc-by-sa-4.0",
+    "sha1": "2e1a65bca74a3fedf9e70a4945e4a218e7d90291",
+    "retrieval_date": "2026-12-05",
+    "attribution": "Christian David"
+  },
+  {
+    "slug": "sergio-aguero",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/3/36/Sergio_Ag%C3%BCero_20180626.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File%3ASergio_Ag%C3%BCero_20180626.jpg",
+    "alt": "A photograph of Sergio Aguero.",
+    "caption": "The footballer Sergio Aguero",
+    "license": "cc-by-sa-3.0",
+    "sha1": "c095972623b32dd0fc8e85e496f9bab36e12e05e",
+    "retrieval_date": "2026-12-05",
+    "attribution": "Кирилл Венедиктов"
+  },
+  {
+    "slug": "denis-law",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/d/d8/Denis_Law.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File%3ADenis_Law.jpg",
+    "alt": "A photograph of Denis Law.",
+    "caption": "The footballer Denis Law",
+    "license": "cc-by-2.0",
+    "sha1": "a4f94d7970e61958ccc596b4e323f9b688accd61",
+    "retrieval_date": "2026-12-05",
+    "attribution": "Danny Molyneux"
+  },
+  {
+    "slug": "sam-allardyce",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/1/1d/Sam_Allardyce_Airport.png",
+    "source_url": "https://commons.wikimedia.org/wiki/File%3ASam_Allardyce_Airport.png",
+    "alt": "A photograph of Sam Allardyce.",
+    "caption": "Sam Allardyce",
+    "license": "cc-by-3.0",
+    "sha1": "b236f74a88e801a30abaa115cd371d9b07a09859",
+    "retrieval_date": "2026-12-05",
+    "attribution": "michael.kjaer"
+  },
+  {
+    "slug": "gary-neville",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/c/c9/Gary_Neville_2014_%28cropped%29.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File%3AGary_Neville_2014_(cropped).jpg",
+    "alt": "A photograph of Gary Neville.",
+    "caption": "The footballer Gary Neville",
+    "license": "cc-by-2.0",
+    "sha1": "420da087d04a1c5f3f838d7f52af28794f6e8156",
+    "retrieval_date": "2026-12-05",
+    "attribution": "University of Salford Press Office"
+  }
+]
