@@ -58,4 +58,14 @@ test.describe("public discovery", () => {
     expect(response.headers()["x-content-type-options"]).toBe("nosniff");
     expect(response.headers()["x-frame-options"]).toBe("DENY");
   });
+
+  test("the node breadcrumb category link navigates back to the category listing", async ({ page }) => {
+    await page.goto("/node/manchester");
+    const crumb = page.locator(".nd-crumbs a").nth(1);
+    await expect(crumb).toHaveText("Why You Love Manchester");
+    await expect(crumb).toHaveAttribute("href", /^\/category\//);
+    await crumb.click();
+    await expect(page).toHaveURL(/\/category\//);
+    await expect(page.getByRole("heading", { name: "Why You Love Manchester" })).toBeVisible();
+  });
 });

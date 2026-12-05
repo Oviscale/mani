@@ -5,6 +5,7 @@ import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 import { fetchEntityRelations, fetchPublishedEntity } from "@/lib/db/content-repo";
 import { entityJsonLd, jsonLdScript } from "@/lib/graph/jsonld";
+import { slugifySegment } from "@/lib/content/routes";
 import { publicUrl } from "@/lib/site";
 import type { EntityRow, GalleryImage, WikiReference } from "@/lib/graph/shape";
 
@@ -75,7 +76,7 @@ export default async function NodePage({ params }: Props) {
 
       <nav className="nd-crumbs" aria-label="Breadcrumb">
         <Link href="/">Manchester Mark Two</Link><span aria-hidden="true">/</span>
-        <Link href={`/?category=${encodeURIComponent(entity.category)}`}>{entity.category}</Link><span aria-hidden="true">/</span>
+        <Link href={`/category/${slugifySegment(entity.category)}`}>{entity.category}</Link><span aria-hidden="true">/</span>
         <span aria-current="page">{entity.label}</span>
       </nav>
 
