@@ -10,14 +10,21 @@ export const dynamic = "force-dynamic";
 
 // A curated, iconic set for the landing cards — varied across categories and all
 // image-bearing. If any is not yet hydrated, the hero simply shows fewer cards.
-const FEATURED_SLUGS = ["manchester", "alan-turing", "the-stone-roses", "suffragettes"];
+const FEATURED_SLUGS = [
+  "manchester", "alan-turing", "the-stone-roses", "suffragettes",
+  "marcus-rashford", "oasis", "abigail-irozuru", "kath-locke-centre",
+];
 
 async function fetchLanding(): Promise<{ featured: FeaturedCard[]; cited: number; images: number }> {
   try {
+    // Featured cards may include entries with no reviewed image: the hero renders
+    // those as a palette tile (no fabricated photo), so do not require media here.
     const featured = await query<FeaturedCard>(
-      `select slug, label, category, media_url, media_alt from entities
-         where slug = any($1::text[]) and superseded_at is null and status = 'published'
-           and media_state = 'approved' and media_url is not null`,
+      `select slug, label, category,
+              case when media_state = 'approved' then media_url else null end as media_url,
+              media_alt
+         from entities
+         where slug = any($1::text[]) and superseded_at is null and status = 'published'`,
       [FEATURED_SLUGS],
     );
     // Preserve the curated order.

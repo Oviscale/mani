@@ -47,8 +47,13 @@ const SQUARES: { x: number; y: number; s: number; c: string; fill: boolean; d: n
   { x: 29, y: 90, s: 6, c: "#e4604f", fill: false, d: 4.5 },
 ];
 
+/** Category -> a stable slug used as a CSS hook ([data-cat]) so each card's accent
+ *  can be tied to the hero-square palette without an inline style (CSP-blocked). */
+const catSlug = (category: string) =>
+  category.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
 export default function LandingHero({ nodeCount, edgeCount, citedCount, imageCount, featured }: Props) {
-  const cards = featured.filter((c) => c.media_url).slice(0, 4);
+  const cards = featured.slice(0, 8);
   return (
     <section className="lh" aria-labelledby="lh-title">
       {/* Position, size, colour and delay for each square live in globals.css as
@@ -86,10 +91,16 @@ export default function LandingHero({ nodeCount, edgeCount, citedCount, imageCou
           <ul className="lh-cards" id="lh-featured" aria-label="A few entries from the graph">
             {cards.map((c) => (
               <li key={c.slug}>
-                <a className="lh-card" href={`/node/${encodeURIComponent(c.slug)}`}>
-                  <span className="lh-card-img">
-                    <img src={c.media_url ?? ""} alt={c.media_alt || c.label} loading="lazy" />
-                  </span>
+                <a className="lh-card" data-cat={catSlug(c.category)} href={`/node/${encodeURIComponent(c.slug)}`}>
+                  {c.media_url ? (
+                    <span className="lh-card-img">
+                      <img src={c.media_url} alt={c.media_alt || c.label} loading="lazy" />
+                    </span>
+                  ) : (
+                    // No reviewed image: a palette tile matching the hero squares, not a
+                    // fabricated photo. The accent comes from the card's [data-cat] rule.
+                    <span className="lh-card-img lh-card-img--tile" aria-hidden="true"><i /></span>
+                  )}
                   <span className="lh-card-meta">
                     <strong>{c.label}</strong>
                     <span>{c.category} · cited</span>

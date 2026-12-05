@@ -251,9 +251,11 @@ textarea:focus-visible {
   gap: 16px;
 }
 .lh-card {
+  --accent: var(--teal);
   display: block;
   background: var(--panel);
   border: 1px solid var(--panel-bd);
+  border-top: 3px solid var(--accent);
   border-radius: 14px;
   overflow: hidden;
   text-decoration: none;
@@ -262,7 +264,30 @@ textarea:focus-visible {
 }
 .lh-card:hover {
   transform: translateY(-3px);
-  border-color: var(--teal);
+  border-color: var(--accent);
+}
+/* Accent per category, drawn from the hero-square palette, so the cards read as
+   part of the same constellation as the squares above. */
+.lh-card[data-cat="why-you-love-manchester"] { --accent: #22d3aa; }
+.lh-card[data-cat="academia"] { --accent: #4ea8de; }
+.lh-card[data-cat="music"] { --accent: #8b7cf6; }
+.lh-card[data-cat="political-community-leaders"] { --accent: #e4604f; }
+.lh-card[data-cat="football"] { --accent: #f4b740; }
+.lh-card[data-cat="sport"] { --accent: #4ea8de; }
+.lh-card[data-cat="community-groups"] { --accent: #e4604f; }
+/* Imageless featured card: a solid palette tile echoing the hero squares. */
+.lh-card-img--tile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: color-mix(in srgb, var(--accent) 22%, #0d141f);
+}
+.lh-card-img--tile i {
+  width: 28%;
+  aspect-ratio: 1;
+  border-radius: 6px;
+  background: var(--accent);
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--accent) 24%, transparent);
 }
 .lh-card-img {
   display: block;
