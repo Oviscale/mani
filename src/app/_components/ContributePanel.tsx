@@ -110,7 +110,7 @@ export default function ContributePanel() {
           {status.kind === "ok" ? (
             <div className="oa-done">
               <p role="status" aria-live="polite" className="oa-status" data-kind="ok">
-                Thanks — your submission is in the queue for review.
+                Thanks. Your submission is in the queue for review.
               </p>
               <div className="oa-actions">
                 <button type="button" onClick={addAnother}>

@@ -34,9 +34,9 @@ const SEED_DECORATION_KEYS = ["seed-halo", "seed-ring", "seed-gap"] as const;
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"] as const;
 const FALLBACK_TOKENS: GraphTokens = { bg: "#0b1017", seed: "#22D3AA", halo: "rgba(34,211,170,0.14)", edge: "#3a4964", edgeDirect: "#3ee3bd" };
 const MODE_NOTES: Record<GraphView, string> = {
-  atlas: "Atlas — clusters by community",
-  constellation: "Constellation — orbits by community",
-  "living-map": "Living Map — time-ordered flow",
+  atlas: "Atlas: clusters by community",
+  constellation: "Constellation: orbits by community",
+  "living-map": "Living Map: time-ordered flow",
 };
 
 function safeSource(value: string | null): URL | null {
@@ -507,10 +507,10 @@ export default function NodeAscentGraph({ nodes, edges }: { nodes: GNode[]; edge
             <div className="gw-segmented gw-modes" role="group" aria-label="Graph presentation"><button type="button" aria-pressed={graphView === "atlas"} onClick={() => setGraphView("atlas")}>Atlas</button><button type="button" aria-pressed={graphView === "constellation"} onClick={() => setGraphView("constellation")}>Constellation</button><button type="button" aria-pressed={graphView === "living-map"} onClick={() => setGraphView("living-map")}>Living Map</button></div>
           </div>
           <p className="gw-mode-caption">
-            Each is a distinct layout — Atlas: clusters by community · Constellation: orbits by community · Living Map: time-ordered flow.
+            Each is a distinct layout. Atlas: clusters by community · Constellation: orbits by community · Living Map: time-ordered flow.
             <span className="sr-only" aria-live="polite"> Showing {MODE_NOTES[graphView]}.</span>
           </p>
-          <p className="gw-ask-note" id="gw-ask-note" role="status">{askNotice ? "Ask the archive is a preview and is not connected yet. Use “Filter entries” to narrow the graph." : "Ask the archive is a preview — not yet connected."}</p>
+          <p className="gw-ask-note" id="gw-ask-note" role="status">{askNotice ? "Ask the archive is a preview and is not connected yet. Use “Filter entries” to narrow the graph." : "Ask the archive is a preview, not yet connected."}</p>
 
           <div className="gw-canvas">
             <div ref={containerRef} className="oa-graph-surface" aria-hidden={viewMode === "list"} />
@@ -570,7 +570,7 @@ export default function NodeAscentGraph({ nodes, edges }: { nodes: GNode[]; edge
                 <li><p className="gw-k">Source</p>{sourceUrl ? <p className="gw-v gw-v--id">{sourceUrl.hostname}</p> : <p className="gw-v oa-missing">Evidence unavailable</p>}</li>
                 <li><p className="gw-k">Attribution</p><p className="gw-v">Manchester Mark Two</p><p className="gw-d">Run by the Manchester AI Guild</p></li>
               </ol>
-              <p className="gw-licence"><span>Licence <b>CC BY-SA 4.0</b> — reuse with attribution, share alike.</span></p>
+              <p className="gw-licence"><span>Licence <b>CC BY-SA 4.0</b>. Reuse with attribution, share alike.</span></p>
             </section>
 
             <section className="gw-block" aria-labelledby="gw-sum-heading">

@@ -57,7 +57,7 @@ describe("media manifest validator", () => {
     const r = validateManifest([good({ licence: "cc-by-sa-3.0-de", attribution: "Arne Müseler" })]);
     expect(r.approved).toHaveLength(1);
     expect(r.approved[0]?.licence_label).toBe("CC BY-SA 3.0 DE");
-    expect(r.approved[0]?.attribution_line).toBe("Arne Müseler — CC BY-SA 3.0 DE");
+    expect(r.approved[0]?.attribution_line).toBe("Arne Müseler · CC BY-SA 3.0 DE");
   });
 
   it("quarantines a non-free licence", () => {

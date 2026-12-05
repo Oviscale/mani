@@ -73,7 +73,7 @@ export default function LandingHero({ nodeCount, edgeCount, citedCount, imageCou
           Everything that makes <em>Manchester</em>, Manchester.
         </h1>
         <p className="lh-sub">
-          People, places, football, music, co-ops and the words we actually say — gathered into one
+          People, places, football, music, co-ops and the words we actually say, gathered into one
           connected map of the city, with every entry traced back to a real source.
         </p>
         <div className="lh-cta">

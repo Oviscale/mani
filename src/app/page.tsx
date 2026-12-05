@@ -57,7 +57,7 @@ export default async function Home() {
   const ld = {
     "@context": "https://schema.org",
     "@type": "Dataset",
-    name: "Manchester — an open knowledge graph",
+    name: "Manchester: an open knowledge graph",
     description: "An open, public knowledge graph of Greater Manchester: places, people, makers and moments, connected.",
     license: "https://creativecommons.org/licenses/by-sa/4.0/",
     creator: { "@type": "Organization", name: "Manchester AI Guild" },

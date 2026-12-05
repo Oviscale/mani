@@ -150,7 +150,7 @@ function attributionLine(r: MediaRecord): string | null {
   const who = isRealAttribution(r.attribution) ? r.attribution : isRealAttribution(r.author) ? r.author : null;
   if (!lic.needsAttribution) return who;
   // CC BY / BY-SA: name — Licence (source link rendered separately from source_url)
-  return who ? `${who} — ${lic.label}` : null;
+  return who ? `${who} · ${lic.label}` : null;
 }
 
 /** Validate a raw manifest array into approved / quarantined / invalid buckets. */

@@ -16,7 +16,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
         <button type="submit">Search</button>
       </form>
       {q && <p>{rows.length} result{rows.length === 1 ? "" : "s"} for “{q}”.</p>}
-      <ul>{rows.map((entity) => <li key={entity.id}><Link href={`/node/${encodeURIComponent(entity.slug)}`}>{entity.label}</Link> — {entity.category}</li>)}</ul>
+      <ul>{rows.map((entity) => <li key={entity.id}><Link href={`/node/${encodeURIComponent(entity.slug)}`}>{entity.label}</Link> · {entity.category}</li>)}</ul>
       {q && rows.length === 0 && <p>No published entries matched that search.</p>}
     </main>
   );

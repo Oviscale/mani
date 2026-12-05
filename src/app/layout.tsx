@@ -10,11 +10,11 @@ const display = Fraunces({ subsets: ["latin"], weight: ["400", "600", "900"], st
 
 export const metadata: Metadata = {
   metadataBase: new URL(PUBLIC_SITE_URL),
-  title: { default: `${SITE_NAME} — The Deep Manchester Knowledge Graph`, template: `%s · ${SITE_NAME}` },
+  title: { default: `${SITE_NAME}: The Deep Manchester Knowledge Graph`, template: `%s · ${SITE_NAME}` },
   description: SITE_DESCRIPTION,
   alternates: { canonical: "/" },
   applicationName: SITE_NAME,
-  openGraph: { title: `${SITE_NAME} — The Deep Manchester Knowledge Graph`, description: SITE_DESCRIPTION, type: "website", url: PUBLIC_SITE_URL, siteName: SITE_NAME },
+  openGraph: { title: `${SITE_NAME}: The Deep Manchester Knowledge Graph`, description: SITE_DESCRIPTION, type: "website", url: PUBLIC_SITE_URL, siteName: SITE_NAME },
   twitter: { card: "summary", title: SITE_NAME, description: SITE_DESCRIPTION },
   robots: { index: true, follow: true },
 };

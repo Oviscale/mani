@@ -41,7 +41,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const entity = await fetchPublishedEntity(slug);
   if (!entity) return { title: "Entry not found", robots: { index: false, follow: false } };
   const canonical = `/node/${encodeURIComponent(entity.slug)}`;
-  return { title: entity.label, description: `${entity.label} — ${entity.category} in the Manchester Mark Two knowledge graph.`, alternates: { canonical }, openGraph: { type: "article", url: publicUrl(canonical), title: entity.label } };
+  return { title: entity.label, description: `${entity.label}: ${entity.category} in the Manchester Mark Two knowledge graph.`, alternates: { canonical }, openGraph: { type: "article", url: publicUrl(canonical), title: entity.label } };
 }
 
 export default async function NodePage({ params }: Props) {
@@ -84,7 +84,7 @@ export default async function NodePage({ params }: Props) {
           {hasImage ? (
             <figure className="nd-hero">
               <img src={entity.media_url ?? ""} alt={entity.media_alt || entity.media_caption || entity.label} />
-              {entity.media_caption && <figcaption>{entity.media_caption}{entity.media_attribution ? ` — ${entity.media_attribution}` : entity.media_license ? ` — ${entity.media_license}` : ""}</figcaption>}
+              {entity.media_caption && <figcaption>{entity.media_caption}{entity.media_attribution ? ` · ${entity.media_attribution}` : entity.media_license ? ` · ${entity.media_license}` : ""}</figcaption>}
             </figure>
           ) : (
             <div className="nd-hero nd-hero--empty" role="img" aria-label="No reviewed image for this entry yet">
@@ -169,7 +169,7 @@ export default async function NodePage({ params }: Props) {
                         <figure>
                           <img src={g.url} alt={g.alt || g.caption || entity.label} loading="lazy" />
                           {(g.caption || g.attribution) && (
-                            <figcaption>{g.caption}{g.attribution ? ` — ${g.attribution}` : g.license ? ` — ${g.license}` : ""}</figcaption>
+                            <figcaption>{g.caption}{g.attribution ? ` · ${g.attribution}` : g.license ? ` · ${g.license}` : ""}</figcaption>
                           )}
                         </figure>
                       </li>
@@ -192,7 +192,7 @@ export default async function NodePage({ params }: Props) {
                   {printRefs.length > 0 ? (
                     <ul className="nd-reflist">
                       {printRefs.map((r, i) => (
-                        <li key={i}>{r.author ? `${r.author}, ` : ""}<cite>{r.title}</cite>{r.year ? ` (${r.year})` : ""}{r.note ? ` — ${r.note}` : ""}</li>
+                        <li key={i}>{r.author ? `${r.author}, ` : ""}<cite>{r.title}</cite>{r.year ? ` (${r.year})` : ""}{r.note ? ` · ${r.note}` : ""}</li>
                       ))}
                     </ul>
                   ) : (
