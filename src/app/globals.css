@@ -1644,3 +1644,12 @@ button.gw-card:hover {
 .nd-reflist li { border-top: 1px solid var(--line); padding: 12px 0; color: var(--ink); font-size: 0.92rem; line-height: 1.5; }
 .nd-reflist li:last-child { border-bottom: 1px solid var(--line); }
 .nd-reflist cite { font-style: italic; color: var(--ink); }
+
+/* Custom 404 (class-styled, no inline styles, so the nonce CSP stays clean). */
+.nf { min-height: 70vh; display: grid; place-items: center; padding: 48px 16px; }
+.nf-card { max-width: 480px; text-align: center; }
+.nf-code { font-family: var(--mono); font-size: 14px; letter-spacing: 0.3em; color: var(--teal, #22d3aa); margin: 0 0 12px; }
+.nf-title { font-family: var(--display); font-size: clamp(26px, 5vw, 40px); line-height: 1.15; margin: 0 0 12px; color: var(--ink); }
+.nf-sub { color: var(--ink); opacity: 0.8; margin: 0 0 28px; line-height: 1.55; }
+.nf-home { display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 8px; background: var(--teal, #22d3aa); color: #06131d; font-weight: 600; text-decoration: none; }
+.nf-home:hover { filter: brightness(1.08); }

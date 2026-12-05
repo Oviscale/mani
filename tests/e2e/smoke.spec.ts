@@ -41,6 +41,19 @@ test.describe("production smoke", () => {
     }
   });
 
+  test("a 404 route renders the custom not-found page with no CSP violation", async ({ page }) => {
+    const cspErrors: string[] = [];
+    page.on("console", (msg) => {
+      const t = msg.text();
+      if (msg.type() === "error" && /content security policy|inline style/i.test(t)) cspErrors.push(t);
+    });
+    const response = await page.goto("/node/does-not-exist-404-smoke");
+    expect(response?.status()).toBe(404);
+    await expect(page.locator(".nf-card")).toBeVisible();
+    await page.waitForLoadState("networkidle");
+    expect(cspErrors, `CSP errors on 404:\n${cspErrors.join("\n")}`).toEqual([]);
+  });
+
   test("homepage load has no console errors (CSP or failed resource)", async ({ page }) => {
     const errors: string[] = [];
     page.on("console", (msg) => {
