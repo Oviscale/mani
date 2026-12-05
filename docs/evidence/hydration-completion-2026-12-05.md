@@ -175,3 +175,10 @@ Verification at release:
 - Rate limit live: 400x5 then 429; Neon atomicity proof (20 parallel -> distinct 1..20, exactly 5 allowed).
 
 Still owner/legal (not code): living-person consent/objection/takedown before public promotion; ~72 imageless nodes kept honest (no misleading proxies).
+
+## Final release (2026-12-05, redeploy + full checks)
+- Released commit (main): 9f11f0a192c32e470df326bb59d7c2f0593c571f (live = main tip).
+- Production: https://mani-quwn4h7yq-2026oviscaleai.vercel.app (alias https://mani-omega-nine.vercel.app).
+- Console hygiene (Codex P2): Next's built-in 404 applied an inline style that the nonce CSP blocked, logging a CSP error on every missing route. Added a class-styled custom not-found page (src/app/not-found.tsx + .nf styles); the CSP error is gone. Smoke test added that a 404 route renders the custom page with no CSP violation. (Homepage had no font-preload warnings on this build.)
+- Full checks at release: tsc clean; eslint 0/0; vitest 357/357; integration 1/1; next build clean; Playwright E2E 22/22 standalone; production smoke 14/14 live (incl. the 404 CSP test); rate limit 400x5 then 429 live; responsive screenshots at 390/768/1440 (no overflow) in docs/evidence/screenshots/.
+- Remaining are owner/legal or a separate branch: living-person consent/takedown; login/profile (belong to feat/discovery-graph-list, not this line); ~72 imageless nodes (deliberate honest empty state).
