@@ -1,0 +1,33 @@
+{
+  "community": "black-asian-manchester-2026-12",
+  "origin": "expansion-2026-12",
+  "entities": [
+    { "slug": "w-arthur-lewis", "label": "W. Arthur Lewis", "type": "person", "category": "Academia", "location": "Manchester", "source": "https://en.wikipedia.org/wiki/W._Arthur_Lewis" },
+    { "slug": "david-olusoga", "label": "David Olusoga", "type": "person", "category": "Academia", "location": "Manchester", "source": "https://en.wikipedia.org/wiki/David_Olusoga" },
+    { "slug": "lemn-sissay", "label": "Lemn Sissay", "type": "person", "category": "Books", "location": "Manchester", "source": "https://en.wikipedia.org/wiki/Lemn_Sissay" },
+    { "slug": "edward-theophilus-nelson", "label": "Edward Theophilus Nelson", "type": "person", "category": "Political & Community Leaders", "location": "Manchester", "source": "https://en.wikipedia.org/wiki/Edward_Theophilus_Nelson" },
+    { "slug": "yomi-mambu", "label": "Yomi Mambu", "type": "person", "category": "Political & Community Leaders", "location": "Manchester", "source": "https://www.racearchive.org.uk/yomi-mambu-manchesters-first-black-lord-mayor/" },
+    { "slug": "chila-kumari-burman", "label": "Chila Kumari Burman", "type": "person", "category": "Art", "location": "Manchester", "source": "https://en.wikipedia.org/wiki/Chila_Kumari_Burman" },
+    { "slug": "gyani-sundar-singh-sagar", "label": "Gyani Sundar Singh Sagar", "type": "person", "category": "Political & Community Leaders", "location": "Manchester", "source": "https://en.wikipedia.org/wiki/Gyani_Sundar_Singh_Sagar" },
+    { "slug": "anwar-ditta", "label": "Anwar Ditta", "type": "person", "category": "Political & Community Leaders", "location": "Rochdale, Greater Manchester", "source": "https://en.wikipedia.org/wiki/Anwar_Ditta" },
+    { "slug": "curry-mile", "label": "Curry Mile", "type": "place", "category": "Food & Drink", "location": "Rusholme, Manchester", "source": "https://en.wikipedia.org/wiki/Curry_Mile" },
+    { "slug": "chinatown-manchester", "label": "Chinatown, Manchester", "type": "place", "category": "Why You Love Manchester", "location": "Manchester", "source": "https://en.wikipedia.org/wiki/Chinatown,_Manchester" },
+    { "slug": "manchester-central-mosque", "label": "Manchester Central Mosque", "type": "place", "category": "Why You Love Manchester", "location": "Victoria Park, Manchester", "source": "https://en.wikipedia.org/wiki/Manchester_Central_Mosque" },
+    { "slug": "ananna", "label": "Ananna (Manchester Bangladeshi Women's Organisation)", "type": "org", "category": "Community Groups", "location": "Longsight, Manchester", "source": "https://southasianbritain.org/organizations/ananna/" }
+  ],
+  "edges": [
+    { "src": "w-arthur-lewis", "rel": "lecturer at", "dst": "university-of-manchester" },
+    { "src": "david-olusoga", "rel": "professor at", "dst": "university-of-manchester" },
+    { "src": "lemn-sissay", "rel": "chancellor of", "dst": "university-of-manchester" },
+    { "src": "chila-kumari-burman", "rel": "visiting professor at", "dst": "university-of-manchester" },
+    { "src": "edward-theophilus-nelson", "rel": "barrister in", "dst": "manchester" },
+    { "src": "yomi-mambu", "rel": "lord mayor of", "dst": "manchester" },
+    { "src": "gyani-sundar-singh-sagar", "rel": "activist in", "dst": "manchester" },
+    { "src": "anwar-ditta", "rel": "activist in", "dst": "manchester" },
+    { "src": "curry-mile", "rel": "in", "dst": "manchester" },
+    { "src": "chinatown-manchester", "rel": "in", "dst": "manchester" },
+    { "src": "manchester-central-mosque", "rel": "in", "dst": "manchester" },
+    { "src": "manchester-central-mosque", "rel": "near", "dst": "curry-mile" },
+    { "src": "ananna", "rel": "based in", "dst": "manchester" }
+  ]
+}

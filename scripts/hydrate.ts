@@ -34,9 +34,15 @@ function log(obj: Record<string, unknown>) {
   console.log(JSON.stringify(obj));
 }
 
-/** Load every wiki-batch-*.json as a flat list of node entries. */
+/** Load wiki-batch-*.json as a flat list. `--only <substr>` limits to matching files
+ *  (e.g. `--only 07` or `--only 07,08`), so a re-run does not re-ledger earlier batches. */
 function loadEntries(): NodeEntry[] {
-  const files = readdirSync(MANIFEST_DIR).filter((n) => /^wiki-batch-.*\.json$/.test(n)).sort();
+  const onlyIdx = process.argv.indexOf("--only");
+  const only = onlyIdx >= 0 ? (process.argv[onlyIdx + 1] ?? "").split(",").filter(Boolean) : null;
+  const files = readdirSync(MANIFEST_DIR)
+    .filter((n) => /^wiki-batch-.*\.json$/.test(n))
+    .filter((n) => !only || only.some((o) => n.includes(o)))
+    .sort();
   const out: NodeEntry[] = [];
   for (const f of files) {
     const parsed = JSON.parse(readFileSync(path.join(MANIFEST_DIR, f), "utf8")) as unknown;

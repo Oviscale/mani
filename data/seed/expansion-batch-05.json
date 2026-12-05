@@ -1,0 +1,138 @@
+{
+  "community": "black-asian-manchester-2026-12",
+  "origin": "expansion-2026-12",
+  "entities": [
+    {
+      "slug": "keith-stephens",
+      "label": "Keith Stephens",
+      "type": "person",
+      "category": "Political & Community Leaders",
+      "location": "Moss Side, Manchester",
+      "source": "https://www.itv.com/news/granada/2023-10-30/member-of-the-windrush-generation-has-blue-plaque-unveiled-in-his-honour"
+    },
+    {
+      "slug": "beresford-edwards",
+      "label": "Beresford Edwards",
+      "type": "person",
+      "category": "Political & Community Leaders",
+      "location": "Manchester",
+      "source": "https://artsandculture.google.com/story/lwVhfeZPUHegug"
+    },
+    {
+      "slug": "abdul-malik-bakht",
+      "label": "Abdul Malik Choudhury Bakht",
+      "type": "person",
+      "category": "Political & Community Leaders",
+      "location": "Manchester",
+      "source": "https://www.racearchive.org.uk/?p=5740"
+    },
+    {
+      "slug": "robert-rose",
+      "label": "Robert Rose",
+      "type": "person",
+      "category": "Books",
+      "location": "Manchester",
+      "source": "https://library.chethams.com/?p=4874"
+    },
+    {
+      "slug": "ayub-khan-din",
+      "label": "Ayub Khan-Din",
+      "type": "person",
+      "category": "Film",
+      "location": "Salford",
+      "source": "https://en.wikipedia.org/wiki/Ayub_Khan-Din"
+    },
+    {
+      "slug": "nadeem-aslam",
+      "label": "Nadeem Aslam",
+      "type": "person",
+      "category": "Books",
+      "location": "Manchester",
+      "source": "https://en.wikipedia.org/wiki/Nadeem_Aslam"
+    },
+    {
+      "slug": "kayo-chingonyi",
+      "label": "Kayo Chingonyi",
+      "type": "person",
+      "category": "Books",
+      "location": "Manchester",
+      "source": "https://en.wikipedia.org/wiki/Kayo_Chingonyi"
+    },
+    {
+      "slug": "hetain-patel",
+      "label": "Hetain Patel",
+      "type": "person",
+      "category": "Art",
+      "location": "Bolton, Greater Manchester",
+      "source": "https://en.wikipedia.org/wiki/Hetain_Patel"
+    },
+    {
+      "slug": "granville-edwards",
+      "label": "Granville Edwards",
+      "type": "person",
+      "category": "Music",
+      "location": "Moss Side, Manchester",
+      "source": "https://windrush75.com/granville-edwards"
+    },
+    {
+      "slug": "sylvia-tella",
+      "label": "Sylvia Tella",
+      "type": "person",
+      "category": "Music",
+      "location": "Manchester",
+      "source": "https://en.wikipedia.org/wiki/Sylvia_Tella"
+    }
+  ],
+  "edges": [
+    {
+      "src": "keith-stephens",
+      "rel": "community leader in",
+      "dst": "moss-side"
+    },
+    {
+      "src": "beresford-edwards",
+      "rel": "community leader in",
+      "dst": "manchester"
+    },
+    {
+      "src": "abdul-malik-bakht",
+      "rel": "community figure in",
+      "dst": "manchester"
+    },
+    {
+      "src": "robert-rose",
+      "rel": "poet in",
+      "dst": "manchester"
+    },
+    {
+      "src": "ayub-khan-din",
+      "rel": "from",
+      "dst": "salford"
+    },
+    {
+      "src": "nadeem-aslam",
+      "rel": "studied at",
+      "dst": "university-of-manchester"
+    },
+    {
+      "src": "kayo-chingonyi",
+      "rel": "fellow at",
+      "dst": "university-of-manchester"
+    },
+    {
+      "src": "granville-edwards",
+      "rel": "played in",
+      "dst": "moss-side"
+    },
+    {
+      "src": "sylvia-tella",
+      "rel": "born in",
+      "dst": "manchester"
+    },
+    {
+      "src": "beresford-edwards",
+      "rel": "attended",
+      "dst": "fifth-pan-african-congress"
+    }
+  ]
+}

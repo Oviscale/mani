@@ -1,0 +1,57 @@
+[
+  {
+    "slug": "new-international-club",
+    "summary": "The New International Club was a centre for Black political and social self-organisation in post-war Manchester. It was co-founded by the boxer and anti-racist campaigner Len Johnson, who set it up on Grafton Street with his friends Syd Booth and Wilf Charles, two white working-class Mancunians who had fought against fascism in Spain.\n\nThe club's founding principles were declared as \"true internationalism; colonial liberation; the ending of racial discrimination; peace\". It worked as both a social club and a campaigning organisation, taking up issues such as racial discrimination and the treatment of Black people in the United States, South Africa and Britain's colonies. Among its best-known events was hosting the American singer and activist Paul Robeson in Manchester and Liverpool in 1949.",
+    "references": [
+      { "kind": "web", "title": "Wikipedia: Len Johnson (boxer)", "url": "https://en.wikipedia.org/wiki/Len_Johnson_(boxer)" },
+      { "kind": "primary", "title": "Len Johnson collection (PP/JOHNSONL), Working Class Movement Library", "url": "https://beta.nationalarchives.gov.uk/catalogue/id/93fd96c5-632e-446e-968e-660f0ce3f1ca" }
+    ],
+    "gallery": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/0/05/Len_Johnson%2C_boxer%2C_memorial_at_The_Old_Abbey_Taphouse%2C_Chorlton-on-Medlock%2C_Manchester_city%2C_UK.jpg",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Len_Johnson,_boxer,_memorial_at_The_Old_Abbey_Taphouse,_Chorlton-on-Medlock,_Manchester_city,_UK.jpg",
+        "alt": "A memorial to the boxer and activist Len Johnson, co-founder of the New International Club, mounted outside the Old Abbey Taphouse in Chorlton-on-Medlock, Manchester.",
+        "caption": "Memorial to Len Johnson, co-founder of the New International Club, at the Old Abbey Taphouse, Chorlton-on-Medlock",
+        "license": "cc0",
+        "attribution": "Ridiculopathy",
+        "sha1": "24f898fb4d6738c83ef5e84a35b6bd14decefdb9",
+        "retrieval_date": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "slug": "roots-festival",
+    "summary": "Roots Festival was a Manchester celebration of the arts and history of the African and Asian diasporas. It was first held on 2–3 December 1977 at Ducie High School, and during the 1980s it moved between local schools in the city.\n\nThe festival featured craft exhibits, book displays, food stalls and demonstrations of Nigerian drumming. It also gave rise to an extensive oral history project recording the experiences of Caribbean, African and South Asian migrants, a collection now held at the Ahmed Iqbal Ullah Race Relations Resource Centre in Manchester.",
+    "references": [
+      { "kind": "web", "title": "Migrant Manchester (University of Manchester): Roots Festival", "url": "https://migrantmanchester.blogspot.com/2010/09/roots-festival.html" }
+    ]
+  },
+  {
+    "slug": "sussedblackwoman",
+    "summary": "SussedBlackWoman is a digital resource created by The Mixed Museum in collaboration with the Manchester poet, writer and arts practitioner SuAndi. Launched in June 2024, it shares SuAndi's life in her own words and explores North-West England's history of racial mixing through her creative work.\n\nSuAndi, the daughter of a Liverpool Irish mother and a Nigerian Ijaw father, was born and raised in Manchester and her work is acclaimed around the world. The resource was built from materials she provided, including letters, poems and photographs, and was funded by the Association of Independent Museums and the National Lottery Heritage Fund.",
+    "references": [
+      { "kind": "web", "title": "The Mixed Museum: SussedBlackWoman digital resource is live", "url": "https://mixedmuseum.org.uk/news/live-our-sussedblackwoman-digital-resource/" },
+      { "kind": "web", "title": "Wikipedia: SuAndi", "url": "https://en.wikipedia.org/wiki/SuAndi" }
+    ],
+    "gallery": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/b/b6/Photograph_of_SuAndi_standing_outside_Manchester_Town_Hall_Extension.jpg",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Photograph_of_SuAndi_standing_outside_Manchester_Town_Hall_Extension.jpg",
+        "alt": "The poet SuAndi standing outside the Manchester Town Hall Extension.",
+        "caption": "SuAndi, whose life and work the SussedBlackWoman digital resource documents, outside Manchester Town Hall Extension",
+        "license": "cc-by-sa-4.0",
+        "attribution": "Julian Kronfli",
+        "sha1": "982727139496604954193e2482624672e6c973d4",
+        "retrieval_date": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "slug": "windrush-generations-manchester-voices",
+    "summary": "Windrush Generations: Manchester Voices was a community-organised digital exhibition held at Manchester Central Library, in the Archives+ space, from 5 to 31 October 2020 as part of Black History Month.\n\nIt focused on the personal histories and stories of first, second and third generation African Caribbeans in Manchester, with contributions from across Greater Manchester. The exhibition presented personal perspectives on struggles and achievements, art and activism, and the history and legacy of immigration and settlement in the city.",
+    "references": [
+      { "kind": "web", "title": "Library Live (Manchester Central Library): Windrush Generations Manchester Voices", "url": "https://librarylive.co.uk/?p=5053" },
+      { "kind": "web", "title": "Creative Tourist: Windrush Generations: Manchester Voices", "url": "https://www.creativetourist.com/event/windrush-generations-manchester-voices/" }
+    ]
+  }
+]

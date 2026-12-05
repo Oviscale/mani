@@ -1,0 +1,198 @@
+{
+  "community": "black-asian-manchester-2026-12",
+  "origin": "expansion-2026-12",
+  "entities": [
+    {
+      "slug": "longsight",
+      "label": "Longsight",
+      "type": "place",
+      "category": "Why You Love Manchester",
+      "location": "Longsight, Manchester",
+      "source": "https://en.wikipedia.org/wiki/Longsight"
+    },
+    {
+      "slug": "cheetham-hill",
+      "label": "Cheetham Hill",
+      "type": "place",
+      "category": "Why You Love Manchester",
+      "location": "Cheetham Hill, Manchester",
+      "source": "https://en.wikipedia.org/wiki/Cheetham_Hill"
+    },
+    {
+      "slug": "levenshulme",
+      "label": "Levenshulme",
+      "type": "place",
+      "category": "Why You Love Manchester",
+      "location": "Levenshulme, Manchester",
+      "source": "https://en.wikipedia.org/wiki/Levenshulme"
+    },
+    {
+      "slug": "gita-bhavan-hindu-temple",
+      "label": "Gita Bhavan Hindu Temple",
+      "type": "org",
+      "category": "Community Groups",
+      "location": "Manchester",
+      "source": "https://gitabhavan.co.uk/about"
+    },
+    {
+      "slug": "radha-krishna-mandir",
+      "label": "Radha Krishna Mandir",
+      "type": "org",
+      "category": "Community Groups",
+      "location": "Withington, Manchester",
+      "source": "https://register-of-charities.charitycommission.gov.uk/en/charity-search/-/charity-details/518092/full-print"
+    },
+    {
+      "slug": "baps-shri-swaminarayan-mandir-ashton",
+      "label": "BAPS Shri Swaminarayan Mandir, Ashton-under-Lyne",
+      "type": "org",
+      "category": "Community Groups",
+      "location": "Ashton-under-Lyne",
+      "source": "https://www.itv.com/news/granada/2021-10-17/blessings-for-new-hindu-temple-in-greater-manchester"
+    },
+    {
+      "slug": "shree-swaminarayan-mandir-oldham",
+      "label": "Shree Swaminarayan Mandir, Oldham",
+      "type": "org",
+      "category": "Community Groups",
+      "location": "Oldham",
+      "source": "https://www.heritageopendays.org.uk/submission-event/shree-swaminarayan-mandir-oldham-open-morning.html"
+    },
+    {
+      "slug": "sikh-temple-monton-street",
+      "label": "Sikh Temple, Monton Street",
+      "type": "place",
+      "category": "Why You Love Manchester",
+      "location": "Moss Side, Manchester",
+      "source": "https://www.manchester.gov.uk/online-directories/libraries-directories/archives-and-local-history-directories/migration-and-ethnic-history/view-all-records/south-asian"
+    },
+    {
+      "slug": "moss-side-baptist-church",
+      "label": "Moss Side Baptist Church",
+      "type": "org",
+      "category": "Community Groups",
+      "location": "Moss Side, Manchester",
+      "source": "https://www.baptist.org.uk/Articles/370744/From_Moss_Side.aspx"
+    },
+    {
+      "slug": "greater-manchester-bangladesh-association",
+      "label": "Greater Manchester Bangladesh Association and Community Centre",
+      "type": "org",
+      "category": "Community Groups",
+      "location": "Manchester",
+      "source": "https://register-of-charities.charitycommission.gov.uk/en/charity-search/-/charity-details/519386/full-print"
+    },
+    {
+      "slug": "sikh-family-history-project",
+      "label": "Sikh Family History Project",
+      "type": "org",
+      "category": "Community Groups",
+      "location": "Manchester",
+      "source": "https://www.manchester.gov.uk/online-directories/libraries-directories/archives-and-local-history-directories/migration-and-ethnic-history/view-all-records/south-asian"
+    },
+    {
+      "slug": "esea-contemporary",
+      "label": "esea contemporary",
+      "type": "org",
+      "category": "Art",
+      "location": "Chinatown, Manchester",
+      "source": "https://en.wikipedia.org/wiki/Esea_contemporary"
+    },
+    {
+      "slug": "asia-triennial-manchester",
+      "label": "Asia Triennial Manchester",
+      "type": "event",
+      "category": "Art",
+      "location": "Manchester",
+      "source": "https://www.mmu.ac.uk/research/projects/asia-triennial-manchester"
+    },
+    {
+      "slug": "manchester-mega-mela",
+      "label": "Manchester Mega Mela",
+      "type": "event",
+      "category": "Owt Else",
+      "location": "Platt Fields Park, Manchester",
+      "source": "https://www.creativetourist.com/event/manchester-mega-mela"
+    },
+    {
+      "slug": "lunar-new-year-manchester",
+      "label": "Lunar New Year in Manchester",
+      "type": "event",
+      "category": "Why You Love Manchester",
+      "location": "Chinatown, Manchester",
+      "source": "https://www.visitmanchester.com/whats-on/chinese-new-year-p352031"
+    }
+  ],
+  "edges": [
+    {
+      "src": "longsight",
+      "rel": "in",
+      "dst": "manchester"
+    },
+    {
+      "src": "cheetham-hill",
+      "rel": "in",
+      "dst": "manchester"
+    },
+    {
+      "src": "levenshulme",
+      "rel": "in",
+      "dst": "manchester"
+    },
+    {
+      "src": "gita-bhavan-hindu-temple",
+      "rel": "in",
+      "dst": "manchester"
+    },
+    {
+      "src": "radha-krishna-mandir",
+      "rel": "in",
+      "dst": "manchester"
+    },
+    {
+      "src": "greater-manchester-bangladesh-association",
+      "rel": "in",
+      "dst": "manchester"
+    },
+    {
+      "src": "sikh-family-history-project",
+      "rel": "archived at",
+      "dst": "ahmed-iqbal-ullah-race-centre"
+    },
+    {
+      "src": "esea-contemporary",
+      "rel": "in",
+      "dst": "chinatown-manchester"
+    },
+    {
+      "src": "asia-triennial-manchester",
+      "rel": "in",
+      "dst": "manchester"
+    },
+    {
+      "src": "manchester-mega-mela",
+      "rel": "in",
+      "dst": "manchester"
+    },
+    {
+      "src": "lunar-new-year-manchester",
+      "rel": "in",
+      "dst": "chinatown-manchester"
+    },
+    {
+      "src": "sikh-temple-monton-street",
+      "rel": "in",
+      "dst": "moss-side"
+    },
+    {
+      "src": "gyani-sundar-singh-sagar",
+      "rel": "helped establish",
+      "dst": "sikh-temple-monton-street"
+    },
+    {
+      "src": "moss-side-baptist-church",
+      "rel": "in",
+      "dst": "moss-side"
+    }
+  ]
+}

@@ -37,12 +37,17 @@ test("supports keyboard list navigation and named landmarks", async ({ page }) =
   }
 });
 
-test("reduced motion is respected and can be switched off", async ({ page }) => {
+test("reduced motion is respected and can be switched on", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
 
+  // The Motion toggle's aria-pressed reports whether motion is ENABLED. With the OS
+  // preferring reduced motion, it must initialise OFF (pressed=false, "Motion off"),
+  // then let the visitor opt back into motion.
   const motion = page.getByRole("button", { name: /Motion/ });
-  await expect(motion).toHaveAttribute("aria-pressed", "true");
-  await motion.click();
   await expect(motion).toHaveAttribute("aria-pressed", "false");
+  await expect(motion).toHaveText(/Motion off/);
+  await motion.click();
+  await expect(motion).toHaveAttribute("aria-pressed", "true");
+  await expect(motion).toHaveText(/Motion on/);
 });

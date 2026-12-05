@@ -1,6 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 import type { Metadata } from "next";
 import Link from "next/link";
+import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 import { fetchEntityRelations, fetchPublishedEntity } from "@/lib/db/content-repo";
 import { entityJsonLd, jsonLdScript } from "@/lib/graph/jsonld";
@@ -48,6 +49,7 @@ export default async function NodePage({ params }: Props) {
   const entity = await fetchPublishedEntity(slug);
   if (!entity) notFound();
   const relations = await fetchEntityRelations(entity.id);
+  const nonce = (await headers()).get("x-nonce") ?? undefined;
   const canonical = `/node/${encodeURIComponent(entity.slug)}`;
   const source = safeSource(entity.source);
   const period = periodLabel(entity);
@@ -69,7 +71,7 @@ export default async function NodePage({ params }: Props) {
 
   return (
     <main className="nd" aria-labelledby="nd-title">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript({ ...entityJsonLd(entity), url: publicUrl(canonical) }) }} />
+      <script type="application/ld+json" nonce={nonce} dangerouslySetInnerHTML={{ __html: jsonLdScript({ ...entityJsonLd(entity), url: publicUrl(canonical) }) }} />
 
       <nav className="nd-crumbs" aria-label="Breadcrumb">
         <Link href="/">Manchester Mark Two</Link><span aria-hidden="true">/</span>

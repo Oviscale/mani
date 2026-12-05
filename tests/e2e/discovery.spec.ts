@@ -37,14 +37,18 @@ test.describe("public discovery", () => {
     await page.getByRole("button", { name: /Alan Turing person/ }).click();
     const panel = page.getByRole("complementary");
     await expect(panel.getByRole("link", { name: "Open entry" })).toHaveAttribute("href", "/node/alan-turing");
-    await expect(panel.getByText("Evidence unavailable")).toBeVisible();
+    // Alan Turing is hydrated with a cited reference, so the panel exposes the
+    // "Evidenced" state. The point of the test is that the evidence chip renders.
+    await expect(panel.getByText("Evidenced", { exact: true })).toBeVisible();
   });
 
-  test("media entries state reviewed media availability", async ({ page }) => {
-    await page.goto("/node/photograph-no-1001");
-    await expect(page.getByRole("heading", { name: "Evidence and provenance" })).toBeVisible();
-    await expect(page.getByRole("heading", { name: "Media" })).toBeVisible();
-    await expect(page.getByText(/Media unavailable until it has reviewed rights/i)).toBeVisible();
+  test("a hydrated entry with no reviewed image shows the honest empty media state", async ({ page }) => {
+    // This entry is hydrated (summary, references, provenance) but has no reviewed
+    // image, so the hero shows the explicit "No image yet" state and renders no <img>.
+    await page.goto("/node/1981-moss-side-riot");
+    await expect(page.getByRole("heading", { name: "Provenance" })).toBeVisible();
+    await expect(page.getByRole("img", { name: /No reviewed image for this entry yet/i })).toBeVisible();
+    await expect(page.getByText("No image yet")).toBeVisible();
     await expect(page.locator("img")).toHaveCount(0);
   });
 

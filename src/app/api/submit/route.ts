@@ -3,14 +3,20 @@ import { SanitizeError, sanitizeSubmission } from "@/lib/http/sanitize";
 import { DbUnavailableError } from "@/lib/db/client";
 import { submitEntity } from "@/lib/db/submit-repo";
 import { clientIp } from "@/lib/http/rate-limit";
-import { createSubmitLimiter, submitRateDecision } from "@/lib/http/submit-limit";
+import { createSubmitLimiter, submitRateDecision, SUBMIT_RATE } from "@/lib/http/submit-limit";
+import { durableSubmitDecision, neonSubmitStore, cleanupExpired } from "@/lib/http/durable-rate-limit";
 import { json, requestIdOf } from "@/lib/http/respond";
+import { BODY_LIMITS, BodyTooLargeError, readJsonCapped } from "@/lib/http/body-limit";
 import { errorFields, log } from "@/lib/log";
+import { after } from "next/server";
 
 export const dynamic = "force-dynamic";
 
-// Per instance, in memory: best-effort only (see rate-limit.ts).
+// Per-instance in-memory limiter: a deny-only pre-filter (a local count can never
+// exceed the global count, so a local deny is always a safe deny).
 const limiter = createSubmitLimiter();
+// Global limiter shared across all serverless instances via Neon (migration 006).
+const submitStore = neonSubmitStore();
 
 /** Seconds a client should wait before retrying a transient database outage. */
 const RETRY_AFTER_SEC = 30;
@@ -22,13 +28,22 @@ const RETRY_AFTER_SEC = 30;
 export async function POST(request: Request) {
   const requestId = requestIdOf(request);
 
-  const rate = submitRateDecision(limiter, clientIp(request.headers));
-  if (!rate.ok) return json({ error: "rate_limited", requestId }, 429, requestId, rate.headers);
+  const ip = clientIp(request.headers);
+  const pre = submitRateDecision(limiter, ip);
+  if (!pre.ok) return json({ error: "rate_limited", requestId }, 429, requestId, pre.headers);
+  const durable = await durableSubmitDecision(submitStore, ip, SUBMIT_RATE);
+  if (!durable.allowed) {
+    return json({ error: "rate_limited", requestId }, 429, requestId, { "retry-after": String(durable.retryAfterSec) });
+  }
+  if (durable.failedOpen) log("warn", "submit rate limit failed open; allowing request", { requestId });
+  // Prune expired counters off the response path, on a small fraction of requests.
+  if (Math.random() < 0.02) after(() => cleanupExpired());
 
   let body: unknown;
   try {
-    body = await request.json();
-  } catch {
+    body = await readJsonCapped(request, BODY_LIMITS.submit);
+  } catch (e) {
+    if (e instanceof BodyTooLargeError) return json({ error: "payload_too_large", requestId }, 413, requestId);
     return json({ error: "bad_request", requestId }, 400, requestId);
   }
 

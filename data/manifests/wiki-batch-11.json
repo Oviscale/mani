@@ -1,0 +1,59 @@
+[
+  {
+    "slug": "photograph-no-1005",
+    "summary": "Manchester Central Convention Complex (commonly known as Manchester Central and formerly GMEX (Greater Manchester Exhibition Centre)) is an exhibition and conference centre converted from the former Manchester Central railway station in Manchester, England. The building has a distinctive arched roof with a span of 64 metres (210 ft) – the second-largest railway station roof span in the United Kingdom, and was granted Grade II* listed building status in 1963.\nAfter 89 years as a railway terminus, it closed to passengers in May 1969. It was renovated as an exhibition centre formerly known as the G-Mex Centre in 1982 and was Manchester's primary music concert venue until the construction of the Manchester Arena. After renovation the venue reverted to its former name Manchester Central in 2007.\nFrom April 2020 until March 2021, the complex became a temporary field hospital for non-critical COVID-19 patients, part of a network of temporary NHS Nightingale Hospitals.",
+    "references": [
+      {
+        "kind": "web",
+        "title": "Wikipedia: Manchester Central Convention Complex",
+        "url": "https://en.wikipedia.org/wiki/Manchester_Central_Convention_Complex"
+      }
+    ]
+  },
+  {
+    "slug": "photograph-no-1015",
+    "gallery": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/6/60/Manchester_Deansgate.jpg",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Manchester_Deansgate.jpg",
+        "sha1": "84166f9253324b238f464f550147567c6513ea8e",
+        "license": "pd",
+        "attribution": "XAndreWx at English Wikipedia",
+        "alt": "Photograph of Deansgate.",
+        "caption": "Deansgate, Manchester.",
+        "retrieval_date": "2026-12-01"
+      }
+    ],
+    "summary": "Deansgate is a main road (part of the A56) running through Manchester city centre, England. It runs roughly north–south through the western side of the city centre and, at over one mile in length, is the longest street in the central area.",
+    "references": [
+      {
+        "kind": "web",
+        "title": "Wikipedia: Deansgate",
+        "url": "https://en.wikipedia.org/wiki/Deansgate"
+      }
+    ]
+  },
+  {
+    "slug": "photograph-no-1016",
+    "gallery": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/7/78/Central_landscaped_area_of_Spinningfields.jpg",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Central_landscaped_area_of_Spinningfields.jpg",
+        "sha1": "1fa87e667083629c8f55564dc695f8f5f491f4b4",
+        "license": "cc-by-sa-4.0",
+        "attribution": "GJMarshy",
+        "alt": "Photograph of Spinningfields.",
+        "caption": "Spinningfields, Manchester.",
+        "retrieval_date": "2026-12-01"
+      }
+    ],
+    "summary": "Spinningfields is an area of Manchester in Greater Manchester, England. It developed in the 2000s between Deansgate and the River Irwell by Allied London Properties. The £1.5 billion project consists of 20 buildings, totalling approximately 430,000 m2 (4,600,000 sq ft) of commercial, residential, and retail space. It takes its name from Spinningfield, a narrow street which ran westwards from Deansgate. In 1968, Spinningfield and the area to the south were turned into Spinningfield Square, an open paved area. Landmark buildings within the scheme include the Manchester Civil Justice Centre and 1 Spinningfields, a 90 m (300 ft) tall office building.",
+    "references": [
+      {
+        "kind": "web",
+        "title": "Wikipedia: Spinningfields",
+        "url": "https://en.wikipedia.org/wiki/Spinningfields"
+      }
+    ]
+  }
+]
