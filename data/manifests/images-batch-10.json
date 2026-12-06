@@ -1,0 +1,151 @@
+[
+  {
+    "slug": "david-silva",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/a/a6/David_Silva_2017.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:David_Silva_2017.jpg",
+    "alt": "Footballer David Silva.",
+    "caption": "David Silva, Manchester City midfielder",
+    "license": "cc-by-sa-3.0",
+    "sha1": "d25f5906fb2961d31e5cb886ef7ed5f6316d5e39",
+    "retrieval_date": "2026-12-06",
+    "attribution": "Кирилл Венедиктов"
+  },
+  {
+    "slug": "the-smiths",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/6/68/The_Smiths_%281984_Sire_publicity_photo%29_002.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:The_Smiths_(1984_Sire_publicity_photo)_002.jpg",
+    "alt": "The band The Smiths.",
+    "caption": "The Smiths",
+    "license": "pd",
+    "sha1": "11a3429f88d25d0a32a8a9baa43354a71c1459d3",
+    "retrieval_date": "2026-12-06"
+  },
+  {
+    "slug": "ras-makonnen",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/3/3c/Ras_M%C3%A4konnen_%28W%C3%A4ld%C3%A4-Mika%27%C3%A9l%29_%281852-1906%29.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Ras_M%C3%A4konnen_(W%C3%A4ld%C3%A4-Mika%27%C3%A9l)_(1852-1906).jpg",
+    "alt": "Pan-Africanist Ras Makonnen.",
+    "caption": "Ras Makonnen",
+    "license": "pd",
+    "sha1": "0908375752eb5cf62121e5a3e80d7ad96918e7b8",
+    "retrieval_date": "2026-12-06"
+  },
+  {
+    "slug": "manchester-metropolitan-university",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/1/1b/Manchester_School_of_Art_Logo.png",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Manchester_School_of_Art_Logo.png",
+    "alt": "Manchester School of Art building, Manchester Metropolitan University.",
+    "caption": "The Manchester School of Art building, Manchester Metropolitan University",
+    "license": "pd",
+    "sha1": "831547983a0aab2fa6b6fb9d0576cab96aa06ba2",
+    "retrieval_date": "2026-12-06"
+  },
+  {
+    "slug": "university-of-salford",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/b3/Peel_Park_from_behind_Salford_Museum.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Peel_Park_from_behind_Salford_Museum.jpg",
+    "alt": "Peel Park, by the University of Salford.",
+    "caption": "Peel Park, beside the University of Salford",
+    "license": "cc-by-sa-4.0",
+    "sha1": "e6b9be487a679204ed92f1bc035bb8e9f8910194",
+    "retrieval_date": "2026-12-06",
+    "attribution": "Richerman"
+  },
+  {
+    "slug": "bolton-wanderers",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/f/f1/Bolton_macron_wanderers_stadium.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Bolton_macron_wanderers_stadium.jpg",
+    "alt": "The home stadium of Bolton Wanderers.",
+    "caption": "Bolton Wanderers' home stadium, Horwich",
+    "license": "cc-by-sa-3.0-de",
+    "sha1": "8d3d13c4a2320a2b7799a89abad82c694b29fc42",
+    "retrieval_date": "2026-12-06",
+    "attribution": "Arne Müseler"
+  },
+  {
+    "slug": "bury-fc",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/a/a6/Gigg_Lane_-_April_2015.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Gigg_Lane_-_April_2015.jpg",
+    "alt": "Gigg Lane, home of Bury FC.",
+    "caption": "Gigg Lane, the home ground of Bury FC",
+    "license": "cc-by-sa-4.0",
+    "sha1": "e8390ba9b490e15df2edd0c3f5d448b4b87e1b41",
+    "retrieval_date": "2026-12-06",
+    "attribution": "Sam Hutchinson"
+  },
+  {
+    "slug": "oldham-athletic",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/b0/Boundary_Park.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Boundary_Park.jpg",
+    "alt": "Boundary Park, home of Oldham Athletic.",
+    "caption": "Boundary Park, home of Oldham Athletic",
+    "license": "pd",
+    "sha1": "c3f03a792515ee4c493485f148b7ad97f3da4e00",
+    "retrieval_date": "2026-12-06"
+  },
+  {
+    "slug": "rochdale-afc",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/9/9d/Spotland2.png",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Spotland2.png",
+    "alt": "Spotland, home of Rochdale AFC.",
+    "caption": "Spotland (Crown Oil Arena), home of Rochdale AFC",
+    "license": "cc-by-sa-3.0",
+    "sha1": "c2082b9fc9822eb8ed955160e1b7ac369021a3f8",
+    "retrieval_date": "2026-12-06",
+    "attribution": "Boothman at English Wikipedia"
+  },
+  {
+    "slug": "stockport-county",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Edgeley_park_2021.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Edgeley_park_2021.jpg",
+    "alt": "Edgeley Park, home of Stockport County.",
+    "caption": "Edgeley Park, home of Stockport County",
+    "license": "cc-by-4.0",
+    "sha1": "f9689304bc3da8c9f507625914bd188fdbd21d06",
+    "retrieval_date": "2026-12-06",
+    "attribution": "Ceaton89"
+  },
+  {
+    "slug": "wigan-athletic",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/8/8f/Wigan_athletics_dw_stadium.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Wigan_athletics_dw_stadium.jpg",
+    "alt": "The home stadium of Wigan Athletic.",
+    "caption": "The home stadium of Wigan Athletic",
+    "license": "cc-by-sa-3.0-de",
+    "sha1": "f2757b999d0f175bedfe330d707d57ec831c0003",
+    "retrieval_date": "2026-12-06",
+    "attribution": "Arne Müseler"
+  },
+  {
+    "slug": "fc-united-of-manchester",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Broadhurst_Park_from_SMRE_by_Mark_Lee.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Broadhurst_Park_from_SMRE_by_Mark_Lee.jpg",
+    "alt": "Broadhurst Park, home of FC United of Manchester.",
+    "caption": "Broadhurst Park, home of FC United of Manchester",
+    "license": "cc-by-sa-4.0",
+    "sha1": "d5964417d172ab7ac4c44197081eaca469499045",
+    "retrieval_date": "2026-12-06",
+    "attribution": "Mark Lee"
+  },
+  {
+    "slug": "stalybridge-celtic",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/6/6c/Bower_Fold_2018.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Bower_Fold_2018.jpg",
+    "alt": "Bower Fold, home of Stalybridge Celtic.",
+    "caption": "Bower Fold, home of Stalybridge Celtic",
+    "license": "cc-by-sa-4.0",
+    "sha1": "a8abdf8e415d37cd6a3cd2c0dde40e0bda02f39f",
+    "retrieval_date": "2026-12-06",
+    "attribution": "Ytfc23"
+  },
+  {
+    "slug": "droylsden-fc",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/b5/Butcher%27s_Arms_Ground_-_October_2007.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Butcher%27s_Arms_Ground_-_October_2007.jpg",
+    "alt": "The Butcher's Arms Ground, home of Droylsden FC.",
+    "caption": "The Butcher's Arms Ground, home of Droylsden FC",
+    "license": "pd",
+    "sha1": "ccdce995031472ced935bea284aedca5d3c1d622",
+    "retrieval_date": "2026-12-06"
+  }
+]
