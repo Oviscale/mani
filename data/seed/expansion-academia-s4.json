@@ -1,0 +1,43 @@
+{
+  "community": "greater-manchester",
+  "origin": "mani:origin/s4-universities-academics",
+  "entities": [
+    { "slug": "manchester-metropolitan-university", "label": "Manchester Metropolitan University", "type": "org", "category": "Academia", "location": "Manchester", "source": "https://en.wikipedia.org/wiki/Manchester_Metropolitan_University" },
+    { "slug": "university-of-salford", "label": "University of Salford", "type": "org", "category": "Academia", "location": "Salford", "source": "https://en.wikipedia.org/wiki/University_of_Salford" },
+    { "slug": "royal-northern-college-of-music", "label": "Royal Northern College of Music", "type": "org", "category": "Academia", "location": "Manchester", "source": "https://en.wikipedia.org/wiki/Royal_Northern_College_of_Music" },
+    { "slug": "umist", "label": "UMIST", "type": "org", "category": "Academia", "location": "Manchester", "source": "https://en.wikipedia.org/wiki/University_of_Manchester_Institute_of_Science_and_Technology" },
+    { "slug": "jodrell-bank-observatory", "label": "Jodrell Bank Observatory", "type": "place", "category": "Academia", "location": "Cheshire", "source": "https://en.wikipedia.org/wiki/Jodrell_Bank_Observatory" },
+    { "slug": "victoria-university-of-manchester", "label": "Victoria University of Manchester", "type": "org", "category": "Academia", "location": "Manchester", "source": "https://en.wikipedia.org/wiki/Victoria_University_of_Manchester" },
+    { "slug": "university-of-bolton", "label": "University of Bolton", "type": "org", "category": "Academia", "location": "Bolton", "source": "https://en.wikipedia.org/wiki/University_of_Bolton" },
+    { "slug": "andre-geim", "label": "Andre Geim", "type": "person", "category": "Academia", "location": "Manchester", "source": "https://en.wikipedia.org/wiki/Andre_Geim" },
+    { "slug": "konstantin-novoselov", "label": "Konstantin Novoselov", "type": "person", "category": "Academia", "location": "Manchester", "source": "https://en.wikipedia.org/wiki/Konstantin_Novoselov" },
+    { "slug": "patrick-blackett", "label": "Patrick Blackett", "type": "person", "category": "Academia", "location": "Manchester", "source": "https://en.wikipedia.org/wiki/Patrick_Blackett" },
+    { "slug": "james-chadwick", "label": "James Chadwick", "type": "person", "category": "Academia", "location": "Manchester", "source": "https://en.wikipedia.org/wiki/James_Chadwick" },
+    { "slug": "niels-bohr", "label": "Niels Bohr", "type": "person", "category": "Academia", "location": "Manchester", "source": "https://en.wikipedia.org/wiki/Niels_Bohr" },
+    { "slug": "hans-geiger", "label": "Hans Geiger", "type": "person", "category": "Academia", "location": "Manchester", "source": "https://en.wikipedia.org/wiki/Hans_Geiger" },
+    { "slug": "bernard-lovell", "label": "Bernard Lovell", "type": "person", "category": "Academia", "location": "Cheshire", "source": "https://en.wikipedia.org/wiki/Bernard_Lovell" },
+    { "slug": "brian-cox", "label": "Brian Cox", "type": "person", "category": "Academia", "location": "Manchester", "source": "https://en.wikipedia.org/wiki/Brian_Cox_(physicist)" },
+    { "slug": "john-dalton", "label": "John Dalton", "type": "person", "category": "Academia", "location": "Manchester", "source": "https://en.wikipedia.org/wiki/John_Dalton" },
+    { "slug": "james-joule", "label": "James Joule", "type": "person", "category": "Academia", "location": "Salford", "source": "https://en.wikipedia.org/wiki/James_Prescott_Joule" }
+  ],
+  "edges": [
+    { "src": "andre-geim", "rel": "worked at", "dst": "university-of-manchester" },
+    { "src": "konstantin-novoselov", "rel": "worked at", "dst": "university-of-manchester" },
+    { "src": "patrick-blackett", "rel": "worked at", "dst": "university-of-manchester" },
+    { "src": "james-chadwick", "rel": "worked at", "dst": "university-of-manchester" },
+    { "src": "niels-bohr", "rel": "worked at", "dst": "university-of-manchester" },
+    { "src": "hans-geiger", "rel": "worked at", "dst": "university-of-manchester" },
+    { "src": "brian-cox", "rel": "worked at", "dst": "university-of-manchester" },
+    { "src": "ernest-rutherford", "rel": "worked at", "dst": "university-of-manchester" },
+    { "src": "james-chadwick", "rel": "worked with", "dst": "ernest-rutherford" },
+    { "src": "hans-geiger", "rel": "worked with", "dst": "ernest-rutherford" },
+    { "src": "niels-bohr", "rel": "worked with", "dst": "ernest-rutherford" },
+    { "src": "bernard-lovell", "rel": "founded", "dst": "jodrell-bank-observatory" },
+    { "src": "jodrell-bank-observatory", "rel": "part of", "dst": "university-of-manchester" },
+    { "src": "umist", "rel": "merged into", "dst": "university-of-manchester" },
+    { "src": "victoria-university-of-manchester", "rel": "merged into", "dst": "university-of-manchester" },
+    { "src": "andre-geim", "rel": "worked with", "dst": "konstantin-novoselov" },
+    { "src": "john-dalton", "rel": "lived in", "dst": "manchester" },
+    { "src": "james-joule", "rel": "worked in", "dst": "manchester" }
+  ]
+}

@@ -1,0 +1,35 @@
+[
+  {
+    "slug": "bury-grammar-school",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/c/c3/BGScrest.png",
+    "source_url": "https://commons.wikimedia.org/wiki/File:BGScrest.png",
+    "alt": "A Bury Grammar School building.",
+    "caption": "Bury Grammar School",
+    "license": "cc-by-sa-4.0",
+    "sha1": "41b05c61b2221bd41ab289f7324df8623d22b240",
+    "retrieval_date": "2026-12-06",
+    "attribution": "TeekeeyMisha"
+  },
+  {
+    "slug": "stockport-grammar-school",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/d/d7/SGS_Emblem.png",
+    "source_url": "https://commons.wikimedia.org/wiki/File:SGS_Emblem.png",
+    "alt": "The Stockport Grammar School building.",
+    "caption": "Stockport Grammar School",
+    "license": "cc-by-sa-3.0",
+    "sha1": "1866d8746bd126deefeca7d0c66b9605f60b4d61",
+    "retrieval_date": "2026-12-06",
+    "attribution": "Aklongson1"
+  },
+  {
+    "slug": "xaverian-college",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/6/60/Xaverian_College_logo.png",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Xaverian_College_logo.png",
+    "alt": "A Xaverian College building.",
+    "caption": "Xaverian College, Manchester",
+    "license": "cc-by-sa-4.0",
+    "sha1": "cf597b2bb6ecd079da4e8cc46c40886ea723ab7c",
+    "retrieval_date": "2026-12-06",
+    "attribution": "Xaverian College"
+  }
+]

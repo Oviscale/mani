@@ -1,0 +1,189 @@
+[
+  {
+    "slug": "manchester-metropolitan-university",
+    "summary": "Manchester Metropolitan University is a public university in Manchester. It was formed in 1992 from Manchester Polytechnic, which traced its origins to colleges including the Manchester School of Art founded in 1838. The university is among the largest in the United Kingdom by student numbers and its main campus is on Oxford Road.",
+    "references": [
+      {
+        "kind": "web",
+        "title": "Manchester Metropolitan University — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Manchester_Metropolitan_University"
+      }
+    ]
+  },
+  {
+    "slug": "university-of-salford",
+    "summary": "The University of Salford is a public university in Salford, Greater Manchester. It received its royal charter in 1967 and its origins lie in the Royal Technical Institute, Salford, founded in 1896. The campus sits beside the River Irwell and also has a presence at MediaCityUK.",
+    "references": [
+      {
+        "kind": "web",
+        "title": "University of Salford — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/University_of_Salford"
+      }
+    ]
+  },
+  {
+    "slug": "royal-northern-college-of-music",
+    "summary": "The Royal Northern College of Music is a conservatoire on Oxford Road in Manchester. It was formed in 1973 by the merger of the Royal Manchester College of Music, founded in 1893 by Charles Halle, and the Northern School of Music.",
+    "references": [
+      {
+        "kind": "web",
+        "title": "Royal Northern College of Music — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Royal_Northern_College_of_Music"
+      }
+    ]
+  },
+  {
+    "slug": "umist",
+    "summary": "The University of Manchester Institute of Science and Technology (UMIST) originated from the Manchester Mechanics' Institute of 1824. It operated as an independent university from 1955 until 2004. In 2004 it merged with the Victoria University of Manchester to create the University of Manchester.",
+    "references": [
+      {
+        "kind": "web",
+        "title": "UMIST — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/University_of_Manchester_Institute_of_Science_and_Technology"
+      }
+    ]
+  },
+  {
+    "slug": "jodrell-bank-observatory",
+    "summary": "Jodrell Bank Observatory is an astronomy observatory in Cheshire that is part of the University of Manchester. It was founded in 1945 by Bernard Lovell and houses the Lovell Telescope, a 76 metre radio dish completed in 1957. The site became a UNESCO World Heritage Site in 2019.",
+    "references": [
+      {
+        "kind": "web",
+        "title": "Jodrell Bank Observatory — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Jodrell_Bank_Observatory"
+      }
+    ]
+  },
+  {
+    "slug": "victoria-university-of-manchester",
+    "summary": "Victoria University of Manchester existed from 1880 to 2004. It grew out of Owens College, which was founded in 1851. In 2004 it merged with UMIST to form the University of Manchester.",
+    "references": [
+      {
+        "kind": "web",
+        "title": "Victoria University of Manchester — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Victoria_University_of_Manchester"
+      }
+    ]
+  },
+  {
+    "slug": "university-of-bolton",
+    "summary": "The University of Bolton is a public university in Bolton, Greater Manchester. It gained university title in 2004 and its roots lie in a 19th century mechanics' institute and later technical college. It was renamed the University of Greater Manchester in 2024.",
+    "references": [
+      {
+        "kind": "web",
+        "title": "University of Bolton — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/University_of_Bolton"
+      }
+    ]
+  },
+  {
+    "slug": "andre-geim",
+    "summary": "Andre Geim is a Russian-born British-Dutch physicist who holds the Regius Professorship of Physics at the University of Manchester. He shared the 2010 Nobel Prize in Physics with Konstantin Novoselov for work on graphene.",
+    "references": [
+      {
+        "kind": "web",
+        "title": "Andre Geim — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Andre_Geim"
+      }
+    ]
+  },
+  {
+    "slug": "konstantin-novoselov",
+    "summary": "Konstantin Novoselov is a Russian-British physicist at the University of Manchester. He shared the 2010 Nobel Prize in Physics with Andre Geim for experiments on graphene.",
+    "references": [
+      {
+        "kind": "web",
+        "title": "Konstantin Novoselov — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Konstantin_Novoselov"
+      }
+    ]
+  },
+  {
+    "slug": "patrick-blackett",
+    "summary": "Patrick Blackett was a British experimental physicist who won the Nobel Prize in Physics in 1948 for work on cloud chamber methods and cosmic rays. He served as Langworthy Professor of Physics at the University of Manchester from 1937 to 1953.",
+    "references": [
+      {
+        "kind": "web",
+        "title": "Patrick Blackett — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Patrick_Blackett"
+      }
+    ]
+  },
+  {
+    "slug": "james-chadwick",
+    "summary": "James Chadwick was a British physicist who discovered the neutron in 1932 and won the Nobel Prize in Physics in 1935. He worked under Ernest Rutherford at the University of Manchester.",
+    "references": [
+      {
+        "kind": "web",
+        "title": "James Chadwick — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/James_Chadwick"
+      }
+    ]
+  },
+  {
+    "slug": "niels-bohr",
+    "summary": "Niels Bohr was a Danish physicist who developed the Bohr model of the atom and won the Nobel Prize in Physics in 1922. He worked with Ernest Rutherford at the University of Manchester in 1912.",
+    "references": [
+      {
+        "kind": "web",
+        "title": "Niels Bohr — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Niels_Bohr"
+      }
+    ]
+  },
+  {
+    "slug": "hans-geiger",
+    "summary": "Hans Geiger was a German physicist. He co-developed the Geiger counter and carried out the Geiger-Marsden experiments with Ernest Rutherford at the University of Manchester.",
+    "references": [
+      {
+        "kind": "web",
+        "title": "Hans Geiger — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Hans_Geiger"
+      }
+    ]
+  },
+  {
+    "slug": "bernard-lovell",
+    "summary": "Bernard Lovell was a British physicist and radio astronomer. He founded Jodrell Bank Observatory and led the construction of the Lovell Telescope.",
+    "references": [
+      {
+        "kind": "web",
+        "title": "Bernard Lovell — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Bernard_Lovell"
+      }
+    ]
+  },
+  {
+    "slug": "brian-cox",
+    "summary": "Brian Cox is a British physicist who is a professor of particle physics at the University of Manchester and a science broadcaster. He was a member of the band D:Ream.",
+    "references": [
+      {
+        "kind": "web",
+        "title": "Brian Cox (physicist) — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Brian_Cox_(physicist)"
+      }
+    ]
+  },
+  {
+    "slug": "john-dalton",
+    "summary": "John Dalton was an English chemist and physicist who was a pioneer of modern atomic theory. He lived and worked in Manchester and was associated with the Manchester Literary and Philosophical Society.",
+    "references": [
+      {
+        "kind": "web",
+        "title": "John Dalton — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/John_Dalton"
+      }
+    ]
+  },
+  {
+    "slug": "james-joule",
+    "summary": "James Joule was an English physicist from Salford who studied the nature of heat. The SI unit of energy, the joule, is named after him.",
+    "references": [
+      {
+        "kind": "web",
+        "title": "James Prescott Joule — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/James_Prescott_Joule"
+      }
+    ]
+  }
+]
