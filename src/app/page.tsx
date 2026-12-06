@@ -60,7 +60,7 @@ export default async function Home() {
     name: "Manchester: an open knowledge graph",
     description: "An open, public knowledge graph of Greater Manchester: places, people, makers and moments, connected.",
     license: "https://creativecommons.org/licenses/by-sa/4.0/",
-    creator: { "@type": "Organization", name: "Manchester AI Guild" },
+    creator: { "@type": "Organization", name: "Oviscale" },
     publisher: { "@type": "Organization", name: "Oviscale" },
     keywords: "Manchester, knowledge graph, history, open data",
   };
@@ -90,7 +90,7 @@ export default async function Home() {
       <LandingHero nodeCount={graph.nodes.length} edgeCount={graph.edges.length} citedCount={cited} imageCount={images} featured={featured} />
 
       <main id="graph-main" className="oa-screen">
-        <p className="sr-only">An open, public knowledge graph of Greater Manchester, run by the Manchester AI Guild, delivered by Oviscale.</p>
+        <p className="sr-only">An open, public knowledge graph of Greater Manchester, an Oviscale project.</p>
         <section aria-label="Graph exploration" className="oa-graph-region">
           <NodeAscentGraph nodes={graph.nodes} edges={graph.edges} />
         </section>

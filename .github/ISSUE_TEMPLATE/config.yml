@@ -1,7 +1,7 @@
 blank_issues_enabled: false
 contact_links:
   - name: Manchester Mark Two website
-    url: https://manchesteraiguild.org
+    url: https://oviscale.com
     about: Questions, the web submission form, and general information.
   - name: Report a security vulnerability
     url: https://github.com/Oviscale/manchester-mark-two/security/policy

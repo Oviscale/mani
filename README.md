@@ -75,5 +75,5 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md) first. Entries are public and permanent.
 
 ---
 
-Run by the Manchester AI Guild and delivered by Oviscale. Named in homage to Alan Turing and the
+An Oviscale project. Named in homage to Alan Turing and the
 Manchester Mark 1.

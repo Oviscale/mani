@@ -10,7 +10,7 @@
 
 Manchester Mark Two is an open, public **knowledge graph of Greater Manchester** —
 "everything that makes Greater Manchester great", collected in public, by the
-public, run by the Manchester AI Guild and delivered by Oviscale. It is an
+public, An Oviscale project. It is an
 **archive, not a platform**: entries are kept with their history, provenance beats
 polish, and there are no feeds, follows or likes. Named in homage to Alan Turing
 and the Manchester Mark 1.
@@ -69,7 +69,7 @@ a canonical identifier:
 | Person / organisation | Wikidata id where one exists |
 | Date / period | ISO 8601 (incl. ranges) |
 | Work | ISBN / DOI / ISRC where one exists |
-| Event | the Guild's own event records |
+| Event | Oviscale's own event records |
 | Contributor | internal opaque id (anonymous public, contactable private) |
 
 Where no external id exists, Mark Two **mints its own and publishes the scheme**.

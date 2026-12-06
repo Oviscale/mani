@@ -77,7 +77,7 @@ export function siteJsonLd(): Record<string, unknown> {
       {
         "@type": "Organization",
         "@id": `${PUBLIC_SITE_URL}#publisher`,
-        name: "Manchester AI Guild",
+        name: "Oviscale",
         url: PUBLIC_SITE_URL,
       },
     ],

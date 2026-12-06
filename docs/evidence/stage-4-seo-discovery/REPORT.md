@@ -34,7 +34,7 @@ secret/path scan               PASS — no sensitive path or secret patterns fou
 
 ## Review notes and limits
 
-- The canonical host defaults to `https://mani.manchesteraiguild.com` and can
+- The canonical host defaults to `https://mani.oviscale.com` and can
   be supplied at runtime with `NEXT_PUBLIC_SITE_URL`; owner confirmation of the
   production host remains required before publication.
 - Database-backed routes were build-validated without a database by keeping the

@@ -1,12 +1,12 @@
 # Governance
 
-Manchester Mark Two is run by the **Manchester AI Guild** and delivered by **Oviscale**. The
+Manchester Mark Two is an **Oviscale** project. The
 project owner is **Edwin Luther**. It is an archive, not a platform: entries are kept with their
 history, provenance matters more than polish, and nothing is changed silently.
 
 ## Who does what
 
-- **Project owner:** Edwin Luther, on behalf of the Manchester AI Guild. Holds the final decision
+- **Project owner:** Edwin Luther, on behalf of Oviscale. Holds the final decision
   on scope, licences and this document.
 - **Working groups:** volunteer groups that own the day-to-day work. Each has one **Board
   sponsor**.
@@ -53,7 +53,7 @@ The figures are published openly.
 ## Conduct
 
 The project adopts the [Contributor Covenant 3.0](CODE_OF_CONDUCT.md), unmodified, with a named
-reporting contact. Conduct reports go to **conduct@manchesteraiguild.com**.
+reporting contact. Conduct reports go to **conduct@oviscale.com**.
 
 **Reporting contact: TBD — owner to confirm the named human.**
 

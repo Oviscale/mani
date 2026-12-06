@@ -119,5 +119,5 @@ from approved. No history is overwritten.
 - Vercel GitHub App authorisation for auto-deploy on push.
 - Living-person governance (consent, objection, takedown) before any public
   promotion of living people.
-- Custom domain `mani.manchesteraiguild.com` DNS (currently not resolving; the
+- Custom domain `mani.oviscale.com` DNS (currently not resolving; the
   live host is the Vercel deployment URL).

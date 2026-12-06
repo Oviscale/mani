@@ -14,7 +14,7 @@ beforeEach(() => {
 describe("discovery endpoints", () => {
   it("points crawlers at the public sitemap and excludes APIs", () => {
     const r = robots();
-    expect(r.sitemap).toBe("https://mani.manchesteraiguild.com/sitemap.xml");
+    expect(r.sitemap).toBe("https://mani.oviscale.com/sitemap.xml");
     const rules = Array.isArray(r.rules) ? r.rules : [r.rules];
     // Every rule opens the site and withholds only /api/.
     for (const rule of rules) {
@@ -35,7 +35,7 @@ describe("discovery endpoints", () => {
     expect(response.headers.get("content-type")).toContain("text/plain");
     const body = await response.text();
     expect(body).toContain("# Manchester Mark Two");
-    expect(body).toContain("https://mani.manchesteraiguild.com/api/graph");
+    expect(body).toContain("https://mani.oviscale.com/api/graph");
     expect(body).not.toContain("DATABASE_URL");
     const windowsUserPath = ["C:", "Users", ""].join("\\");
     expect(body).not.toContain(windowsUserPath);
@@ -48,10 +48,10 @@ describe("discovery endpoints", () => {
     ]);
     const result = await sitemap();
     expect(result.map((entry) => entry.url)).toEqual([
-      "https://mani.manchesteraiguild.com/",
-      "https://mani.manchesteraiguild.com/llms.txt",
-      "https://mani.manchesteraiguild.com/node/alan-turing",
-      "https://mani.manchesteraiguild.com/node/the-hacienda",
+      "https://mani.oviscale.com/",
+      "https://mani.oviscale.com/llms.txt",
+      "https://mani.oviscale.com/node/alan-turing",
+      "https://mani.oviscale.com/node/the-hacienda",
     ]);
     expect(fetchPublishedSlugsMock).toHaveBeenCalledOnce();
   });

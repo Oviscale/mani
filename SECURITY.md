@@ -2,7 +2,7 @@
 
 ## Reporting a vulnerability
 
-Email **security@manchesteraiguild.com** with what you found.
+Email **security@oviscale.com** with what you found.
 
 - **Do not open a public GitHub issue, pull request, discussion or comment** about a
   vulnerability. Public reports put every user at risk before a fix exists.

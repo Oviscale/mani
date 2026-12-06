@@ -5,7 +5,7 @@ Guidance for anyone — human or AI agent — working in this repository.
 **This project is public by design.** Write every file as though it is already on
 the internet, because it is. The product is *Manchester Mark Two — The Deep
 Manchester Knowledge Graph*; `mani` is its repository name. It is run by the
-Manchester AI Guild and delivered by Oviscale.
+Oviscale and delivered by Oviscale.
 
 Read [`spec/SPECIFICATION.md`](spec/SPECIFICATION.md) first — it is the source of
 record for scope and structure. The structure/tagging/community-governance
@@ -28,7 +28,7 @@ for how entries are tagged.
 6. **Data is CC BY-SA 4.0; code is Apache-2.0.** Reuse of data requires attribution
    back to Manchester Mark Two and a link to the entry (the "MM2-BY" presentation).
 7. **Commits are authored by Edwin Luther.** No bot or assistant attribution
-   anywhere in the history. Contact emails use `@manchesteraiguild.com`.
+   anywhere in the history. Contact emails use `@oviscale.com`.
 
 ## How it is built
 

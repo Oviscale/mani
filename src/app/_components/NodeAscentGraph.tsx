@@ -428,7 +428,7 @@ export default function NodeAscentGraph({ nodes, edges }: { nodes: GNode[]; edge
     if (!selectedNode) return;
     const parts = [
       `${selectedNode.label}.`,
-      "Manchester Mark Two (Manchester AI Guild).",
+      "Manchester Mark Two (Oviscale).",
       `Recorded ${formatRecorded(selectedNode.recordedAt)}.`,
       `${window.location.origin}/node/${encodeURIComponent(selectedNode.slug)}`,
       sourceUrl ? `Source: ${sourceUrl.href}` : "Source: none recorded.",
@@ -568,7 +568,7 @@ export default function NodeAscentGraph({ nodes, edges }: { nodes: GNode[]; edge
                 <li className="gw-now"><p className="gw-k">Recorded</p><p className="gw-v"><time dateTime={selectedNode.recordedAt}>{formatRecorded(selectedNode.recordedAt)}</time></p></li>
                 {selectedNode.contributorId && <li><p className="gw-k">Contributor</p><p className="gw-v gw-v--id">{selectedNode.contributorId}</p></li>}
                 <li><p className="gw-k">Source</p>{sourceUrl ? <p className="gw-v gw-v--id">{sourceUrl.hostname}</p> : <p className="gw-v oa-missing">Evidence unavailable</p>}</li>
-                <li><p className="gw-k">Attribution</p><p className="gw-v">Manchester Mark Two</p><p className="gw-d">Run by the Manchester AI Guild</p></li>
+                <li><p className="gw-k">Attribution</p><p className="gw-v">Manchester Mark Two</p><p className="gw-d">An Oviscale project</p></li>
               </ol>
               <p className="gw-licence"><span>Licence <b>CC BY-SA 4.0</b>. Reuse with attribution, share alike.</span></p>
             </section>

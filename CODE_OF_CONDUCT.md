@@ -96,7 +96,7 @@ For answers to common questions about Contributor Covenant, see the FAQ at [http
 
 <!-- Added by the Manchester Mark Two project. The Covenant text above is unmodified. -->
 
-Report a suspected violation of this Code of Conduct to **conduct@manchesteraiguild.com**.
+Report a suspected violation of this Code of Conduct to **conduct@oviscale.com**.
 Reports are handled by the working group named in [GOVERNANCE.md](GOVERNANCE.md).
 
 **Reporting contact: TBD — owner to confirm the named human.**

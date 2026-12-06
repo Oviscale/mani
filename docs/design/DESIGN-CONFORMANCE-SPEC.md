@@ -2,7 +2,7 @@
 title: Mani design conformance spec
 version: v1
 created: 2026-11-26
-owner: Manchester AI Guild / Oviscale delivery
+owner: Oviscale
 status: review-baseline
 purpose: >
   Consolidate the previously-scattered design references into ONE enforceable target so the

@@ -42,7 +42,7 @@ describe("entityJsonLd", () => {
 
   it("emits a permanent URL, creation date, and opaque contributor identifier", () => {
     const j = entityJsonLd(ent({ contributor_id: "mani:contrib/abc123" }));
-    expect(j.url).toBe("https://mani.manchesteraiguild.com/node/alan-turing");
+    expect(j.url).toBe("https://mani.oviscale.com/node/alan-turing");
     expect(j.dateCreated).toBe("2026-11-06T00:00:00Z");
     expect(j.contributor).toEqual({ "@type": "Person", identifier: "mani:contrib/abc123" });
   });
