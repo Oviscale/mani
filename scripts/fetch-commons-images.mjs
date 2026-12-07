@@ -60,6 +60,10 @@ const ALLOW = {
   "madchester": "Madchester",
 };
 
+// encodeURIComponent leaves ' ( ) ! * ~ unescaped; the media validator rejects those in
+// a URL. Percent-encode them too so the Commons file-page source_url is HTML-safe.
+const encodeCommons = (s) => encodeURIComponent(s).replace(/['()!*~]/g, (c) => "%" + c.charCodeAt(0).toString(16).toUpperCase());
+
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const stripHtml = (s) => (s || "").replace(/<[^>]*>/g, "").replace(/\s+/g, " ").trim();
 
@@ -177,7 +181,7 @@ async function main() {
       out.push({
         slug,
         url: info.url,
-        source_url: `https://commons.wikimedia.org/wiki/${encodeURIComponent(file)}`,
+        source_url: `https://commons.wikimedia.org/wiki/${encodeCommons(file)}`,
         alt,
         caption,
         license: info.license,
