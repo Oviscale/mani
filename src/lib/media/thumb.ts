@@ -12,9 +12,20 @@
  * URL, a blank or unparseable value) is returned unchanged — the caller always gets a
  * usable src back and never an exception.
  */
+// Wikimedia Commons only renders thumbnails at the standard $wgThumbnailSteps bucket
+// widths; any other width is rejected with HTTP 400 ("Use thumbnail sizes listed on
+// https://w.wiki/GHai"). Snap a requested width UP to the nearest allowed bucket so the
+// thumbnail service accepts it, falling back to the largest bucket for anything larger.
+const COMMONS_THUMB_STEPS = [20, 40, 60, 120, 250, 330, 500, 960, 1280, 1920, 3840];
+const COMMONS_THUMB_MAX = 3840;
+function snapToCommonsBucket(width: number): number {
+  const t = Math.max(1, Math.round(width || 0));
+  return COMMONS_THUMB_STEPS.find((s) => s >= t) ?? COMMONS_THUMB_MAX;
+}
+
 export function commonsThumb(url: string | null | undefined, width: number): string {
   if (!url) return "";
-  const w = Math.max(1, Math.round(width || 0));
+  const w = snapToCommonsBucket(width);
   let u: URL;
   try {
     u = new URL(url);

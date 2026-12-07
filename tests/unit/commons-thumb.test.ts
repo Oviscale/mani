@@ -4,22 +4,25 @@ import { commonsThumb, displaySrc, imageFailed } from "@/lib/media/thumb";
 const ORIG = "https://upload.wikimedia.org/wikipedia/commons/1/12/Chetham%27s_Library_2015_1.jpg";
 
 describe("commonsThumb", () => {
-  it("rewrites a canonical Commons file URL to the thumbnail service at the given width", () => {
-    expect(commonsThumb(ORIG, 800)).toBe(
-      "https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Chetham%27s_Library_2015_1.jpg/800px-Chetham%27s_Library_2015_1.jpg",
+  it("rewrites a canonical Commons file URL to the thumbnail service at a standard bucket width", () => {
+    // 960 is a standard $wgThumbnailSteps bucket, so it is emitted unchanged.
+    expect(commonsThumb(ORIG, 960)).toBe(
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Chetham%27s_Library_2015_1.jpg/960px-Chetham%27s_Library_2015_1.jpg",
     );
   });
 
-  it("keeps the URL-encoded filename intact in both the path and the width suffix", () => {
+  it("keeps the URL-encoded filename intact in both the path and the (snapped) width suffix", () => {
     const out = commonsThumb(ORIG, 400);
     expect(out).toContain("/thumb/1/12/Chetham%27s_Library_2015_1.jpg/");
-    expect(out.endsWith("/400px-Chetham%27s_Library_2015_1.jpg")).toBe(true);
+    // 400 is not a bucket; it snaps up to 500.
+    expect(out.endsWith("/500px-Chetham%27s_Library_2015_1.jpg")).toBe(true);
   });
 
   it("appends .png to the width suffix for SVG sources (Commons renders SVG thumbs as PNG)", () => {
     const svg = "https://upload.wikimedia.org/wikipedia/commons/a/ab/Example_logo.svg";
+    // 320 snaps up to the 330 bucket.
     expect(commonsThumb(svg, 320)).toBe(
-      "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Example_logo.svg/320px-Example_logo.svg.png",
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Example_logo.svg/330px-Example_logo.svg.png",
     );
   });
 
@@ -42,6 +45,26 @@ describe("commonsThumb", () => {
   it("clamps a non-positive width to a sane minimum rather than emitting 0px", () => {
     const out = commonsThumb(ORIG, 0);
     expect(out).not.toContain("/0px-");
+  });
+
+  // Wikimedia now rejects non-standard thumbnail widths with HTTP 400 ("Use thumbnail
+  // sizes listed on https://w.wiki/GHai"). Only the $wgThumbnailSteps buckets render:
+  // 20, 40, 60, 120, 250, 330, 500, 960, 1280, 1920, 3840. commonsThumb must snap the
+  // requested width UP to the nearest allowed bucket so the thumbnail service accepts it.
+  it("snaps a non-standard width UP to the nearest allowed Commons bucket", () => {
+    expect(commonsThumb(ORIG, 400).endsWith("/500px-Chetham%27s_Library_2015_1.jpg")).toBe(true);
+    expect(commonsThumb(ORIG, 900).endsWith("/960px-Chetham%27s_Library_2015_1.jpg")).toBe(true);
+    expect(commonsThumb(ORIG, 50).endsWith("/60px-Chetham%27s_Library_2015_1.jpg")).toBe(true);
+    expect(commonsThumb(ORIG, 800).endsWith("/960px-Chetham%27s_Library_2015_1.jpg")).toBe(true);
+  });
+
+  it("leaves a width that is already a standard bucket unchanged", () => {
+    expect(commonsThumb(ORIG, 500).endsWith("/500px-Chetham%27s_Library_2015_1.jpg")).toBe(true);
+    expect(commonsThumb(ORIG, 250).endsWith("/250px-Chetham%27s_Library_2015_1.jpg")).toBe(true);
+  });
+
+  it("caps a width above the largest bucket at the largest bucket (3840)", () => {
+    expect(commonsThumb(ORIG, 5000).endsWith("/3840px-Chetham%27s_Library_2015_1.jpg")).toBe(true);
   });
 });
 
