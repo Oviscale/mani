@@ -6,12 +6,15 @@
 //
 // Usage: node scripts/fetch-commons-images.mjs <out-batch-number>
 //   e.g. node scripts/fetch-commons-images.mjs 11  -> data/manifests/images-batch-11.json
-import { writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const OUT_N = (process.argv[2] ?? "11").padStart(2, "0");
+const argv = process.argv.slice(2);
+const flag = (name) => { const i = argv.indexOf(name); return i >= 0 ? argv[i + 1] : null; };
+const firstNum = argv.find((a) => /^\d+$/.test(a));
+const OUT_N = (firstNum ?? "11").padStart(2, "0");
 const OUT = path.resolve(here, `../data/manifests/images-batch-${OUT_N}.json`);
 const TODAY = "2026-12-07";
 const UA = "ManiGraph/1.0 (grounded knowledge-graph image hydration; contact via repo)";
@@ -56,8 +59,6 @@ const ALLOW = {
   "1981-moss-side-riot": "1981 Moss Side riot",
   "madchester": "Madchester",
 };
-
-const LABELS = {}; // filled from args not needed; caption uses article title
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const stripHtml = (s) => (s || "").replace(/<[^>]*>/g, "").replace(/\s+/g, " ").trim();
@@ -104,6 +105,23 @@ async function freeLeadFile(title) {
   return file ? `File:${file}` : null;
 }
 
+// Fallback source: the subject's Wikidata "image" (P18) claim. Wikidata is a credible,
+// curated, free source; P18 is the community-chosen main image OF that subject, and it
+// always resolves to a Commons file (upload.wikimedia.org), so it stays inside the
+// img-src CSP and goes through the SAME licence/host/checksum validation. Grounded on
+// the subject's own Wikipedia page -> its own Wikidata item, never a guessed title.
+async function wikidataImageFile(title) {
+  const propsUrl = `https://en.wikipedia.org/w/api.php?action=query&format=json&prop=pageprops&ppprop=wikibase_item&titles=${encodeURIComponent(title)}`;
+  const pj = await getJson(propsUrl);
+  const qid = Object.values(pj.query?.pages ?? {})[0]?.pageprops?.wikibase_item;
+  if (!qid) return null;
+  await sleep(1200);
+  const wdUrl = `https://www.wikidata.org/w/api.php?action=wbgetclaims&format=json&property=P18&entity=${encodeURIComponent(qid)}`;
+  const wj = await getJson(wdUrl);
+  const name = wj.claims?.P18?.[0]?.mainsnak?.datavalue?.value;
+  return name ? `File:${name}` : null;
+}
+
 async function commonsInfo(fileTitle) {
   const url = `https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=imageinfo&iiprop=url|sha1|extmetadata&titles=${encodeURIComponent(fileTitle)}`;
   const j = await getJson(url);
@@ -113,8 +131,12 @@ async function commonsInfo(fileTitle) {
   if (!ii) return null;
   const em = ii.extmetadata ?? {};
   const license = mapLicence(em.License?.value) ?? mapLicence(em.LicenseShortName?.value);
+  // Commons imageinfo now appends UTM tracking params to ii.url; the media validator
+  // (rightly) requires a canonical upload.wikimedia.org URL with no query/fragment.
+  let canonicalUrl = ii.url;
+  try { const u = new URL(ii.url); u.search = ""; u.hash = ""; canonicalUrl = u.toString(); } catch { /* leave as-is */ }
   return {
-    url: ii.url,
+    url: canonicalUrl,
     sha1: ii.sha1,
     license,
     rawLicense: em.License?.value ?? em.LicenseShortName?.value ?? null,
@@ -125,13 +147,23 @@ async function commonsInfo(fileTitle) {
 }
 
 async function main() {
+  // Default to the curated inline ALLOW; --allow <file> supplies a generated map whose
+  // titles have ALREADY been verified to match their node (label<->title overlap check).
+  const allowFile = flag("--allow");
+  const SUBJECTS = allowFile ? JSON.parse(readFileSync(path.resolve(allowFile), "utf8")) : ALLOW;
   const out = [];
   const report = [];
-  for (const [slug, title] of Object.entries(ALLOW)) {
+  for (const [slug, title] of Object.entries(SUBJECTS)) {
     try {
-      const file = await freeLeadFile(title);
+      let file = await freeLeadFile(title);
+      let via = "page_image_free";
       await sleep(2500); // 1 req/host/sec
-      if (!file) { report.push({ slug, result: "no free lead image" }); continue; }
+      if (!file) {
+        file = await wikidataImageFile(title);
+        via = "wikidata_p18";
+        await sleep(2500);
+      }
+      if (!file) { report.push({ slug, result: "no free lead image or P18" }); continue; }
       const info = await commonsInfo(file);
       await sleep(2500);
       if (!info || !info.url) { report.push({ slug, result: "no imageinfo", file }); continue; }
@@ -153,7 +185,7 @@ async function main() {
         retrieval_date: TODAY,
         attribution: needsAttr ? attribution : undefined,
       });
-      report.push({ slug, result: "CANDIDATE", license: info.license, file });
+      report.push({ slug, result: "CANDIDATE", license: info.license, file, via });
     } catch (e) {
       report.push({ slug, result: "error", error: String(e).slice(0, 120) });
     }
