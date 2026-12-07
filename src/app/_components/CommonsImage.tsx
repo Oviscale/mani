@@ -2,7 +2,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { displaySrc } from "@/lib/media/thumb";
+import { displaySrc, imageFailed } from "@/lib/media/thumb";
 
 /**
  * A Commons image that renders a right-sized thumbnail but falls back to the full
@@ -32,7 +32,7 @@ export function CommonsImage({
   // image: complete with a zero natural width means it failed, so fall back now.
   useEffect(() => {
     const img = ref.current;
-    if (img && img.complete && img.naturalWidth === 0) setFailed(true);
+    if (img && imageFailed(img.complete, img.naturalWidth)) setFailed(true);
   }, []);
   const src = displaySrc(original, width, failed);
   if (!src) return null;

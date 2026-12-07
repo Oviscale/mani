@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { commonsThumb, displaySrc } from "@/lib/media/thumb";
+import { commonsThumb, displaySrc, imageFailed } from "@/lib/media/thumb";
 
 const ORIG = "https://upload.wikimedia.org/wikipedia/commons/1/12/Chetham%27s_Library_2015_1.jpg";
 
@@ -58,5 +58,30 @@ describe("displaySrc", () => {
   it("returns empty string for a missing original regardless of failure flag", () => {
     expect(displaySrc(null, 800, false)).toBe("");
     expect(displaySrc("", 800, true)).toBe("");
+  });
+});
+
+describe("imageFailed (fallback trigger)", () => {
+  // Regression guard for CommonsImage: a thumbnail that failed to load — including a
+  // failure before React hydrated, where the error event is never delivered — settles
+  // as complete with a zero natural width. That exact state must trigger the fallback.
+  it("is true when the image has settled with no pixels (the broken/throttled case)", () => {
+    expect(imageFailed(true, 0)).toBe(true);
+  });
+
+  it("is false while the image is still loading (do not fall back prematurely)", () => {
+    expect(imageFailed(false, 0)).toBe(false);
+  });
+
+  it("is false when the image loaded with real pixels", () => {
+    expect(imageFailed(true, 644)).toBe(false);
+    expect(imageFailed(false, 644)).toBe(false);
+  });
+
+  it("drives displaySrc from the thumbnail to the original on failure", () => {
+    const failed = imageFailed(true, 0);
+    expect(displaySrc(ORIG, 900, failed)).toBe(ORIG);
+    const ok = imageFailed(true, 900);
+    expect(displaySrc(ORIG, 900, ok)).toContain("/thumb/");
   });
 });

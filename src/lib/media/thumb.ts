@@ -44,3 +44,14 @@ export function displaySrc(original: string | null | undefined, width: number, f
   if (!original) return "";
   return failed ? original : commonsThumb(original, width);
 }
+
+/**
+ * Whether a rendered <img> has failed to load. A settled image that produced no pixels
+ * (`complete` with a zero `naturalWidth`) has failed — this covers a thumbnail that
+ * errored before React hydrated, where the `error` event was never delivered to an
+ * onError handler. An image that is still loading (`complete` false) has NOT failed and
+ * must not trigger an early fallback. CommonsImage uses this to decide the fallback.
+ */
+export function imageFailed(complete: boolean, naturalWidth: number): boolean {
+  return complete && naturalWidth === 0;
+}
