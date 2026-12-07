@@ -4,6 +4,8 @@
 // full copy and the real, cited node cards. The ambient squares are a fixed,
 // deterministic set so the server and client markup always match.
 
+import { commonsThumb } from "@/lib/media/thumb";
+
 export type FeaturedCard = {
   slug: string;
   label: string;
@@ -94,7 +96,7 @@ export default function LandingHero({ nodeCount, edgeCount, citedCount, imageCou
                 <a className="lh-card" data-cat={catSlug(c.category)} href={`/node/${encodeURIComponent(c.slug)}`}>
                   {c.media_url ? (
                     <span className="lh-card-img">
-                      <img src={c.media_url} alt={c.media_alt || c.label} loading="lazy" />
+                      <img src={commonsThumb(c.media_url, 400)} alt={c.media_alt || c.label} loading="lazy" decoding="async" />
                     </span>
                   ) : (
                     // No reviewed image: a palette tile matching the hero squares, not a

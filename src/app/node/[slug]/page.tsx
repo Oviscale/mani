@@ -6,6 +6,7 @@ import { notFound } from "next/navigation";
 import { fetchEntityRelations, fetchPublishedEntity } from "@/lib/db/content-repo";
 import { entityJsonLd, jsonLdScript } from "@/lib/graph/jsonld";
 import { slugifySegment } from "@/lib/content/routes";
+import { commonsThumb } from "@/lib/media/thumb";
 import { publicUrl } from "@/lib/site";
 import type { EntityRow, GalleryImage, WikiReference } from "@/lib/graph/shape";
 
@@ -84,7 +85,7 @@ export default async function NodePage({ params }: Props) {
         <header className="nd-stage">
           {hasImage ? (
             <figure className="nd-hero">
-              <img src={entity.media_url ?? ""} alt={entity.media_alt || entity.media_caption || entity.label} />
+              <img src={commonsThumb(entity.media_url, 900)} alt={entity.media_alt || entity.media_caption || entity.label} decoding="async" />
               {entity.media_caption && <figcaption>{entity.media_caption}{entity.media_attribution ? ` · ${entity.media_attribution}` : entity.media_license ? ` · ${entity.media_license}` : ""}</figcaption>}
             </figure>
           ) : (
@@ -168,7 +169,7 @@ export default async function NodePage({ params }: Props) {
                     {extraImages.map((g, i) => (
                       <li key={i}>
                         <figure>
-                          <img src={g.url} alt={g.alt || g.caption || entity.label} loading="lazy" />
+                          <img src={commonsThumb(g.url, 500)} alt={g.alt || g.caption || entity.label} loading="lazy" decoding="async" />
                           {(g.caption || g.attribution) && (
                             <figcaption>{g.caption}{g.attribution ? ` · ${g.attribution}` : g.license ? ` · ${g.license}` : ""}</figcaption>
                           )}
