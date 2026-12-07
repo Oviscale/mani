@@ -31,3 +31,16 @@ export function commonsThumb(url: string | null | undefined, width: number): str
   const suffix = isSvg ? `${w}px-${file}.png` : `${w}px-${file}`;
   return `https://upload.wikimedia.org/wikipedia/commons/thumb/${a}/${ab}/${file}/${suffix}`;
 }
+
+/**
+ * The src a resilient image should display. Normally the thumbnail; once the thumbnail
+ * has failed to load (`failed`), the original canonical URL instead. Wikimedia's
+ * thumbnail renderer can refuse a request (e.g. a width at/over a small original, or
+ * transient throttling); falling back to the original keeps the image visible in that
+ * case, so thumbnailing can never regress display — worst case is the original that
+ * was shown before.
+ */
+export function displaySrc(original: string | null | undefined, width: number, failed: boolean): string {
+  if (!original) return "";
+  return failed ? original : commonsThumb(original, width);
+}

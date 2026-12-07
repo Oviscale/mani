@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { commonsThumb } from "@/lib/media/thumb";
+import { commonsThumb, displaySrc } from "@/lib/media/thumb";
 
 const ORIG = "https://upload.wikimedia.org/wikipedia/commons/1/12/Chetham%27s_Library_2015_1.jpg";
 
@@ -42,5 +42,21 @@ describe("commonsThumb", () => {
   it("clamps a non-positive width to a sane minimum rather than emitting 0px", () => {
     const out = commonsThumb(ORIG, 0);
     expect(out).not.toContain("/0px-");
+  });
+});
+
+describe("displaySrc", () => {
+  it("shows the thumbnail when the thumbnail has not failed", () => {
+    expect(displaySrc(ORIG, 800, false)).toBe(commonsThumb(ORIG, 800));
+    expect(displaySrc(ORIG, 800, false)).toContain("/thumb/");
+  });
+
+  it("falls back to the original once the thumbnail has failed", () => {
+    expect(displaySrc(ORIG, 800, true)).toBe(ORIG);
+  });
+
+  it("returns empty string for a missing original regardless of failure flag", () => {
+    expect(displaySrc(null, 800, false)).toBe("");
+    expect(displaySrc("", 800, true)).toBe("");
   });
 });
