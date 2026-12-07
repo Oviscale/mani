@@ -1,7 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { displaySrc } from "@/lib/media/thumb";
 
 /**
@@ -26,10 +26,19 @@ export function CommonsImage({
   className?: string;
 }) {
   const [failed, setFailed] = useState(false);
+  const ref = useRef<HTMLImageElement>(null);
+  // The thumbnail may have failed to load before React hydrated (an onError that
+  // fired pre-hydration is never delivered). On mount, inspect the already-rendered
+  // image: complete with a zero natural width means it failed, so fall back now.
+  useEffect(() => {
+    const img = ref.current;
+    if (img && img.complete && img.naturalWidth === 0) setFailed(true);
+  }, []);
   const src = displaySrc(original, width, failed);
   if (!src) return null;
   return (
     <img
+      ref={ref}
       src={src}
       alt={alt}
       className={className}
