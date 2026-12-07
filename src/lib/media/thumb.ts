@@ -44,6 +44,27 @@ export function commonsThumb(url: string | null | undefined, width: number): str
 }
 
 /**
+ * A responsive `srcset` string for a Commons original: one candidate per requested width,
+ * each snapped to its allowed bucket (so every URL is one the thumbnail service accepts)
+ * and tagged with the snapped width descriptor the browser uses to pick. Widths that snap
+ * to the same bucket are de-duplicated (order preserved). Paired with a `sizes` attribute
+ * this lets a phone fetch a 250px image where a desktop fetches 500px, instead of every
+ * client downloading the largest. Returns "" for a missing original.
+ */
+export function commonsSrcSet(url: string | null | undefined, widths: number[]): string {
+  if (!url) return "";
+  const seen = new Set<number>();
+  const parts: string[] = [];
+  for (const w of widths) {
+    const snapped = snapToCommonsBucket(w);
+    if (seen.has(snapped)) continue;
+    seen.add(snapped);
+    parts.push(`${commonsThumb(url, snapped)} ${snapped}w`);
+  }
+  return parts.join(", ");
+}
+
+/**
  * The src a resilient image should display. Normally the thumbnail; once the thumbnail
  * has failed to load (`failed`), the original canonical URL instead. Wikimedia's
  * thumbnail renderer can refuse a request (e.g. a width at/over a small original, or

@@ -2,7 +2,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { displaySrc, imageFailed } from "@/lib/media/thumb";
+import { commonsSrcSet, displaySrc, imageFailed } from "@/lib/media/thumb";
 
 /**
  * A Commons image that renders a right-sized thumbnail but falls back to the full
@@ -18,12 +18,15 @@ export function CommonsImage({
   alt,
   eager = false,
   className,
+  sizes,
 }: {
   original: string | null;
   width: number;
   alt: string;
   eager?: boolean;
   className?: string;
+  /** CSS `sizes` hint pairing with the responsive srcset, e.g. "(max-width:640px) 45vw, 250px". */
+  sizes?: string;
 }) {
   const [failed, setFailed] = useState(false);
   const ref = useRef<HTMLImageElement>(null);
@@ -36,14 +39,21 @@ export function CommonsImage({
   }, []);
   const src = displaySrc(original, width, failed);
   if (!src) return null;
+  // A small/medium/large ladder around the intended width lets a phone fetch a lighter
+  // bucket than a desktop. Dropped once the thumbnail has failed — the fallback shows the
+  // single original, with no srcset pointing back at the thumbnail that just 404'd.
+  const srcSet = failed ? undefined : commonsSrcSet(original, [Math.round(width / 2), width, width * 2]) || undefined;
   return (
     <img
       ref={ref}
       src={src}
+      srcSet={srcSet}
+      sizes={srcSet ? sizes : undefined}
       alt={alt}
       className={className}
       decoding="async"
       loading={eager ? "eager" : "lazy"}
+      fetchPriority={eager ? "high" : undefined}
       onError={() => setFailed(true)}
     />
   );

@@ -84,7 +84,7 @@ export default async function NodePage({ params }: Props) {
         <header className="nd-stage">
           {hasImage ? (
             <figure className="nd-hero">
-              <CommonsImage original={entity.media_url ?? null} width={900} alt={entity.media_alt || entity.media_caption || entity.label} eager />
+              <CommonsImage original={entity.media_url ?? null} width={900} alt={entity.media_alt || entity.media_caption || entity.label} eager sizes="(max-width: 768px) 100vw, 640px" />
               {entity.media_caption && <figcaption>{entity.media_caption}{entity.media_attribution ? ` · ${entity.media_attribution}` : entity.media_license ? ` · ${entity.media_license}` : ""}</figcaption>}
             </figure>
           ) : (
@@ -168,7 +168,7 @@ export default async function NodePage({ params }: Props) {
                     {extraImages.map((g, i) => (
                       <li key={i}>
                         <figure>
-                          <CommonsImage original={g.url ?? null} width={500} alt={g.alt || g.caption || entity.label} />
+                          <CommonsImage original={g.url ?? null} width={500} alt={g.alt || g.caption || entity.label} sizes="(max-width: 640px) 45vw, 300px" />
                           {(g.caption || g.attribution) && (
                             <figcaption>{g.caption}{g.attribution ? ` · ${g.attribution}` : g.license ? ` · ${g.license}` : ""}</figcaption>
                           )}
