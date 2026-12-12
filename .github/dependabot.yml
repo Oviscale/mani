@@ -55,3 +55,24 @@ updates:
       - dependency-name: "*"
         update-types:
           - "version-update:semver-major"
+    # Peer-coupled families must move together or the bump cannot install.
+    # Proved on mani PR #22: Dependabot bumped vitest 5.0.5 -> 5.1.2 on its own
+    # while @vitest/coverage-v8@5.0.5 peer-depends on vitest@5.0.5 exactly, so
+    # `npm ci` failed with ERESOLVE and the PR could never go green. next and
+    # eslint-config-next share a version line, and the react packages share a
+    # major, for the same reason. A pattern that matches nothing is harmless.
+    groups:
+      vitest:
+        patterns:
+          - "vitest"
+          - "@vitest/*"
+      next:
+        patterns:
+          - "next"
+          - "eslint-config-next"
+      react:
+        patterns:
+          - "react"
+          - "react-dom"
+          - "@types/react"
+          - "@types/react-dom"
