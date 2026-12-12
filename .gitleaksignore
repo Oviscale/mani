@@ -1,0 +1,15 @@
+# Superseded self-test fixture, Oviscale secret scan 2026-12-12.
+#
+# The first version of .github/workflows/secret-scan.yml wrote its scanner
+# self-test fixture as two literal strings. The scanner correctly flagged them,
+# which is the gate working. The workflow now assembles that fixture at run time,
+# so only the superseded commit below still contains the literals.
+#
+# Both values are synthetic, were generated for this gate and have never been
+# issued as credentials against any account or provider.
+#
+# These fingerprints are pinned to one commit, one file and one line each, so they
+# cannot suppress any other finding, now or later.
+# Expiry: remove if that commit ever stops being reachable.
+67a81fff077b438c09f6002afc49829d18ab2b47:.github/workflows/secret-scan.yml:aws-access-token:51
+67a81fff077b438c09f6002afc49829d18ab2b47:.github/workflows/secret-scan.yml:generic-api-key:52
