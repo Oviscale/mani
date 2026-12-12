@@ -1,27 +1,28 @@
-# Superseded self-test fixture, Oviscale secret scan 2026-12-12.
+# mani secret-scan allowlist. Every entry is pinned to one commit, one file, one
+# rule and one line, so it cannot suppress anything else.
 #
-# The first version of .github/workflows/secret-scan.yml wrote its scanner
-# self-test fixture as two literal strings. The scanner correctly flagged them,
-# which is the gate working. The workflow now assembles that fixture at run time,
-# so only the superseded commit below still contains the literals.
-#
-# Both values are synthetic, were generated for this gate and have never been
-# issued as credentials against any account or provider.
-#
-# These fingerprints are pinned to one commit, one file and one line each, so they
-# cannot suppress any other finding, now or later.
-# Expiry: remove if that commit ever stops being reachable.
-67a81fff077b438c09f6002afc49829d18ab2b47:.github/workflows/secret-scan.yml:aws-access-token:51
-67a81fff077b438c09f6002afc49829d18ab2b47:.github/workflows/secret-scan.yml:generic-api-key:52
+# Regenerated 2026-12-12 after main's history was rewritten to purge a leaked
+# credential. The rewrite re-SHA'd every commit, which invalidated the previous
+# commit-pinned entries, so these fingerprints replace them.
 
-# --- verified false positive (added 2026-12-12) ---
+# --- superseded self-test fixture ---
+# The first version of .github/workflows/secret-scan.yml wrote its scanner
+# self-test fixture as two literal strings. The gate correctly flagged them. The
+# workflow now assembles that fixture at run time. Both values are synthetic and
+# were never issued as credentials.
+8ef5313714600f62c5f556baf373427a3ab409d9:.github/workflows/secret-scan.yml:aws-access-token:51
+8ef5313714600f62c5f556baf373427a3ab409d9:.github/workflows/secret-scan.yml:generic-api-key:52
+
+# --- verified false positive ---
 # docs/audit/requirements-matrix.md line 68 is a requirements table row whose text
 # mentions a "separate MODERATION_APPEAL_* credential". It is prose describing a
 # control, not a credential. Inspected at source before pinning.
-98fb467c0522dad0e58a85f0188398f6687872c6:docs/audit/requirements-matrix.md:generic-api-key:68
+304e7133177567f13c540bc25ce4fc0432922025:docs/audit/requirements-matrix.md:generic-api-key:68
 
-# NOT allowlisted, deliberately: fc7ecae .gitleaks-report.json jwt:9 and jwt:10 are a
-# REAL Vercel OIDC token (owner 2026oviscaleai, project mani, env development, issued
-# 2026-11-06 11:43Z, expired 2026-11-06 23:43Z). Two independent model reviews advised
-# purging it from history rather than suppressing it. This repo stays RED until that
-# decision is taken. Do not add an ignore entry for it.
+# --- purged, deliberately NOT allowlisted ---
+# A real Vercel OIDC token (owner 2026oviscaleai, project mani, environment
+# development, issued and expired 2026-11-06) was committed in .gitleaks-report.json
+# at the old commit fc7ecae, and was hidden for five weeks by a path allowlist in
+# this repo's .gitleaks.toml. Two independent model reviews advised purging rather
+# than suppressing. The blob was removed from main's history on 2026-12-12 and the
+# stale branches carrying it were deleted. Never add an ignore entry for it.
