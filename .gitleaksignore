@@ -13,3 +13,15 @@
 # Expiry: remove if that commit ever stops being reachable.
 67a81fff077b438c09f6002afc49829d18ab2b47:.github/workflows/secret-scan.yml:aws-access-token:51
 67a81fff077b438c09f6002afc49829d18ab2b47:.github/workflows/secret-scan.yml:generic-api-key:52
+
+# --- verified false positive (added 2026-12-12) ---
+# docs/audit/requirements-matrix.md line 68 is a requirements table row whose text
+# mentions a "separate MODERATION_APPEAL_* credential". It is prose describing a
+# control, not a credential. Inspected at source before pinning.
+98fb467c0522dad0e58a85f0188398f6687872c6:docs/audit/requirements-matrix.md:generic-api-key:68
+
+# NOT allowlisted, deliberately: fc7ecae .gitleaks-report.json jwt:9 and jwt:10 are a
+# REAL Vercel OIDC token (owner 2026oviscaleai, project mani, env development, issued
+# 2026-11-06 11:43Z, expired 2026-11-06 23:43Z). Two independent model reviews advised
+# purging it from history rather than suppressing it. This repo stays RED until that
+# decision is taken. Do not add an ignore entry for it.
