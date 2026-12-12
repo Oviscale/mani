@@ -1,0 +1,46 @@
+# Dependabot version updates for mani.
+#
+# WHY A FILE AND NOT THE SETTINGS TOGGLE
+#
+# Dependabot vulnerability ALERTS are a repository setting. Dependabot VERSION
+# UPDATES are this file. They are different mechanisms: alerts tell you a pinned
+# dependency is known-vulnerable, version updates open the PR that moves it.
+# This file is the half that lives in the tree and is reviewable in a diff.
+#
+# WHY THE github-actions ECOSYSTEM IS LISTED
+#
+# .github/workflows/ pins every action to a full commit SHA, which is what
+# GitHub's hardening guide asks for. GitHub's own docs state Dependabot "will
+# not create alerts for actions pinned to SHA values", so SHA pinning trades a
+# mutable-tag risk for a silent-staleness risk. A version-update config is how
+# those pins get refreshed deliberately instead of rotting.
+#
+# READ BEFORE MERGING A DEPENDABOT PR
+#
+# CI on this repo runs the secret-scan gate and the repo's own checks on a
+# Dependabot branch, but a dependency bump still changes what executes at build
+# time. Read the diff of the lock file, not just the version number.
+
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 3
+    commit-message:
+      prefix: "ci"
+    groups:
+      github-owned-actions:
+        patterns:
+          - "actions/*"
+
+  - package-ecosystem: npm
+    directory: "/"
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "deps"
