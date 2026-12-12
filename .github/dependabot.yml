@@ -44,3 +44,14 @@ updates:
     open-pull-requests-limit: 5
     commit-message:
       prefix: "deps"
+    # Major bumps are breaking changes that need a human to read a changelog, and
+    # the first run of this config proved it: it opened PRs for typescript 5->7,
+    # eslint 9->10, @types/node 24->26, sigma 3->4 and @primer/css 17->22. None was
+    # a security fix. GitHub's options reference states verbatim that "update-types
+    # only affects version updates, not security updates", so ignoring majors here
+    # does NOT reduce security coverage - a security advisory on a major release
+    # still opens a PR. Patch and minor bumps keep flowing and CI validates them.
+    ignore:
+      - dependency-name: "*"
+        update-types:
+          - "version-update:semver-major"
