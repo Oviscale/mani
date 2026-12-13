@@ -14,7 +14,10 @@ import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { directPool } from "../src/lib/db/client.ts";
+import { FACTS_COLUMN_AVAILABLE } from "../src/lib/db/content-repo.ts";
 import { validateManifest } from "../src/lib/content/media-manifest.ts";
+import { parseFacts } from "../src/lib/content/node-facts.ts";
+import { gradeHydration } from "../src/lib/content/hydration-grade.ts";
 import type { GalleryImage, WikiReference } from "../src/lib/graph/shape.ts";
 
 type GalleryInput = GalleryImage & { retrieval_date?: string };
@@ -23,9 +26,12 @@ type NodeEntry = {
   summary: string;
   references?: WikiReference[];
   gallery?: GalleryInput[];
+  /** Typed infobox rows. Written only once migration 007 is applied. */
+  facts?: unknown[];
 };
 
 const REF_KINDS = new Set(["book", "web", "primary", "article"]);
+const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
 const SUMMARY_MAX = 20000; // mirrors migration 005 entities_summary_len_chk
 const here = path.dirname(fileURLToPath(import.meta.url));
 const MANIFEST_DIR = path.resolve(here, "../data/manifests");
@@ -54,7 +60,7 @@ function loadEntries(): NodeEntry[] {
 }
 
 /** Shape-check an entry and return [problems, cleanReferences]. */
-function checkEntry(e: NodeEntry): { problems: string[]; references: WikiReference[] } {
+function checkEntry(e: NodeEntry): { problems: string[]; references: WikiReference[]; facts: ReturnType<typeof parseFacts> } {
   const problems: string[] = [];
   if (!e.slug || typeof e.slug !== "string") problems.push("missing slug");
   if (!e.summary || typeof e.summary !== "string" || e.summary.trim().length < 40) problems.push("summary too short (<40 chars)");
@@ -62,9 +68,33 @@ function checkEntry(e: NodeEntry): { problems: string[]; references: WikiReferen
   const references: WikiReference[] = [];
   for (const r of e.references ?? []) {
     if (!r || typeof r.title !== "string" || !REF_KINDS.has(r.kind)) { problems.push(`bad reference: ${JSON.stringify(r)}`); continue; }
+    // publisher and accessed are what separate a citation from a bare link. A
+    // malformed one is rejected rather than stored, and never invented here.
+    if (r.publisher != null && (typeof r.publisher !== "string" || !r.publisher.trim())) {
+      problems.push(`reference publisher must be a non-empty string: ${r.title}`);
+      continue;
+    }
+    if (r.accessed != null) {
+      if (typeof r.accessed !== "string" || !ISO_DATE.test(r.accessed)) {
+        problems.push(`reference accessed must be YYYY-MM-DD: ${r.title}`);
+        continue;
+      }
+      const when = new Date(`${r.accessed}T00:00:00Z`);
+      if (Number.isNaN(when.getTime()) || when.getTime() > Date.now()) {
+        problems.push(`reference accessed is not a real past date: ${r.title} (${r.accessed})`);
+        continue;
+      }
+    }
     references.push(r);
   }
-  return { problems, references };
+  // Facts pass the same validator the page renders through, so a row that would
+  // be dropped at render time is reported here instead of being stored silently.
+  const rawFacts = Array.isArray(e.facts) ? e.facts : [];
+  const facts = parseFacts(rawFacts);
+  if (rawFacts.length > facts.length) {
+    problems.push(`${rawFacts.length - facts.length} infobox row(s) rejected by the facts validator`);
+  }
+  return { problems, references, facts };
 }
 
 /** Validate a gallery through the media-manifest validator; only approved images are kept. */
@@ -101,17 +131,62 @@ function reviewGallery(e: NodeEntry): { approved: GalleryImage[]; notes: string[
 async function main() {
   const apply = process.argv.includes("--apply");
   const entries = loadEntries();
-  const plan: { slug: string; summaryChars: number; refs: number; images: number; notes: string[]; problems: string[] }[] = [];
+  const plan: {
+    slug: string;
+    summaryChars: number;
+    refs: number;
+    images: number;
+    notes: string[];
+    problems: string[];
+    layer: number;
+    sections: number;
+    citedRefs: number;
+    words: number;
+    missing: string[];
+  }[] = [];
 
   for (const e of entries) {
-    const { problems, references } = checkEntry(e);
+    const { problems, references, facts } = checkEntry(e);
     const { approved, notes } = reviewGallery(e);
-    plan.push({ slug: e.slug, summaryChars: e.summary?.length ?? 0, refs: references.length, images: approved.length, notes, problems });
+    // Grade against the floors in docs/design/HYDRATION-PLAN-GROKIPEDIA-PARITY.md,
+    // so a batch reports the depth it reached rather than only that it parsed.
+    const grade = gradeHydration({
+      slug: e.slug,
+      summary: e.summary,
+      references,
+      images: approved.length,
+      facts: facts.length,
+    });
+    plan.push({
+      slug: e.slug,
+      summaryChars: e.summary?.length ?? 0,
+      refs: references.length,
+      images: approved.length,
+      notes,
+      problems,
+      layer: grade.layer,
+      sections: grade.sections,
+      citedRefs: grade.citedReferences,
+      words: grade.words,
+      missing: grade.missing,
+    });
   }
 
   for (const p of plan) log({ level: p.problems.length ? "warn" : "info", msg: "plan", ...p });
   const blocked = plan.filter((p) => p.problems.length);
   if (blocked.length) log({ level: "warn", msg: "entries with problems will be skipped", slugs: blocked.map((b) => b.slug) });
+
+  const byLayer = plan.reduce<Record<string, number>>((acc, p) => {
+    const key = `layer${p.layer}`;
+    acc[key] = (acc[key] ?? 0) + 1;
+    return acc;
+  }, {});
+  log({
+    level: "info",
+    msg: "hydration depth",
+    ...byLayer,
+    factsColumn: FACTS_COLUMN_AVAILABLE ? "available" : "pending migration 007",
+  });
 
   if (!apply) {
     log({ level: "info", msg: "DRY RUN complete — pass --apply to write", total: plan.length, writable: plan.length - blocked.length });
@@ -123,10 +198,19 @@ async function main() {
   const summary = { updated: 0, notFound: [] as string[], skipped: [] as string[], withImage: 0 };
   try {
     for (const e of entries) {
-      const { problems, references } = checkEntry(e);
+      const { problems, references, facts } = checkEntry(e);
       if (problems.length) { summary.skipped.push(e.slug); continue; }
       const { approved } = reviewGallery(e);
       const lead = approved[0];
+      // The infobox column only exists once migration 007 has run; writing to it
+      // before that would reject the whole statement.
+      const writeFacts = FACTS_COLUMN_AVAILABLE && facts.length > 0;
+      const factsForWrite = facts.map((f) => ({
+        label: f.label,
+        value: f.value,
+        as_of: f.asOf,
+        source_url: f.sourceUrl,
+      }));
       await client.query("BEGIN");
       try {
         const res = await client.query(
@@ -135,13 +219,17 @@ async function main() {
              references_json = $3::jsonb,
              gallery = $4::jsonb,
              hydrated_at = now()
+             ${writeFacts ? `, facts = $${lead ? 11 : 5}::jsonb` : ""}
              ${lead ? `, media_url = $5, media_caption = $6, media_alt = $7, media_attribution = $8,
                         media_license = $9, media_rights = $10, media_state = 'approved'` : ""}
            where slug = $1 and superseded_at is null and status = 'published'`,
-          lead
-            ? [e.slug, e.summary.trim(), JSON.stringify(references), JSON.stringify(approved),
-               lead.url, lead.caption ?? null, lead.alt, lead.attribution ?? null, lead.license, lead.license]
-            : [e.slug, e.summary.trim(), JSON.stringify(references), JSON.stringify(approved)],
+          [
+            ...(lead
+              ? [e.slug, e.summary.trim(), JSON.stringify(references), JSON.stringify(approved),
+                 lead.url, lead.caption ?? null, lead.alt, lead.attribution ?? null, lead.license, lead.license]
+              : [e.slug, e.summary.trim(), JSON.stringify(references), JSON.stringify(approved)]),
+            ...(writeFacts ? [JSON.stringify(factsForWrite)] : []),
+          ],
         );
         if (res.rowCount === 0) {
           await client.query("ROLLBACK");

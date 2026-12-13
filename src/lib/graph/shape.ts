@@ -1,6 +1,12 @@
 // Pure graph-shaping logic. No DB access here, so it is fully unit-testable.
 
-/** A print or online reference backing a hydrated entry. */
+/**
+ * A print or online reference backing a hydrated entry.
+ *
+ * `publisher` and `accessed` are what separate a citation from a bare link, and
+ * are the two fields Grokipedia's own reference rows omit. `accessed` is the date
+ * the page was actually read, YYYY-MM-DD, never a relative age.
+ */
 export type WikiReference = {
   kind: "book" | "web" | "primary" | "article";
   title: string;
@@ -8,6 +14,8 @@ export type WikiReference = {
   year?: number | null;
   url?: string | null;
   note?: string | null;
+  publisher?: string | null;
+  accessed?: string | null;
 };
 
 /** A reviewed, licence-safe image attached to a hydrated entry. */
@@ -50,6 +58,8 @@ export type EntityRow = {
   summary?: string | null;
   references_json?: WikiReference[] | null;
   gallery?: GalleryImage[] | null;
+  /** The typed infobox. Validated by parseFacts before it is rendered. */
+  facts?: unknown;
   hydrated_at?: string | null;
 };
 

@@ -2,15 +2,20 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { headers } from "next/headers";
 import { notFound } from "next/navigation";
-import { fetchEntityRelations, fetchPublishedEntity } from "@/lib/db/content-repo";
+import { fetchEntityRelations, fetchPublishedEntity, relationArrow } from "@/lib/db/content-repo";
 import { entityJsonLd, jsonLdScript } from "@/lib/graph/jsonld";
 import { slugifySegment } from "@/lib/content/routes";
+import { parseNodeBody, citationStats, type BodyParagraph } from "@/lib/content/node-body";
+import { parseFacts } from "@/lib/content/node-facts";
 import { CommonsImage } from "@/app/_components/CommonsImage";
-import { publicUrl } from "@/lib/site";
+import { publicUrl, SITE_NAME } from "@/lib/site";
 import type { EntityRow, GalleryImage, WikiReference } from "@/lib/graph/shape";
 
 export const dynamic = "force-dynamic";
 type Props = { params: Promise<{ slug: string }> };
+
+/** The licence the archive's own text and data are published under. */
+const DATA_LICENCE = "CC BY-SA 4.0";
 
 function safeSource(value: string | null | undefined): URL | null {
   if (!value) return null;
@@ -23,11 +28,6 @@ function safeSource(value: string | null | undefined): URL | null {
   }
 }
 
-function paragraphs(text: string | null | undefined): string[] {
-  if (!text) return [];
-  return text.split(/\n{2,}/).map((p) => p.trim()).filter(Boolean);
-}
-
 function capitalise(value: string): string {
   return value ? value.charAt(0).toUpperCase() + value.slice(1) : value;
 }
@@ -37,12 +37,42 @@ function periodLabel(entity: EntityRow): string | null {
   return entity.temporal_to != null ? `${entity.temporal_from}–${entity.temporal_to}` : String(entity.temporal_from);
 }
 
+function ukDate(value: string | null | undefined): string | null {
+  if (!value) return null;
+  const date = new Date(value);
+  return Number.isNaN(date.getTime()) ? null : date.toLocaleDateString("en-GB");
+}
+
+/** Render one body paragraph: plain text runs plus numbered citation marks that link to the reference. */
+function Para({ paragraph, refIds }: { paragraph: BodyParagraph; refIds: Map<number, string> }) {
+  return (
+    <p className="nd-summary">
+      {paragraph.runs.map((run, i) =>
+        run.kind === "text" ? (
+          <span key={i}>{run.text}</span>
+        ) : (
+          <sup className="nd-cite" key={i} id={run.anchorId}>
+            <a href={`#${refIds.get(run.index) ?? ""}`} aria-label={`Reference ${run.index}`}>
+              {run.index}
+            </a>
+          </sup>
+        ),
+      )}
+    </p>
+  );
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const entity = await fetchPublishedEntity(slug);
   if (!entity) return { title: "Entry not found", robots: { index: false, follow: false } };
   const canonical = `/node/${encodeURIComponent(entity.slug)}`;
-  return { title: entity.label, description: `${entity.label}: ${entity.category} in the Manchester Mark Two knowledge graph.`, alternates: { canonical }, openGraph: { type: "article", url: publicUrl(canonical), title: entity.label } };
+  return {
+    title: entity.label,
+    description: `${entity.label}: ${entity.category} in the ${SITE_NAME} knowledge graph.`,
+    alternates: { canonical },
+    openGraph: { type: "article", url: publicUrl(canonical), title: entity.label },
+  };
 }
 
 export default async function NodePage({ params }: Props) {
@@ -56,26 +86,37 @@ export default async function NodePage({ params }: Props) {
   const period = periodLabel(entity);
   const hasImage = entity.media_state === "approved" && Boolean(entity.media_url);
 
-  const summaryParas = paragraphs(entity.summary);
   const refs = (Array.isArray(entity.references_json) ? entity.references_json : [])
     .filter((r): r is WikiReference => !!r && typeof r.kind === "string" && typeof r.title === "string");
-  const printRefs = refs.filter((r) => r.kind === "book" || r.kind === "primary");
-  const linkRefs = refs.filter((r) => (r.kind === "web" || r.kind === "article") && safeSource(r.url));
+  const body = parseNodeBody(entity.summary, refs);
+  const stats = citationStats(body, refs);
+  const refIds = new Map(refs.map((_r, i) => [i + 1, `ref-${i + 1}`]));
+  const facts = parseFacts(entity.facts);
+
   const gallery = (Array.isArray(entity.gallery) ? entity.gallery : [])
     .filter((g): g is GalleryImage => !!g && typeof g.url === "string");
   const extraImages = gallery.filter((g) => g.url !== entity.media_url && safeSource(g.url));
+
   // An entry is evidenced if it has a cited provenance source OR at least one real,
-  // safe reference link — so a hydrated entry with Wikipedia/primary citations reads
+  // safe reference link - so a hydrated entry with Wikipedia/primary citations reads
   // "Evidenced", never "Unverified" while a citation link is on the page.
-  const evidenceLink = source ?? safeSource(linkRefs[0]?.url);
+  const firstRefLink = refs.map((r) => safeSource(r.url)).find((u) => u != null) ?? null;
+  const evidenceLink = source ?? firstRefLink;
   const evidenced = evidenceLink != null;
+
+  const hydratedOn = ukDate(entity.hydrated_at);
+  // The licence shown is the image's own where one is recorded, never a hardcoded
+  // claim about rights the entry does not carry.
+  const mediaLicence = entity.media_license ?? entity.media_rights ?? null;
+  const locationIsInferred = !entity.content_location;
+  const toc = body.sections.filter((s) => s.level === 2 || s.level === 3);
 
   return (
     <main className="nd" aria-labelledby="nd-title">
       <script type="application/ld+json" nonce={nonce} dangerouslySetInnerHTML={{ __html: jsonLdScript({ ...entityJsonLd(entity), url: publicUrl(canonical) }) }} />
 
       <nav className="nd-crumbs" aria-label="Breadcrumb">
-        <Link href="/">Manchester Mark Two</Link><span aria-hidden="true">/</span>
+        <Link href="/">{SITE_NAME}</Link><span aria-hidden="true">/</span>
         <Link href={`/category/${slugifySegment(entity.category)}`}>{entity.category}</Link><span aria-hidden="true">/</span>
         <span aria-current="page">{entity.label}</span>
       </nav>
@@ -85,7 +126,12 @@ export default async function NodePage({ params }: Props) {
           {hasImage ? (
             <figure className="nd-hero">
               <CommonsImage original={entity.media_url ?? null} width={900} alt={entity.media_alt || entity.media_caption || entity.label} eager sizes="(max-width: 768px) 100vw, 640px" />
-              {entity.media_caption && <figcaption>{entity.media_caption}{entity.media_attribution ? ` · ${entity.media_attribution}` : entity.media_license ? ` · ${entity.media_license}` : ""}</figcaption>}
+              {entity.media_caption && (
+                <figcaption>
+                  {entity.media_caption}
+                  {entity.media_attribution ? ` · ${entity.media_attribution}` : mediaLicence ? ` · ${mediaLicence}` : ""}
+                </figcaption>
+              )}
             </figure>
           ) : (
             <div className="nd-hero nd-hero--empty" role="img" aria-label="No reviewed image for this entry yet">
@@ -109,39 +155,78 @@ export default async function NodePage({ params }: Props) {
               <dl className="nd-big">
                 {period && <div><dd>{period}</dd><dt>{entity.temporal_to != null ? "period" : "from"}</dt></div>}
                 <div><dd>{relations.length.toLocaleString("en-GB")}</dd><dt>relationship{relations.length === 1 ? "" : "s"}</dt></div>
+                {stats.total > 0 && <div><dd>{stats.total.toLocaleString("en-GB")}</dd><dt>reference{stats.total === 1 ? "" : "s"}</dt></div>}
               </dl>
+
               <h2 className="nd-eyebrow">Key facts</h2>
               <dl className="nd-facts">
                 <dt>Type</dt><dd>{capitalise(entity.type)}</dd>
                 <dt>Category</dt><dd>{entity.category}</dd>
-                <dt>Location</dt><dd>{entity.content_location ?? "Greater Manchester"}</dd>
+                <dt>Location</dt>
+                <dd>
+                  {entity.content_location ?? "Greater Manchester"}
+                  {locationIsInferred && <small className="nd-inferred"> (no precise location recorded)</small>}
+                </dd>
                 {period && <dt>Period</dt>}{period && <dd>{period}</dd>}
+                {facts.map((fact) => (
+                  <Fact key={fact.label} label={fact.label} value={fact.value} asOf={fact.asOf} sourceUrl={fact.sourceUrl} />
+                ))}
               </dl>
+
               <h2 className="nd-eyebrow">Provenance</h2>
               <dl className="nd-facts">
-                <dt>Recorded</dt><dd><time dateTime={entity.recorded_at}>{new Date(entity.recorded_at).toLocaleDateString("en-GB")}</time></dd>
+                <dt>Recorded</dt><dd><time dateTime={entity.recorded_at}>{ukDate(entity.recorded_at) ?? entity.recorded_at}</time></dd>
+                {hydratedOn && <dt>Last updated</dt>}
+                {hydratedOn && <dd><time dateTime={entity.hydrated_at ?? undefined}>{hydratedOn}</time></dd>}
                 {entity.contributor_id && <dt>Contributor</dt>}{entity.contributor_id && <dd className="nd-id">{entity.contributor_id}</dd>}
                 <dt>Source</dt><dd>{evidenceLink ? <a href={evidenceLink.href} target="_blank" rel="noreferrer">{evidenceLink.hostname}</a> : <span className="nd-missing">Evidence unavailable</span>}</dd>
-                <dt>Licence</dt><dd>CC BY-SA 4.0</dd>
+                <dt>Text licence</dt><dd>{DATA_LICENCE}</dd>
+                {mediaLicence && <dt>Image licence</dt>}{mediaLicence && <dd>{mediaLicence}</dd>}
               </dl>
             </aside>
 
             <div className="nd-body">
+              {toc.length > 0 && (
+                <nav className="nd-toc" aria-labelledby="nd-toc-h">
+                  <h2 className="nd-eyebrow" id="nd-toc-h">Contents</h2>
+                  <ol>
+                    {toc.map((section) => (
+                      <li key={section.id} className={section.level === 3 ? "nd-toc--sub" : undefined}>
+                        <a href={`#${section.id}`}>{section.heading}</a>
+                      </li>
+                    ))}
+                  </ol>
+                </nav>
+              )}
+
               <section aria-labelledby="nd-sum-h">
                 <h2 className="sr-only" id="nd-sum-h">Summary</h2>
-                {summaryParas.length > 0 ? (
-                  summaryParas.map((para, i) => <p className="nd-summary" key={i}>{para}</p>)
-                ) : (
+                {body.isEmpty ? (
                   <>
                     <p className="nd-summary">
-                      {entity.label} is recorded in the Manchester Mark Two archive as a {entity.type} entry in {entity.category}
+                      {entity.label} is recorded in the {SITE_NAME} archive as a {entity.type} entry in {entity.category}
                       {entity.content_location ? `, at ${entity.content_location}` : ""}
                       {period ? `, dated ${period}` : ""}, with {relations.length} recorded relationship{relations.length === 1 ? "" : "s"}.
                     </p>
                     <p className="nd-note">Built from this entry&rsquo;s recorded fields. A written summary, images and references are added when the entry is hydrated.</p>
                   </>
+                ) : (
+                  body.lead.map((paragraph, i) => <Para key={`lead-${i}`} paragraph={paragraph} refIds={refIds} />)
                 )}
               </section>
+
+              {body.sections.map((section) => (
+                <section key={section.id} aria-labelledby={section.id}>
+                  {section.level === 2 ? (
+                    <h2 id={section.id}>{section.heading}</h2>
+                  ) : (
+                    <h3 id={section.id}>{section.heading}</h3>
+                  )}
+                  {section.paragraphs.map((paragraph, i) => (
+                    <Para key={`${section.id}-${i}`} paragraph={paragraph} refIds={refIds} />
+                  ))}
+                </section>
+              ))}
 
               <section aria-labelledby="nd-conn-h">
                 <h2 id="nd-conn-h">Connections{relations.length > 0 && <small> {relations.length} linked {relations.length === 1 ? "entry" : "entries"}</small>}</h2>
@@ -150,10 +235,18 @@ export default async function NodePage({ params }: Props) {
                 ) : (
                   <ul className="nd-strip">
                     {relations.map((relation) => (
-                      <li key={`${relation.slug}-${relation.rel}`}>
+                      <li key={`${relation.slug}-${relation.rel}-${relation.direction}`}>
                         <Link className="nd-card" href={`/node/${encodeURIComponent(relation.slug)}`}>
-                          <span className="nd-edge"><span aria-hidden="true">→</span> {relation.rel}</span>
+                          <span className="nd-edge">
+                            <span aria-hidden="true">{relationArrow(relation)}</span>{" "}
+                            {relation.rel}
+                            <span className="sr-only">{relation.direction === "in" ? " (inbound)" : " (outbound)"}</span>
+                          </span>
                           <strong>{relation.label}</strong>
+                          {relation.confidence < 1 && (
+                            <small className="nd-conf">confidence {relation.confidence.toFixed(2)}</small>
+                          )}
+                          {relation.edge_source && <small className="nd-edge-src">{relation.edge_source}</small>}
                         </Link>
                       </li>
                     ))}
@@ -165,16 +258,30 @@ export default async function NodePage({ params }: Props) {
                 <section aria-labelledby="nd-gal-h">
                   <h2 id="nd-gal-h">Gallery</h2>
                   <ul className="nd-gallery">
-                    {extraImages.map((g, i) => (
-                      <li key={i}>
-                        <figure>
-                          <CommonsImage original={g.url ?? null} width={500} alt={g.alt || g.caption || entity.label} sizes="(max-width: 640px) 45vw, 300px" />
-                          {(g.caption || g.attribution) && (
-                            <figcaption>{g.caption}{g.attribution ? ` · ${g.attribution}` : g.license ? ` · ${g.license}` : ""}</figcaption>
-                          )}
-                        </figure>
-                      </li>
-                    ))}
+                    {extraImages.map((g, i) => {
+                      const sourcePage = safeSource(g.source_url);
+                      return (
+                        <li key={i}>
+                          <figure>
+                            <CommonsImage original={g.url ?? null} width={500} alt={g.alt || g.caption || entity.label} sizes="(max-width: 640px) 45vw, 300px" />
+                            {(g.caption || g.attribution || sourcePage) && (
+                              <figcaption>
+                                {g.caption}
+                                {g.attribution ? ` · ${g.attribution}` : g.license ? ` · ${g.license}` : ""}
+                                {sourcePage && (
+                                  <>
+                                    {" · "}
+                                    <a href={sourcePage.href} target="_blank" rel="noreferrer">
+                                      source<span className="sr-only"> page for this image (opens in a new tab)</span>
+                                    </a>
+                                  </>
+                                )}
+                              </figcaption>
+                            )}
+                          </figure>
+                        </li>
+                      );
+                    })}
                   </ul>
                 </section>
               )}
@@ -184,47 +291,91 @@ export default async function NodePage({ params }: Props) {
                   <h2 id="nd-media-h">Media notes</h2>
                   {entity.media_description && <p>{entity.media_description}</p>}
                   {entity.media_tags && entity.media_tags.length > 0 && <p className="nd-note">Tags: {entity.media_tags.join(", ")}</p>}
+                  {entity.media_rights && <p className="nd-note">Rights: {entity.media_rights}</p>}
                 </section>
               )}
 
-              <div className="nd-two">
-                <section aria-labelledby="nd-books-h">
-                  <h2 id="nd-books-h">Books and print</h2>
-                  {printRefs.length > 0 ? (
-                    <ul className="nd-reflist">
-                      {printRefs.map((r, i) => (
-                        <li key={i}>{r.author ? `${r.author}, ` : ""}<cite>{r.title}</cite>{r.year ? ` (${r.year})` : ""}{r.note ? ` · ${r.note}` : ""}</li>
-                      ))}
-                    </ul>
-                  ) : (
-                    <p className="nd-empty">No print references recorded yet.</p>
+              <section aria-labelledby="nd-refs-h">
+                <h2 id="nd-refs-h">
+                  References
+                  {stats.total > 0 && (
+                    <small>
+                      {" "}
+                      {stats.total} source{stats.total === 1 ? "" : "s"}, {stats.cited} cited in the text
+                    </small>
                   )}
-                </section>
-                <nav aria-labelledby="nd-links-h">
-                  <h2 id="nd-links-h">External links</h2>
-                  {linkRefs.length > 0 || source ? (
-                    <ul className="nd-links">
-                      {linkRefs.map((r, i) => {
-                        const href = safeSource(r.url)?.href;
-                        return href ? (
-                          <li key={`r-${i}`}><a href={href} target="_blank" rel="noreferrer">{r.title}<span aria-hidden="true"> ↗</span><span className="sr-only"> (opens in a new tab)</span></a>{r.note && <small>{r.note}</small>}</li>
-                        ) : null;
-                      })}
-                      {source && !linkRefs.some((r) => safeSource(r.url)?.href === source.href) && (
-                        <li key="src"><a href={source.href} target="_blank" rel="noreferrer">{source.hostname}<span aria-hidden="true"> ↗</span><span className="sr-only"> (opens in a new tab)</span></a><small>Cited source for this entry</small></li>
-                      )}
-                    </ul>
-                  ) : (
-                    <p className="nd-empty">No external links recorded yet.</p>
-                  )}
-                </nav>
-              </div>
+                </h2>
+                {refs.length === 0 ? (
+                  <p className="nd-empty">No references recorded yet.</p>
+                ) : (
+                  <ol className="nd-reflist">
+                    {refs.map((r, i) => {
+                      const n = i + 1;
+                      const href = safeSource(r.url)?.href ?? null;
+                      const back = stats.firstAnchor.get(n);
+                      return (
+                        <li key={n} id={`ref-${n}`}>
+                          <span className="nd-refnum">
+                            {back ? (
+                              <a href={`#${back}`} aria-label={`Back to citation ${n} in the text`}>
+                                {n}<span aria-hidden="true"> ↑</span>
+                              </a>
+                            ) : (
+                              <span aria-label={`Reference ${n}, not cited in the text`}>{n}</span>
+                            )}
+                          </span>
+                          <span className="nd-refbody">
+                            {r.author ? `${r.author}, ` : ""}
+                            {href ? (
+                              <a href={href} target="_blank" rel="noreferrer">
+                                <cite>{r.title}</cite><span aria-hidden="true"> ↗</span><span className="sr-only"> (opens in a new tab)</span>
+                              </a>
+                            ) : (
+                              <cite>{r.title}</cite>
+                            )}
+                            {r.publisher ? ` · ${r.publisher}` : ""}
+                            {r.year ? ` (${r.year})` : ""}
+                            {r.accessed ? ` · accessed ${r.accessed}` : ""}
+                            {r.note ? ` · ${r.note}` : ""}
+                            {!back && <small className="nd-uncited">not cited in the text</small>}
+                          </span>
+                        </li>
+                      );
+                    })}
+                  </ol>
+                )}
+                {source && !refs.some((r) => safeSource(r.url)?.href === source.href) && (
+                  <p className="nd-note">
+                    Provenance source:{" "}
+                    <a href={source.href} target="_blank" rel="noreferrer">
+                      {source.hostname}<span aria-hidden="true"> ↗</span><span className="sr-only"> (opens in a new tab)</span>
+                    </a>
+                  </p>
+                )}
+              </section>
 
-              <p className="nd-foot"><a href={canonical}>Permanent URL</a> · Manchester Mark Two · CC BY-SA 4.0</p>
+              <p className="nd-foot"><a href={canonical}>Permanent URL</a> · {SITE_NAME} · {DATA_LICENCE}</p>
             </div>
           </div>
         </div>
       </article>
     </main>
+  );
+}
+
+/** One typed infobox row, with its as-of date and its own source when recorded. */
+function Fact({ label, value, asOf, sourceUrl }: { label: string; value: string; asOf: string | null; sourceUrl: string | null }) {
+  return (
+    <>
+      <dt>{label}</dt>
+      <dd>
+        {sourceUrl ? (
+          <a href={sourceUrl} target="_blank" rel="noreferrer">{value}</a>
+        ) : (
+          value
+        )}
+        {asOf && <small className="nd-asof"> (as of {asOf})</small>}
+      </dd>
+    </>
   );
 }

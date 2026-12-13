@@ -1670,6 +1670,36 @@ button.gw-card:hover {
 .nd-reflist li:last-child { border-bottom: 1px solid var(--line); }
 .nd-reflist cite { font-style: italic; color: var(--ink); }
 
+/* Layer 0 hydration surface: sectioned bodies, a table of contents, numbered
+   inline citations with a back-link, the typed infobox and edge provenance. */
+.nd-toc { border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 10px; padding: 14px 18px; margin: 0 0 28px; background: var(--surface); }
+.nd-toc ol { margin: 8px 0 0; padding-left: 20px; }
+.nd-toc li { margin: 3px 0; font-size: 0.92rem; }
+.nd-toc li.nd-toc--sub { padding-left: 14px; font-size: 0.86rem; color: var(--muted); }
+.nd-toc a { color: var(--accent-2); text-decoration: none; }
+.nd-toc a:hover { text-decoration: underline; }
+
+.nd-body h3 { font-family: var(--display); font-size: 1.08rem; line-height: 1.3; margin: 22px 0 8px; color: var(--ink); }
+
+.nd-cite { font-size: 0.68em; line-height: 0; vertical-align: super; }
+.nd-cite a { color: var(--accent-2); text-decoration: none; padding: 0 1px; }
+.nd-cite a:hover { text-decoration: underline; }
+.nd-cite a:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 2px; }
+/* A reference jumped to from the text is highlighted so the eye lands on it. */
+.nd-reflist li:target, .nd-cite:target { background: color-mix(in srgb, var(--accent) 14%, transparent); border-radius: 6px; }
+
+.nd-reflist { counter-reset: none; }
+.nd-reflist li { display: grid; grid-template-columns: 34px 1fr; gap: 8px; }
+.nd-refnum { color: var(--muted); font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 0.82rem; }
+.nd-refnum a { color: var(--muted); text-decoration: none; }
+.nd-refnum a:hover { color: var(--accent-2); }
+.nd-refbody a { color: var(--accent-2); text-decoration: none; }
+.nd-refbody a:hover { text-decoration: underline; }
+.nd-uncited { display: block; color: var(--muted); font-size: 0.78rem; margin-top: 2px; }
+
+.nd-inferred, .nd-asof { color: var(--muted); font-size: 0.78rem; font-weight: 400; }
+.nd-conf, .nd-edge-src { display: block; color: var(--muted); font-size: 0.72rem; margin-top: 6px; font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; }
+
 /* Custom 404 (class-styled, no inline styles, so the nonce CSP stays clean). */
 .nf { min-height: 70vh; display: grid; place-items: center; padding: 48px 16px; }
 .nf-card { max-width: 480px; text-align: center; }

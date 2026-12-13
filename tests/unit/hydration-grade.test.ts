@@ -1,0 +1,112 @@
+import { describe, expect, it } from "vitest";
+import { gradeHydration, LAYER_FLOORS, type GradeInput } from "@/lib/content/hydration-grade";
+import type { WikiReference } from "@/lib/graph/shape";
+
+function refs(n: number, over: Partial<WikiReference> = {}): WikiReference[] {
+  return Array.from({ length: n }, (_, i) => ({
+    kind: "web" as const,
+    title: `Source ${i + 1}`,
+    url: `https://example.org/${i + 1}`,
+    publisher: "example.org",
+    accessed: "2026-12-01",
+    ...over,
+  }));
+}
+
+/**
+ * A body with `sections` sections and exactly `cited` distinct references cited,
+ * spread across those sections. `filler` words per paragraph let a fixture clear
+ * the word floor instead of the test pretending prose is shorter than it is.
+ */
+function body(sections: number, cited: number, filler = 150): string {
+  const words = Array.from({ length: filler }, (_, i) => `word${i}`).join(" ");
+  const buckets: string[][] = Array.from({ length: Math.max(sections, 1) }, () => []);
+  for (let n = 1; n <= cited; n += 1) buckets[(n - 1) % buckets.length]!.push(`[${n}]`);
+  const lead = `A lead paragraph about the subject. ${words}.`;
+  const parts = Array.from({ length: sections }, (_, i) => {
+    return `## Section ${i + 1}\n\n${words} ${buckets[i]!.join("")}.`;
+  });
+  return [lead, ...parts].join("\n\n");
+}
+
+function input(over: Partial<GradeInput> = {}): GradeInput {
+  return { slug: "x", summary: null, references: [], images: 0, facts: 0, ...over };
+}
+
+describe("gradeHydration", () => {
+  it("grades an empty entry as layer 0 with every floor unmet", () => {
+    const g = gradeHydration(input());
+    expect(g.layer).toBe(0);
+    expect(g.meets.lead).toBe(false);
+    expect(g.meets.sections).toBe(false);
+    expect(g.meets.citedReferences).toBe(false);
+    expect(g.meets.image).toBe(false);
+  });
+
+  it("counts sections, cited references and words from the real body", () => {
+    const g = gradeHydration(input({ summary: body(4, 5), references: refs(5), images: 1 }));
+    expect(g.sections).toBe(4);
+    expect(g.citedReferences).toBe(5);
+    expect(g.totalReferences).toBe(5);
+    expect(g.words).toBeGreaterThan(0);
+  });
+
+  it("reaches layer 1 only when every layer 1 floor is met", () => {
+    const full = input({ summary: body(4, 12), references: refs(12), images: 1 });
+    expect(gradeHydration(full).layer).toBe(1);
+    expect(gradeHydration({ ...full, images: 0 }).layer).toBe(0);
+    expect(gradeHydration({ ...full, references: refs(11), summary: body(4, 11) }).layer).toBe(0);
+    expect(gradeHydration({ ...full, summary: body(3, 12) }).layer).toBe(0);
+  });
+
+  it("counts only references a marker actually points at, not the length of the list", () => {
+    const g = gradeHydration(input({ summary: body(4, 2), references: refs(40), images: 1 }));
+    expect(g.totalReferences).toBe(40);
+    expect(g.citedReferences).toBe(2);
+    expect(g.meets.citedReferences).toBe(false);
+    expect(g.layer).toBe(0);
+  });
+
+  it("names every unmet floor, so a report says what to fix", () => {
+    const g = gradeHydration(input({ summary: body(1, 1), references: refs(1) }));
+    expect(g.missing).toContain("sections");
+    expect(g.missing).toContain("citedReferences");
+    expect(g.missing).toContain("image");
+    expect(g.missing).not.toContain("lead");
+  });
+
+  it("requires publisher and accessed on cited references for layer 2", () => {
+    const withBoth = input({ summary: body(6, 20), references: refs(20), images: 3, facts: 5 });
+    expect(gradeHydration(withBoth).layer).toBe(2);
+    const noPublisher = { ...withBoth, references: refs(20, { publisher: null }) };
+    expect(gradeHydration(noPublisher).layer).toBe(1);
+    const noAccessed = { ...withBoth, references: refs(20, { accessed: null }) };
+    expect(gradeHydration(noAccessed).layer).toBe(1);
+  });
+
+  it("CONTROL a padded reference list with no markers never raises the layer", () => {
+    const g = gradeHydration(input({ summary: "Flat prose, no sections, no markers.", references: refs(400), images: 9 }));
+    expect(g.layer).toBe(0);
+    expect(g.citedReferences).toBe(0);
+  });
+
+  it("CONTROL a body of headings with no text scores zero sections", () => {
+    const g = gradeHydration(input({ summary: "## A\n\n## B\n\n## C\n\n## D", references: refs(12), images: 1 }));
+    expect(g.sections).toBe(0);
+    expect(g.layer).toBe(0);
+  });
+});
+
+describe("LAYER_FLOORS", () => {
+  it("states the floors in the plan: 4 sections, 12 cited references, 1 image", () => {
+    expect(LAYER_FLOORS[1].sections).toBe(4);
+    expect(LAYER_FLOORS[1].citedReferences).toBe(12);
+    expect(LAYER_FLOORS[1].images).toBe(1);
+  });
+
+  it("CONTROL each layer's floor is at least as demanding as the one below", () => {
+    expect(LAYER_FLOORS[2].sections).toBeGreaterThanOrEqual(LAYER_FLOORS[1].sections);
+    expect(LAYER_FLOORS[2].citedReferences).toBeGreaterThanOrEqual(LAYER_FLOORS[1].citedReferences);
+    expect(LAYER_FLOORS[2].images).toBeGreaterThanOrEqual(LAYER_FLOORS[1].images);
+  });
+});

@@ -1,4 +1,5 @@
 import type { EntityRow } from "./shape";
+import { parseNodeBody } from "@/lib/content/node-body";
 import { PUBLIC_SITE_URL, SITE_DESCRIPTION, SITE_NAME, publicUrl } from "@/lib/site";
 
 const TYPE_MAP: Record<string, string> = {
@@ -32,10 +33,15 @@ export function entityJsonLd(e: EntityRow): Record<string, unknown> {
   // Hydrated content: a plain-text description, the lead image, and the references as
   // schema.org `citation`. These are the signals generative engines extract and quote
   // (per the GEO study: citations, descriptions and concrete facts improve visibility).
+  // The description is the lead paragraph with citation markers removed, so a
+  // search result never shows a bare "[1]" where a superscript belongs.
   if (e.summary) {
-    const firstPara = e.summary.split(/\n{2,}/)[0]?.trim();
-    if (firstPara) out.description = firstPara.length > 500 ? `${firstPara.slice(0, 497)}…` : firstPara;
+    const lead = parseNodeBody(e.summary, e.references_json ?? []).lead[0]?.text.trim();
+    if (lead) out.description = lead.length > 500 ? `${lead.slice(0, 497)}…` : lead;
   }
+  // When the entry was last hydrated. Absent entirely when it never has been,
+  // rather than claiming the record date as a modification date.
+  if (e.hydrated_at) out.dateModified = e.hydrated_at;
   if (e.media_state === "approved" && e.media_url) {
     out.image = e.media_url;
     if (e.media_license) out.image = { "@type": "ImageObject", contentUrl: e.media_url, license: e.media_license, caption: e.media_caption ?? e.media_alt ?? e.label };
@@ -48,6 +54,8 @@ export function entityJsonLd(e: EntityRow): Record<string, unknown> {
         if (r.url) cite.url = r.url;
         if (r.author) cite.author = r.author;
         if (r.year != null) cite.datePublished = String(r.year);
+        if (r.publisher) cite.publisher = { "@type": "Organization", name: r.publisher };
+        if (r.accessed) cite.dateAccessed = r.accessed;
         return cite;
       });
   }
