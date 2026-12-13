@@ -83,3 +83,17 @@ describe("proposeEdges", () => {
     expect(proposeEdges("nowhere", ["Salford"], entities, "https://en.wikipedia.org/wiki/Nowhere")).toEqual([]);
   });
 });
+
+describe("MUTATION GAPS - rules a mutation run found unguarded", () => {
+  const withTalk: HarvestEntity[] = [...entities, { id: 6, slug: "talk-talk", label: "Talk Talk" }];
+
+  it("does not match a namespace link to an entity whose label it would otherwise normalise to", () => {
+    // Without the namespace rule "Talk:Talk" normalises to "talk talk" and matches the band.
+    expect(matchWikiLinks(["Talk:Talk"], withTalk)).toEqual([]);
+    expect(matchWikiLinks(["Talk Talk"], withTalk).map((e) => e.slug)).toEqual(["talk-talk"]);
+  });
+
+  it("refuses a source page URL that carries credentials", () => {
+    expect(proposeEdges("manchester", ["Salford"], entities, "https://user:secret@en.wikipedia.org/wiki/Manchester")).toEqual([]);
+  });
+});

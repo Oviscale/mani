@@ -190,3 +190,30 @@ describe("CONTROL ROWS - these must fail if the parser stops working", () => {
     expect(a.id).toBe(b.id);
   });
 });
+
+describe("MUTATION GAPS - rules a mutation run found unguarded", () => {
+  it("does not record a dangling marker on a heading as a citation", () => {
+    const body = parseNodeBody("## History [9]\n\nA.", [ref()]);
+    expect(body.sections[0]!.heading).toBe("History");
+    expect(body.sections[0]!.headingCites).toEqual([]);
+  });
+
+  it("links a reference back to its FIRST occurrence, not its last", () => {
+    const refs = [ref({ title: "One" }), ref({ title: "Two" })];
+    const body = parseNodeBody("A [2]. B [1]. C [2].", refs);
+    const stats = citationStats(body, refs);
+    expect(stats.firstAnchor.get(2)).toBe("cite-1");
+    expect(stats.firstAnchor.get(1)).toBe("cite-2");
+  });
+
+  it("treats a heading line with text run on beneath it as a paragraph, not a section", () => {
+    const body = parseNodeBody("## Not a heading\nbecause text runs on beneath it.", []);
+    expect(body.sections).toEqual([]);
+    expect(body.lead).toHaveLength(1);
+  });
+
+  it("keeps a parent heading whose only content is its subsections", () => {
+    const body = parseNodeBody("## History\n\n### Early years\n\nA.\n\n## Empty\n\n## Legacy\n\nB.", []);
+    expect(body.sections.map((s) => s.heading)).toEqual(["History", "Early years", "Legacy"]);
+  });
+});

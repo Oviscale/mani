@@ -1,4 +1,4 @@
-import { query } from "./client";
+import { query } from "./client.ts";
 import type { EntityRow } from "@/lib/graph/shape";
 
 const BASE_ENTITY_COLS =

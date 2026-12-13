@@ -97,6 +97,42 @@ describe("gradeHydration", () => {
   });
 });
 
+describe("MUTATION GAPS - floors a mutation run found unguarded", () => {
+  const layer1 = input({ summary: body(4, 12), references: refs(12), images: 1 });
+
+  it("holds an entry at layer 0 when it meets every floor except the word count", () => {
+    // 6 lead words plus five paragraphs of 48: 246 words, four short of the floor.
+    const short = gradeHydration({ ...layer1, summary: body(4, 12, 48) });
+    expect(short.words).toBe(246);
+    expect(short.layer).toBe(0);
+    const enough = gradeHydration({ ...layer1, summary: body(4, 12, 49) });
+    expect(enough.words).toBe(251);
+    expect(enough.layer).toBe(1);
+    expect(LAYER_FLOORS[1].words).toBe(250);
+  });
+
+  it("holds an entry with sections but no lead at layer 0, and names the lead as missing", () => {
+    const noLead = body(4, 12).split("\n\n").slice(1).join("\n\n");
+    const g = gradeHydration({ ...layer1, summary: noLead });
+    expect(g.sections).toBe(4);
+    expect(g.citedReferences).toBe(12);
+    expect(g.layer).toBe(0);
+    expect(g.missing).toEqual(["lead"]);
+  });
+
+  it("holds an entry at layer 1 when only the infobox floor of layer 2 is unmet", () => {
+    const layer2 = input({ summary: body(6, 20), references: refs(20), images: 3, facts: 4 });
+    expect(gradeHydration(layer2).layer).toBe(2);
+    expect(gradeHydration({ ...layer2, facts: 3 }).layer).toBe(1);
+  });
+
+  it("never reports an entry with no cited reference as fully attributed", () => {
+    const g = gradeHydration(input({ summary: "Plain prose with no markers.", references: refs(3) }));
+    expect(g.citedReferences).toBe(0);
+    expect(g.fullyAttributed).toBe(false);
+  });
+});
+
 describe("LAYER_FLOORS", () => {
   it("states the floors in the plan: 4 sections, 12 cited references, 1 image", () => {
     expect(LAYER_FLOORS[1].sections).toBe(4);

@@ -77,3 +77,25 @@ describe("FACT_FIELDS_BY_TYPE", () => {
     }
   });
 });
+
+describe("MUTATION GAPS - rules a mutation run found unguarded", () => {
+  it("drops a label or value longer than 200 characters, and keeps one of exactly 200", () => {
+    const facts = parseFacts([
+      { label: "L".repeat(201), value: "ok" },
+      { label: "Too long value", value: "v".repeat(201) },
+      { label: "Edge", value: "v".repeat(200) },
+    ]);
+    expect(facts.map((f) => f.label)).toEqual(["Edge"]);
+  });
+
+  it("treats labels that differ only by case as duplicates", () => {
+    const facts = parseFacts([{ label: "Founded", value: "AD 79" }, { label: "FOUNDED", value: "1853" }]);
+    expect(facts).toHaveLength(1);
+    expect(facts[0]!.value).toBe("AD 79");
+  });
+
+  it("refuses an as-of date that is a real day but not zero-padded YYYY-MM-DD", () => {
+    const facts = parseFacts([{ label: "Population", value: "552,000", as_of: "2023-6-5" }]);
+    expect(facts[0]!.asOf).toBeNull();
+  });
+});

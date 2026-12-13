@@ -6,7 +6,7 @@
 // list: a padded list with no inline markers is not evidence, and must never
 // raise an entry's layer.
 
-import { citationStats, parseNodeBody } from "./node-body";
+import { citationStats, parseNodeBody } from "./node-body.ts";
 import type { WikiReference } from "@/lib/graph/shape";
 
 export type GradeInput = {

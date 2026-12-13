@@ -1,0 +1,896 @@
+[
+ {
+  "slug": "the-baby",
+  "summary": "The Manchester Baby, also called the Small-Scale Experimental Machine (SSEM), was the first electronic stored-program computer. It was built at the Victoria University of Manchester by Frederic C. Williams, Tom Kilburn and Geoff Tootill, and ran its first program on 21 June 1948.[1] A working replica is on display at the Science and Industry Museum in Manchester.[2]\n\n## Origins\n\nThe machine grew out of a computer-building plan led by Max Newman, who had obtained funding from the Royal Society. After his appointment to the Chair of Electrical Engineering at Manchester University, Williams recruited his colleague Tom Kilburn from the Telecommunications Research Establishment (TRE) on secondment.[1] Williams had been born in Romiley, Stockport, on 26 June 1911.[3] Kilburn went from TRE to the University of Manchester, where both he and Williams were involved in the design of the Baby.[4] Tootill, who had worked on airborne radar at TRE in Malvern, was recruited by Williams in 1947 to join Kilburn at Manchester.[5]\n\nThe Science and Industry Museum records that the Baby was built using war surplus supplies, including some from Bletchley Park, and was completed by June 1948.[6]\n\n## Design\n\nThe Baby was not intended to be a practical computing engine. It was designed as a testbed for the Williams tube, the first truly random-access memory.[1] The memory was not designed for the Baby; the Baby was built to demonstrate the reliability of the memory.[7] Kilburn and Tootill designed the elementary computer in order to test the cathode-ray tube memory that Williams had designed.[5]\n\nThe machine had a 32-bit word length and a memory of 32 words, 1,024 bits in all. Because it was designed to be the simplest possible stored-program computer, the only arithmetic operations implemented in hardware were subtraction and negation.[1] It was 17 feet (5.2 m) long and 7 feet 4 inches (2.24 m) tall, weighed almost 1 long ton, and contained 550 thermionic valves.[8]\n\n## The first program\n\nThe first of three programs written for the machine calculated the highest proper divisor of 2 to the power 18 (262,144) by testing every integer downwards. The program consisted of 17 instructions and ran for about 52 minutes before reaching the correct answer of 131,072, after about 3.5 million operations.[1] Kilburn wrote the 17-instruction program.[7] The successful operation of the machine was reported in a letter to the journal Nature published in September 1948.[8]\n\n### Standing as the first\n\nThe Baby is generally recognised as the world's first electronic computer to have run a stored program. It was nonetheless not regarded as a full-fledged computer, but as a proof of concept and the predecessor of the Manchester Mark 1.[9]\n\n## Successors\n\nAs soon as the Baby had demonstrated the feasibility of its design, a project began at the university to develop it into a full-scale operational machine, the Manchester Mark 1.[1] Work on the Mark 1 began in August 1948 and the first version was operational by April 1949.[10] Alan Turing joined Kilburn and Williams to work on the Baby's successor.[11] The Mark 1, which also used Williams tubes, was commercialised as the Ferranti Mark 1.[7] After the Baby's successful operation, Tootill was awarded an MSc by the Victoria University of Manchester for his thesis on the machine.[5]\n\n## Replica and commemoration\n\nIn 1998 Kilburn unveiled a fully functional replica of the Baby at the Manchester Museum of Science and Industry.[12] The replica is a working one, and the Baby has been described as the ancestor of every modern computer.[2]",
+  "references": [
+   {
+    "kind": "web",
+    "title": "Manchester Baby - Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Manchester_Baby",
+    "publisher": "Wikipedia",
+    "accessed": "2026-12-13"
+   },
+   {
+    "kind": "web",
+    "title": "Science and Industry Museum - Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Science_and_Industry_Museum",
+    "publisher": "Wikipedia",
+    "accessed": "2026-12-13"
+   },
+   {
+    "kind": "web",
+    "title": "Frederic Calland Williams - Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Frederic_Calland_Williams",
+    "publisher": "Wikipedia",
+    "accessed": "2026-12-13"
+   },
+   {
+    "kind": "web",
+    "title": "Telecommunications Research Establishment - Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Telecommunications_Research_Establishment",
+    "publisher": "Wikipedia",
+    "accessed": "2026-12-13"
+   },
+   {
+    "kind": "web",
+    "title": "Geoff Tootill - Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Geoff_Tootill",
+    "publisher": "Wikipedia",
+    "accessed": "2026-12-13"
+   },
+   {
+    "kind": "primary",
+    "title": "'Baby' and the birth of modern computing",
+    "url": "https://www.scienceandindustrymuseum.org.uk/objects-and-stories/baby-and-modern-computing",
+    "publisher": "Science and Industry Museum",
+    "accessed": "2026-12-13"
+   },
+   {
+    "kind": "web",
+    "title": "Williams tube - Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Williams_tube",
+    "publisher": "Wikipedia",
+    "accessed": "2026-12-13"
+   },
+   {
+    "kind": "web",
+    "title": "Manchester computers - Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Manchester_computers",
+    "publisher": "Wikipedia",
+    "accessed": "2026-12-13"
+   },
+   {
+    "kind": "web",
+    "title": "Stored-program computer - Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Stored-program_computer",
+    "publisher": "Wikipedia",
+    "accessed": "2026-12-13"
+   },
+   {
+    "kind": "web",
+    "title": "Manchester Mark 1 - Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Manchester_Mark_1",
+    "publisher": "Wikipedia",
+    "accessed": "2026-12-13"
+   },
+   {
+    "kind": "web",
+    "title": "Max Newman - Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Max_Newman",
+    "publisher": "Wikipedia",
+    "accessed": "2026-12-13"
+   },
+   {
+    "kind": "web",
+    "title": "Tom Kilburn - Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Tom_Kilburn",
+    "publisher": "Wikipedia",
+    "accessed": "2026-12-13"
+   }
+  ],
+  "gallery": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/6/6f/Manchester_Baby_Replica.webp",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Manchester_Baby_Replica.webp",
+    "sha1": "1d42930d175446cd99a56fcbf9d195a727c3391b",
+    "license": "cc-by-4.0",
+    "attribution": "Logg Tandy",
+    "alt": "Replica of the Manchester Baby computer on display at the Science and Industry Museum.",
+    "caption": "Replica of the Manchester Baby, Science and Industry Museum, Manchester.",
+    "retrieval_date": "2026-11-30"
+   }
+  ],
+  "facts": [
+   {
+    "label": "Published",
+    "value": "21 June 1948 (first program run)",
+    "source_url": "https://en.wikipedia.org/wiki/Manchester_Baby"
+   },
+   {
+    "label": "Author",
+    "value": "Frederic C. Williams, Tom Kilburn and Geoff Tootill",
+    "source_url": "https://en.wikipedia.org/wiki/Manchester_Baby"
+   },
+   {
+    "label": "Form",
+    "value": "Electronic stored-program computer",
+    "source_url": "https://en.wikipedia.org/wiki/Manchester_Baby"
+   },
+   {
+    "label": "Held at",
+    "value": "Working replica at the Science and Industry Museum, Manchester",
+    "source_url": "https://en.wikipedia.org/wiki/Science_and_Industry_Museum"
+   }
+  ]
+ },
+ {
+  "slug": "alan-turing",
+  "summary": "Alan Mathison Turing was a British mathematician who became reader in mathematics at the University of Manchester.[1] He was born on 23 June 1912 in Maida Vale, London, and died on 7 June 1954 in Wilmslow, Cheshire.[2]\n\n## Education and early work\n\nTuring was born in London and raised in southern England. He graduated from King's College, Cambridge, and earned a doctorate from Princeton University in 1938.[2] In 1936 he published a definition of a theoretical \"universal computing machine\", a computer which held its program on tape along with the data being worked on.[3] In that paper, \"On Computable Numbers, with an Application to the Entscheidungsproblem\", Turing imagined not a mechanism but a person, whom he called the \"computer\", carrying out fixed mechanical rules.[4]\n\n## Wartime codebreaking\n\nDuring the Second World War Turing worked at the Government Code and Cypher School at Bletchley Park, Britain's codebreaking centre, where he focused on decrypting German naval messages as the head of Hut 8.[2] He was one of a team of codebreakers there that included Dilwyn Knox, Gordon Welchman and Bill Tutte.[5] The initial design of the British bombe was produced by Turing at Bletchley Park in 1939, with a refinement devised by Welchman in 1940.[6]\n\n## Manchester\n\nAfter the war Turing joined the National Physical Laboratory, where he designed the Automatic Computing Engine.[2] When that project suffered delays he accepted Max Newman's offer and joined the Computing Machine Laboratory at Manchester in May 1948 as deputy director.[7] He was appointed reader in the Mathematics Department at the University of Manchester in 1948, and worked on software for the Manchester Mark 1.[2] He also wrote a programming manual for the Ferranti Mark 1.[8]\n\n### Machine intelligence\n\nTuring's paper \"Computing Machinery and Intelligence\", published in the journal Mind in 1950, was the first to introduce what is now known as the Turing test to the general public.[9] The paper begins with the words \"I propose to consider the question 'Can machines think?'\"[10]\n\n### Morphogenesis\n\nIn 1952 Turing wrote \"The Chemical Basis of Morphogenesis\", an article describing how patterns in nature, such as stripes and spirals, can arise naturally from a homogeneous, uniform state.[11]\n\n## Conviction and death\n\nIn 1952 Turing was convicted of \"gross indecency\" with another man. He received probation conditional on chemical castration and lost his security clearance. He died on 7 June 1954, aged 41, by cyanide poisoning, and the inquest ruled his death a suicide.[2]\n\n## Apology, pardon and the law\n\nFollowing a campaign in 2009 the prime minister, Gordon Brown, apologised for the way Turing had been treated, and Queen Elizabeth II granted him a pardon in 2013.[2] \"Alan Turing law\" is an informal term for the part of the Policing and Crime Act 2017 that pardons men who were cautioned or convicted under obsolete laws criminalising homosexual acts.[12]\n\n## Commemoration\n\nThe Turing Award, an annual prize given by the Association for Computing Machinery, is named after him.[1] In Manchester, Sackville Gardens contains the Alan Turing memorial statue, which shows him sitting on a bench in the centre of the park.[13] The statue, the work of the sculptor Glyn Hughes, shows Turing holding an apple and was unveiled on his birthday, 23 June, in 2001.[14]\n\nTuring's portrait appears on the reverse of the Bank of England 50 pound note; the image was selected by the Bank in 2019.[15] The Bank states that it first issued the note in 2021 and that the design on the reverse celebrates Turing and his pioneering work with computers.[16]",
+  "references": [
+   {
+    "kind": "web",
+    "title": "Turing Award - Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Turing_Award",
+    "publisher": "Wikipedia",
+    "accessed": "2026-12-13"
+   },
+   {
+    "kind": "web",
+    "title": "Alan Turing - Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Alan_Turing",
+    "publisher": "Wikipedia",
+    "accessed": "2026-12-13"
+   },
+   {
+    "kind": "web",
+    "title": "Manchester Mark 1 - Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Manchester_Mark_1",
+    "publisher": "Wikipedia",
+    "accessed": "2026-12-13"
+   },
+   {
+    "kind": "web",
+    "title": "Turing machine - Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Turing_machine",
+    "publisher": "Wikipedia",
+    "accessed": "2026-12-13"
+   },
+   {
+    "kind": "web",
+    "title": "Bletchley Park - Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Bletchley_Park",
+    "publisher": "Wikipedia",
+    "accessed": "2026-12-13"
+   },
+   {
+    "kind": "web",
+    "title": "Bombe - Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Bombe",
+    "publisher": "Wikipedia",
+    "accessed": "2026-12-13"
+   },
+   {
+    "kind": "web",
+    "title": "Max Newman - Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Max_Newman",
+    "publisher": "Wikipedia",
+    "accessed": "2026-12-13"
+   },
+   {
+    "kind": "web",
+    "title": "Ferranti Mark 1 - Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Ferranti_Mark_1",
+    "publisher": "Wikipedia",
+    "accessed": "2026-12-13"
+   },
+   {
+    "kind": "web",
+    "title": "Computing Machinery and Intelligence - Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Computing_Machinery_and_Intelligence",
+    "publisher": "Wikipedia",
+    "accessed": "2026-12-13"
+   },
+   {
+    "kind": "web",
+    "title": "Turing test - Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Turing_test",
+    "publisher": "Wikipedia",
+    "accessed": "2026-12-13"
+   },
+   {
+    "kind": "web",
+    "title": "The Chemical Basis of Morphogenesis - Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/The_Chemical_Basis_of_Morphogenesis",
+    "publisher": "Wikipedia",
+    "accessed": "2026-12-13"
+   },
+   {
+    "kind": "web",
+    "title": "Alan Turing law - Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Alan_Turing_law",
+    "publisher": "Wikipedia",
+    "accessed": "2026-12-13"
+   },
+   {
+    "kind": "web",
+    "title": "Sackville Gardens - Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Sackville_Gardens",
+    "publisher": "Wikipedia",
+    "accessed": "2026-12-13"
+   },
+   {
+    "kind": "web",
+    "title": "Alan Turing Memorial - Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Alan_Turing_Memorial",
+    "publisher": "Wikipedia",
+    "accessed": "2026-12-13"
+   },
+   {
+    "kind": "web",
+    "title": "Bank of England £50 note - Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Bank_of_England_%C2%A350_note",
+    "publisher": "Wikipedia",
+    "accessed": "2026-12-13"
+   },
+   {
+    "kind": "primary",
+    "title": "£50 note",
+    "url": "https://www.bankofengland.co.uk/banknotes/polymer-50-pound-note",
+    "publisher": "Bank of England",
+    "accessed": "2026-12-13"
+   }
+  ],
+  "gallery": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/f/f8/Alan_Turing_%281951%29.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Alan_Turing_(1951).jpg",
+    "sha1": "286a77a7e24b31397ee8ec17811198490ada4862",
+    "license": "pd",
+    "attribution": "Elliott & Fry",
+    "alt": "Studio portrait photograph of Alan Turing, 1951.",
+    "caption": "Alan Turing, photographed in 1951.",
+    "retrieval_date": "2026-11-30"
+   }
+  ],
+  "facts": [
+   {
+    "label": "Born",
+    "value": "23 June 1912",
+    "source_url": "https://en.wikipedia.org/wiki/Alan_Turing"
+   },
+   {
+    "label": "Died",
+    "value": "7 June 1954",
+    "source_url": "https://en.wikipedia.org/wiki/Alan_Turing"
+   },
+   {
+    "label": "Birthplace",
+    "value": "Maida Vale, London",
+    "source_url": "https://en.wikipedia.org/wiki/Alan_Turing"
+   },
+   {
+    "label": "Known for",
+    "value": "Cryptanalysis of the Enigma; Turing machine; Turing test",
+    "source_url": "https://en.wikipedia.org/wiki/Alan_Turing"
+   },
+   {
+    "label": "Occupation",
+    "value": "Mathematician",
+    "source_url": "https://en.wikipedia.org/wiki/Turing_Award"
+   },
+   {
+    "label": "Affiliation",
+    "value": "University of Manchester (reader from 1948)",
+    "source_url": "https://en.wikipedia.org/wiki/Alan_Turing"
+   }
+  ]
+ },
+ {
+  "slug": "joy-division",
+  "summary": "Joy Division were an English rock band formed in Salford in 1976.[1] The band was fronted by Ian Curtis, its lead vocalist and songwriter,[2] with Bernard Sumner on guitar and keyboards,[3] Peter Hook on bass[4] and Stephen Morris on drums.[5]\n\n## Formation\n\nOn 4 June 1976 the childhood friends Bernard Sumner and Peter Hook separately attended a Sex Pistols show at the Lesser Free Trade Hall in Manchester.[1] Together they formed the band that was to become Joy Division.[4] The band placed an advertisement for a vocalist in the Manchester Virgin Records shop, and was known as Warsaw in 1977 and 1978.[1] Morris, born in Macclesfield, had attended the King's School there, as had Curtis.[5]\n\n## Factory Records\n\nThe band's self-released debut EP of 1978, An Ideal for Living, drew the attention of the Manchester television personality Tony Wilson, who signed them to his independent label Factory Records.[1] Two Joy Division tracks, \"Digital\" and \"Glass\", appeared on the label's EP A Factory Sample.[6]\n\n### Unknown Pleasures\n\nThe first Factory LP was Joy Division's Unknown Pleasures, released in June 1979.[7] It was recorded and mixed over three successive weekends in April 1979 at Strawberry Studios in Stockport with the producer Martin Hannett. The cover, designed by Peter Saville, used a data plot of signals from a radio pulsar, and it was the only Joy Division album released in Curtis's lifetime.[8] Hannett became especially associated with the band.[9] Factory released \"Transmission\" on 7-inch vinyl on 7 October 1979 as the band's debut single.[10]\n\n### Closer\n\nThe second album, Closer, was recorded between 18 and 30 March 1980 at Britannia Row Studios in Islington, London, again with Hannett producing.[11]\n\n## Death of Ian Curtis\n\nCurtis struggled with personal problems, including a failing marriage, depression and epilepsy. He died by suicide in May 1980, aged 23, on the eve of what would have been the band's first North American tour.[1] His death came shortly before the release of Closer.[2] Closer and the single \"Love Will Tear Us Apart\" became the band's highest-charting releases.[1] The single reached number one in New Zealand and was certified double platinum in the United Kingdom.[12]\n\n## Aftermath and legacy\n\nBetween July and October 1980 the remaining members, joined by Gillian Gilbert, regrouped under the name New Order.[1] \"Ceremony\" and its B-side \"In a Lonely Place\" had been recorded as Joy Division before Curtis's death; both were re-recorded and carried over to New Order.[13]\n\nThe band's story has been filmed twice. In 24 Hour Party People, Wilson founds Factory Records and signs Joy Division as its first band.[14] Control (2007) was the first feature film directed by Anton Corbijn, who had worked with Joy Division as a photographer.[15] In 2026 Joy Division and New Order were inducted as one act into the Rock and Roll Hall of Fame.[1]",
+  "references": [
+   {
+    "kind": "web",
+    "title": "Joy Division - Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Joy_Division",
+    "publisher": "Wikipedia",
+    "accessed": "2026-12-13"
+   },
+   {
+    "kind": "web",
+    "title": "Ian Curtis - Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Ian_Curtis",
+    "publisher": "Wikipedia",
+    "accessed": "2026-12-13"
+   },
+   {
+    "kind": "web",
+    "title": "Bernard Sumner - Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Bernard_Sumner",
+    "publisher": "Wikipedia",
+    "accessed": "2026-12-13"
+   },
+   {
+    "kind": "web",
+    "title": "Peter Hook - Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Peter_Hook",
+    "publisher": "Wikipedia",
+    "accessed": "2026-12-13"
+   },
+   {
+    "kind": "web",
+    "title": "Stephen Morris (musician) - Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Stephen_Morris_(musician)",
+    "publisher": "Wikipedia",
+    "accessed": "2026-12-13"
+   },
+   {
+    "kind": "web",
+    "title": "A Factory Sample - Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/A_Factory_Sample",
+    "publisher": "Wikipedia",
+    "accessed": "2026-12-13"
+   },
+   {
+    "kind": "web",
+    "title": "Factory Records - Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Factory_Records",
+    "publisher": "Wikipedia",
+    "accessed": "2026-12-13"
+   },
+   {
+    "kind": "web",
+    "title": "Unknown Pleasures - Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Unknown_Pleasures",
+    "publisher": "Wikipedia",
+    "accessed": "2026-12-13"
+   },
+   {
+    "kind": "web",
+    "title": "Martin Hannett - Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Martin_Hannett",
+    "publisher": "Wikipedia",
+    "accessed": "2026-12-13"
+   },
+   {
+    "kind": "web",
+    "title": "Transmission (song) - Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Transmission_(song)",
+    "publisher": "Wikipedia",
+    "accessed": "2026-12-13"
+   },
+   {
+    "kind": "web",
+    "title": "Closer (Joy Division album) - Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Closer_(Joy_Division_album)",
+    "publisher": "Wikipedia",
+    "accessed": "2026-12-13"
+   },
+   {
+    "kind": "web",
+    "title": "Love Will Tear Us Apart - Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Love_Will_Tear_Us_Apart",
+    "publisher": "Wikipedia",
+    "accessed": "2026-12-13"
+   },
+   {
+    "kind": "web",
+    "title": "Ceremony (New Order song) - Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Ceremony_(New_Order_song)",
+    "publisher": "Wikipedia",
+    "accessed": "2026-12-13"
+   },
+   {
+    "kind": "web",
+    "title": "24 Hour Party People - Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/24_Hour_Party_People",
+    "publisher": "Wikipedia",
+    "accessed": "2026-12-13"
+   },
+   {
+    "kind": "web",
+    "title": "Control (2007 film) - Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Control_(2007_film)",
+    "publisher": "Wikipedia",
+    "accessed": "2026-12-13"
+   }
+  ],
+  "gallery": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/7/78/Joy_division_rochdale_blue_plaque.jpeg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Joy_division_rochdale_blue_plaque.jpeg",
+    "sha1": "11d531285288db2b87bd7d89cb24c1f286691368",
+    "license": "cc-by-sa-3.0",
+    "attribution": "Ozit Records",
+    "alt": "Commemorative plaque for a Rochdale music building that names Joy Division.",
+    "caption": "Commemorative plaque for the Kenion Street music building, Rochdale, naming Joy Division.",
+    "retrieval_date": "2026-11-30"
+   }
+  ],
+  "facts": [
+   {
+    "label": "Formed",
+    "value": "1976",
+    "source_url": "https://en.wikipedia.org/wiki/Joy_Division"
+   },
+   {
+    "label": "Disbanded",
+    "value": "1980",
+    "source_url": "https://en.wikipedia.org/wiki/Joy_Division"
+   },
+   {
+    "label": "Genre",
+    "value": "Post-punk",
+    "source_url": "https://en.wikipedia.org/wiki/Joy_Division"
+   },
+   {
+    "label": "Origin",
+    "value": "Salford, England",
+    "source_url": "https://en.wikipedia.org/wiki/Joy_Division"
+   },
+   {
+    "label": "Members",
+    "value": "Ian Curtis, Bernard Sumner, Peter Hook, Stephen Morris",
+    "source_url": "https://en.wikipedia.org/wiki/Joy_Division"
+   },
+   {
+    "label": "Label",
+    "value": "Factory",
+    "source_url": "https://en.wikipedia.org/wiki/Joy_Division"
+   },
+   {
+    "label": "Notable release",
+    "value": "Unknown Pleasures (1979)",
+    "source_url": "https://en.wikipedia.org/wiki/Unknown_Pleasures"
+   }
+  ]
+ },
+ {
+  "slug": "new-order",
+  "summary": "New Order are an English rock band formed in Manchester in 1980 by Bernard Sumner, Peter Hook and Stephen Morris, with Gillian Gilbert joining shortly after. They became the flagship band of the Manchester independent label Factory Records and of its nightclub, the Haçienda.[1]\n\n## Formation\n\nNew Order was formed by the remaining members of Joy Division, who regrouped under the new name between July and October 1980.[2] Their manager was Rob Gretton, who had also managed Joy Division.[3] Gretton suggested Morris's girlfriend, Gillian Gilbert, who was invited to join in early October 1980 and made her live debut with the band at the Squat in Manchester on 25 October 1980.[1] Gilbert is the band's keyboardist and guitarist.[4]\n\nThe band's first commercial release was the single \"Ceremony\", backed with \"In a Lonely Place\".[1] Both songs had been recorded as Joy Division before the death of Ian Curtis.[5] The debut album, Movement, followed in November 1981.[1]\n\n## Blue Monday and the Haçienda\n\n\"Blue Monday\" was released as a 12-inch single on 7 March 1983 through Factory Records. Its packaging, designed by Peter Saville and Brett Wickens, was a die-cut sleeve made to resemble a 5 1/4-inch floppy disk.[6] It became the best-selling 12-inch single of all time.[1]\n\nThe Haçienda opened in 1982. It was conceived by Gretton and largely financed by Factory Records, New Order and the label's head, Tony Wilson, and the band's early success, particularly with \"Blue Monday\", helped to subsidise the club while it lost money.[7] Factory ran the nightclub in partnership with New Order.[8]\n\n## Later Factory years\n\nThe band's albums of the 1980s included Power, Corruption & Lies (1983) and Technique (1989), with the singles compilation Substance in 1987.[1] Technique, released by Factory on 30 January 1989, was partly recorded on Ibiza and brought Balearic beat and acid house influences into the group's sound.[9] \"World in Motion\" was produced for the England football team's 1990 World Cup campaign and features a guest rap by the England player John Barnes.[10] Martin Hannett, the producer most closely associated with Joy Division, also produced music by New Order.[11]\n\n## After Factory\n\nFactory declared bankruptcy in November 1992. A takeover by London Records had fallen through when it emerged that New Order, not the label, owned the band's back catalogue; New Order, like many former Factory acts, then found a new home at London Records.[8]\n\nThe band disbanded in 1993 and reunited in 1998. Hook left in 2007, and the tenth studio album, Music Complete, was released in 2015.[1] Hook is described as the co-founder and former bassist of both Joy Division and New Order.[12] Sumner, Hook and Morris, as New Order, provided incidental music for the soundtrack of the 2007 film Control.[13]\n\n## Recognition\n\nIn 2026 Morris was inducted into the Rock and Roll Hall of Fame as a member of Joy Division and New Order,[14] and Gilbert as a member of New Order.[4] Sumner is a founding member of Joy Division, New Order, Electronic and Bad Lieutenant.[15]",
+  "references": [
+   {
+    "kind": "web",
+    "title": "New Order (band) - Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/New_Order_(band)",
+    "publisher": "Wikipedia",
+    "accessed": "2026-12-13"
+   },
+   {
+    "kind": "web",
+    "title": "Joy Division - Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Joy_Division",
+    "publisher": "Wikipedia",
+    "accessed": "2026-12-13"
+   },
+   {
+    "kind": "web",
+    "title": "Rob Gretton - Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Rob_Gretton",
+    "publisher": "Wikipedia",
+    "accessed": "2026-12-13"
+   },
+   {
+    "kind": "web",
+    "title": "Gillian Gilbert - Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Gillian_Gilbert",
+    "publisher": "Wikipedia",
+    "accessed": "2026-12-13"
+   },
+   {
+    "kind": "web",
+    "title": "Ceremony (New Order song) - Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Ceremony_(New_Order_song)",
+    "publisher": "Wikipedia",
+    "accessed": "2026-12-13"
+   },
+   {
+    "kind": "web",
+    "title": "Blue Monday (New Order song) - Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Blue_Monday_(New_Order_song)",
+    "publisher": "Wikipedia",
+    "accessed": "2026-12-13"
+   },
+   {
+    "kind": "web",
+    "title": "The Haçienda - Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/The_Ha%C3%A7ienda",
+    "publisher": "Wikipedia",
+    "accessed": "2026-12-13"
+   },
+   {
+    "kind": "web",
+    "title": "Factory Records - Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Factory_Records",
+    "publisher": "Wikipedia",
+    "accessed": "2026-12-13"
+   },
+   {
+    "kind": "web",
+    "title": "Technique (album) - Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Technique_(album)",
+    "publisher": "Wikipedia",
+    "accessed": "2026-12-13"
+   },
+   {
+    "kind": "web",
+    "title": "World in Motion - Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/World_in_Motion",
+    "publisher": "Wikipedia",
+    "accessed": "2026-12-13"
+   },
+   {
+    "kind": "web",
+    "title": "Martin Hannett - Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Martin_Hannett",
+    "publisher": "Wikipedia",
+    "accessed": "2026-12-13"
+   },
+   {
+    "kind": "web",
+    "title": "Peter Hook - Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Peter_Hook",
+    "publisher": "Wikipedia",
+    "accessed": "2026-12-13"
+   },
+   {
+    "kind": "web",
+    "title": "Control (2007 film) - Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Control_(2007_film)",
+    "publisher": "Wikipedia",
+    "accessed": "2026-12-13"
+   },
+   {
+    "kind": "web",
+    "title": "Stephen Morris (musician) - Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Stephen_Morris_(musician)",
+    "publisher": "Wikipedia",
+    "accessed": "2026-12-13"
+   },
+   {
+    "kind": "web",
+    "title": "Bernard Sumner - Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Bernard_Sumner",
+    "publisher": "Wikipedia",
+    "accessed": "2026-12-13"
+   }
+  ],
+  "gallery": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/5/50/New_Order_%40_The_Aragon%2C_Chicago_7_1_2014_%2814575206832%29.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:New_Order_@_The_Aragon,_Chicago_7_1_2014_(14575206832).jpg",
+    "sha1": "9304daf0d61507f2775979fb2f47d4460c1355cc",
+    "license": "cc-by-sa-2.0",
+    "attribution": "swimfinfan from Chicago",
+    "alt": "New Order performing at the Aragon Ballroom, Chicago, in 2014.",
+    "caption": "New Order performing at the Aragon Ballroom, Chicago, 2014.",
+    "retrieval_date": "2026-11-30"
+   }
+  ],
+  "facts": [
+   {
+    "label": "Formed",
+    "value": "1980",
+    "source_url": "https://en.wikipedia.org/wiki/New_Order_(band)"
+   },
+   {
+    "label": "Origin",
+    "value": "Manchester, England",
+    "source_url": "https://en.wikipedia.org/wiki/New_Order_(band)"
+   },
+   {
+    "label": "Members",
+    "value": "Bernard Sumner, Stephen Morris, Gillian Gilbert, Phil Cunningham, Tom Chapman",
+    "source_url": "https://en.wikipedia.org/wiki/New_Order_(band)"
+   },
+   {
+    "label": "Label",
+    "value": "Factory; London",
+    "source_url": "https://en.wikipedia.org/wiki/New_Order_(band)"
+   },
+   {
+    "label": "Notable release",
+    "value": "Blue Monday (1983)",
+    "source_url": "https://en.wikipedia.org/wiki/Blue_Monday_(New_Order_song)"
+   }
+  ]
+ },
+ {
+  "slug": "factory-records",
+  "summary": "Factory Records was a Manchester-based British independent record label founded in 1978 by Tony Wilson and Alan Erasmus. Its roster included Joy Division, New Order, A Certain Ratio, the Durutti Column and Happy Mondays.[1]\n\n## Founding\n\nTony Wilson, Rob Gretton and Alan Erasmus set up the label together with the producer Martin Hannett. Its first office was in Erasmus's home on the first floor of 86 Palatine Road, West Didsbury.[1] The designer Peter Saville, who is also described as a co-founder, became involved after meeting Wilson, who commissioned from him the first Factory poster, FAC 1.[2] Hannett was an original partner and director of the label.[3] Gretton was the manager of Joy Division and New Order.[4]\n\n## Artists and releases\n\nThe label's EP A Factory Sample, by various artists, was recorded in July and October 1978.[5] Wilson signed Joy Division after their self-released debut EP, An Ideal for Living, drew his attention.[6] The first Factory LP, Joy Division's Unknown Pleasures, was released in June 1979, and The Return of the Durutti Column followed in January 1980.[1] The Durutti Column went on to record eight albums for the label.[7] Happy Mondays were also originally signed to Factory.[8] New Order's \"Blue Monday\" was released through Factory as a 12-inch single on 7 March 1983.[9]\n\n### Sound and image\n\nFactory used a creative team, most notably Hannett as producer and Saville as graphic designer, which gave the label and its artists a particular sound and image.[1] Saville's cover for Unknown Pleasures used a data plot of signals from a radio pulsar.[10]\n\n## The Haçienda and other ventures\n\nFactory ran the Haçienda nightclub in partnership with New Order.[1] The club, which opened in 1982, carried the designation FAC 51 in the Factory catalogue and finally closed in 1997.[11] The label also opened the Dry Bar (FAC 201) in Manchester's Northern Quarter, and in September 1990 opened a headquarters (FAC 251) on Charles Street.[1]\n\n## Collapse\n\nIn 1991 Factory suffered the deaths of Martin Hannett and Dave Rowbotham. Happy Mondays were recording their troubled fourth album in Barbados, and New Order reportedly spent 400,000 pounds on recording Republic. London Records was interested in taking over the label, but the deal fell through when it emerged that New Order, not Factory, owned New Order's back catalogue. Factory Communications Ltd declared bankruptcy in November 1992.[1]\n\n### After Factory\n\nThe London Records name is still used for former Factory Records artists.[12] In 1993 Wilson attempted to revive the label as Factory Too, a subdivision of London Records.[7] Wilson made little money from Factory Records or the Haçienda, despite the popularity and cultural significance of both.[13]\n\n## On film\n\nThe label's history is the subject of 24 Hour Party People, whose main character is Tony Wilson, played by Steve Coogan, as a Granada Television reporter and the head of Factory Records.[14] Wilson, who had released Joy Division's records through Factory, was a co-producer of the 2007 film Control.[15]",
+  "references": [
+   {
+    "kind": "web",
+    "title": "Factory Records - Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Factory_Records",
+    "publisher": "Wikipedia",
+    "accessed": "2026-12-13"
+   },
+   {
+    "kind": "web",
+    "title": "Peter Saville (graphic designer) - Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Peter_Saville_(graphic_designer)",
+    "publisher": "Wikipedia",
+    "accessed": "2026-12-13"
+   },
+   {
+    "kind": "web",
+    "title": "Martin Hannett - Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Martin_Hannett",
+    "publisher": "Wikipedia",
+    "accessed": "2026-12-13"
+   },
+   {
+    "kind": "web",
+    "title": "Rob Gretton - Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Rob_Gretton",
+    "publisher": "Wikipedia",
+    "accessed": "2026-12-13"
+   },
+   {
+    "kind": "web",
+    "title": "A Factory Sample - Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/A_Factory_Sample",
+    "publisher": "Wikipedia",
+    "accessed": "2026-12-13"
+   },
+   {
+    "kind": "web",
+    "title": "Joy Division - Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Joy_Division",
+    "publisher": "Wikipedia",
+    "accessed": "2026-12-13"
+   },
+   {
+    "kind": "web",
+    "title": "The Durutti Column - Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/The_Durutti_Column",
+    "publisher": "Wikipedia",
+    "accessed": "2026-12-13"
+   },
+   {
+    "kind": "web",
+    "title": "Happy Mondays - Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Happy_Mondays",
+    "publisher": "Wikipedia",
+    "accessed": "2026-12-13"
+   },
+   {
+    "kind": "web",
+    "title": "Blue Monday (New Order song) - Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Blue_Monday_(New_Order_song)",
+    "publisher": "Wikipedia",
+    "accessed": "2026-12-13"
+   },
+   {
+    "kind": "web",
+    "title": "Unknown Pleasures - Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Unknown_Pleasures",
+    "publisher": "Wikipedia",
+    "accessed": "2026-12-13"
+   },
+   {
+    "kind": "web",
+    "title": "The Haçienda - Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/The_Ha%C3%A7ienda",
+    "publisher": "Wikipedia",
+    "accessed": "2026-12-13"
+   },
+   {
+    "kind": "web",
+    "title": "London Records - Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/London_Records",
+    "publisher": "Wikipedia",
+    "accessed": "2026-12-13"
+   },
+   {
+    "kind": "web",
+    "title": "Tony Wilson - Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Tony_Wilson",
+    "publisher": "Wikipedia",
+    "accessed": "2026-12-13"
+   },
+   {
+    "kind": "web",
+    "title": "24 Hour Party People - Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/24_Hour_Party_People",
+    "publisher": "Wikipedia",
+    "accessed": "2026-12-13"
+   },
+   {
+    "kind": "web",
+    "title": "Control (2007 film) - Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Control_(2007_film)",
+    "publisher": "Wikipedia",
+    "accessed": "2026-12-13"
+   }
+  ],
+  "gallery": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/7/73/86palatineroad.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:86palatineroad.jpg",
+    "sha1": "ddb887bdfc4ac613b6d12b65241f5d51b17d3ed6",
+    "license": "pd",
+    "attribution": "Me677",
+    "alt": "Exterior of a house at 86 Palatine Road in West Didsbury, Manchester.",
+    "caption": "The first Factory Records office, 86 Palatine Road, West Didsbury.",
+    "retrieval_date": "2026-11-30"
+   }
+  ],
+  "facts": [
+   {
+    "label": "Founded",
+    "value": "1978",
+    "source_url": "https://en.wikipedia.org/wiki/Factory_Records"
+   },
+   {
+    "label": "Dissolved",
+    "value": "1992",
+    "source_url": "https://en.wikipedia.org/wiki/Factory_Records"
+   },
+   {
+    "label": "Type",
+    "value": "Independent record label",
+    "source_url": "https://en.wikipedia.org/wiki/Factory_Records"
+   },
+   {
+    "label": "Headquarters",
+    "value": "Manchester",
+    "source_url": "https://en.wikipedia.org/wiki/Factory_Records"
+   },
+   {
+    "label": "Founder",
+    "value": "Tony Wilson and Alan Erasmus",
+    "source_url": "https://en.wikipedia.org/wiki/Factory_Records"
+   }
+  ]
+ },
+ {
+  "slug": "tony-wilson",
+  "summary": "Anthony Howard Wilson was a British impresario and television presenter, born on 20 February 1950. As a co-founder of the independent label Factory Records and founder-manager of the Haçienda nightclub, he was behind some of Manchester's most successful bands, and he was known as \"Mr Manchester\" for his work promoting the culture of the city.[1]\n\n## Early life\n\nWilson was born in Hope Hospital, Pendleton, Salford, and moved to Marple, near Stockport, at the age of five. He attended De La Salle Grammar School in Pendleton.[1]\n\n## Broadcasting\n\nWilson presented So It Goes, a music show on Granada Television, between 1976 and 1977. Its first series gave the Sex Pistols their first television appearance.[2] Through the 1970s and 1980s he was one of the main anchors of Granada Reports, the regional evening news programme.[1] He is listed among Granada Television's notable employees.[3]\n\n## Factory Records\n\nFactory Records was founded in 1978 by Wilson and Alan Erasmus.[4] Wilson signed Joy Division to the label after their debut EP, An Ideal for Living, drew his attention.[5] He commissioned the first Factory poster, FAC 1, from the designer Peter Saville.[6] The producer Martin Hannett was an original partner and director of the label,[7] and Happy Mondays were among the bands originally signed to it.[8] Wilson also managed bands himself, including A Certain Ratio and the Durutti Column.[1]\n\n### The Haçienda\n\nThe Haçienda was conceived by Rob Gretton and largely financed by Factory Records, New Order and Wilson, who was a director of the club alongside the band.[9] New Order became the flagship band of both the label and the nightclub.[10] Gretton, the manager of Joy Division and New Order,[11] was Wilson's friend and business partner. Wilson made little money from Factory Records or the Haçienda.[1]\n\n### After Factory\n\nIn 1993 Wilson attempted to revive Factory Records as Factory Too, a subdivision of London Records.[12] He was a partner in the annual In the City music festival and industry conference, and in F4 Records, the fourth version of Factory.[1]\n\n## Illness and death\n\nWilson developed renal cancer and had a kidney removed in 2007. Doctors recommended the drug Sutent, which the Manchester Primary Care NHS Trust refused to fund, and friends in the music industry formed a fund to help pay for his treatment. He died of a heart attack in the Christie Hospital, Manchester, on 10 August 2007, aged 57. The Union Flag on Manchester Town Hall was lowered to half mast as a mark of respect.[1]\n\n## Portrayals\n\nWilson is the main character of 24 Hour Party People, written by Frank Cottrell Boyce and directed by Michael Winterbottom, in which he is played by Steve Coogan.[13] He was portrayed by Craig Parkinson in Anton Corbijn's film Control (2007),[1] on which Wilson himself served as a co-producer.[14]",
+  "references": [
+   {
+    "kind": "web",
+    "title": "Tony Wilson - Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Tony_Wilson",
+    "publisher": "Wikipedia",
+    "accessed": "2026-12-13"
+   },
+   {
+    "kind": "web",
+    "title": "So It Goes (TV series) - Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/So_It_Goes_(TV_series)",
+    "publisher": "Wikipedia",
+    "accessed": "2026-12-13"
+   },
+   {
+    "kind": "web",
+    "title": "Granada Television - Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Granada_Television",
+    "publisher": "Wikipedia",
+    "accessed": "2026-12-13"
+   },
+   {
+    "kind": "web",
+    "title": "Factory Records - Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Factory_Records",
+    "publisher": "Wikipedia",
+    "accessed": "2026-12-13"
+   },
+   {
+    "kind": "web",
+    "title": "Joy Division - Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Joy_Division",
+    "publisher": "Wikipedia",
+    "accessed": "2026-12-13"
+   },
+   {
+    "kind": "web",
+    "title": "Peter Saville (graphic designer) - Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Peter_Saville_(graphic_designer)",
+    "publisher": "Wikipedia",
+    "accessed": "2026-12-13"
+   },
+   {
+    "kind": "web",
+    "title": "Martin Hannett - Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Martin_Hannett",
+    "publisher": "Wikipedia",
+    "accessed": "2026-12-13"
+   },
+   {
+    "kind": "web",
+    "title": "Happy Mondays - Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Happy_Mondays",
+    "publisher": "Wikipedia",
+    "accessed": "2026-12-13"
+   },
+   {
+    "kind": "web",
+    "title": "The Haçienda - Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/The_Ha%C3%A7ienda",
+    "publisher": "Wikipedia",
+    "accessed": "2026-12-13"
+   },
+   {
+    "kind": "web",
+    "title": "New Order (band) - Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/New_Order_(band)",
+    "publisher": "Wikipedia",
+    "accessed": "2026-12-13"
+   },
+   {
+    "kind": "web",
+    "title": "Rob Gretton - Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Rob_Gretton",
+    "publisher": "Wikipedia",
+    "accessed": "2026-12-13"
+   },
+   {
+    "kind": "web",
+    "title": "The Durutti Column - Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/The_Durutti_Column",
+    "publisher": "Wikipedia",
+    "accessed": "2026-12-13"
+   },
+   {
+    "kind": "web",
+    "title": "24 Hour Party People - Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/24_Hour_Party_People",
+    "publisher": "Wikipedia",
+    "accessed": "2026-12-13"
+   },
+   {
+    "kind": "web",
+    "title": "Control (2007 film) - Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Control_(2007_film)",
+    "publisher": "Wikipedia",
+    "accessed": "2026-12-13"
+   }
+  ],
+  "gallery": [
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/3/30/Tony_Wilson_hosting_After_Dark_in_2003.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Tony_Wilson_hosting_After_Dark_in_2003.jpg",
+    "sha1": "15c3027cda7b08cca831b69adf6548fce32ccae1",
+    "license": "cc-by-sa-4.0",
+    "attribution": "Open Media Ltd.",
+    "alt": "Tony Wilson presenting the TV discussion show After Dark, 2003.",
+    "caption": "Tony Wilson hosting After Dark, 2003.",
+    "retrieval_date": "2026-11-30"
+   }
+  ],
+  "facts": [
+   {
+    "label": "Born",
+    "value": "20 February 1950",
+    "source_url": "https://en.wikipedia.org/wiki/Tony_Wilson"
+   },
+   {
+    "label": "Died",
+    "value": "10 August 2007",
+    "source_url": "https://en.wikipedia.org/wiki/Tony_Wilson"
+   },
+   {
+    "label": "Birthplace",
+    "value": "Pendleton, Salford",
+    "source_url": "https://en.wikipedia.org/wiki/Tony_Wilson"
+   },
+   {
+    "label": "Known for",
+    "value": "Co-founding Factory Records; founder-manager of the Haçienda",
+    "source_url": "https://en.wikipedia.org/wiki/Tony_Wilson"
+   },
+   {
+    "label": "Occupation",
+    "value": "Impresario and television presenter",
+    "source_url": "https://en.wikipedia.org/wiki/Tony_Wilson"
+   },
+   {
+    "label": "Affiliation",
+    "value": "Granada Television",
+    "source_url": "https://en.wikipedia.org/wiki/Tony_Wilson"
+   }
+  ]
+ }
+]
