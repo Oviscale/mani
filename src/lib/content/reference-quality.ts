@@ -7,11 +7,14 @@
 // then only once per distinct source.
 //
 // The accessed date is NOT part of being well-formed. Requiring it (14 December
-// 2026) disqualified 389 of the 476 references in data/manifests and made about
-// 300 live pages read "0 distinct sources" while still listing real, titled,
-// linked references. A reader can open a titled http(s) link without knowing
-// when someone last did. So the date is validated only when it is present: a
-// stated date that is not a real YYYY-MM-DD day is still a defect.
+// 2026) disqualified 389 of the 476 references in data/manifests: 319 of the 325
+// reference-bearing rows there, which are 270 distinct slugs, counted zero
+// distinct sources while still listing real, titled, linked references. That is
+// measured on the manifests, NOT on the live database the node page reads, and
+// how long the strict rule was actually deployed was never established.
+// A reader can open a titled http(s) link without knowing when someone last did.
+// So the date is validated only when it is present: a stated date that is not a
+// real YYYY-MM-DD day is still a defect.
 //
 // The standard is docs/design/HYDRATION-PLAN-GROKIPEDIA-PARITY.md, section 5.
 

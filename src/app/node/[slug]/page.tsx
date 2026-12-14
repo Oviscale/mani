@@ -99,9 +99,14 @@ export default async function NodePage({ params }: Props) {
   const extraImages = gallery.filter((g) => g.url !== entity.media_url && safeSource(g.url));
 
   // An entry is evidenced if it has a provenance source OR at least one distinct,
-  // well-formed reference: a title, a working http(s) link and a real access date
-  // (plan section 5). A reference entry that merely carries a URL does not light
-  // the chip, and the rail counts distinct sources, never the length of the list.
+  // well-formed reference: a non-empty title and a working http(s) link (plan
+  // section 5). The `accessed` date is NOT required here and is validated only
+  // when stated; it gates layer 2 attribution alone. A reference entry that
+  // merely carries a URL does not light the chip, and the rail counts distinct
+  // sources, never the length of the list.
+  //
+  // These two numbers count ALL references. The grader counts only the ones an
+  // inline [n] marker points at, so the rail and the layer legitimately differ.
   const sources = countDistinctSources(refs);
   const firstRefLink = safeSource(firstWellFormedReference(refs)?.url);
   const evidenceLink = source ?? firstRefLink;

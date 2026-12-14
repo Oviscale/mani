@@ -237,11 +237,18 @@ describe("DEFECT 1 - the plan states the floors the grader enforces", () => {
     expect(row.why.length).toBeGreaterThan(20);
   });
 
+  // CHANGED 2026-12-14: the row was named "Publisher on every cited source" and
+  // the floor now also requires a real `accessed` date, so the name was false.
+  // The Why cell is checked for both words as well as for length: a length-only
+  // check passed a Why that said a counted source "already has ... an access
+  // date", which stopped being true the moment the date moved to this floor.
   it("CONTROL the plan's attribution row matches LAYER_FLOORS and says why", () => {
-    const row = planFloor("Publisher on every cited source");
+    const row = planFloor("Publisher AND access date on every cited source");
     expect(row.one).toBe(LAYER_FLOORS[1].citationsFullyAttributed ? "required" : "not required");
     expect(row.two).toBe(LAYER_FLOORS[2].citationsFullyAttributed ? "required" : "not required");
     expect(row.why.length).toBeGreaterThan(20);
+    expect(row.why.toLowerCase()).toContain("publisher");
+    expect(row.why.toLowerCase()).toContain("access date");
   });
 
   it("the grader's comment points at the plan section rather than claiming to quote it", () => {

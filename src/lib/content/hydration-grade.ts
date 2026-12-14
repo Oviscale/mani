@@ -36,7 +36,7 @@ export type LayerFloor = {
   images: number;
   words: number;
   facts: number;
-  /** Every cited reference must be well-formed and carry a publisher. */
+  /** Every cited reference must be well-formed and carry BOTH a publisher and a real `accessed` date. */
   citationsFullyAttributed: boolean;
 };
 

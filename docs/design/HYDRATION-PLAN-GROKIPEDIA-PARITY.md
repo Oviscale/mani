@@ -118,10 +118,14 @@ shown or graded, is **distinct, well-formed sources**
   that is not a real zero-padded `YYYY-MM-DD` day is a defect and makes the
   reference malformed; an absent, null or empty date does not. Revised
   14 December 2026: `accessed` was briefly required for a reference to count,
-  which disqualified 389 of the 476 references in `data/manifests` and made
-  about 300 live pages read "0 distinct sources" while still listing real,
-  titled, linked references below. A reader can open a titled http(s) link
-  without knowing when someone last did.
+  which disqualified 389 of the 476 references in `data/manifests`. On that
+  measurement 319 of the 325 reference-bearing manifest rows, which are 270
+  distinct slugs, counted zero distinct sources while still listing real,
+  titled, linked references below. **That figure is manifest rows, not pages a
+  reader saw:** the node page counts `entity.references_json` from the database,
+  which does not match the manifests, and how long the strict rule was deployed
+  was never established. A reader can open a titled http(s) link without knowing
+  when someone last did.
 - **The date is still required for layer 2 attribution** (section 6.1,
   `citationsFullyAttributed`), together with `publisher`. That floor claims a
   reader can see who published a source and when it was seen, so an undated
@@ -177,7 +181,7 @@ never shows an entry held back with nothing listed as wrong.
 | Reviewed images | 1 | 3 | One is the owner's Layer 1 target above. Layer 2 is defined above as the images layer, so it must ask for more than Layer 1: three is the lead image plus two more, the fewest that gives the page a gallery and not a repeat of the lead. |
 | Body words | 250 | 900 | Without a word floor four one-line stubs pass as four sections. 250 is a lead and four sections at about fifty words each, roughly three sentences a block. 900 is a lead and six sections at about 130 words each. For scale, the Manchester page measured 622 words at Layer 0 in section 1, so Layer 1 can be met below that and Layer 2 cannot. |
 | Infobox rows | 0 | 4 | Zero at Layer 1 because the `facts` column (migration 007) is not yet applied, so a row cannot be demanded of an entry that has nowhere to store one. Four at Layer 2 because the shortest per-type checklist in `node-facts.ts` has six fields, and four is two thirds of it. |
-| Publisher on every cited source | not required | required | A counted source already has a title, a link and an access date (section 5). The publisher is the last part of what section 5 calls a citation and not a bare link; a reader can usually infer it from the link at Layer 1, and Layer 2 is where every cited reference must state it and none may be malformed. |
+| Publisher AND access date on every cited source | not required | required | A counted source already has a title and a working link (section 5), but neither says who published it or when it was seen. Those two are what separates a citation from a bare link, so Layer 2 requires both on every cited reference, and none may be malformed. A reader can usually infer the publisher from the link at Layer 1, which is why the floor sits at Layer 2 rather than Layer 1. Revised 14 December 2026: the access date moved here from section 5's well-formedness test, so this is now the only floor it changes. |
 
 Where the numbers came from. The Layer 1 sections, sources and image floors are
 the owner's targets stated above. The Layer 1 word floor and every Layer 2
