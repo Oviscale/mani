@@ -63,7 +63,15 @@ A hydrated body is a restricted markdown subset, stored in `summary`:
 - `## Heading` opens a section, `### Heading` a subsection. Text before the first
   heading is the lead. A heading is the first line of a block; further lines in
   the same block are that section's first paragraph.
-- Paragraphs are separated by a blank line.
+- Paragraphs are separated by a blank line. Line endings are normalised first, so
+  a CRLF or bare-CR body parses exactly as an LF one, and a line holding only
+  spaces or tabs is a blank line.
+- Every section has an id that no other section on the page holds, so each
+  table-of-contents link lands on its own heading. Letters and digits of any
+  script are kept in the id, so non-Latin headings stay distinguishable.
+- A body may hold at most 120 sections. Past that, every further heading and all
+  the text beneath it is dropped, never filed under the last kept heading, and
+  the parser reports `truncated`. `scripts/hydrate.ts` warns and names the entry.
 - `[n]` anywhere in a paragraph cites `references_json[n-1]`, one-based. A marker
   with no matching reference is never linked. It is kept as literal text, because
   deleting it would also delete a bracketed year the author wrote on purpose, and
@@ -73,6 +81,20 @@ A hydrated body is a restricted markdown subset, stored in `summary`:
 
 The parser is pure and lives in `src/lib/content/node-body.ts`, so it is unit
 tested without a database, like `src/lib/graph/shape.ts`.
+
+### 4.1 Infobox rows
+
+An infobox row (G4) is `label`, `value`, and optionally `as_of` and
+`source_url`. A row that fails any rule is rejected whole: it is never shown or
+stored with its bad field blanked, because a figure shown without the date or
+source it was given reads as better evidenced than it is. The rules, in
+`src/lib/content/node-facts.ts`: label and value are non-empty, at most 200
+characters, and hold no angle bracket, line break, control character or Unicode
+direction-override or invisible character; `as_of`, when present, is a real
+`YYYY-MM-DD` day; `source_url`, when present, is an http(s) link with no
+credentials; a label appears once; at most 40 rows. `scripts/hydrate.ts` reports
+each rejected row with its label and the reason, and skips the entry until the
+row is fixed.
 
 ## 5. The reference standard
 
@@ -84,6 +106,27 @@ neither; both are the difference between a citation and a bare link.
 A reference is only counted as supporting a claim if an `[n]` marker in the body
 points at it. The page states the count of references and the count that are
 actually cited, so a padded reference list cannot read as evidence.
+
+A reference **entry** is not a source. What is counted, everywhere a number is
+shown or graded, is **distinct, well-formed sources**
+(`src/lib/content/reference-quality.ts`):
+
+- **Well-formed** means a non-empty `title`, a `url` that is a valid http(s)
+  link, and an `accessed` that is a real `YYYY-MM-DD` day. A reference missing
+  any of the three cannot be checked by a reader and counts toward nothing.
+- **Distinct** means one count per normalised host plus normalised title. The
+  host is lower-cased with a leading `www.` removed; the title is lower-cased
+  with its spacing collapsed. Twenty entries for one page are one source.
+
+This applies to the layer floors in section 6.1, to the source count in the node
+page's rail, and to the reference half of the "Evidenced" chip.
+
+Known consequence, measured on 14 December 2026 across the 325 entries in
+`data/manifests/wiki-batch-*.json`: of 476 references, 389 carry no `accessed`
+date and 26 (the books) carry no `url`. Those references are still listed on the
+page, but they count as zero sources until they are re-read and dated. No entry
+changed layer because of this rule: the corpus graded 319 at layer 0 and 6 at
+layer 1 both before and after it.
 
 ## 6. Layers
 
@@ -100,6 +143,35 @@ Done in batches, grounded, never invented.
 
 **Layer 2 - images and pages.** Raise reviewed-image coverage, and add the
 per-type data tables that a subject genuinely has.
+
+### 6.1 The floors the grader enforces
+
+This table is the standard. `LAYER_FLOORS` in
+`src/lib/content/hydration-grade.ts` restates it for the machine, and
+`tests/unit/hydration-grade-floors.test.ts` reads this table and fails if the
+two disagree. Change a number here and there together, or not at all.
+
+An entry is at a layer only when it meets every floor in that column, and layer
+2 also requires every layer 1 floor. A floor that is not met is always named in
+the grade's `missing` (layer 1) or `missingLayer2` (layer 2) list, so a report
+never shows an entry held back with nothing listed as wrong.
+
+| Floor | Layer 1 | Layer 2 | Why |
+| --- | --- | --- | --- |
+| Lead | required | required | Text before the first heading is what a reader and a search snippet see first; an entry that opens on a heading has no summary of its subject. |
+| Sections | 4 | 6 | Four is the owner's Layer 1 target above and the fewest that makes a table of contents worth having. Six is half as many again, and matches the six H2s the Manchester page had at Layer 0 in section 1, three of which were page chrome: six real sections is the first point clearly deeper than where the work started. |
+| Distinct cited sources | 12 | 20 | Twelve is the owner's Layer 1 target above; across four sections it is three sources a section, so no section stands on one source. Twenty holds that density, a little over three a section, across six sections. Counted as distinct, well-formed sources (section 5), never as entries. |
+| Reviewed images | 1 | 3 | One is the owner's Layer 1 target above. Layer 2 is defined above as the images layer, so it must ask for more than Layer 1: three is the lead image plus two more, the fewest that gives the page a gallery and not a repeat of the lead. |
+| Body words | 250 | 900 | Without a word floor four one-line stubs pass as four sections. 250 is a lead and four sections at about fifty words each, roughly three sentences a block. 900 is a lead and six sections at about 130 words each. For scale, the Manchester page measured 622 words at Layer 0 in section 1, so Layer 1 can be met below that and Layer 2 cannot. |
+| Infobox rows | 0 | 4 | Zero at Layer 1 because the `facts` column (migration 007) is not yet applied, so a row cannot be demanded of an entry that has nowhere to store one. Four at Layer 2 because the shortest per-type checklist in `node-facts.ts` has six fields, and four is two thirds of it. |
+| Publisher on every cited source | not required | required | A counted source already has a title, a link and an access date (section 5). The publisher is the last part of what section 5 calls a citation and not a bare link; a reader can usually infer it from the link at Layer 1, and Layer 2 is where every cited reference must state it and none may be malformed. |
+
+Where the numbers came from. The Layer 1 sections, sources and image floors are
+the owner's targets stated above. The Layer 1 word floor and every Layer 2
+number were first written in code on 13 December 2026 with no line in this plan
+behind them; that was a defect, and they were adopted here on 14 December 2026.
+They are judgement calls with the reasoning shown, not measurements, and they
+are the owner's to move.
 
 **Layer 3 - links from the wikis.** Harvest the internal links inside each source
 wiki page, keep those whose target already exists in Mani as an entity, and

@@ -18,23 +18,29 @@ describe("parseFacts", () => {
     expect(parseFacts([{ label: "", value: "x" }, { label: "y", value: "" }, { value: "z" }, { label: "w" }])).toEqual([]);
   });
 
-  it("keeps an as-of date only when it is a real YYYY-MM-DD", () => {
+  // CHANGED 2026-12-14. This test used to assert that a row with a bad as-of
+  // date was KEPT with the date blanked to null. That was the defect: the row is
+  // now rejected whole, so only the row with a real date survives.
+  it("keeps a row carrying an as-of date only when it is a real YYYY-MM-DD", () => {
     const facts = parseFacts([
       { label: "Population", value: "552,000", as_of: "2023-06-30" },
       { label: "GVA", value: "GBP 21bn", as_of: "2023-13-40" },
       { label: "Jobs", value: "400,000", as_of: "last year" },
     ]);
-    expect(facts.map((f) => f.asOf)).toEqual(["2023-06-30", null, null]);
+    expect(facts).toEqual([{ label: "Population", value: "552,000", asOf: "2023-06-30", sourceUrl: null }]);
   });
 
-  it("keeps a source URL only when it is http or https and carries no credentials", () => {
+  // CHANGED 2026-12-14. This test used to assert that a row with a javascript:,
+  // credentialed or unparseable source was KEPT with the source blanked to null.
+  // That was the defect: the row is now rejected whole.
+  it("keeps a row carrying a source URL only when it is http or https and carries no credentials", () => {
     const facts = parseFacts([
       { label: "A", value: "1", source_url: "https://example.org/a" },
       { label: "B", value: "2", source_url: "javascript:alert(1)" },
       { label: "C", value: "3", source_url: "https://user:pw@example.org/c" },
       { label: "D", value: "4", source_url: "not a url" },
     ]);
-    expect(facts.map((f) => f.sourceUrl)).toEqual(["https://example.org/a", null, null, null]);
+    expect(facts).toEqual([{ label: "A", value: "1", asOf: null, sourceUrl: "https://example.org/a" }]);
   });
 
   it("rejects a label or value containing angle brackets, so no markup can reach the page", () => {
@@ -94,8 +100,10 @@ describe("MUTATION GAPS - rules a mutation run found unguarded", () => {
     expect(facts[0]!.value).toBe("AD 79");
   });
 
-  it("refuses an as-of date that is a real day but not zero-padded YYYY-MM-DD", () => {
+  // CHANGED 2026-12-14. This test used to read facts[0].asOf and expect null: it
+  // asserted the row was kept with its date blanked. The row is now rejected.
+  it("refuses a row whose as-of date is a real day but not zero-padded YYYY-MM-DD", () => {
     const facts = parseFacts([{ label: "Population", value: "552,000", as_of: "2023-6-5" }]);
-    expect(facts[0]!.asOf).toBeNull();
+    expect(facts).toEqual([]);
   });
 });

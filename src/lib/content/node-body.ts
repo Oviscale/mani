@@ -67,13 +67,32 @@ const MAX_SECTIONS = 120;
 const HEADING = /^(#{2,3})(?!#)\s+(.+)$/;
 const MARKER = /\[(\d+)\]/g;
 
+/**
+ * A heading as an id. Letters, marks and digits of ANY script are kept, so a
+ * Cyrillic, Arabic or CJK heading keeps its own id instead of every one of them
+ * collapsing to the same fallback. Latin headings come out as they always did.
+ */
 function slugifyHeading(heading: string): string {
-  const base = heading
+  const slug = heading
+    .normalize("NFKC")
     .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "")
-    .slice(0, 60);
+    .replace(/[^\p{L}\p{M}\p{N}]+/gu, "-")
+    .replace(/^-+|-+$/g, "");
+  // Cut by code point, never mid-way through a surrogate pair.
+  const base = Array.from(slug).slice(0, 60).join("").replace(/-+$/, "");
   return `s-${base || "section"}`;
+}
+
+/**
+ * Hand out an id no earlier section holds. The candidate is checked against the
+ * ids actually issued, not against a per-heading counter, so "Notes", "Notes",
+ * "Notes 2" cannot meet at `s-notes-2`: ids are unique by construction.
+ */
+function uniqueId(base: string, issued: Set<string>): string {
+  let id = base;
+  for (let n = 2; issued.has(id); n += 1) id = `${base}-${n}`;
+  issued.add(id);
+  return id;
 }
 
 /** Collapse the gaps left where a citation marker was removed. */
@@ -158,6 +177,16 @@ function hasContent(sections: BodySection[], at: number): boolean {
   return false;
 }
 
+/**
+ * Split a body into blocks at blank lines. Line endings are normalised first, so
+ * a CRLF or bare-CR body splits exactly as an LF one, and a line holding only
+ * spaces or tabs is a blank line: an editor that leaves trailing whitespace on
+ * an empty line must not be able to fuse a whole entry into one paragraph.
+ */
+function splitBlocks(text: string): string[] {
+  return text.replace(/\r\n?/g, "\n").split(/\n(?:[^\S\n]*\n)+/);
+}
+
 export function parseNodeBody(
   source: string | null | undefined,
   references: readonly WikiReference[] | null | undefined,
@@ -175,12 +204,12 @@ export function parseNodeBody(
 
   const lead: BodyParagraph[] = [];
   const raw: BodySection[] = [];
-  const used = new Map<string, number>();
+  const issued = new Set<string>();
   let truncated = false;
 
   // Blocks are separated by a blank line. A block whose FIRST line is ## or ###
   // opens a section; whatever else the block holds is that section's first paragraph.
-  for (const block of text.split(/\n{2,}/)) {
+  for (const block of splitBlocks(text)) {
     const trimmed = block.trim();
     if (!trimmed) continue;
     const lines = trimmed.split("\n");
@@ -189,21 +218,22 @@ export function parseNodeBody(
     if (head) {
       prose = lines.slice(1).join("\n").trim();
       if (raw.length >= MAX_SECTIONS) {
+        // The cap is reached. Everything from this heading on is DROPPED, and
+        // `truncated` says so. Filing the overflow under the last kept heading
+        // would put text beneath a heading it was never written under, which
+        // changes what the entry says; a shorter entry that says so does not.
         truncated = true;
-      } else {
-        const level = (head[1] ?? "").length === 2 ? 2 : 3;
-        const { heading, cites } = parseHeading(head[2] ?? "", refCount, unresolved);
-        const base = slugifyHeading(heading);
-        const seen = (used.get(base) ?? 0) + 1;
-        used.set(base, seen);
-        raw.push({
-          id: seen === 1 ? base : `${base}-${seen}`,
-          level,
-          heading,
-          headingCites: cites,
-          paragraphs: [],
-        });
+        break;
       }
+      const level = (head[1] ?? "").length === 2 ? 2 : 3;
+      const { heading, cites } = parseHeading(head[2] ?? "", refCount, unresolved);
+      raw.push({
+        id: uniqueId(slugifyHeading(heading), issued),
+        level,
+        heading,
+        headingCites: cites,
+        paragraphs: [],
+      });
       if (!prose) continue;
     }
     const paragraph = parseRuns(prose, refCount, next, unresolved);

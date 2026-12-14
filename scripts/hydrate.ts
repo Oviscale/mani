@@ -16,7 +16,7 @@ import { fileURLToPath } from "node:url";
 import { directPool } from "../src/lib/db/client.ts";
 import { FACTS_COLUMN_AVAILABLE } from "../src/lib/db/content-repo.ts";
 import { validateManifest } from "../src/lib/content/media-manifest.ts";
-import { parseFacts } from "../src/lib/content/node-facts.ts";
+import { validateFacts, type FactRejection, type NodeFact } from "../src/lib/content/node-facts.ts";
 import { gradeHydration } from "../src/lib/content/hydration-grade.ts";
 import { buildHydrateStatement } from "../src/lib/db/hydrate-statement.ts";
 import type { GalleryImage, WikiReference } from "../src/lib/graph/shape.ts";
@@ -35,7 +35,12 @@ const REF_KINDS = new Set(["book", "web", "primary", "article"]);
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
 const SUMMARY_MAX = 20000; // mirrors migration 005 entities_summary_len_chk
 const here = path.dirname(fileURLToPath(import.meta.url));
-const MANIFEST_DIR = path.resolve(here, "../data/manifests");
+// `--manifest-dir <path>` reads the batch files from somewhere else, so the real
+// entry point can be run against a fixture. It is refused together with --apply:
+// only data/manifests is ever written to the database.
+const manifestDirIdx = process.argv.indexOf("--manifest-dir");
+const manifestDirArg = manifestDirIdx >= 0 ? process.argv[manifestDirIdx + 1] : undefined;
+const MANIFEST_DIR = manifestDirArg ? path.resolve(manifestDirArg) : path.resolve(here, "../data/manifests");
 
 function log(obj: Record<string, unknown>) {
   console.log(JSON.stringify(obj));
@@ -61,7 +66,12 @@ function loadEntries(): NodeEntry[] {
 }
 
 /** Shape-check an entry and return [problems, cleanReferences]. */
-function checkEntry(e: NodeEntry): { problems: string[]; references: WikiReference[]; facts: ReturnType<typeof parseFacts> } {
+function checkEntry(e: NodeEntry): {
+  problems: string[];
+  references: WikiReference[];
+  facts: NodeFact[];
+  factRejections: FactRejection[];
+} {
   const problems: string[] = [];
   if (!e.slug || typeof e.slug !== "string") problems.push("missing slug");
   if (!e.summary || typeof e.summary !== "string" || e.summary.trim().length < 40) problems.push("summary too short (<40 chars)");
@@ -90,12 +100,13 @@ function checkEntry(e: NodeEntry): { problems: string[]; references: WikiReferen
   }
   // Facts pass the same validator the page renders through, so a row that would
   // be dropped at render time is reported here instead of being stored silently.
-  const rawFacts = Array.isArray(e.facts) ? e.facts : [];
-  const facts = parseFacts(rawFacts);
-  if (rawFacts.length > facts.length) {
-    problems.push(`${rawFacts.length - facts.length} infobox row(s) rejected by the facts validator`);
+  // A row failing any rule is rejected whole, never stored with its bad field
+  // blanked, and each rejection is named here with its label and its reason.
+  const { facts, rejected: factRejections } = validateFacts(Array.isArray(e.facts) ? e.facts : []);
+  for (const r of factRejections) {
+    problems.push(`infobox row ${r.index + 1} rejected: "${r.label}" - ${r.reason}`);
   }
-  return { problems, references, facts };
+  return { problems, references, facts, factRejections };
 }
 
 /** Validate a gallery through the media-manifest validator; only approved images are kept. */
@@ -131,6 +142,8 @@ function reviewGallery(e: NodeEntry): { approved: GalleryImage[]; notes: string[
 
 async function main() {
   const apply = process.argv.includes("--apply");
+  if (manifestDirIdx >= 0 && !manifestDirArg) throw new Error("--manifest-dir needs a path");
+  if (apply && manifestDirArg) throw new Error("--manifest-dir is dry-run only and cannot be combined with --apply");
   const entries = loadEntries();
   const plan: {
     slug: string;
@@ -145,13 +158,20 @@ async function main() {
     words: number;
     missing: string[];
     unresolvedMarkers: number;
+    distinctSources: number;
+    malformedCitedRefs: number;
+    duplicateCitedRefs: number;
+    missingLayer2: string[];
+    truncated: boolean;
+    factRejections: FactRejection[];
   }[] = [];
 
   for (const e of entries) {
-    const { problems, references, facts } = checkEntry(e);
+    const { problems, references, facts, factRejections } = checkEntry(e);
     const { approved, notes } = reviewGallery(e);
     // Grade against the floors in docs/design/HYDRATION-PLAN-GROKIPEDIA-PARITY.md,
-    // so a batch reports the depth it reached rather than only that it parsed.
+    // section 6.1, so a batch reports the depth it reached rather than only that
+    // it parsed.
     const grade = gradeHydration({
       slug: e.slug,
       summary: e.summary,
@@ -172,10 +192,37 @@ async function main() {
       words: grade.words,
       missing: grade.missing,
       unresolvedMarkers: grade.unresolvedMarkers,
+      distinctSources: grade.distinctSources,
+      malformedCitedRefs: grade.malformedReferences,
+      duplicateCitedRefs: grade.duplicateReferences,
+      missingLayer2: grade.missingLayer2,
+      truncated: grade.truncated,
+      factRejections,
     });
   }
 
-  for (const p of plan) log({ level: p.problems.length || p.unresolvedMarkers ? "warn" : "info", msg: "plan", ...p });
+  for (const p of plan) {
+    const warn = p.problems.length > 0 || p.unresolvedMarkers > 0 || p.truncated;
+    log({ level: warn ? "warn" : "info", msg: "plan", ...p });
+  }
+  // A body over the section cap is cut: every heading past the cap and all the
+  // text beneath it is dropped from the page. That is content a reader will not
+  // see, so it is reported by name. It does not block.
+  const truncated = plan.filter((p) => p.truncated);
+  if (truncated.length) {
+    log({
+      level: "warn",
+      msg: "body exceeds the section cap: every section past the cap, and its text, is dropped from the page",
+      slugs: truncated.map((p) => p.slug),
+    });
+  }
+  // Each rejected infobox row, with its label and the reason, so the fix is
+  // known without re-deriving it. The entry is skipped until the row is fixed.
+  for (const p of plan) {
+    for (const r of p.factRejections) {
+      log({ level: "warn", msg: "infobox row rejected", slug: p.slug, row: r.index + 1, label: r.label, reason: r.reason });
+    }
+  }
   // A [n] that matches no reference is kept on the page as literal text. That is
   // right for a bracketed year, and wrong for a citation whose reference is
   // missing, so each one is reported for a person to check. It does not block.

@@ -7,6 +7,7 @@ import { entityJsonLd, jsonLdScript } from "@/lib/graph/jsonld";
 import { slugifySegment } from "@/lib/content/routes";
 import { parseNodeBody, citationStats, type BodyParagraph } from "@/lib/content/node-body";
 import { parseFacts } from "@/lib/content/node-facts";
+import { countDistinctSources, firstWellFormedReference } from "@/lib/content/reference-quality";
 import { CommonsImage } from "@/app/_components/CommonsImage";
 import { publicUrl, SITE_NAME } from "@/lib/site";
 import type { EntityRow, GalleryImage, WikiReference } from "@/lib/graph/shape";
@@ -97,12 +98,14 @@ export default async function NodePage({ params }: Props) {
     .filter((g): g is GalleryImage => !!g && typeof g.url === "string");
   const extraImages = gallery.filter((g) => g.url !== entity.media_url && safeSource(g.url));
 
-  // An entry is evidenced if it has a cited provenance source OR at least one real,
-  // safe reference link - so a hydrated entry with Wikipedia/primary citations reads
-  // "Evidenced", never "Unverified" while a citation link is on the page.
-  const firstRefLink = refs.map((r) => safeSource(r.url)).find((u) => u != null) ?? null;
+  // An entry is evidenced if it has a provenance source OR at least one distinct,
+  // well-formed reference: a title, a working http(s) link and a real access date
+  // (plan section 5). A reference entry that merely carries a URL does not light
+  // the chip, and the rail counts distinct sources, never the length of the list.
+  const sources = countDistinctSources(refs);
+  const firstRefLink = safeSource(firstWellFormedReference(refs)?.url);
   const evidenceLink = source ?? firstRefLink;
-  const evidenced = evidenceLink != null;
+  const evidenced = source != null || sources.distinct > 0;
 
   const hydratedOn = ukDate(entity.hydrated_at);
   // The licence shown is the image's own where one is recorded, never a hardcoded
@@ -155,7 +158,7 @@ export default async function NodePage({ params }: Props) {
               <dl className="nd-big">
                 {period && <div><dd>{period}</dd><dt>{entity.temporal_to != null ? "period" : "from"}</dt></div>}
                 <div><dd>{relations.length.toLocaleString("en-GB")}</dd><dt>relationship{relations.length === 1 ? "" : "s"}</dt></div>
-                {stats.total > 0 && <div><dd>{stats.total.toLocaleString("en-GB")}</dd><dt>reference{stats.total === 1 ? "" : "s"}</dt></div>}
+                {sources.distinct > 0 && <div><dd>{sources.distinct.toLocaleString("en-GB")}</dd><dt>distinct source{sources.distinct === 1 ? "" : "s"}</dt></div>}
               </dl>
 
               <h2 className="nd-eyebrow">Key facts</h2>
@@ -301,7 +304,7 @@ export default async function NodePage({ params }: Props) {
                   {stats.total > 0 && (
                     <small>
                       {" "}
-                      {stats.total} source{stats.total === 1 ? "" : "s"}, {stats.cited} cited in the text
+                      {stats.total} listed, {sources.distinct} distinct source{sources.distinct === 1 ? "" : "s"}, {stats.cited} cited in the text
                     </small>
                   )}
                 </h2>

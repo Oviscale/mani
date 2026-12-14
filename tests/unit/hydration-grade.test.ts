@@ -75,13 +75,21 @@ describe("gradeHydration", () => {
     expect(g.missing).not.toContain("lead");
   });
 
-  it("requires publisher and accessed on cited references for layer 2", () => {
+  // CHANGED 2026-12-14. This test used to assert that references with no access
+  // date still counted toward layer 1 and only lost layer 2. That was the defect:
+  // a reference with no real access date is not well-formed and now counts toward
+  // no floor at all, so the same entry grades layer 0, not layer 1.
+  it("requires a publisher for layer 2, and an access date before a reference counts at all", () => {
     const withBoth = input({ summary: body(6, 20), references: refs(20), images: 3, facts: 5 });
     expect(gradeHydration(withBoth).layer).toBe(2);
-    const noPublisher = { ...withBoth, references: refs(20, { publisher: null }) };
-    expect(gradeHydration(noPublisher).layer).toBe(1);
-    const noAccessed = { ...withBoth, references: refs(20, { accessed: null }) };
-    expect(gradeHydration(noAccessed).layer).toBe(1);
+    const noPublisher = gradeHydration({ ...withBoth, references: refs(20, { publisher: null }) });
+    expect(noPublisher.layer).toBe(1);
+    expect(noPublisher.missingLayer2).toEqual(["attribution"]);
+    const noAccessed = gradeHydration({ ...withBoth, references: refs(20, { accessed: null }) });
+    expect(noAccessed.citedReferences).toBe(20);
+    expect(noAccessed.distinctSources).toBe(0);
+    expect(noAccessed.layer).toBe(0);
+    expect(noAccessed.missing).toEqual(["citedReferences"]);
   });
 
   // The fixture clears EVERY other floor of both layers - lead, six sections, over
