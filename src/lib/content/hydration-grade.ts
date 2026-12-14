@@ -39,6 +39,8 @@ export type Grade = {
   images: number;
   facts: number;
   fullyAttributed: boolean;
+  /** Bracketed `[n]` markers that match no reference: kept as text, worth a warning. */
+  unresolvedMarkers: number;
   meets: { lead: boolean; sections: boolean; citedReferences: boolean; image: boolean };
   /** The names of the layer 1 floors not yet met. */
   missing: string[];
@@ -110,6 +112,7 @@ export function gradeHydration(input: GradeInput): Grade {
     images: input.images,
     facts: input.facts,
     fullyAttributed,
+    unresolvedMarkers: body.unresolvedMarkers,
     meets,
     missing,
   };

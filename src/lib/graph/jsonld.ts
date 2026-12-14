@@ -1,5 +1,6 @@
 import type { EntityRow } from "./shape";
 import { parseNodeBody } from "@/lib/content/node-body";
+import { safeHttpUrl } from "@/lib/content/safe-url";
 import { PUBLIC_SITE_URL, SITE_DESCRIPTION, SITE_NAME, publicUrl } from "@/lib/site";
 
 const TYPE_MAP: Record<string, string> = {
@@ -51,7 +52,10 @@ export function entityJsonLd(e: EntityRow): Record<string, unknown> {
       .filter((r) => r && typeof r.title === "string")
       .map((r) => {
         const cite: Record<string, unknown> = { "@type": "CreativeWork", name: r.title };
-        if (r.url) cite.url = r.url;
+        // Same guard the page applies before it links a reference: http(s) only,
+        // no embedded credentials. A reference with no safe URL is still cited by name.
+        const url = safeHttpUrl(r.url);
+        if (url) cite.url = url;
         if (r.author) cite.author = r.author;
         if (r.year != null) cite.datePublished = String(r.year);
         if (r.publisher) cite.publisher = { "@type": "Organization", name: r.publisher };

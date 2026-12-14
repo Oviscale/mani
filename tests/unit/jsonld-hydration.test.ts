@@ -60,7 +60,28 @@ describe("entityJsonLd - hydration signals", () => {
   });
 
   it("strips citation markers from the description, so no [1] reaches a search result", () => {
-    const out = entityJsonLd(ent({ summary: "Manchester is a city [1] in England [2]." }));
+    const references_json = [
+      { kind: "web" as const, title: "One", url: "https://example.org/1" },
+      { kind: "web" as const, title: "Two", url: "https://example.org/2" },
+    ];
+    const out = entityJsonLd(ent({ summary: "Manchester is a city [1] in England [2].", references_json }));
     expect(out.description).toBe("Manchester is a city in England.");
+  });
+
+  it("emits a citation url only when it is http(s) and carries no credentials", () => {
+    const out = entityJsonLd(
+      ent({
+        references_json: [
+          { kind: "web", title: "Good", url: "https://example.org/a" },
+          { kind: "web", title: "Script", url: "javascript:alert(1)" },
+          { kind: "web", title: "Creds", url: "https://user:pw@example.org/c" },
+          { kind: "web", title: "Garbage", url: "not a url" },
+          { kind: "book", title: "Print only" },
+        ],
+      }),
+    );
+    const cites = out.citation as Record<string, unknown>[];
+    expect(cites.map((c) => c.name)).toEqual(["Good", "Script", "Creds", "Garbage", "Print only"]);
+    expect(cites.map((c) => c.url)).toEqual(["https://example.org/a", undefined, undefined, undefined, undefined]);
   });
 });

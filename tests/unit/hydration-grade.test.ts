@@ -84,10 +84,29 @@ describe("gradeHydration", () => {
     expect(gradeHydration(noAccessed).layer).toBe(1);
   });
 
+  // The fixture clears EVERY other floor of both layers - lead, six sections, over
+  // 900 words, nine images, nine facts, 400 fully attributed references - so the
+  // only thing that can hold it at layer 0 is counting cited references rather
+  // than the length of the list. The old fixture was flat prose, which the
+  // sections floor stopped first, so the citation count was never exercised.
   it("CONTROL a padded reference list with no markers never raises the layer", () => {
-    const g = gradeHydration(input({ summary: "Flat prose, no sections, no markers.", references: refs(400), images: 9 }));
-    expect(g.layer).toBe(0);
+    const padded = input({ summary: body(6, 0), references: refs(400), images: 9, facts: 9 });
+    const g = gradeHydration(padded);
+    expect(g.sections).toBe(6);
+    expect(g.words).toBeGreaterThanOrEqual(LAYER_FLOORS[2].words);
+    expect(g.totalReferences).toBe(400);
     expect(g.citedReferences).toBe(0);
+    expect(g.missing).toEqual(["citedReferences"]);
+    expect(g.layer).toBe(0);
+    // The same entry with the markers written in does reach layer 2, so the
+    // fixture is one change away from passing: only the citations are missing.
+    expect(gradeHydration({ ...padded, summary: body(6, 20) }).layer).toBe(2);
+  });
+
+  it("reports the count of bracketed markers that resolve to no reference", () => {
+    const g = gradeHydration(input({ summary: "Founded [1990] and grew [1]. Also [7].", references: refs(1) }));
+    expect(g.unresolvedMarkers).toBe(2);
+    expect(g.citedReferences).toBe(1);
   });
 
   it("CONTROL a body of headings with no text scores zero sections", () => {

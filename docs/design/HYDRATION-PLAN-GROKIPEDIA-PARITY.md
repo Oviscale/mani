@@ -61,10 +61,13 @@ shippable without a data migration.
 A hydrated body is a restricted markdown subset, stored in `summary`:
 
 - `## Heading` opens a section, `### Heading` a subsection. Text before the first
-  heading is the lead.
+  heading is the lead. A heading is the first line of a block; further lines in
+  the same block are that section's first paragraph.
 - Paragraphs are separated by a blank line.
 - `[n]` anywhere in a paragraph cites `references_json[n-1]`, one-based. A marker
-  with no matching reference is dropped rather than rendered as a dead number.
+  with no matching reference is never linked. It is kept as literal text, because
+  deleting it would also delete a bracketed year the author wrote on purpose, and
+  it is counted so `scripts/hydrate.ts` warns before the entry is stored.
 - Nothing else is interpreted. No raw HTML, no images in the body, no links: a
   link belongs in `references_json` so it can be cited and counted.
 

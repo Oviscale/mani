@@ -1,4 +1,4 @@
-import { query } from "./client.ts";
+import { query, type Row } from "./client.ts";
 import type { EntityRow } from "@/lib/graph/shape";
 
 const BASE_ENTITY_COLS =
@@ -48,6 +48,31 @@ export const RELATIONS_SQL = `select e.label, e.slug, x.rel,
         and x.superseded_at is null and e.superseded_at is null and e.status = 'published'
       order by e.label`;
 
+/** The timestamptz columns an entity query can return. */
+const TIMESTAMP_COLS = ["recorded_at", "superseded_at", "hydrated_at"] as const;
+
+/**
+ * An ISO 8601 string for a timestamp as the driver hands it over.
+ *
+ * The Neon driver's default type parsers return timestamptz as a Date, not the
+ * string EntityRow declares. A Date reaching a `dateTime` attribute renders as
+ * "Sun Dec 13 2026 21:00:00 GMT+0000 (...)", which is not a valid datetime. So
+ * the value is normalised here, once, where rows enter the application.
+ */
+export function isoTimestamp(value: unknown): string | null {
+  if (value instanceof Date) return Number.isNaN(value.getTime()) ? null : value.toISOString();
+  return typeof value === "string" ? value : null;
+}
+
+/** Normalise the timestamp columns a row actually carries; every other key is untouched. */
+export function normaliseTimestamps<T extends Row>(row: T): T {
+  const out: Row = { ...row };
+  for (const col of TIMESTAMP_COLS) {
+    if (col in out) out[col] = isoTimestamp(out[col]);
+  }
+  return out as T;
+}
+
 /** The arrow a relation is drawn with. Never guess: an unknown direction is neutral. */
 export function relationArrow(relation: Pick<ContentRelation, "direction">): string {
   if (relation.direction === "out") return "→";
@@ -62,7 +87,7 @@ export async function fetchPublishedEntity(slug: string): Promise<EntityRow | nu
        limit 1`,
     [slug],
   );
-  return rows[0] ?? null;
+  return rows[0] ? normaliseTimestamps(rows[0]) : null;
 }
 
 export async function fetchEntityRelations(id: number): Promise<ContentRelation[]> {
@@ -83,24 +108,26 @@ export async function fetchCategoryPage(category: string, limit: number, offset:
       [category],
     ),
   ]);
-  return { rows, total: count[0]?.count ?? 0 };
+  return { rows: rows.map(normaliseTimestamps), total: count[0]?.count ?? 0 };
 }
 
 export async function searchPublishedEntities(term: string, limit: number): Promise<EntityRow[]> {
   const pattern = `%${term}%`;
-  return query<EntityRow>(
+  const rows = await query<EntityRow>(
     `select ${ENTITY_COLS} from entities
        where superseded_at is null and status = 'published'
          and (label ilike $1 or category ilike $1 or source ilike $1)
        order by label, id limit $2`,
      [pattern, limit],
   );
+  return rows.map(normaliseTimestamps);
 }
 
 export async function fetchPublishedSlugs(): Promise<Pick<EntityRow, "slug" | "recorded_at">[]> {
-  return query<Pick<EntityRow, "slug" | "recorded_at">>(
+  const rows = await query<Pick<EntityRow, "slug" | "recorded_at">>(
     `select slug, recorded_at from entities
        where superseded_at is null and status = 'published'
        order by slug`,
   );
+  return rows.map(normaliseTimestamps);
 }

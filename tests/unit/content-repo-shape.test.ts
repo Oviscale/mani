@@ -1,5 +1,13 @@
 import { describe, expect, it } from "vitest";
-import { ENTITY_COLS, FACTS_COLUMN_AVAILABLE, RELATIONS_SQL, relationArrow, type ContentRelation } from "@/lib/db/content-repo";
+import {
+  ENTITY_COLS,
+  FACTS_COLUMN_AVAILABLE,
+  RELATIONS_SQL,
+  isoTimestamp,
+  normaliseTimestamps,
+  relationArrow,
+  type ContentRelation,
+} from "@/lib/db/content-repo";
 
 function rel(over: Partial<ContentRelation> = {}): ContentRelation {
   return { label: "Salford", slug: "salford", rel: "borders", direction: "out", confidence: 1, edge_source: null, ...over };
@@ -45,6 +53,46 @@ describe("RELATIONS_SQL", () => {
     expect(RELATIONS_SQL).toContain("x.superseded_at is null");
     expect(RELATIONS_SQL).toContain("e.superseded_at is null");
     expect(RELATIONS_SQL).toContain("e.status = 'published'");
+  });
+});
+
+// The Neon driver's default type parsers return timestamptz as a Date object, not
+// the string EntityRow declares. A Date reaching a dateTime attribute renders as
+// "Sun Dec 13 2026 21:00:00 GMT+0000 (...)", which is not a valid datetime value.
+describe("timestamps at the database boundary", () => {
+  it("turns a Date from the driver into an ISO 8601 string", () => {
+    expect(isoTimestamp(new Date("2026-12-13T21:00:00.000Z"))).toBe("2026-12-13T21:00:00.000Z");
+  });
+
+  it("leaves a string as it is, and maps null, undefined and an invalid Date to null", () => {
+    expect(isoTimestamp("2026-11-06T00:00:00Z")).toBe("2026-11-06T00:00:00Z");
+    expect(isoTimestamp(null)).toBeNull();
+    expect(isoTimestamp(undefined)).toBeNull();
+    expect(isoTimestamp(new Date("nonsense"))).toBeNull();
+  });
+
+  it("normalises every timestamp column on a row and touches nothing else", () => {
+    const row = {
+      slug: "manchester",
+      recorded_at: new Date("2026-11-06T14:45:09.000Z"),
+      hydrated_at: new Date("2026-12-13T21:00:00.000Z"),
+      superseded_at: null,
+      temporal_from: 79,
+    };
+    expect(normaliseTimestamps(row as never)).toEqual({
+      slug: "manchester",
+      recorded_at: "2026-11-06T14:45:09.000Z",
+      hydrated_at: "2026-12-13T21:00:00.000Z",
+      superseded_at: null,
+      temporal_from: 79,
+    });
+  });
+
+  it("CONTROL does not add a timestamp key the row did not select", () => {
+    expect(normaliseTimestamps({ slug: "x", recorded_at: new Date("2026-11-06T00:00:00.000Z") } as never)).toEqual({
+      slug: "x",
+      recorded_at: "2026-11-06T00:00:00.000Z",
+    });
   });
 });
 

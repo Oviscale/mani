@@ -1,0 +1,72 @@
+// The UPDATE that scripts/hydrate.ts runs for one entry, built as a pure
+// function so the column-to-parameter mapping is unit-tested rather than
+// hand-checked. A wrong placeholder index would not fail the statement: it would
+// write one column's value into another column.
+//
+// Every assignment is declared once as a column with its value, and its
+// placeholder number is derived from its position. There is no index arithmetic
+// to get wrong when a column is added or a branch is taken.
+//
+// No runtime imports, so the script can load this under plain `node`.
+
+import type { GalleryImage } from "@/lib/graph/shape";
+
+/** An infobox row in the shape the `facts` column stores. */
+export type HydrateFact = { label: string; value: string; as_of: string | null; source_url: string | null };
+
+export type HydrateWrite = {
+  slug: string;
+  summary: string;
+  references: readonly unknown[];
+  /** The approved gallery, lead image included. */
+  gallery: readonly unknown[];
+  /** The approved lead image, or null when no image passed review. */
+  lead: Pick<GalleryImage, "url" | "alt" | "caption" | "license" | "attribution"> | null | undefined;
+  facts: readonly HydrateFact[];
+  /** Whether migration 007 (entities.facts) is applied. False keeps the column unnamed. */
+  factsColumnAvailable: boolean;
+};
+
+export type HydrateStatement = { sql: string; params: unknown[] };
+
+type Assignment = { column: string; value: unknown; cast?: "jsonb" };
+
+export function buildHydrateStatement(write: HydrateWrite): HydrateStatement {
+  const assignments: Assignment[] = [
+    { column: "summary", value: write.summary.trim() },
+    { column: "references_json", value: JSON.stringify(write.references), cast: "jsonb" },
+    { column: "gallery", value: JSON.stringify(write.gallery), cast: "jsonb" },
+  ];
+
+  const lead = write.lead;
+  if (lead) {
+    assignments.push(
+      { column: "media_url", value: lead.url },
+      { column: "media_caption", value: lead.caption ?? null },
+      { column: "media_alt", value: lead.alt },
+      { column: "media_attribution", value: lead.attribution ?? null },
+      { column: "media_license", value: lead.license },
+      { column: "media_rights", value: lead.license },
+    );
+  }
+
+  // The infobox column only exists once migration 007 has run; naming it before
+  // that rejects the whole statement. An entry with no facts leaves it untouched.
+  if (write.factsColumnAvailable && write.facts.length > 0) {
+    assignments.push({ column: "facts", value: JSON.stringify(write.facts), cast: "jsonb" });
+  }
+
+  // $1 is the slug in the WHERE clause; assignments take $2 onward in order.
+  const params: unknown[] = [write.slug];
+  const sets = assignments.map((a) => {
+    params.push(a.value);
+    return `${a.column} = $${params.length}${a.cast ? `::${a.cast}` : ""}`;
+  });
+  sets.push("hydrated_at = now()");
+  if (lead) sets.push("media_state = 'approved'");
+
+  const sql = `update entities set
+             ${sets.join(",\n             ")}
+           where slug = $1 and superseded_at is null and status = 'published'`;
+  return { sql, params };
+}

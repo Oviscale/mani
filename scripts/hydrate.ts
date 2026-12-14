@@ -18,6 +18,7 @@ import { FACTS_COLUMN_AVAILABLE } from "../src/lib/db/content-repo.ts";
 import { validateManifest } from "../src/lib/content/media-manifest.ts";
 import { parseFacts } from "../src/lib/content/node-facts.ts";
 import { gradeHydration } from "../src/lib/content/hydration-grade.ts";
+import { buildHydrateStatement } from "../src/lib/db/hydrate-statement.ts";
 import type { GalleryImage, WikiReference } from "../src/lib/graph/shape.ts";
 
 type GalleryInput = GalleryImage & { retrieval_date?: string };
@@ -143,6 +144,7 @@ async function main() {
     citedRefs: number;
     words: number;
     missing: string[];
+    unresolvedMarkers: number;
   }[] = [];
 
   for (const e of entries) {
@@ -169,10 +171,22 @@ async function main() {
       citedRefs: grade.citedReferences,
       words: grade.words,
       missing: grade.missing,
+      unresolvedMarkers: grade.unresolvedMarkers,
     });
   }
 
-  for (const p of plan) log({ level: p.problems.length ? "warn" : "info", msg: "plan", ...p });
+  for (const p of plan) log({ level: p.problems.length || p.unresolvedMarkers ? "warn" : "info", msg: "plan", ...p });
+  // A [n] that matches no reference is kept on the page as literal text. That is
+  // right for a bracketed year, and wrong for a citation whose reference is
+  // missing, so each one is reported for a person to check. It does not block.
+  const unresolved = plan.filter((p) => p.unresolvedMarkers > 0);
+  if (unresolved.length) {
+    log({
+      level: "warn",
+      msg: "bracketed [n] markers match no reference and will render as literal text",
+      entries: unresolved.map((p) => ({ slug: p.slug, unresolvedMarkers: p.unresolvedMarkers })),
+    });
+  }
   const blocked = plan.filter((p) => p.problems.length);
   if (blocked.length) log({ level: "warn", msg: "entries with problems will be skipped", slugs: blocked.map((b) => b.slug) });
 
@@ -202,35 +216,20 @@ async function main() {
       if (problems.length) { summary.skipped.push(e.slug); continue; }
       const { approved } = reviewGallery(e);
       const lead = approved[0];
-      // The infobox column only exists once migration 007 has run; writing to it
-      // before that would reject the whole statement.
-      const writeFacts = FACTS_COLUMN_AVAILABLE && facts.length > 0;
-      const factsForWrite = facts.map((f) => ({
-        label: f.label,
-        value: f.value,
-        as_of: f.asOf,
-        source_url: f.sourceUrl,
-      }));
+      // The statement and its parameters are built by a pure, unit-tested
+      // function, so a column can never be paired with another column's value.
+      const statement = buildHydrateStatement({
+        slug: e.slug,
+        summary: e.summary,
+        references,
+        gallery: approved,
+        lead,
+        facts: facts.map((f) => ({ label: f.label, value: f.value, as_of: f.asOf, source_url: f.sourceUrl })),
+        factsColumnAvailable: FACTS_COLUMN_AVAILABLE,
+      });
       await client.query("BEGIN");
       try {
-        const res = await client.query(
-          `update entities set
-             summary = $2,
-             references_json = $3::jsonb,
-             gallery = $4::jsonb,
-             hydrated_at = now()
-             ${writeFacts ? `, facts = $${lead ? 11 : 5}::jsonb` : ""}
-             ${lead ? `, media_url = $5, media_caption = $6, media_alt = $7, media_attribution = $8,
-                        media_license = $9, media_rights = $10, media_state = 'approved'` : ""}
-           where slug = $1 and superseded_at is null and status = 'published'`,
-          [
-            ...(lead
-              ? [e.slug, e.summary.trim(), JSON.stringify(references), JSON.stringify(approved),
-                 lead.url, lead.caption ?? null, lead.alt, lead.attribution ?? null, lead.license, lead.license]
-              : [e.slug, e.summary.trim(), JSON.stringify(references), JSON.stringify(approved)]),
-            ...(writeFacts ? [JSON.stringify(factsForWrite)] : []),
-          ],
-        );
+        const res = await client.query(statement.sql, statement.params);
         if (res.rowCount === 0) {
           await client.query("ROLLBACK");
           summary.notFound.push(e.slug);

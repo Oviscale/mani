@@ -70,15 +70,36 @@ describe("parseNodeBody - inline citations", () => {
     ]);
   });
 
-  it("drops a marker whose reference does not exist, leaving no dead number", () => {
+  // Spec change, 13 Dec 2026: an out-of-range marker used to be DELETED. That also
+  // deleted a bracketed year or note number the author wrote on purpose, which is
+  // lost content. It is now kept as literal text, never linked, and counted so the
+  // hydration script can warn before the entry is written.
+  it("keeps a marker whose reference does not exist as literal text, never as a link, and counts it", () => {
     const body = parseNodeBody("A claim [9].", refs);
-    expect(body.lead[0]!.text).toBe("A claim.");
-    expect(body.lead[0]!.runs.some((r) => r.kind === "cite")).toBe(false);
+    expect(body.lead[0]!.text).toBe("A claim [9].");
+    expect(body.lead[0]!.runs).toEqual([{ kind: "text", text: "A claim [9]." }]);
+    expect(body.unresolvedMarkers).toBe(1);
+  });
+
+  it("keeps a bracketed year in prose beside a real citation", () => {
+    const body = parseNodeBody("Founded [1990] and grew [1].", refs);
+    const p = body.lead[0]!;
+    expect(p.text).toBe("Founded [1990] and grew.");
+    expect(p.runs.map((r) => (r.kind === "cite" ? `#${r.index}` : r.text))).toEqual(["Founded [1990] and grew", "#1", "."]);
+    expect(body.unresolvedMarkers).toBe(1);
+  });
+
+  it("CONTROL reports zero unresolved markers when every marker resolves", () => {
+    expect(parseNodeBody("A [1]. B [3].", refs).unresolvedMarkers).toBe(0);
+    expect(parseNodeBody(null, refs).unresolvedMarkers).toBe(0);
   });
 
   it("drops [0] and a negative marker", () => {
     const body = parseNodeBody("A [0] B [-1] C.", refs);
     expect(body.lead[0]!.runs.some((r) => r.kind === "cite")).toBe(false);
+    expect(body.lead[0]!.text).toBe("A [0] B [-1] C.");
+    // [0] is a marker with no reference; [-1] is not marker-shaped at all.
+    expect(body.unresolvedMarkers).toBe(1);
   });
 
   it("keeps a repeated marker on every occurrence", () => {
@@ -194,8 +215,9 @@ describe("CONTROL ROWS - these must fail if the parser stops working", () => {
 describe("MUTATION GAPS - rules a mutation run found unguarded", () => {
   it("does not record a dangling marker on a heading as a citation", () => {
     const body = parseNodeBody("## History [9]\n\nA.", [ref()]);
-    expect(body.sections[0]!.heading).toBe("History");
+    expect(body.sections[0]!.heading).toBe("History [9]");
     expect(body.sections[0]!.headingCites).toEqual([]);
+    expect(body.unresolvedMarkers).toBe(1);
   });
 
   it("links a reference back to its FIRST occurrence, not its last", () => {
@@ -206,10 +228,25 @@ describe("MUTATION GAPS - rules a mutation run found unguarded", () => {
     expect(stats.firstAnchor.get(1)).toBe("cite-2");
   });
 
-  it("treats a heading line with text run on beneath it as a paragraph, not a section", () => {
-    const body = parseNodeBody("## Not a heading\nbecause text runs on beneath it.", []);
+  // Spec change, 13 Dec 2026: this used to assert the opposite. A heading with its
+  // body one newline away was swallowed into a paragraph and "## " reached the page
+  // as literal text. The first line of a block is now the heading and the rest of
+  // the block is its first paragraph.
+  it("recognises a heading whose body follows after a single newline", () => {
+    const refs = [ref({ title: "One" })];
+    const body = parseNodeBody("Lead.\n\n## History\nIt began [1].\nIt grew.\n\n## Economy\n\nIt traded.", refs);
+    expect(body.lead.map((p) => p.text)).toEqual(["Lead."]);
+    expect(body.sections.map((s) => s.heading)).toEqual(["History", "Economy"]);
+    expect(body.sections[0]!.paragraphs.map((p) => p.text)).toEqual(["It began.\nIt grew."]);
+    expect(body.sections[0]!.paragraphs[0]!.runs.some((r) => r.kind === "cite")).toBe(true);
+    const everyText = [...body.lead, ...body.sections.flatMap((s) => s.paragraphs)].map((p) => p.text).join(" ");
+    expect(everyText).not.toContain("##");
+  });
+
+  it("CONTROL a heading marker on a later line of a block is still body text", () => {
+    const body = parseNodeBody("Text runs first.\n## not a heading", []);
     expect(body.sections).toEqual([]);
-    expect(body.lead).toHaveLength(1);
+    expect(body.lead.map((p) => p.text)).toEqual(["Text runs first.\n## not a heading"]);
   });
 
   it("keeps a parent heading whose only content is its subsections", () => {

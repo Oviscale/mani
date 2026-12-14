@@ -7,6 +7,15 @@
 //   `[n]` cites `references_json[n-1]` (one-based). Nothing else is interpreted
 //   - no raw HTML, no markdown links, no images - because a link belongs in
 //   references_json where it can be cited and counted.
+//
+// A heading is the FIRST line of a block. Any further lines in the same block
+// are that section's first paragraph, so a heading with its text one newline
+// below it is still a heading.
+//
+// A `[n]` with no matching reference is never turned into a citation link, but
+// it is kept as the author's literal text and counted in `unresolvedMarkers`.
+// Deleting it would also delete a bracketed year or note number written on
+// purpose; the count lets the hydration script warn before the entry is stored.
 
 import type { WikiReference } from "@/lib/graph/shape";
 
@@ -39,6 +48,8 @@ export type NodeBody = {
   isEmpty: boolean;
   /** True when the body held more sections than MAX_SECTIONS and was cut. */
   truncated: boolean;
+  /** Count of `[n]` markers, in text or headings, that match no reference. */
+  unresolvedMarkers: number;
 };
 
 export type CitationStats = {
@@ -78,7 +89,7 @@ function tidy(text: string): string {
  * Split one paragraph into text and citation runs. `next` hands out the running
  * per-body occurrence number so every citation gets a unique anchor to link back to.
  */
-function parseRuns(raw: string, refCount: number, next: () => number): BodyParagraph {
+function parseRuns(raw: string, refCount: number, next: () => number, unresolved: () => void): BodyParagraph {
   const runs: BodyRun[] = [];
   let cursor = 0;
   MARKER.lastIndex = 0;
@@ -86,18 +97,22 @@ function parseRuns(raw: string, refCount: number, next: () => number): BodyParag
   while ((match = MARKER.exec(raw)) !== null) {
     const index = Number(match[1]);
     const valid = Number.isInteger(index) && index >= 1 && index <= refCount;
+    if (!valid) {
+      // Not a citation. Leave the cursor where it is so the marker stays in the
+      // surrounding text exactly as written, and count it.
+      unresolved();
+      continue;
+    }
     const before = raw.slice(cursor, match.index);
     if (before) runs.push({ kind: "text", text: before });
-    if (valid) {
-      // No space sits before a citation mark, so trim the run it follows.
-      const last = runs[runs.length - 1];
-      if (last && last.kind === "text") {
-        const trimmed = last.text.replace(/[ 	]+$/, "");
-        if (trimmed) last.text = trimmed;
-        else runs.pop();
-      }
-      runs.push({ kind: "cite", index, anchorId: `cite-${next()}` });
+    // No space sits before a citation mark, so trim the run it follows.
+    const last = runs[runs.length - 1];
+    if (last && last.kind === "text") {
+      const trimmed = last.text.replace(/[ 	]+$/, "");
+      if (trimmed) last.text = trimmed;
+      else runs.pop();
     }
+    runs.push({ kind: "cite", index, anchorId: `cite-${next()}` });
     cursor = match.index + match[0].length;
   }
   const tail = raw.slice(cursor);
@@ -106,14 +121,21 @@ function parseRuns(raw: string, refCount: number, next: () => number): BodyParag
   return { text, runs };
 }
 
-/** Pull the one-based citation indices out of a heading and return the bare heading. */
-function parseHeading(raw: string, refCount: number): { heading: string; cites: number[] } {
+/**
+ * Pull the one-based citation indices out of a heading and return the heading
+ * without them. A marker that matches no reference stays in the heading as text.
+ */
+function parseHeading(raw: string, refCount: number, unresolved: () => void): { heading: string; cites: number[] } {
   const cites: number[] = [];
   MARKER.lastIndex = 0;
-  const stripped = raw.replace(MARKER, (_whole, digits: string) => {
+  const stripped = raw.replace(MARKER, (whole: string, digits: string) => {
     const index = Number(digits);
-    if (Number.isInteger(index) && index >= 1 && index <= refCount) cites.push(index);
-    return "";
+    if (Number.isInteger(index) && index >= 1 && index <= refCount) {
+      cites.push(index);
+      return "";
+    }
+    unresolved();
+    return whole;
   });
   return { heading: tidy(stripped), cites };
 }
@@ -142,50 +164,56 @@ export function parseNodeBody(
 ): NodeBody {
   const refCount = Array.isArray(references) ? references.length : 0;
   const text = typeof source === "string" ? source : "";
-  if (!text.trim()) return { lead: [], sections: [], isEmpty: true, truncated: false };
+  if (!text.trim()) return { lead: [], sections: [], isEmpty: true, truncated: false, unresolvedMarkers: 0 };
 
   let counter = 0;
   const next = () => (counter += 1);
+  let unresolvedMarkers = 0;
+  const unresolved = () => {
+    unresolvedMarkers += 1;
+  };
 
   const lead: BodyParagraph[] = [];
   const raw: BodySection[] = [];
   const used = new Map<string, number>();
   let truncated = false;
 
-  // Blocks are separated by a blank line; a block that opens with ## or ### is a heading.
+  // Blocks are separated by a blank line. A block whose FIRST line is ## or ###
+  // opens a section; whatever else the block holds is that section's first paragraph.
   for (const block of text.split(/\n{2,}/)) {
     const trimmed = block.trim();
     if (!trimmed) continue;
     const lines = trimmed.split("\n");
     const head = HEADING.exec((lines[0] ?? "").trim());
-    if (head && lines.length === 1) {
+    let prose = trimmed;
+    if (head) {
+      prose = lines.slice(1).join("\n").trim();
       if (raw.length >= MAX_SECTIONS) {
         truncated = true;
-        continue;
+      } else {
+        const level = (head[1] ?? "").length === 2 ? 2 : 3;
+        const { heading, cites } = parseHeading(head[2] ?? "", refCount, unresolved);
+        const base = slugifyHeading(heading);
+        const seen = (used.get(base) ?? 0) + 1;
+        used.set(base, seen);
+        raw.push({
+          id: seen === 1 ? base : `${base}-${seen}`,
+          level,
+          heading,
+          headingCites: cites,
+          paragraphs: [],
+        });
       }
-      const level = (head[1] ?? "").length === 2 ? 2 : 3;
-      const { heading, cites } = parseHeading(head[2] ?? "", refCount);
-      const base = slugifyHeading(heading);
-      const seen = (used.get(base) ?? 0) + 1;
-      used.set(base, seen);
-      raw.push({
-        id: seen === 1 ? base : `${base}-${seen}`,
-        level,
-        heading,
-        headingCites: cites,
-        paragraphs: [],
-      });
-      continue;
+      if (!prose) continue;
     }
-    const paragraph = parseRuns(trimmed, refCount, next);
-    if (!paragraph.text && paragraph.runs.length === 0) continue;
+    const paragraph = parseRuns(prose, refCount, next, unresolved);
     const open = raw[raw.length - 1];
     if (!open) lead.push(paragraph);
     else open.paragraphs.push(paragraph);
   }
 
   const sections = raw.filter((_s, i) => hasContent(raw, i));
-  return { lead, sections, isEmpty: lead.length === 0 && sections.length === 0, truncated };
+  return { lead, sections, isEmpty: lead.length === 0 && sections.length === 0, truncated, unresolvedMarkers };
 }
 
 export function citationStats(body: NodeBody, references: readonly WikiReference[] | null | undefined): CitationStats {

@@ -40,9 +40,25 @@ describe("matchWikiLinks", () => {
     expect(matchWikiLinks(["Liverpool", "Category:Cities", "File:Map.png"], entities)).toEqual([]);
   });
 
+  // Each link here normalises to the label of an entity in the fixture ("Talk:Talk"
+  // to "talk talk", "Help:Me" to "help me", "Portal:England" to "portal england"),
+  // so with the namespace rule removed every one of them matches. The old fixture
+  // used links that matched nothing either way, so it passed with the rule deleted.
   it("CONTROL ignores Wikipedia namespaces, which are not subjects", () => {
-    const noise = ["Category:Manchester", "Template:Manchester", "File:Manchester.jpg", "Help:Contents", "Talk:Salford", "Portal:England"];
-    expect(matchWikiLinks(noise, entities)).toEqual([]);
+    const withNamesakes: HarvestEntity[] = [
+      ...entities,
+      { id: 6, slug: "talk-talk", label: "Talk Talk" },
+      { id: 7, slug: "help-me", label: "Help Me" },
+      { id: 8, slug: "portal-england", label: "Portal England" },
+    ];
+    const noise = ["Talk:Talk", "Help:Me", "Portal:England", " Talk:Talk", "talk:talk"];
+    expect(matchWikiLinks(noise, withNamesakes)).toEqual([]);
+    // The same subjects linked as articles do match, so the fixture can match.
+    expect(matchWikiLinks(["Talk Talk", "Help Me", "Portal England"], withNamesakes).map((e) => e.slug)).toEqual([
+      "talk-talk",
+      "help-me",
+      "portal-england",
+    ]);
   });
 
   it("de-duplicates a target linked several times", () => {
