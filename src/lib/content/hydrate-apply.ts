@@ -14,12 +14,19 @@ export type BuiltWrite = {
   hasImage: boolean;
 };
 
-/** One checked entry. `build` is called ONLY for entries the gate lets through,
- *  so a blocked entry never even has a statement constructed for it. */
-export type ApplyRow = {
-  slug: string;
+/**
+ * A checked entry, in the shape the planning loop already produced it.
+ *
+ * `applyHydration` takes these VERBATIM rather than a mapped copy. An earlier
+ * version asked the caller for `{ slug, problems, build }`, which moved the
+ * unguarded line rather than removing it: the script wrote
+ * `problems: c.problems`, and changing that to `problems: []` made every entry
+ * writable with the whole suite green. The caller cannot now restate a verdict,
+ * because it never restates anything.
+ */
+export type CheckedEntry = {
+  entry: { slug: string };
   problems: readonly string[];
-  build: () => BuiltWrite;
 };
 
 export type ApplySummary = {
@@ -29,38 +36,51 @@ export type ApplySummary = {
   withImage: number;
 };
 
+/** Where the ledger row's fixed fields live, so a test can pin them. */
+export const LEDGER_ACTION = "corrected";
+export const LEDGER_ACTOR = "mani:hydrate";
+export const LEDGER_SQL = "insert into decision_ledger (entity_id, action, reason, actor) values ($1, $2, $3, $4)";
+export const ENTITY_ID_SQL = "select id from entities where slug = $1 and superseded_at is null";
+
 /**
  * Writes the entries the gate allows, and only those.
  *
- * This loop lives here rather than in `scripts/hydrate.ts` for one reason: in the
- * script it was unreachable by any test, so `for (… of writable)` could be changed
- * to `for (… of checked)` — writing every blocked entry — with the whole suite
- * still green. An adversarial review found exactly that mutation surviving 784
- * tests. Moving the loop behind a client interface makes the wiring itself
- * testable, so the gate is now guarded by assertions about which slugs reach the
- * database rather than by reading the code.
+ * `build` is called ONLY for an entry that passed the gate, so a blocked entry
+ * never has a statement constructed for it.
  */
-export async function applyHydration(client: ApplyClient, rows: readonly ApplyRow[]): Promise<ApplySummary> {
+export async function applyHydration<T extends CheckedEntry>(
+  client: ApplyClient,
+  checked: readonly T[],
+  build: (row: T) => BuiltWrite,
+): Promise<ApplySummary> {
   const summary: ApplySummary = { updated: 0, notFound: [], skipped: [], withImage: 0 };
-  const { writable, skipped } = selectWritable(rows);
-  summary.skipped.push(...skipped.map((r) => r.slug));
+  const { writable, skipped } = selectWritable(checked);
+  summary.skipped.push(...skipped.map((r) => r.entry.slug));
 
   for (const row of writable) {
-    const { statement, ledgerReason, hasImage } = row.build();
+    const slug = row.entry.slug;
+    const { statement, ledgerReason, hasImage } = build(row);
     await client.query("BEGIN");
     try {
       const res = await client.query(statement.sql, statement.params);
-      if (res.rowCount === 0) {
+      // A null rowCount means the driver did not report one. Treating it as a
+      // successful write would ledger a row that may not exist, so it counts as
+      // not found — the honest reading of "I cannot tell".
+      if (res.rowCount === null || res.rowCount === 0) {
         await client.query("ROLLBACK");
-        summary.notFound.push(row.slug);
+        summary.notFound.push(slug);
         continue;
       }
-      const idRes = await client.query("select id from entities where slug = $1 and superseded_at is null", [row.slug]);
+      const idRes = await client.query(ENTITY_ID_SQL, [slug]);
       const entityId = idRes.rows[0]?.id;
-      await client.query(
-        "insert into decision_ledger (entity_id, action, reason, actor) values ($1, 'corrected', $2, 'mani:hydrate')",
-        [entityId, ledgerReason],
-      );
+      // Without an id the ledger row cannot be attributed to the entity, and the
+      // append-only ledger is the only record that this write happened.
+      if (entityId === undefined || entityId === null) {
+        await client.query("ROLLBACK");
+        summary.notFound.push(slug);
+        continue;
+      }
+      await client.query(LEDGER_SQL, [entityId, LEDGER_ACTION, ledgerReason, LEDGER_ACTOR]);
       await client.query("COMMIT");
       summary.updated += 1;
       if (hasImage) summary.withImage += 1;

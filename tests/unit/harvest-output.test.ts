@@ -32,8 +32,9 @@ const run = {
   graph: GRAPH,
   completed: 7,
   failure: null,
+  incomplete: 0,
 };
-const meta = { stamp: "2026-12-14", entries: 7, limit: 0, graph: GRAPH, completed: 7, failure: null };
+const meta = { stamp: "2026-12-14", entries: 7, limit: 0, graph: GRAPH, completed: 7, failure: null, incomplete: 0 };
 
 /** A fake filesystem for runSuffix, so collision rules are tested without writing. */
 function withFiles(names: string[]) {
@@ -128,7 +129,38 @@ describe("harvestBody metadata", () => {
     expect(body.count).toBe(0);
   });
 
+
+  it("marks a run partial when an entry's link list was truncated or rate-limited", () => {
+    // completed === entries and nothing threw, but one entry was not fully read.
+    const body = JSON.parse(harvestBody([], { ...meta, incomplete: 1 }));
+    expect(body.partial).toBe(true);
+    expect(body.incomplete).toBe(1);
+  });
+
+  it("CONTROL a clean full run is not partial", () => {
+    const body = JSON.parse(harvestBody([], meta));
+    expect(body.partial).toBe(false);
+    expect(body.incomplete).toBe(0);
+  });
+
   it("CONTROL the body always ends with a newline", () => {
     expect(harvestBody([], { ...meta, entries: 0, completed: 0 }).endsWith("\n")).toBe(true);
+  });
+});
+
+describe("runSuffix never throws a finished run away", () => {
+  it("falls back to a clock suffix instead of throwing when 999 is taken", () => {
+    // The old code threw INSIDE writeHarvestOutputs, after the run had finished
+    // and outside any catch, so one stray -999 file destroyed every later run
+    // that day. Nothing is lost now.
+    const at999 = (p: string) => p.endsWith("-999.json");
+    const fixed = () => new Date("2026-12-14T15:04:05.000Z");
+    const out = runSuffix(dir, "2026-12-14", at999, fixed);
+    expect(out).toBe("-2026-12-14T15-04-05-000Z");
+    expect(() => runSuffix(dir, "2026-12-14", at999, fixed)).not.toThrow();
+  });
+
+  it("CONTROL the clock is not used while an ordinary number is free", () => {
+    expect(runSuffix(dir, "2026-12-14", (p) => p.endsWith("-3.json"))).toBe("-4");
   });
 });

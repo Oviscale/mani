@@ -12,7 +12,7 @@
 // quarantined and NOT published — the summary and references still land.
 import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { directPool } from "../src/lib/db/client.ts";
 import { FACTS_COLUMN_AVAILABLE } from "../src/lib/db/content-repo.ts";
 import { validateManifest } from "../src/lib/content/media-manifest.ts";
@@ -20,7 +20,7 @@ import { validateFacts, type FactRejection, type NodeFact } from "../src/lib/con
 import { gradeHydration } from "../src/lib/content/hydration-grade.ts";
 import { referenceProblem } from "../src/lib/content/reference-quality.ts";
 import { selectWritable } from "../src/lib/content/hydrate-gate.ts";
-import { applyHydration, type ApplySummary } from "../src/lib/content/hydrate-apply.ts";
+import { applyHydration, type ApplyClient, type ApplySummary, type BuiltWrite } from "../src/lib/content/hydrate-apply.ts";
 import { buildHydrateStatement } from "../src/lib/db/hydrate-statement.ts";
 import type { GalleryImage, WikiReference } from "../src/lib/graph/shape.ts";
 
@@ -43,6 +43,9 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const manifestDirIdx = process.argv.indexOf("--manifest-dir");
 const manifestDirArg = manifestDirIdx >= 0 ? process.argv[manifestDirIdx + 1] : undefined;
 const MANIFEST_DIR = manifestDirArg ? path.resolve(manifestDirArg) : path.resolve(here, "../data/manifests");
+
+/** One entry as the planning loop checked it: the verdict and the clean values. */
+export type Checked = { entry: NodeEntry; problems: string[]; references: WikiReference[]; facts: NodeFact[] };
 
 function log(obj: Record<string, unknown>) {
   console.log(JSON.stringify(obj));
@@ -172,7 +175,7 @@ async function main() {
 
   // The checked entries, in order, so the apply path uses the SAME verdict the
   // dry run reported rather than calling checkEntry a second time.
-  const checked: { entry: NodeEntry; problems: string[]; references: WikiReference[]; facts: NodeFact[] }[] = [];
+  const checked: Checked[] = [];
 
   for (const e of entries) {
     const { problems, references, facts, factRejections } = checkEntry(e);
@@ -269,52 +272,67 @@ async function main() {
     return;
   }
 
-  // The write loop itself lives in `applyHydration`, behind a client interface,
-  // so a test can assert WHICH slugs reach the database. While it sat here it was
-  // unreachable by any test: changing `of writable` to `of checked` wrote every
-  // blocked entry and left all 784 tests green. Nothing about the gate is
-  // asserted by reading the code any more.
   const pool = directPool();
   const client = await pool.connect();
-  let summary: ApplySummary;
   try {
-    summary = await applyHydration(client, checked.map((c) => ({
-      slug: c.entry.slug,
-      problems: c.problems,
-      // Called only for entries the gate allows, so a blocked entry never has a
-      // statement built for it at all.
-      build: () => {
-        const { approved } = reviewGallery(c.entry);
-        const lead = approved[0];
-        // The statement and its parameters are built by a pure, unit-tested
-        // function, so a column can never be paired with another column's value.
-        return {
-          statement: buildHydrateStatement({
-            slug: c.entry.slug,
-            summary: c.entry.summary,
-            references: c.references,
-            gallery: approved,
-            lead,
-            facts: c.facts.map((f) => ({ label: f.label, value: f.value, as_of: f.asOf, source_url: f.sourceUrl })),
-            factsColumnAvailable: FACTS_COLUMN_AVAILABLE,
-          }),
-          ledgerReason: `hydrated: ${c.references.length} refs, ${approved.length} image(s)`,
-          hasImage: Boolean(lead),
-        };
-      },
-    })));
+    await writeChecked(client, checked);
   } finally {
     client.release();
     await pool.end();
   }
+}
+
+/**
+ * Turn one checked entry into the row the database write needs.
+ *
+ * Exported so a test can call it: the gallery review, the facts mapping and the
+ * ledger wording were all unreachable while they sat inside the apply loop.
+ */
+export function buildWriteFor(c: Checked): BuiltWrite {
+  const { approved } = reviewGallery(c.entry);
+  const lead = approved[0];
+  // The statement and its parameters are built by a pure, unit-tested function,
+  // so a column can never be paired with another column's value.
+  return {
+    statement: buildHydrateStatement({
+      slug: c.entry.slug,
+      summary: c.entry.summary,
+      references: c.references,
+      gallery: approved,
+      lead,
+      facts: c.facts.map((f) => ({ label: f.label, value: f.value, as_of: f.asOf, source_url: f.sourceUrl })),
+      factsColumnAvailable: FACTS_COLUMN_AVAILABLE,
+    }),
+    ledgerReason: `hydrated: ${c.references.length} refs, ${approved.length} image(s)`,
+    hasImage: Boolean(lead),
+  };
+}
+
+/**
+ * The script's whole apply step, against any client.
+ *
+ * This is exported, and the module no longer runs itself on import, so a test
+ * drives the REAL path with a fake client. Two rounds of adversarial review
+ * found the same defect here twice: first the loop was untestable, then the
+ * mapping that fed it was. `checked` now goes to `applyHydration` verbatim —
+ * there is no restatement of a verdict left to mutate.
+ */
+export async function writeChecked(client: ApplyClient, checked: readonly Checked[]): Promise<ApplySummary> {
+  const summary = await applyHydration(client, checked, buildWriteFor);
   log({ level: "info", msg: "hydration applied", ...summary });
   if (summary.notFound.length > 0 || summary.skipped.length > 0) {
     log({ level: "error", msg: "some entries did not hydrate", notFound: summary.notFound, skipped: summary.skipped });
     process.exitCode = 1;
   }
+  return summary;
 }
 
-main().catch((e: unknown) => {
-  log({ level: "error", msg: "hydration failed", error: e instanceof Error ? e.message : String(e) });
-  process.exit(1);
-});
+// Only run when invoked as the script, so the exports above can be imported by a
+// test without the module opening a database. Same guard as scripts/migrate.ts.
+const isMain = process.argv[1] !== undefined && import.meta.url === pathToFileURL(process.argv[1]).href;
+if (isMain) {
+  main().catch((e: unknown) => {
+    log({ level: "error", msg: "hydration failed", error: e instanceof Error ? e.message : String(e) });
+    process.exit(1);
+  });
+}

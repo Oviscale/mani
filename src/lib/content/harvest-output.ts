@@ -27,6 +27,8 @@ export type HarvestRun = {
   completed: number;
   /** The error that ended the run early, or null when it finished. */
   failure: string | null;
+  /** Entries whose link list was truncated or came back on a failed request. */
+  incomplete: number;
 };
 
 export type HarvestOutput = { proposalsFile: string; droppedFile: string; suffix: string };
@@ -36,7 +38,12 @@ export type HarvestOutput = { proposalsFile: string; droppedFile: string; suffix
  * first: empty for the first, then `-2`, `-3`. A `--limit 20` run and a full
  * run used to land on the same filename and be indistinguishable.
  */
-export function runSuffix(dir: string, stamp: string, exists: (p: string) => boolean = existsSync): string {
+export function runSuffix(
+  dir: string,
+  stamp: string,
+  exists: (p: string) => boolean = existsSync,
+  now: () => Date = () => new Date(),
+): string {
   // BOTH names are checked, and the search runs to the highest taken suffix
   // rather than stopping at the first gap. Checking only the proposals file let
   // a surviving dropped-links file be overwritten, and stopping at the first gap
@@ -48,7 +55,11 @@ export function runSuffix(dir: string, stamp: string, exists: (p: string) => boo
   let highest = 0;
   for (let n = 1; n < 1000; n += 1) if (taken(n)) highest = n;
   if (highest === 0) return "";
-  if (highest >= 999) throw new Error(`more than 999 harvest runs on ${stamp}`);
+  // No throw. The old one fired INSIDE writeHarvestOutputs, after the run had
+  // finished and after the only try/catch, so a single stray file ending -999
+  // would have destroyed every later run that day rather than merely confusing
+  // it. A clock-based suffix cannot collide and cannot lose data.
+  if (highest >= 999) return `-${now().toISOString().replace(/[:.]/g, "-")}`;
   return `-${highest + 1}`;
 }
 
@@ -61,14 +72,15 @@ export function runSuffix(dir: string, stamp: string, exists: (p: string) => boo
  */
 export function harvestBody(
   rows: readonly unknown[],
-  run: Pick<HarvestRun, "stamp" | "entries" | "limit" | "graph" | "completed" | "failure">,
+  run: Pick<HarvestRun, "stamp" | "entries" | "limit" | "graph" | "completed" | "failure" | "incomplete">,
 ): string {
   const body = {
     stamp: run.stamp,
     graph: run.graph,
     entries: run.entries,
     completed: run.completed,
-    partial: run.completed < run.entries || run.failure !== null,
+    partial: run.completed < run.entries || run.failure !== null || run.incomplete > 0,
+    incomplete: run.incomplete,
     failure: run.failure,
     limit: run.limit > 0 ? run.limit : null,
     count: rows.length,

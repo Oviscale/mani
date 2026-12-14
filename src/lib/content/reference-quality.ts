@@ -58,19 +58,52 @@ export function referenceHost(url: unknown): string | null {
  * are printing characters (`So`) that happen to render as nothing. U+2028 and
  * U+2029 are not here because they are whitespace, and the `\s+` collapse below
  * already handles them.
+ *
+ * `Co`, `Cs` and `Cn` were added in the second round: private use, lone
+ * surrogates and unassigned or noncharacter code points all render as a box or
+ * nothing, and a title of them is not a title either.
  */
-const INVISIBLE = /[\p{Default_Ignorable_Code_Point}\p{Cf}\p{Cc}\u2800\uFFFC]/gu;
+const INVISIBLE = /[\p{Default_Ignorable_Code_Point}\p{Cf}\p{Cc}\p{Co}\p{Cs}\p{Cn}\u2800\uFFFC\u{1D159}]/gu;
 
 /** A string of nothing but combining marks has no base character to attach to. */
 const ONLY_MARKS = /^\p{M}+$/u;
 
+/**
+ * Whether a value shows a reader nothing.
+ *
+ * Deliberately separate from `identity` below, because emptiness and identity
+ * are different questions and conflating them caused a real collision. Stripping
+ * every invisible character to build a KEY folded the England and Scotland flag
+ * emoji onto each other: both are U+1F3F4 followed by tag characters, and the
+ * tag characters are exactly what distinguishes them. So identity strips almost
+ * nothing, and this strips everything.
+ */
+function isVisuallyEmpty(value: unknown): boolean {
+  if (typeof value !== "string") return true;
+  const bare = value.replace(INVISIBLE, "").replace(/\s+/g, "").trim();
+  // A lone combining acute shows nothing on its own. Marks are only rejected
+  // when they are ALL that is left; `identity` never strips them, so "caf\u00E9"
+  // cannot fold onto "cafe".
+  return bare === "" || ONLY_MARKS.test(bare);
+}
+
+/**
+ * What two references must share to be the same source.
+ *
+ * NFKC on purpose: "x\u00B2" and "x2", "H\u2082O" and "H2O", "\uFB01sh" and "fish" are the same
+ * title typed differently, and counting them as two sources would overstate the
+ * evidence behind a page. Only control characters are removed, so U+001F cannot
+ * be smuggled into a key segment; everything else that a reader can tell apart,
+ * including tag characters and zero-width joiners, is kept.
+ */
+function identity(value: unknown): string {
+  if (typeof value !== "string") return "";
+  return value.normalize("NFKC").replace(/\p{Cc}/gu, "").toLowerCase().replace(/\s+/g, " ").trim();
+}
+
+/** The identity of a title, or "" when it shows a reader nothing. */
 function normalisedTitle(title: unknown): string {
-  if (typeof title !== "string") return "";
-  const out = title.normalize("NFKC").replace(INVISIBLE, "").toLowerCase().replace(/\s+/g, " ").trim();
-  // A lone combining acute is not a title. Marks are only stripped when they are
-  // ALL that is left: removing them generally would fold "caf\u00E9" onto "cafe" and
-  // merge two genuinely different sources.
-  return ONLY_MARKS.test(out) ? "" : out;
+  return isVisuallyEmpty(title) ? "" : identity(title);
 }
 
 /**
@@ -149,8 +182,25 @@ function optionalFieldProblem(ref: MaybeReference & object, field: "author" | "n
   const v = (ref as Record<string, unknown>)[field];
   if (v === undefined || v === null) return null;
   if (typeof v !== "string") return `${field} is not a string`;
-  if (!v.trim()) return `${field} is empty`;
+  // The SAME emptiness rule as the title. `trim()` alone accepted a zero-width
+  // space author and a soft-hyphen publisher, which render as a stray separator
+  // and a dangling comma in the reference list.
+  if (isVisuallyEmpty(v)) return `${field} is empty`;
   return null;
+}
+
+/**
+ * Whether a year can be printed as one.
+ *
+ * The first attempt only asked for "finite, or one to four digits", which let
+ * through -5, 0, 1.5, 1e21, " 12 " and "0012". The page prints the value raw
+ * inside brackets, so each of those reached a reader. One stored form: a whole
+ * number from 1 to 9999, written either as a number or as the same digits with
+ * no padding and no surrounding space.
+ */
+function isUsableYear(year: unknown): boolean {
+  if (typeof year === "number") return Number.isInteger(year) && year >= 1 && year <= 9999;
+  return typeof year === "string" && /^[1-9]\d{0,3}$/.test(year);
 }
 
 /** Why a reference cannot count toward any floor, or null when it is well-formed. */
@@ -164,10 +214,7 @@ export function referenceProblem(ref: MaybeReference): string | null {
   // `year` is rendered inside brackets. A number or a numeric string is fine;
   // anything else is not a year.
   const year = (ref as Record<string, unknown>).year;
-  if (year !== undefined && year !== null) {
-    const ok = typeof year === "number" ? Number.isFinite(year) : typeof year === "string" && /^\d{1,4}$/.test(year.trim());
-    if (!ok) return "year is not a year";
-  }
+  if (year !== undefined && year !== null && !isUsableYear(year)) return "year is not a year";
   // A url that was STATED must be usable. Only a genuinely absent one falls
   // through to the offline test, or `javascript:` would be rescued by an author.
   if (!urlIsAbsent(ref.url)) {
