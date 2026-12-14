@@ -16,6 +16,7 @@
 
 import { citationStats, parseNodeBody } from "./node-body.ts";
 import { countDistinctSources, isWellFormedReference } from "./reference-quality.ts";
+import { isRealIsoDate } from "./iso-date.ts";
 import type { WikiReference } from "@/lib/graph/shape";
 
 export type GradeInput = {
@@ -94,9 +95,18 @@ export function gradeHydration(input: GradeInput): Grade {
   // distinct, well-formed source.
   const cited = [...stats.firstAnchor.keys()].map((n) => refs[n - 1]);
   const sources = countDistinctSources(cited);
+  // Layer 2 attribution claims a reader can see WHO published a source and WHEN
+  // it was seen, so it needs both, even though neither is needed for the source
+  // to count at all. An undated reference therefore stops an entry at layer 1.
   const fullyAttributed =
     cited.length > 0 &&
-    cited.every((ref) => isWellFormedReference(ref) && typeof ref.publisher === "string" && ref.publisher.trim() !== "");
+    cited.every(
+      (ref) =>
+        isWellFormedReference(ref) &&
+        typeof ref.publisher === "string" &&
+        ref.publisher.trim() !== "" &&
+        isRealIsoDate(ref.accessed),
+    );
 
   const sections = body.sections.length;
   const hasLead = body.lead.length > 0;

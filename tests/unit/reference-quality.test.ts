@@ -36,7 +36,8 @@ describe("referenceProblem", () => {
     expect(referenceProblem(ref({ url: null }))).toContain("url");
     expect(referenceProblem(ref({ url: "ftp://example.org/a" }))).toContain("url");
     expect(referenceProblem(ref({ url: "https://user:pw@example.org/a" }))).toContain("url");
-    expect(referenceProblem(ref({ accessed: null }))).toContain("accessed");
+    // CHANGED 2026-12-14: an ABSENT date is no longer a fault, a stated bad one is.
+    expect(referenceProblem(ref({ accessed: null }))).toBeNull();
     expect(referenceProblem(ref({ accessed: "2023-02-30" }))).toContain("accessed");
     expect(referenceProblem(null)).toContain("not an object");
   });
@@ -87,7 +88,11 @@ describe("countDistinctSources", () => {
 describe("firstWellFormedReference", () => {
   it("skips malformed entries and returns the first that can be checked", () => {
     const good = ref({ title: "Good" });
-    expect(firstWellFormedReference([ref({ url: "javascript:alert(1)" }), ref({ accessed: null }), good])).toBe(good);
+    // CHANGED 2026-12-14: the undated entry is well-formed now, so it is returned
+    // first. A bad URL still skips, and a stated bad date still skips.
+    const undated = ref({ accessed: null });
+    expect(firstWellFormedReference([ref({ url: "javascript:alert(1)" }), undated, good])).toBe(undated);
+    expect(firstWellFormedReference([ref({ accessed: "not a date" }), good])).toBe(good);
     expect(firstWellFormedReference([ref({ url: null })])).toBeNull();
     expect(firstWellFormedReference(null)).toBeNull();
   });

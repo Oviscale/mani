@@ -75,11 +75,13 @@ describe("gradeHydration", () => {
     expect(g.missing).not.toContain("lead");
   });
 
-  // CHANGED 2026-12-14. This test used to assert that references with no access
-  // date still counted toward layer 1 and only lost layer 2. That was the defect:
-  // a reference with no real access date is not well-formed and now counts toward
-  // no floor at all, so the same entry grades layer 0, not layer 1.
-  it("requires a publisher for layer 2, and an access date before a reference counts at all", () => {
+  // CHANGED 2026-12-14, twice in one day. It first asserted that an undated
+  // reference reached layer 1 and lost only layer 2; it was then changed to
+  // expect layer 0, on the reading that no date means not well-formed. That
+  // reading disqualified 389 of 476 manifest references and put "0 distinct
+  // sources" on about 300 live pages, so the original split is restored and
+  // asserted directly: the date gates layer 2 attribution, not counting.
+  it("requires a publisher AND an access date for layer 2, but neither to count as a source", () => {
     const withBoth = input({ summary: body(6, 20), references: refs(20), images: 3, facts: 5 });
     expect(gradeHydration(withBoth).layer).toBe(2);
     const noPublisher = gradeHydration({ ...withBoth, references: refs(20, { publisher: null }) });
@@ -87,9 +89,15 @@ describe("gradeHydration", () => {
     expect(noPublisher.missingLayer2).toEqual(["attribution"]);
     const noAccessed = gradeHydration({ ...withBoth, references: refs(20, { accessed: null }) });
     expect(noAccessed.citedReferences).toBe(20);
-    expect(noAccessed.distinctSources).toBe(0);
-    expect(noAccessed.layer).toBe(0);
-    expect(noAccessed.missing).toEqual(["citedReferences"]);
+    expect(noAccessed.distinctSources).toBe(20);
+    expect(noAccessed.malformedReferences).toBe(0);
+    expect(noAccessed.missing).toEqual([]);
+    expect(noAccessed.layer).toBe(1);
+    expect(noAccessed.missingLayer2).toEqual(["attribution"]);
+    // CONTROL a date that IS stated and is wrong is still malformed.
+    const badDate = gradeHydration({ ...withBoth, references: refs(20, { accessed: "2023-02-30" }) });
+    expect(badDate.distinctSources).toBe(0);
+    expect(badDate.layer).toBe(0);
   });
 
   // The fixture clears EVERY other floor of both layers - lead, six sections, over

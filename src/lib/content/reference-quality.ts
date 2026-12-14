@@ -2,9 +2,16 @@
 // the hydration script and the node page all count the same thing.
 //
 // A reference ENTRY is not a source. Twenty entries that repeat one page are
-// one source, and an entry with no title, no working link or no real access
-// date cannot be checked by a reader at all. So a reference counts only when it
-// is well-formed, and then only once per distinct source.
+// one source, and an entry with no title or no working link cannot be checked
+// by a reader at all. So a reference counts only when it is well-formed, and
+// then only once per distinct source.
+//
+// The accessed date is NOT part of being well-formed. Requiring it (14 December
+// 2026) disqualified 389 of the 476 references in data/manifests and made about
+// 300 live pages read "0 distinct sources" while still listing real, titled,
+// linked references. A reader can open a titled http(s) link without knowing
+// when someone last did. So the date is validated only when it is present: a
+// stated date that is not a real YYYY-MM-DD day is still a defect.
 //
 // The standard is docs/design/HYDRATION-PLAN-GROKIPEDIA-PARITY.md, section 5.
 
@@ -32,13 +39,23 @@ function normalisedTitle(title: unknown): string {
   return title.normalize("NFKC").toLowerCase().replace(/\s+/g, " ").trim();
 }
 
+/**
+ * Why a STATED accessed date cannot be trusted, or null. An absent date is not a
+ * problem; a present one must be a real zero-padded YYYY-MM-DD day.
+ */
+function accessedProblem(accessed: unknown): string | null {
+  if (accessed === undefined || accessed === null) return null;
+  if (typeof accessed === "string" && accessed.trim() === "") return null;
+  if (!isRealIsoDate(accessed)) return "accessed is not a real YYYY-MM-DD date";
+  return null;
+}
+
 /** Why a reference cannot count toward any floor, or null when it is well-formed. */
 export function referenceProblem(ref: MaybeReference): string | null {
   if (!ref || typeof ref !== "object") return "reference is not an object";
   if (!normalisedTitle(ref.title)) return "title is empty";
   if (!referenceHost(ref.url)) return "url is not an http(s) link";
-  if (!isRealIsoDate(ref.accessed)) return "accessed is not a real YYYY-MM-DD date";
-  return null;
+  return accessedProblem(ref.accessed);
 }
 
 export function isWellFormedReference(ref: MaybeReference): ref is WikiReference {

@@ -94,7 +94,9 @@ describe("DEFECT 2 - distinct, well-formed sources, not reference entries", () =
     ["no URL", { url: null }],
     ["a URL that is not http or https", { url: "javascript:alert(1)" }],
     ["a URL that does not parse", { url: "not a url" }],
-    ["no access date", { accessed: null }],
+    // CHANGED 2026-12-14. `{ accessed: null }` was in this malformed table and is
+    // not malformed any more: an absent date does not stop a titled, linked
+    // reference being checkable. It is asserted as COUNTING just below instead.
     ["an access date that is not a date", { accessed: "not a date" }],
     ["an access date that is not a real day", { accessed: "2023-02-30" }],
   ];
@@ -107,6 +109,19 @@ describe("DEFECT 2 - distinct, well-formed sources, not reference entries", () =
     expect(g.fullyAttributed).toBe(false);
     expect(g.missing).toEqual(["citedReferences"]);
     expect(g.layer).toBe(0);
+  });
+
+  // CHANGED 2026-12-14, the other half of the row removed above: the absent date
+  // must COUNT, or this relaxation is untested and the 389 undated manifest
+  // references silently go back to counting for nothing.
+  it("CONTROL references with no access date DO count toward the layer 1 floors", () => {
+    const undated = refs(20).map((r) => ({ ...r, accessed: null }));
+    const g = gradeHydration({ ...layer2, references: undated });
+    expect(g.distinctSources).toBe(20);
+    expect(g.malformedReferences).toBe(0);
+    expect(g.missing).toEqual([]);
+    expect(g.layer).toBe(1);
+    expect(g.fullyAttributed).toBe(false);
   });
 
   it("reports an entry with an empty title, no URL and a non-date as layer 0, not layer 2", () => {

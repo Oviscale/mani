@@ -111,9 +111,22 @@ A reference **entry** is not a source. What is counted, everywhere a number is
 shown or graded, is **distinct, well-formed sources**
 (`src/lib/content/reference-quality.ts`):
 
-- **Well-formed** means a non-empty `title`, a `url` that is a valid http(s)
-  link, and an `accessed` that is a real `YYYY-MM-DD` day. A reference missing
-  any of the three cannot be checked by a reader and counts toward nothing.
+- **Well-formed** means a non-empty `title` and a `url` that is a valid http(s)
+  link. A reference missing either cannot be checked by a reader and counts
+  toward nothing.
+- **`accessed` is optional, and validated only when present.** A stated date
+  that is not a real zero-padded `YYYY-MM-DD` day is a defect and makes the
+  reference malformed; an absent, null or empty date does not. Revised
+  14 December 2026: `accessed` was briefly required for a reference to count,
+  which disqualified 389 of the 476 references in `data/manifests` and made
+  about 300 live pages read "0 distinct sources" while still listing real,
+  titled, linked references below. A reader can open a titled http(s) link
+  without knowing when someone last did.
+- **The date is still required for layer 2 attribution** (section 6.1,
+  `citationsFullyAttributed`), together with `publisher`. That floor claims a
+  reader can see who published a source and when it was seen, so an undated
+  entry reaches layer 1 and stops there. This is the one place the date
+  changes a grade.
 - **Distinct** means one count per normalised host plus normalised title. The
   host is lower-cased with a leading `www.` removed; the title is lower-cased
   with its spacing collapsed. Twenty entries for one page are one source.
