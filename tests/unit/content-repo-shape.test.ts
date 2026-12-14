@@ -26,9 +26,17 @@ describe("ENTITY_COLS", () => {
     expect(ENTITY_COLS.includes(", facts,")).toBe(FACTS_COLUMN_AVAILABLE);
   });
 
-  it("CONTROL the gate is currently closed, pending migration 007 on production", () => {
-    expect(FACTS_COLUMN_AVAILABLE).toBe(false);
-    expect(ENTITY_COLS).not.toContain(", facts,");
+  it("CONTROL the gate is open, migration 007 having been applied to production", () => {
+    // Was `toBe(false)` until 14 December 2026, and it failed the moment the flag
+    // flipped — which is the whole point of pinning the state rather than the
+    // mechanism. 007 was applied at 13:50 GMT that day and verified against the
+    // live database: jsonb column, both CHECK constraints, the partial index, and
+    // a control UPDATE of a JSON object refused by entities_facts_arr_chk.
+    //
+    // If this ever fails again, the question is which moved — the flag or the
+    // database. Do not flip it back without checking the column still exists.
+    expect(FACTS_COLUMN_AVAILABLE).toBe(true);
+    expect(ENTITY_COLS).toContain(", facts,");
   });
 
   it("CONTROL does not select the moderation columns, which are not public", () => {

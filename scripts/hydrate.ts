@@ -20,6 +20,7 @@ import { validateFacts, type FactRejection, type NodeFact } from "../src/lib/con
 import { gradeHydration } from "../src/lib/content/hydration-grade.ts";
 import { referenceProblem } from "../src/lib/content/reference-quality.ts";
 import { selectWritable } from "../src/lib/content/hydrate-gate.ts";
+import { applyHydration, type ApplySummary } from "../src/lib/content/hydrate-apply.ts";
 import { buildHydrateStatement } from "../src/lib/db/hydrate-statement.ts";
 import type { GalleryImage, WikiReference } from "../src/lib/graph/shape.ts";
 
@@ -242,8 +243,14 @@ async function main() {
       entries: unresolved.map((p) => ({ slug: p.slug, unresolvedMarkers: p.unresolvedMarkers })),
     });
   }
-  const blocked = plan.filter((p) => p.problems.length);
-  if (blocked.length) log({ level: "warn", msg: "entries with problems will be skipped", slugs: blocked.map((b) => b.slug) });
+  // The dry run reports the SAME split the apply path uses, taken from the same
+  // verdicts by the same function. Deriving the figure as `plan.length -
+  // blocked.length` meant it printed "N of N" whatever was blocked, and a
+  // mutation deleting the subtraction survived the whole suite.
+  const { writable: allowed, skipped: blocked } = selectWritable(checked);
+  if (blocked.length) {
+    log({ level: "warn", msg: "entries with problems will be skipped", slugs: blocked.map((b) => b.entry.slug) });
+  }
 
   const byLayer = plan.reduce<Record<string, number>>((acc, p) => {
     const key = `layer${p.layer}`;
@@ -258,58 +265,44 @@ async function main() {
   });
 
   if (!apply) {
-    log({ level: "info", msg: "DRY RUN complete — pass --apply to write", total: plan.length, writable: plan.length - blocked.length });
+    log({ level: "info", msg: "DRY RUN complete — pass --apply to write", total: plan.length, writable: allowed.length });
     return;
   }
 
+  // The write loop itself lives in `applyHydration`, behind a client interface,
+  // so a test can assert WHICH slugs reach the database. While it sat here it was
+  // unreachable by any test: changing `of writable` to `of checked` wrote every
+  // blocked entry and left all 784 tests green. Nothing about the gate is
+  // asserted by reading the code any more.
   const pool = directPool();
   const client = await pool.connect();
-  const summary = { updated: 0, notFound: [] as string[], skipped: [] as string[], withImage: 0 };
+  let summary: ApplySummary;
   try {
-    // Entries with problems are filtered OUT here rather than skipped inside the
-    // loop. A `continue` guard is one deletion away from writing a bad entry and
-    // survived mutation precisely because the apply path has no test; a filter
-    // leaves nothing to delete. `writable` is derived from the same `checked`
-    // verdicts the dry run printed, so the two paths cannot disagree.
-    const { writable, skipped } = selectWritable(checked);
-    summary.skipped.push(...skipped.map((c) => c.entry.slug));
-
-    for (const { entry: e, references, facts } of writable) {
-      const { approved } = reviewGallery(e);
-      const lead = approved[0];
-      // The statement and its parameters are built by a pure, unit-tested
-      // function, so a column can never be paired with another column's value.
-      const statement = buildHydrateStatement({
-        slug: e.slug,
-        summary: e.summary,
-        references,
-        gallery: approved,
-        lead,
-        facts: facts.map((f) => ({ label: f.label, value: f.value, as_of: f.asOf, source_url: f.sourceUrl })),
-        factsColumnAvailable: FACTS_COLUMN_AVAILABLE,
-      });
-      await client.query("BEGIN");
-      try {
-        const res = await client.query(statement.sql, statement.params);
-        if (res.rowCount === 0) {
-          await client.query("ROLLBACK");
-          summary.notFound.push(e.slug);
-          continue;
-        }
-        const idRes = await client.query("select id from entities where slug = $1 and superseded_at is null", [e.slug]);
-        const entityId = idRes.rows[0]?.id;
-        await client.query(
-          "insert into decision_ledger (entity_id, action, reason, actor) values ($1, 'corrected', $2, 'mani:hydrate')",
-          [entityId, `hydrated: ${references.length} refs, ${approved.length} image(s)`],
-        );
-        await client.query("COMMIT");
-        summary.updated += 1;
-        if (lead) summary.withImage += 1;
-      } catch (err) {
-        await client.query("ROLLBACK");
-        throw err;
-      }
-    }
+    summary = await applyHydration(client, checked.map((c) => ({
+      slug: c.entry.slug,
+      problems: c.problems,
+      // Called only for entries the gate allows, so a blocked entry never has a
+      // statement built for it at all.
+      build: () => {
+        const { approved } = reviewGallery(c.entry);
+        const lead = approved[0];
+        // The statement and its parameters are built by a pure, unit-tested
+        // function, so a column can never be paired with another column's value.
+        return {
+          statement: buildHydrateStatement({
+            slug: c.entry.slug,
+            summary: c.entry.summary,
+            references: c.references,
+            gallery: approved,
+            lead,
+            facts: c.facts.map((f) => ({ label: f.label, value: f.value, as_of: f.asOf, source_url: f.sourceUrl })),
+            factsColumnAvailable: FACTS_COLUMN_AVAILABLE,
+          }),
+          ledgerReason: `hydrated: ${c.references.length} refs, ${approved.length} image(s)`,
+          hasImage: Boolean(lead),
+        };
+      },
+    })));
   } finally {
     client.release();
     await pool.end();

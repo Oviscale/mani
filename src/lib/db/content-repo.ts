@@ -16,8 +16,14 @@ const BASE_ENTITY_COLS =
  *
  * Flip this to true in the same change that records 007 as applied. The paired
  * tests in tests/unit/content-repo-shape.test.ts cover both states.
+ *
+ * Applied to production on 14 December 2026 at 13:50 GMT and verified: the
+ * column is jsonb and nullable, both CHECK constraints and the partial index are
+ * present, and a control UPDATE writing a JSON object was refused by
+ * entities_facts_arr_chk (rolled back), so the constraint is enforcing rather
+ * than merely declared.
  */
-export const FACTS_COLUMN_AVAILABLE = false;
+export const FACTS_COLUMN_AVAILABLE = true;
 
 export const ENTITY_COLS = FACTS_COLUMN_AVAILABLE
   ? BASE_ENTITY_COLS.replace(", hydrated_at", ", facts, hydrated_at")
