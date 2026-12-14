@@ -50,3 +50,5 @@ desktop.ini
 .env*
 docs/qa-reports/.latest-*
 .gitleaks-report*.json
+test-results/
+playwright-report/
