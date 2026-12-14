@@ -41,9 +41,17 @@ export function referenceHost(url: unknown): string | null {
   }
 }
 
+/**
+ * Characters that occupy no width: zero-width space, non-joiner, joiner, word
+ * joiner, BOM and the direction overrides. A title made only of these looks
+ * empty to a reader but was not empty to `trim()`, so a zero-width space passed as a
+ * title until 14 December 2026 and was stored.
+ */
+const INVISIBLE = /[\u200B\u200C\u200D\u200E\u200F\u2028\u2029\u202A\u202B\u202C\u202D\u202E\u2060\u2061\u2062\u2063\u2064\u2066\u2067\u2068\u2069\uFEFF]/g;
+
 function normalisedTitle(title: unknown): string {
   if (typeof title !== "string") return "";
-  return title.normalize("NFKC").toLowerCase().replace(/\s+/g, " ").trim();
+  return title.normalize("NFKC").replace(INVISIBLE, "").toLowerCase().replace(/\s+/g, " ").trim();
 }
 
 /**
@@ -85,14 +93,18 @@ function urlIsAbsent(url: unknown): boolean {
 }
 
 /**
- * The author or publisher, normalised, that identifies a source with no link.
- * Empty when neither is given. `note` deliberately does not count: it is free
- * text and holds anything from a publisher to a page range.
+ * What identifies a source with no link: its author, or failing that its
+ * publisher, normalised and TAGGED with which of the two it came from. Empty
+ * when neither is given. `note` deliberately does not count: it is free text
+ * and holds anything from a publisher to a page range.
  */
 function offlineAttribution(ref: WikiReference): string {
-  const author = typeof ref.author === "string" ? ref.author : "";
-  const publisher = typeof ref.publisher === "string" ? ref.publisher : "";
-  return normalisedTitle(author) || normalisedTitle(publisher);
+  const author = normalisedTitle(typeof ref.author === "string" ? ref.author : "");
+  if (author) return `author:${author}`;
+  const publisher = normalisedTitle(typeof ref.publisher === "string" ? ref.publisher : "");
+  // The field is part of the identity. Without it a book AUTHORED by Carnegie
+  // and one PUBLISHED by Carnegie, sharing a title, collapse into one source.
+  return publisher ? `publisher:${publisher}` : "";
 }
 
 /** Why a reference cannot count toward any floor, or null when it is well-formed. */

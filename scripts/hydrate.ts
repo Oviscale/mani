@@ -18,7 +18,8 @@ import { FACTS_COLUMN_AVAILABLE } from "../src/lib/db/content-repo.ts";
 import { validateManifest } from "../src/lib/content/media-manifest.ts";
 import { validateFacts, type FactRejection, type NodeFact } from "../src/lib/content/node-facts.ts";
 import { gradeHydration } from "../src/lib/content/hydration-grade.ts";
-import { accessedDateProblem } from "../src/lib/content/reference-quality.ts";
+import { referenceProblem } from "../src/lib/content/reference-quality.ts";
+import { selectWritable } from "../src/lib/content/hydrate-gate.ts";
 import { buildHydrateStatement } from "../src/lib/db/hydrate-statement.ts";
 import type { GalleryImage, WikiReference } from "../src/lib/graph/shape.ts";
 
@@ -78,25 +79,24 @@ function checkEntry(e: NodeEntry): {
   else if (e.summary.length > SUMMARY_MAX) problems.push(`summary too long (>${SUMMARY_MAX} chars, exceeds DB CHECK)`);
   const references: WikiReference[] = [];
   for (const r of e.references ?? []) {
-    // An EMPTY title passed this check until 14 December 2026, so a reference no
-    // reader can identify was stored and only counted in `malformedCitedRefs`.
-    if (!r || typeof r.title !== "string" || !r.title.trim() || !REF_KINDS.has(r.kind)) { problems.push(`bad reference: ${JSON.stringify(r)}`); continue; }
-    // publisher and accessed are what separate a citation from a bare link. A
-    // malformed one is rejected rather than stored, and never invented here.
+    // `kind` is the script's own concern: the database column is an enum and the
+    // library never reads it.
+    if (!r || !REF_KINDS.has(r.kind)) { problems.push(`bad reference: ${JSON.stringify(r)}`); continue; }
+    // A publisher that is PRESENT must be a usable string. Stricter than the
+    // library on purpose: the library only needs one to identify an offline
+    // source, while a stored empty publisher renders as a stray separator.
     if (r.publisher != null && (typeof r.publisher !== "string" || !r.publisher.trim())) {
       problems.push(`reference publisher must be a non-empty string: ${r.title}`);
       continue;
     }
-    // An empty or whitespace `accessed` means absent, exactly as it does in
-    // src/lib/content/reference-quality.ts. Until 14 December 2026 the script
-    // refused one the library accepted, so the same reference was storable or
-    // malformed depending on which code looked at it.
-    // ONE definition, shared with the library. This block used to carry its own
-    // regex plus `new Date()`, which rolls 2023-02-30 over to 2 March, so the
-    // script stored three impossible calendar dates the library called malformed.
-    const accessedFault = accessedDateProblem(r.accessed);
-    if (accessedFault) {
-      problems.push(`reference ${accessedFault}: ${r.title} (${JSON.stringify(r.accessed)})`);
+    // Everything else - title, a stated url that must be usable, an offline
+    // source's author or publisher, and the accessed date - is ONE rule, shared
+    // with the page and the grader. Re-implementing any of it is what let this
+    // script store javascript: links and impossible calendar dates the library
+    // called malformed; the divergence was found by adversarial review, twice.
+    const fault = referenceProblem(r);
+    if (fault) {
+      problems.push(`reference ${fault}: ${JSON.stringify(r.title)}`);
       continue;
     }
     references.push(r);
@@ -169,8 +169,13 @@ async function main() {
     factRejections: FactRejection[];
   }[] = [];
 
+  // The checked entries, in order, so the apply path uses the SAME verdict the
+  // dry run reported rather than calling checkEntry a second time.
+  const checked: { entry: NodeEntry; problems: string[]; references: WikiReference[]; facts: NodeFact[] }[] = [];
+
   for (const e of entries) {
     const { problems, references, facts, factRejections } = checkEntry(e);
+    checked.push({ entry: e, problems, references, facts });
     const { approved, notes } = reviewGallery(e);
     // Grade against the floors in docs/design/HYDRATION-PLAN-GROKIPEDIA-PARITY.md,
     // section 6.1, so a batch reports the depth it reached rather than only that
@@ -261,9 +266,15 @@ async function main() {
   const client = await pool.connect();
   const summary = { updated: 0, notFound: [] as string[], skipped: [] as string[], withImage: 0 };
   try {
-    for (const e of entries) {
-      const { problems, references, facts } = checkEntry(e);
-      if (problems.length) { summary.skipped.push(e.slug); continue; }
+    // Entries with problems are filtered OUT here rather than skipped inside the
+    // loop. A `continue` guard is one deletion away from writing a bad entry and
+    // survived mutation precisely because the apply path has no test; a filter
+    // leaves nothing to delete. `writable` is derived from the same `checked`
+    // verdicts the dry run printed, so the two paths cannot disagree.
+    const { writable, skipped } = selectWritable(checked);
+    summary.skipped.push(...skipped.map((c) => c.entry.slug));
+
+    for (const { entry: e, references, facts } of writable) {
       const { approved } = reviewGallery(e);
       const lead = approved[0];
       // The statement and its parameters are built by a pure, unit-tested

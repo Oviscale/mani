@@ -143,13 +143,27 @@ shown or graded, is **distinct, well-formed sources**
   their own tomorrow in UTC terms while it is still today here; comparing against
   UTC midnight refused a British contributor their own date for an hour every
   summer night. Two days out is still refused.
-- **The script and the library still differ outside the date**, and this is not
-  yet reconciled: the script blocks the whole ENTRY on a bad `publisher` or a
-  `kind` outside `REF_KINDS` and never checks `url` at all, while this library
-  checks `url`, ignores `kind`, and skips the single offending reference rather
-  than failing the entry. Today's 476 manifest references trip none of it, so the
-  divergence is latent. Reconciling it means `checkEntry` calling
-  `referenceProblem` too. Revised
+- **`scripts/hydrate.ts` applies this same rule.** `checkEntry` calls
+  `referenceProblem`, so title, a stated url, an offline source's attribution and
+  the accessed date are judged once. It keeps exactly two checks of its own, both
+  genuinely its: `kind` must be in `REF_KINDS`, because the database column is an
+  enum the library never reads, and a PRESENT `publisher` must be a usable string,
+  because a stored empty one renders as a stray separator.
+  `tests/unit/reference-gate-agreement.test.ts` runs 13 references through the
+  real script entry point and through the library and asserts the same verdict.
+  Verified on the real corpus: 325 of 325 entries writable, zero warnings.
+- **The failure MODE differs on purpose.** The script is an import gate and
+  blocks the whole entry; the library skips the one bad reference and renders the
+  page. Which entries a run may write is `selectWritable`
+  (`src/lib/content/hydrate-gate.ts`), a tested function rather than a `continue`
+  in an untested loop — deleting that guard used to pass the whole suite.
+- **A title made only of invisible characters is empty.** Zero-width space,
+  joiner, non-joiner, word joiner, BOM and the direction overrides are stripped
+  before the emptiness test, so `"\u200B"` no longer passes as a title. Accented
+  and non-Latin letters are untouched.
+- **An offline source's key names the field it used**, `author:` or `publisher:`,
+  so a book AUTHORED by Carnegie and one PUBLISHED by Carnegie with the same title
+  stay two sources. Revised
   14 December 2026: `accessed` was briefly required for a reference to count,
   which disqualified 389 of the 476 references in `data/manifests`. On that
   measurement 319 of the 325 reference-bearing manifest rows, which are 270

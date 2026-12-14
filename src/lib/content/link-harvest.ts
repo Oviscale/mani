@@ -150,6 +150,7 @@ export function harvestLinks(
   const matched: HarvestEntity[] = [];
   const dropped: DroppedLink[] = [];
   const seen = new Set<string>();
+  const refused = new Set<string>();
   for (const link of links) {
     if (typeof link !== "string" || NAMESPACES.test(link.trim())) continue;
     const key = normaliseWikiTitle(link);
@@ -160,7 +161,13 @@ export function harvestLinks(
     // skipped without being marked seen, so a later plain link can still match.
     const disambiguator = wikiDisambiguator(link);
     if (disambiguator && !disambiguatorFitsType(disambiguator, hit.type)) {
-      dropped.push({ link, disambiguator, slug: hit.slug, type: hit.type ?? null });
+      // One row per target plus wording. A page that links the same
+      // disambiguated title five times is one missing word, not five.
+      const row = `${hit.slug}|${disambiguator}`;
+      if (!refused.has(row)) {
+        refused.add(row);
+        dropped.push({ link, disambiguator, slug: hit.slug, type: hit.type ?? null });
+      }
       continue;
     }
     seen.add(key);
@@ -208,5 +215,10 @@ export function proposeEdgeReport(
       confidence: HARVEST_CONFIDENCE,
       source,
     }));
-  return { edges, dropped };
+  // A refusal is only worth reporting if it COST something. Drop the entry's
+  // own self-link, which is refused for a different reason entirely, and drop
+  // any target a plain link reached anyway: the vocabulary lost nothing there.
+  const reached = new Set(edges.map((e) => e.dst_slug));
+  const worthReporting = dropped.filter((d) => d.slug !== srcSlug && !reached.has(d.slug));
+  return { edges, dropped: worthReporting };
 }

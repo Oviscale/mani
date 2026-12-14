@@ -12,10 +12,11 @@
 //   node scripts/harvest-wikilinks.mjs --graph https://mani.oviscale.com/api/graph
 //
 // Output: data/manifests/proposed-edges-<YYYY-MM-DD>.json
-import { writeFileSync, mkdirSync } from "node:fs";
+
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { proposeEdgeReport } from "../src/lib/content/link-harvest.ts";
+import { writeHarvestOutputs } from "../src/lib/content/harvest-output.ts";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const OUT_DIR = path.resolve(here, "../data/manifests");
@@ -143,22 +144,26 @@ async function main() {
   }
 
   const stamp = new Date().toISOString().slice(0, 10);
-  mkdirSync(OUT_DIR, { recursive: true });
-  const out = path.join(OUT_DIR, `proposed-edges-${stamp}.json`);
-  writeFileSync(out, `${JSON.stringify(proposals, null, 2)}\n`, "utf8");
+  // Both files, their names, their run metadata and the same-day collision rule
+  // live in a unit-tested module: this script fetches over the network and so
+  // cannot be tested itself, and deleting a writeFileSync here once survived
+  // the whole suite.
+  const { proposalsFile, droppedFile, suffix } = writeHarvestOutputs({
+    dir: OUT_DIR,
+    stamp,
+    proposals,
+    dropped,
+    entries: targets.length,
+    limit,
+  });
   log({
     level: "info",
     msg: "proposals written - NOT applied; each needs review before it becomes an edge",
-    file: out,
+    file: proposalsFile,
     proposals: proposals.length,
     entries: targets.length,
+    sameDayRun: suffix || "first",
   });
-
-  // Written even when empty, so an absent file means the run did not finish
-  // rather than that nothing was dropped.
-  const droppedFile = path.join(OUT_DIR, `dropped-links-${stamp}.json`);
-  writeFileSync(droppedFile, `${JSON.stringify(dropped, null, 2)}
-`, "utf8");
   log({
     level: dropped.length ? "warn" : "info",
     msg: "links dropped on disambiguator grounds - review before adding any word to the vocabulary",
