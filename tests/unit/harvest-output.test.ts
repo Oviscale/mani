@@ -3,6 +3,14 @@
 // Deleting either writeFileSync in scripts/harvest-wikilinks.mjs survived the
 // whole suite, because the script fetches over the network and had no test at
 // all. The logic now lives in a module this test drives directly.
+//
+// Three more holes closed 14 Dec 2026, from an adversarial review:
+//   - runSuffix checked only the proposals filename, so a surviving
+//     dropped-links file from an earlier run could be overwritten;
+//   - it stopped at the first free number, so deleting `-2` while `-3` existed
+//     handed `-2` to a new run, which then sorted before an older one;
+//   - the metadata did not say which graph was read, nor whether the run
+//     actually finished.
 
 import { mkdtempSync, readFileSync, rmSync, existsSync } from "node:fs";
 import os from "node:os";
@@ -13,7 +21,25 @@ import { harvestBody, runSuffix, writeHarvestOutputs } from "@/lib/content/harve
 const dir = mkdtempSync(path.join(os.tmpdir(), "mani-harvest-out-"));
 afterAll(() => rmSync(dir, { recursive: true, force: true }));
 
-const run = { dir, stamp: "2026-12-14", proposals: [{ src_slug: "a", dst_slug: "b" }], dropped: [], entries: 7, limit: 0 };
+const GRAPH = "https://mani.oviscale.com/api/graph";
+const run = {
+  dir,
+  stamp: "2026-12-14",
+  proposals: [{ src_slug: "a", dst_slug: "b" }],
+  dropped: [],
+  entries: 7,
+  limit: 0,
+  graph: GRAPH,
+  completed: 7,
+  failure: null,
+};
+const meta = { stamp: "2026-12-14", entries: 7, limit: 0, graph: GRAPH, completed: 7, failure: null };
+
+/** A fake filesystem for runSuffix, so collision rules are tested without writing. */
+function withFiles(names: string[]) {
+  const set = new Set(names.map((n) => path.join(dir, n)));
+  return (p: string) => set.has(p);
+}
 
 describe("writeHarvestOutputs", () => {
   it("writes BOTH files, the dropped one even when empty", () => {
@@ -23,12 +49,6 @@ describe("writeHarvestOutputs", () => {
     expect(out.suffix).toBe("");
     const dropped = JSON.parse(readFileSync(out.droppedFile, "utf8")) as { rows: unknown[]; count: number };
     expect(dropped).toMatchObject({ count: 0, rows: [] });
-  });
-
-  it("records what produced the run, so a --limit run is not mistaken for a full one", () => {
-    const body = JSON.parse(harvestBody([1, 2], { stamp: "2026-12-14", entries: 7, limit: 20 })) as Record<string, unknown>;
-    expect(body).toMatchObject({ stamp: "2026-12-14", entries: 7, limit: 20, count: 2 });
-    expect(JSON.parse(harvestBody([], { stamp: "2026-12-14", entries: 7, limit: 0 })).limit).toBeNull();
   });
 
   it("does not overwrite an earlier run on the same day", () => {
@@ -42,8 +62,73 @@ describe("writeHarvestOutputs", () => {
   it("CONTROL the first run on a fresh day takes the unsuffixed name", () => {
     expect(runSuffix(dir, "2099-01-01")).toBe("");
   });
+});
+
+describe("runSuffix takes both filenames into account", () => {
+  it("steps past a stamp whose DROPPED file survived but whose proposals file did not", () => {
+    // The exact case the old code got wrong: it saw no proposals file and
+    // returned "", overwriting the dropped-links file that was still there.
+    expect(runSuffix(dir, "2030-01-01", withFiles(["dropped-links-2030-01-01.json"]))).toBe("-2");
+  });
+
+  it("steps past a stamp whose PROPOSALS file survived but whose dropped file did not", () => {
+    expect(runSuffix(dir, "2030-01-01", withFiles(["proposed-edges-2030-01-01.json"]))).toBe("-2");
+  });
+
+  it("takes the highest taken number plus one, not the first gap", () => {
+    // `-2` deleted, `-3` still present. The old code handed back `-2`, which
+    // overwrote nothing but sorted before a run that happened later.
+    const fs = withFiles(["proposed-edges-2030-01-01.json", "dropped-links-2030-01-01-3.json"]);
+    expect(runSuffix(dir, "2030-01-01", fs)).toBe("-4");
+  });
+
+  it("counts a gap at the base name too", () => {
+    expect(runSuffix(dir, "2030-01-01", withFiles(["proposed-edges-2030-01-01-5.json"]))).toBe("-6");
+  });
+
+  it("CONTROL an unrelated stamp does not push the suffix along", () => {
+    expect(runSuffix(dir, "2030-01-01", withFiles(["proposed-edges-2031-02-02.json"]))).toBe("");
+  });
+
+  it("CONTROL an unrelated filename in the directory is ignored", () => {
+    expect(runSuffix(dir, "2030-01-01", withFiles(["wiki-batch-24.json", "notes.txt"]))).toBe("");
+  });
+});
+
+describe("harvestBody metadata", () => {
+  it("records what produced the run, so a --limit run is not mistaken for a full one", () => {
+    const body = JSON.parse(harvestBody([1, 2], { ...meta, limit: 20 })) as Record<string, unknown>;
+    expect(body).toMatchObject({ stamp: "2026-12-14", entries: 7, limit: 20, count: 2 });
+    expect(JSON.parse(harvestBody([], meta)).limit).toBeNull();
+  });
+
+  it("records WHICH graph was read, so a localhost run is not mistaken for production", () => {
+    expect(JSON.parse(harvestBody([], meta)).graph).toBe(GRAPH);
+    expect(JSON.parse(harvestBody([], { ...meta, graph: "http://localhost:3000/api/graph" })).graph).toBe(
+      "http://localhost:3000/api/graph",
+    );
+  });
+
+  it("marks a run that stopped early as partial, with the reason", () => {
+    const body = JSON.parse(harvestBody([1], { ...meta, completed: 4, failure: "fetch failed" }));
+    expect(body.partial).toBe(true);
+    expect(body.completed).toBe(4);
+    expect(body.entries).toBe(7);
+    expect(body.failure).toBe("fetch failed");
+  });
+
+  it("marks a short run partial even when it threw nothing", () => {
+    expect(JSON.parse(harvestBody([], { ...meta, completed: 4 })).partial).toBe(true);
+  });
+
+  it("CONTROL a run that finished is not partial, and an empty dropped list is not a failure", () => {
+    const body = JSON.parse(harvestBody([], meta));
+    expect(body.partial).toBe(false);
+    expect(body.failure).toBeNull();
+    expect(body.count).toBe(0);
+  });
 
   it("CONTROL the body always ends with a newline", () => {
-    expect(harvestBody([], { stamp: "2026-12-14", entries: 0, limit: 0 }).endsWith("\n")).toBe(true);
+    expect(harvestBody([], { ...meta, entries: 0, completed: 0 }).endsWith("\n")).toBe(true);
   });
 });

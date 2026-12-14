@@ -35,8 +35,14 @@ describe("an offline source is identified by its AUTHOR before its publisher", (
   // The key must NAME the field it used. Asserting only that the two keys
   // differ is satisfied by tagging either one of them, so each tag is pinned.
   it("CONTROL the key records which field identified the source", () => {
-    expect(sourceKey({ kind: "book", title: "A History", author: "Alan Kidd" } as WikiReference)).toContain("author:");
-    expect(sourceKey({ kind: "book", title: "A History", publisher: "Carnegie" } as WikiReference)).toContain("publisher:");
+    // Segments, not substrings. This asserted `toContain("author:")` until the
+    // separator changed to U+001F on 14 December 2026; a substring check also
+    // could not tell a field name from an author literally called "author".
+    const byAuthor = sourceKey({ kind: "book", title: "A History", author: "Alan Kidd" } as WikiReference);
+    const byPublisher = sourceKey({ kind: "book", title: "A History", publisher: "Carnegie" } as WikiReference);
+    expect(byAuthor?.split("\u001F")).toEqual(["offline", "author", "alan kidd", "a history"]);
+    expect(byPublisher?.split("\u001F")).toEqual(["offline", "publisher", "carnegie", "a history"]);
+    expect(byAuthor).not.toBe(byPublisher);
   });
 });
 

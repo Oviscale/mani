@@ -120,6 +120,13 @@ async function main() {
     }
   }
 
+  // Every row is held in memory until the end, so a thrown fetch or a non-JSON
+  // response used to lose the whole run: both files went unwritten and the work
+  // already done was discarded. The loop is wrapped so the files are always
+  // written, with `completed` and `failure` recording how far it got.
+  let completed = 0;
+  let failure = null;
+  try {
   for (const entry of targets) {
     const links = await fetchLinks(entry.title);
     const page = `https://en.wikipedia.org/wiki/${encodeURIComponent(entry.title)}`;
@@ -140,7 +147,12 @@ async function main() {
       });
     }
     log({ level: "info", msg: "harvested", slug: entry.slug, links: links.length, proposed: fresh.length, dropped: report.dropped.length });
+    completed += 1;
     await new Promise((r) => setTimeout(r, 1000));
+  }
+  } catch (e) {
+    failure = e instanceof Error ? e.message : String(e);
+    log({ level: "error", msg: "harvest stopped early; writing what was collected", completed, of: targets.length, error: failure });
   }
 
   const stamp = new Date().toISOString().slice(0, 10);
@@ -155,6 +167,9 @@ async function main() {
     dropped,
     entries: targets.length,
     limit,
+    graph: graphUrl,
+    completed,
+    failure,
   });
   log({
     level: "info",

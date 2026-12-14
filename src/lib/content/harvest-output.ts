@@ -20,6 +20,13 @@ export type HarvestRun = {
   /** How many entries the run covered, and whether --limit cut it short. */
   entries: number;
   limit: number;
+  /** Which graph the run read. A localhost run and a production run were
+   *  otherwise indistinguishable once written to disk. */
+  graph: string;
+  /** How many entries were actually harvested before the run stopped. */
+  completed: number;
+  /** The error that ended the run early, or null when it finished. */
+  failure: string | null;
 };
 
 export type HarvestOutput = { proposalsFile: string; droppedFile: string; suffix: string };
@@ -30,16 +37,44 @@ export type HarvestOutput = { proposalsFile: string; droppedFile: string; suffix
  * run used to land on the same filename and be indistinguishable.
  */
 export function runSuffix(dir: string, stamp: string, exists: (p: string) => boolean = existsSync): string {
-  if (!exists(path.join(dir, `proposed-edges-${stamp}.json`))) return "";
-  for (let n = 2; n < 1000; n += 1) {
-    if (!exists(path.join(dir, `proposed-edges-${stamp}-${n}.json`))) return `-${n}`;
-  }
-  throw new Error(`more than 999 harvest runs on ${stamp}`);
+  // BOTH names are checked, and the search runs to the highest taken suffix
+  // rather than stopping at the first gap. Checking only the proposals file let
+  // a surviving dropped-links file be overwritten, and stopping at the first gap
+  // meant that deleting `-2` while `-3` existed handed `-2` to a new run, which
+  // then sorted before a run that came earlier.
+  const taken = (n: number) =>
+    exists(path.join(dir, `proposed-edges-${stamp}${n === 1 ? "" : `-${n}`}.json`)) ||
+    exists(path.join(dir, `dropped-links-${stamp}${n === 1 ? "" : `-${n}`}.json`));
+  let highest = 0;
+  for (let n = 1; n < 1000; n += 1) if (taken(n)) highest = n;
+  if (highest === 0) return "";
+  if (highest >= 999) throw new Error(`more than 999 harvest runs on ${stamp}`);
+  return `-${highest + 1}`;
 }
 
-/** The body written to each file: the rows plus what produced them. */
-export function harvestBody(rows: readonly unknown[], run: Pick<HarvestRun, "stamp" | "entries" | "limit">): string {
-  return `${JSON.stringify({ stamp: run.stamp, entries: run.entries, limit: run.limit || null, count: rows.length, rows }, null, 2)}\n`;
+/**
+ * The body written to each file: the rows plus what produced them.
+ *
+ * `partial` is the field a reader checks first. A run that died on a fetch still
+ * writes its files, so the row count alone cannot distinguish "nothing was
+ * dropped" from "the run stopped after four of 270 entries".
+ */
+export function harvestBody(
+  rows: readonly unknown[],
+  run: Pick<HarvestRun, "stamp" | "entries" | "limit" | "graph" | "completed" | "failure">,
+): string {
+  const body = {
+    stamp: run.stamp,
+    graph: run.graph,
+    entries: run.entries,
+    completed: run.completed,
+    partial: run.completed < run.entries || run.failure !== null,
+    failure: run.failure,
+    limit: run.limit > 0 ? run.limit : null,
+    count: rows.length,
+    rows,
+  };
+  return `${JSON.stringify(body, null, 2)}\n`;
 }
 
 /**

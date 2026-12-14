@@ -42,16 +42,35 @@ export function referenceHost(url: unknown): string | null {
 }
 
 /**
- * Characters that occupy no width: zero-width space, non-joiner, joiner, word
- * joiner, BOM and the direction overrides. A title made only of these looks
- * empty to a reader but was not empty to `trim()`, so a zero-width space passed as a
- * title until 14 December 2026 and was stored.
+ * Characters that occupy no width. A title made only of these looks empty to a
+ * reader but is not empty to `trim()`, so it was stored.
+ *
+ * This was a hand-written list of 22 code points until 14 December 2026, when an
+ * adversarial review found thirteen it missed \u2014 the soft hyphen, the combining
+ * grapheme joiner, the Arabic letter mark, both Hangul fillers, the Braille
+ * blank, variation selectors, the tag characters, the interlinear annotation
+ * marks and the object replacement character. Enumerating invisibility by hand
+ * does not work; it is a property of the character, so ask Unicode for it.
+ *
+ * `Default_Ignorable_Code_Point` covers most of them, `Cf` adds the interlinear
+ * annotation marks it deliberately excludes, and `Cc` the C0/C1 controls. Only
+ * two need naming: the Braille blank and the object replacement character, which
+ * are printing characters (`So`) that happen to render as nothing. U+2028 and
+ * U+2029 are not here because they are whitespace, and the `\s+` collapse below
+ * already handles them.
  */
-const INVISIBLE = /[\u200B\u200C\u200D\u200E\u200F\u2028\u2029\u202A\u202B\u202C\u202D\u202E\u2060\u2061\u2062\u2063\u2064\u2066\u2067\u2068\u2069\uFEFF]/g;
+const INVISIBLE = /[\p{Default_Ignorable_Code_Point}\p{Cf}\p{Cc}\u2800\uFFFC]/gu;
+
+/** A string of nothing but combining marks has no base character to attach to. */
+const ONLY_MARKS = /^\p{M}+$/u;
 
 function normalisedTitle(title: unknown): string {
   if (typeof title !== "string") return "";
-  return title.normalize("NFKC").replace(INVISIBLE, "").toLowerCase().replace(/\s+/g, " ").trim();
+  const out = title.normalize("NFKC").replace(INVISIBLE, "").toLowerCase().replace(/\s+/g, " ").trim();
+  // A lone combining acute is not a title. Marks are only stripped when they are
+  // ALL that is left: removing them generally would fold "caf\u00E9" onto "cafe" and
+  // merge two genuinely different sources.
+  return ONLY_MARKS.test(out) ? "" : out;
 }
 
 /**
@@ -98,19 +117,57 @@ function urlIsAbsent(url: unknown): boolean {
  * when neither is given. `note` deliberately does not count: it is free text
  * and holds anything from a publisher to a page range.
  */
-function offlineAttribution(ref: WikiReference): string {
+function offlineAttribution(ref: WikiReference): readonly [field: string, value: string] | null {
   const author = normalisedTitle(typeof ref.author === "string" ? ref.author : "");
-  if (author) return `author:${author}`;
-  const publisher = normalisedTitle(typeof ref.publisher === "string" ? ref.publisher : "");
   // The field is part of the identity. Without it a book AUTHORED by Carnegie
   // and one PUBLISHED by Carnegie, sharing a title, collapse into one source.
-  return publisher ? `publisher:${publisher}` : "";
+  if (author) return ["author", author];
+  const publisher = normalisedTitle(typeof ref.publisher === "string" ? ref.publisher : "");
+  return publisher ? ["publisher", publisher] : null;
+}
+
+/**
+ * Joins the parts of a source key.
+ *
+ * It is U+001F because that is a character no part can contain: `normalisedTitle`
+ * strips every control character, so it cannot appear in a host, an attribution
+ * or a title. A space could, and did — an adversarial review found that author
+ * "John" with title "Smith History" produced the same key as author "John Smith"
+ * with title "History", so two different books counted as one source.
+ */
+const KEY_SEP = "\u001F";
+
+/**
+ * Why an optional field cannot be rendered, or null.
+ *
+ * Until 14 December 2026 nothing checked these. `author: {name:"A"}` passed both
+ * gates, and the page interpolates it straight into the reference list, so a
+ * reader saw "[object Object], " and `src/lib/graph/jsonld.ts` published the raw
+ * object. Absent and null stay fine; a value that is PRESENT must be renderable.
+ */
+function optionalFieldProblem(ref: MaybeReference & object, field: "author" | "note" | "publisher"): string | null {
+  const v = (ref as Record<string, unknown>)[field];
+  if (v === undefined || v === null) return null;
+  if (typeof v !== "string") return `${field} is not a string`;
+  if (!v.trim()) return `${field} is empty`;
+  return null;
 }
 
 /** Why a reference cannot count toward any floor, or null when it is well-formed. */
 export function referenceProblem(ref: MaybeReference): string | null {
   if (!ref || typeof ref !== "object") return "reference is not an object";
   if (!normalisedTitle(ref.title)) return "title is empty";
+  for (const field of ["author", "note", "publisher"] as const) {
+    const fault = optionalFieldProblem(ref, field);
+    if (fault) return fault;
+  }
+  // `year` is rendered inside brackets. A number or a numeric string is fine;
+  // anything else is not a year.
+  const year = (ref as Record<string, unknown>).year;
+  if (year !== undefined && year !== null) {
+    const ok = typeof year === "number" ? Number.isFinite(year) : typeof year === "string" && /^\d{1,4}$/.test(year.trim());
+    if (!ok) return "year is not a year";
+  }
   // A url that was STATED must be usable. Only a genuinely absent one falls
   // through to the offline test, or `javascript:` would be rescued by an author.
   if (!urlIsAbsent(ref.url)) {
@@ -132,12 +189,15 @@ export function isWellFormedReference(ref: MaybeReference): ref is WikiReference
 export function sourceKey(ref: MaybeReference): string | null {
   if (!isWellFormedReference(ref)) return null;
   const host = referenceHost(ref.url);
-  // A host holds no space, so the first space always separates host from title.
-  if (host) return `${host} ${normalisedTitle(ref.title)}`;
+  if (host) return ["host", host, normalisedTitle(ref.title)].join(KEY_SEP);
   // A source with no link is identified by who made it plus its title. The
-  // `offline:` prefix keeps that key out of the host namespace, so a book can
+  // `offline` namespace keeps that key out of the host namespace, so a book can
   // never collide with a web page of the same title.
-  return `offline:${offlineAttribution(ref)} ${normalisedTitle(ref.title)}`;
+  const attribution = offlineAttribution(ref);
+  // Unreachable: a reference with no host and no attribution is not well-formed,
+  // and this function returned null for it above. Kept because the type says so.
+  if (!attribution) return null;
+  return ["offline", attribution[0], attribution[1], normalisedTitle(ref.title)].join(KEY_SEP);
 }
 
 export type SourceCount = {
