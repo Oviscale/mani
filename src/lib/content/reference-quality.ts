@@ -14,7 +14,10 @@
 // how long the strict rule was actually deployed was never established.
 // A reader can open a titled http(s) link without knowing when someone last did.
 // So the date is validated only when it is present: a stated date that is not a
-// real YYYY-MM-DD day is still a defect.
+// real YYYY-MM-DD day, or one in the future, is still a defect. Those two rules
+// match `scripts/hydrate.ts` deliberately — until 14 December 2026 the script
+// refused an empty string and a future date while this file accepted both, so
+// the same reference was storable or malformed depending on which looked at it.
 //
 // The standard is docs/design/HYDRATION-PLAN-GROKIPEDIA-PARITY.md, section 5.
 
@@ -50,6 +53,10 @@ function accessedProblem(accessed: unknown): string | null {
   if (accessed === undefined || accessed === null) return null;
   if (typeof accessed === "string" && accessed.trim() === "") return null;
   if (!isRealIsoDate(accessed)) return "accessed is not a real YYYY-MM-DD date";
+  // A date nobody could have read the page on is a data error, not a citation.
+  // `scripts/hydrate.ts` has always refused one; this is the library agreeing
+  // with it, so a reference cannot be storable by one and malformed by the other.
+  if (Date.parse(`${accessed}T00:00:00Z`) > Date.now()) return "accessed is a date in the future";
   return null;
 }
 

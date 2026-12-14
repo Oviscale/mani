@@ -78,14 +78,21 @@ function checkEntry(e: NodeEntry): {
   else if (e.summary.length > SUMMARY_MAX) problems.push(`summary too long (>${SUMMARY_MAX} chars, exceeds DB CHECK)`);
   const references: WikiReference[] = [];
   for (const r of e.references ?? []) {
-    if (!r || typeof r.title !== "string" || !REF_KINDS.has(r.kind)) { problems.push(`bad reference: ${JSON.stringify(r)}`); continue; }
+    // An EMPTY title passed this check until 14 December 2026, so a reference no
+    // reader can identify was stored and only counted in `malformedCitedRefs`.
+    if (!r || typeof r.title !== "string" || !r.title.trim() || !REF_KINDS.has(r.kind)) { problems.push(`bad reference: ${JSON.stringify(r)}`); continue; }
     // publisher and accessed are what separate a citation from a bare link. A
     // malformed one is rejected rather than stored, and never invented here.
     if (r.publisher != null && (typeof r.publisher !== "string" || !r.publisher.trim())) {
       problems.push(`reference publisher must be a non-empty string: ${r.title}`);
       continue;
     }
-    if (r.accessed != null) {
+    // An empty or whitespace `accessed` means absent, exactly as it does in
+    // src/lib/content/reference-quality.ts. Until 14 December 2026 the script
+    // refused one the library accepted, so the same reference was storable or
+    // malformed depending on which code looked at it.
+    const accessedStated = r.accessed != null && !(typeof r.accessed === "string" && r.accessed.trim() === "");
+    if (accessedStated) {
       if (typeof r.accessed !== "string" || !ISO_DATE.test(r.accessed)) {
         problems.push(`reference accessed must be YYYY-MM-DD: ${r.title}`);
         continue;

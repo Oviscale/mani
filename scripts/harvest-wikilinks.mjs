@@ -15,7 +15,7 @@
 import { writeFileSync, mkdirSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { proposeEdges } from "../src/lib/content/link-harvest.ts";
+import { proposeEdgeReport } from "../src/lib/content/link-harvest.ts";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const OUT_DIR = path.resolve(here, "../data/manifests");
@@ -105,6 +105,10 @@ async function main() {
 
   const targets = limit > 0 ? harvestable.slice(0, limit) : harvestable;
   const proposals = [];
+  // Candidates whose target exists but whose disambiguator the vocabulary could
+  // not place. The vocabulary is fail-closed by design, so these are recorded
+  // rather than guessed at: the next word added to it is added on evidence.
+  const dropped = [];
   const existing = new Set();
   for (const edge of graph?.edges ?? []) {
     const src = entities.find((e) => e.id === Number(edge?.src))?.slug;
@@ -118,12 +122,23 @@ async function main() {
   for (const entry of targets) {
     const links = await fetchLinks(entry.title);
     const page = `https://en.wikipedia.org/wiki/${encodeURIComponent(entry.title)}`;
-    const fresh = proposeEdges(entry.slug, links, entities, page).filter(
-      (e) => !existing.has(`${e.src_slug}|${e.dst_slug}`),
-    );
+    const report = proposeEdgeReport(entry.slug, links, entities, page);
+    const fresh = report.edges.filter((e) => !existing.has(`${e.src_slug}|${e.dst_slug}`));
     for (const e of fresh) existing.add(`${e.src_slug}|${e.dst_slug}`);
     proposals.push(...fresh);
-    log({ level: "info", msg: "harvested", slug: entry.slug, links: links.length, proposed: fresh.length });
+    for (const d of report.dropped) {
+      dropped.push({ from_slug: entry.slug, ...d });
+      log({
+        level: "warn",
+        msg: "link dropped: the disambiguator is not in the vocabulary for this entity type",
+        slug: entry.slug,
+        link: d.link,
+        disambiguator: d.disambiguator,
+        target: d.slug,
+        targetType: d.type,
+      });
+    }
+    log({ level: "info", msg: "harvested", slug: entry.slug, links: links.length, proposed: fresh.length, dropped: report.dropped.length });
     await new Promise((r) => setTimeout(r, 1000));
   }
 
@@ -137,6 +152,18 @@ async function main() {
     file: out,
     proposals: proposals.length,
     entries: targets.length,
+  });
+
+  // Written even when empty, so an absent file means the run did not finish
+  // rather than that nothing was dropped.
+  const droppedFile = path.join(OUT_DIR, `dropped-links-${stamp}.json`);
+  writeFileSync(droppedFile, `${JSON.stringify(dropped, null, 2)}
+`, "utf8");
+  log({
+    level: dropped.length ? "warn" : "info",
+    msg: "links dropped on disambiguator grounds - review before adding any word to the vocabulary",
+    file: droppedFile,
+    dropped: dropped.length,
   });
 }
 

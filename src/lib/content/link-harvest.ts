@@ -27,6 +27,21 @@ export type ProposedEdge = {
 /** Wikipedia namespaces that are machinery, not subjects. */
 const NAMESPACES = /^(category|template|file|image|help|talk|portal|wikipedia|module|draft|mediawiki|special|book):/i;
 
+/**
+ * A link whose target entity exists but whose disambiguator the vocabulary
+ * could not place, so the edge was not proposed. Recorded, never acted on.
+ */
+export type DroppedLink = {
+  /** The wiki title as it appeared, disambiguator included. */
+  link: string;
+  /** The trailing parenthetical, lower-cased and punctuation-stripped. */
+  disambiguator: string;
+  /** The Mani entity the link resolved to before the type test refused it. */
+  slug: string;
+  /** That entity's type, which is what the disambiguator was tested against. */
+  type: string | null;
+};
+
 /** The relation a harvested link gets until a reviewer names a better one. */
 export const HARVEST_REL = "linked from source";
 
@@ -111,12 +126,29 @@ function safeHttpUrl(value: string): string | null {
  * in the order they first appeared.
  */
 export function matchWikiLinks(links: readonly string[], entities: readonly HarvestEntity[]): HarvestEntity[] {
+  return harvestLinks(links, entities).matched;
+}
+
+/**
+ * The same matching, with the candidates it REFUSED on disambiguator grounds.
+ *
+ * The vocabulary is hand written and fail-closed on purpose, so a legitimate
+ * link lost to a missing word is indistinguishable from a correctly rejected one
+ * unless the refusal is recorded. `dropped` holds only candidates that found a
+ * target entity and then failed the type test: a link with no target at all was
+ * never a candidate and is not reported.
+ */
+export function harvestLinks(
+  links: readonly string[],
+  entities: readonly HarvestEntity[],
+): { matched: HarvestEntity[]; dropped: DroppedLink[] } {
   const byTitle = new Map<string, HarvestEntity>();
   for (const entity of entities) {
     const key = normaliseWikiTitle(entity.label);
     if (key && !byTitle.has(key)) byTitle.set(key, entity);
   }
-  const out: HarvestEntity[] = [];
+  const matched: HarvestEntity[] = [];
+  const dropped: DroppedLink[] = [];
   const seen = new Set<string>();
   for (const link of links) {
     if (typeof link !== "string" || NAMESPACES.test(link.trim())) continue;
@@ -127,11 +159,14 @@ export function matchWikiLinks(links: readonly string[], entities: readonly Harv
     // A disambiguated link is a different subject unless shown otherwise. It is
     // skipped without being marked seen, so a later plain link can still match.
     const disambiguator = wikiDisambiguator(link);
-    if (disambiguator && !disambiguatorFitsType(disambiguator, hit.type)) continue;
+    if (disambiguator && !disambiguatorFitsType(disambiguator, hit.type)) {
+      dropped.push({ link, disambiguator, slug: hit.slug, type: hit.type ?? null });
+      continue;
+    }
     seen.add(key);
-    out.push(hit);
+    matched.push(hit);
   }
-  return out;
+  return { matched, dropped };
 }
 
 /**
@@ -145,10 +180,26 @@ export function proposeEdges(
   entities: readonly HarvestEntity[],
   sourcePage: string,
 ): ProposedEdge[] {
+  return proposeEdgeReport(srcSlug, links, entities, sourcePage).edges;
+}
+
+/**
+ * `proposeEdges` plus the candidates refused on disambiguator grounds, so a
+ * harvest run can report what its vocabulary could not place. An untrustworthy
+ * source page yields neither edges nor drops: nothing about that call is
+ * evidence of anything.
+ */
+export function proposeEdgeReport(
+  srcSlug: string,
+  links: readonly string[],
+  entities: readonly HarvestEntity[],
+  sourcePage: string,
+): { edges: ProposedEdge[]; dropped: DroppedLink[] } {
   const source = safeHttpUrl(sourcePage);
-  if (!source) return [];
-  if (!entities.some((e) => e.slug === srcSlug)) return [];
-  return matchWikiLinks(links, entities)
+  if (!source) return { edges: [], dropped: [] };
+  if (!entities.some((e) => e.slug === srcSlug)) return { edges: [], dropped: [] };
+  const { matched, dropped } = harvestLinks(links, entities);
+  const edges = matched
     .filter((target) => target.slug !== srcSlug)
     .map((target) => ({
       src_slug: srcSlug,
@@ -157,4 +208,5 @@ export function proposeEdges(
       confidence: HARVEST_CONFIDENCE,
       source,
     }));
+  return { edges, dropped };
 }

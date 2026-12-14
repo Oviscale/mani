@@ -130,8 +130,13 @@ shown or graded, is **distinct, well-formed sources**
   `firstWellFormedReference`. A well-formed reference need not carry a url now,
   so an offline book listed first would otherwise empty the link.
 - **`accessed` is optional, and validated only when present.** A stated date
-  that is not a real zero-padded `YYYY-MM-DD` day is a defect and makes the
-  reference malformed; an absent, null or empty date does not. Revised
+  that is not a real zero-padded `YYYY-MM-DD` day, **or one in the future**, is a
+  defect and makes the reference malformed; an absent, null or empty date does
+  not. Those two rules match `scripts/hydrate.ts` deliberately. Until
+  14 December 2026 the script refused an empty string and a future date while
+  `reference-quality.ts` accepted both, so the same reference was storable by one
+  and malformed by the other; the strict reading won on future dates, and
+  "empty means absent" won on empty strings. Revised
   14 December 2026: `accessed` was briefly required for a reference to count,
   which disqualified 389 of the 476 references in `data/manifests`. On that
   measurement 319 of the 325 reference-bearing manifest rows, which are 270
