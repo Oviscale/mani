@@ -53,11 +53,33 @@ function accessedProblem(accessed: unknown): string | null {
   return null;
 }
 
+/** True when no url was stated at all, as against one stated and unusable. */
+function urlIsAbsent(url: unknown): boolean {
+  return url === undefined || url === null || (typeof url === "string" && url.trim() === "");
+}
+
+/**
+ * The author or publisher, normalised, that identifies a source with no link.
+ * Empty when neither is given. `note` deliberately does not count: it is free
+ * text and holds anything from a publisher to a page range.
+ */
+function offlineAttribution(ref: WikiReference): string {
+  const author = typeof ref.author === "string" ? ref.author : "";
+  const publisher = typeof ref.publisher === "string" ? ref.publisher : "";
+  return normalisedTitle(author) || normalisedTitle(publisher);
+}
+
 /** Why a reference cannot count toward any floor, or null when it is well-formed. */
 export function referenceProblem(ref: MaybeReference): string | null {
   if (!ref || typeof ref !== "object") return "reference is not an object";
   if (!normalisedTitle(ref.title)) return "title is empty";
-  if (!referenceHost(ref.url)) return "url is not an http(s) link";
+  // A url that was STATED must be usable. Only a genuinely absent one falls
+  // through to the offline test, or `javascript:` would be rescued by an author.
+  if (!urlIsAbsent(ref.url)) {
+    if (!referenceHost(ref.url)) return "url is not an http(s) link";
+  } else if (!offlineAttribution(ref)) {
+    return "url is not an http(s) link and no author or publisher names the source";
+  }
   return accessedProblem(ref.accessed);
 }
 
@@ -71,8 +93,13 @@ export function isWellFormedReference(ref: MaybeReference): ref is WikiReference
  */
 export function sourceKey(ref: MaybeReference): string | null {
   if (!isWellFormedReference(ref)) return null;
+  const host = referenceHost(ref.url);
   // A host holds no space, so the first space always separates host from title.
-  return `${referenceHost(ref.url)} ${normalisedTitle(ref.title)}`;
+  if (host) return `${host} ${normalisedTitle(ref.title)}`;
+  // A source with no link is identified by who made it plus its title. The
+  // `offline:` prefix keeps that key out of the host namespace, so a book can
+  // never collide with a web page of the same title.
+  return `offline:${offlineAttribution(ref)} ${normalisedTitle(ref.title)}`;
 }
 
 export type SourceCount = {
@@ -97,10 +124,24 @@ export function countDistinctSources(references: readonly MaybeReference[] | nul
   return { distinct: seen.size, malformed, duplicates };
 }
 
-/** The first well-formed reference, for a page that needs one link to show as its evidence. */
+/** The first well-formed reference, link or no link. */
 export function firstWellFormedReference(references: readonly MaybeReference[] | null | undefined): WikiReference | null {
   for (const ref of Array.isArray(references) ? references : []) {
     if (isWellFormedReference(ref)) return ref;
+  }
+  return null;
+}
+
+/**
+ * The first well-formed reference that actually carries a usable link, for a
+ * page that needs somewhere to point its evidence link. Since 14 December 2026
+ * a well-formed reference need not have a url at all, so a page MUST use this
+ * rather than `firstWellFormedReference`, or an offline book listed first would
+ * silently empty the link.
+ */
+export function firstLinkableReference(references: readonly MaybeReference[] | null | undefined): WikiReference | null {
+  for (const ref of Array.isArray(references) ? references : []) {
+    if (isWellFormedReference(ref) && referenceHost(ref.url)) return ref;
   }
   return null;
 }

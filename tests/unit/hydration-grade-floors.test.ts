@@ -91,7 +91,10 @@ describe("DEFECT 2 - distinct, well-formed sources, not reference entries", () =
   const malformed: [string, Partial<WikiReference>][] = [
     ["an empty title", { title: "" }],
     ["a whitespace-only title", { title: "   " }],
-    ["no URL", { url: null }],
+    // CHANGED 2026-12-14: no URL alone is no longer malformed. A reference with
+    // no link but an author or publisher is an offline source and counts, so the
+    // malformed case is now no link AND nothing naming who made it.
+    ["no URL and nothing naming the source", { url: null, publisher: null, author: null }],
     ["a URL that is not http or https", { url: "javascript:alert(1)" }],
     ["a URL that does not parse", { url: "not a url" }],
     // CHANGED 2026-12-14. `{ accessed: null }` was in this malformed table and is
@@ -172,7 +175,7 @@ describe("DEFECT 3 - every unmet floor is named in `missing`", () => {
       { ...layer1, summary: body(4, 12, 48) },
       { ...layer1, summary: body(3, 12) },
       { ...layer1, images: 0 },
-      { ...layer1, references: refs(12, { url: null }) },
+      { ...layer1, references: refs(12, { url: null, publisher: null, author: null }) },
     ];
     for (const c of cases) {
       const g = gradeHydration(c);

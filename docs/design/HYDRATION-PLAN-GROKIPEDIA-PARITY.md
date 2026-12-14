@@ -111,9 +111,24 @@ A reference **entry** is not a source. What is counted, everywhere a number is
 shown or graded, is **distinct, well-formed sources**
 (`src/lib/content/reference-quality.ts`):
 
-- **Well-formed** means a non-empty `title` and a `url` that is a valid http(s)
-  link. A reference missing either cannot be checked by a reader and counts
-  toward nothing.
+- **Well-formed** means a non-empty `title`, plus a way for a reader to reach
+  the source: either a `url` that is a valid http(s) link, or — when no url is
+  stated at all — an `author` or a `publisher`. A title on its own counts toward
+  nothing.
+- **A url that IS stated must be usable.** `javascript:`, `ftp:`, a credentialed
+  URL and anything that does not parse make the reference malformed outright;
+  they never fall through to the author test. Only a genuinely absent url does.
+- **Offline sources count** (owner's decision, 14 December 2026). All 26 url-less
+  references in `data/manifests` are `kind: "book"`; every one carries an
+  `author` and not one carries a `publisher`, which is why the rule reads
+  author-or-publisher. "Alan Kidd, *Manchester: A History* (2006)" can be checked
+  in a library, so calling it malformed understated `/node/manchester`. `note` is
+  deliberately excluded: it is free text holding anything from a publisher to a
+  page range. Such a source is identified by its attribution plus its title,
+  under an `offline:` key that cannot collide with a host.
+- **A page's evidence link must use `firstLinkableReference`**, not
+  `firstWellFormedReference`. A well-formed reference need not carry a url now,
+  so an offline book listed first would otherwise empty the link.
 - **`accessed` is optional, and validated only when present.** A stated date
   that is not a real zero-padded `YYYY-MM-DD` day is a defect and makes the
   reference malformed; an absent, null or empty date does not. Revised

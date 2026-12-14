@@ -11,6 +11,7 @@
 import { describe, expect, it } from "vitest";
 import {
   countDistinctSources,
+  firstLinkableReference,
   firstWellFormedReference,
   isWellFormedReference,
   referenceProblem,
@@ -41,9 +42,14 @@ describe("an absent accessed date does not disqualify a reference", () => {
     expect(countDistinctSources([undated()]).malformed).toBe(0);
   });
 
+  // CHANGED 2026-12-14: `{ url: null }` keeps the fixture's publisher and is now
+  // a well-formed offline source, so firstWellFormedReference returns IT. The
+  // page's evidence link uses firstLinkableReference, which skips it.
   it("returns an undated reference as the page's evidence link", () => {
     const good = undated({ title: "Good" });
-    expect(firstWellFormedReference([undated({ url: null } as Partial<WikiReference>), good])).toBe(good);
+    const offline = undated({ url: null } as Partial<WikiReference>);
+    expect(firstWellFormedReference([offline, good])).toBe(offline);
+    expect(firstLinkableReference([offline, good])).toBe(good);
   });
 
   // The live case that exposed this: one Wikipedia reference, titled and linked,

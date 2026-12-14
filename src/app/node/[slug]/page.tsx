@@ -7,7 +7,7 @@ import { entityJsonLd, jsonLdScript } from "@/lib/graph/jsonld";
 import { slugifySegment } from "@/lib/content/routes";
 import { parseNodeBody, citationStats, type BodyParagraph } from "@/lib/content/node-body";
 import { parseFacts } from "@/lib/content/node-facts";
-import { countDistinctSources, firstWellFormedReference } from "@/lib/content/reference-quality";
+import { countDistinctSources, firstLinkableReference } from "@/lib/content/reference-quality";
 import { CommonsImage } from "@/app/_components/CommonsImage";
 import { publicUrl, SITE_NAME } from "@/lib/site";
 import type { EntityRow, GalleryImage, WikiReference } from "@/lib/graph/shape";
@@ -108,7 +108,7 @@ export default async function NodePage({ params }: Props) {
   // These two numbers count ALL references. The grader counts only the ones an
   // inline [n] marker points at, so the rail and the layer legitimately differ.
   const sources = countDistinctSources(refs);
-  const firstRefLink = safeSource(firstWellFormedReference(refs)?.url);
+  const firstRefLink = safeSource(firstLinkableReference(refs)?.url);
   const evidenceLink = source ?? firstRefLink;
   const evidenced = source != null || sources.distinct > 0;
 

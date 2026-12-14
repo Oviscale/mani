@@ -33,7 +33,10 @@ describe("referenceProblem", () => {
 
   it("names the field at fault", () => {
     expect(referenceProblem(ref({ title: "  " }))).toContain("title");
-    expect(referenceProblem(ref({ url: null }))).toContain("url");
+    // CHANGED 2026-12-14: the fixture carries a publisher, so no url alone is no
+    // longer a fault. Stripping the publisher and author restores the fault.
+    expect(referenceProblem(ref({ url: null }))).toBeNull();
+    expect(referenceProblem(ref({ url: null, publisher: null, author: null }))).toContain("url");
     expect(referenceProblem(ref({ url: "ftp://example.org/a" }))).toContain("url");
     expect(referenceProblem(ref({ url: "https://user:pw@example.org/a" }))).toContain("url");
     // CHANGED 2026-12-14: an ABSENT date is no longer a fault, a stated bad one is.
@@ -69,9 +72,11 @@ describe("sourceKey and referenceHost", () => {
 
 describe("countDistinctSources", () => {
   it("counts every input entry exactly once, as distinct, duplicate or malformed", () => {
+    // CHANGED 2026-12-14: `ref({ url: null })` keeps the fixture's publisher, so
+    // it is now a third DISTINCT source (an offline one) rather than malformed.
     const list = [ref(), ref(), ref({ title: "Another" }), ref({ url: null }), ref({ title: "" }), null];
     const count = countDistinctSources(list);
-    expect(count).toEqual({ distinct: 2, duplicates: 1, malformed: 3 });
+    expect(count).toEqual({ distinct: 3, duplicates: 1, malformed: 2 });
     expect(count.distinct + count.duplicates + count.malformed).toBe(list.length);
   });
 
@@ -93,7 +98,10 @@ describe("firstWellFormedReference", () => {
     const undated = ref({ accessed: null });
     expect(firstWellFormedReference([ref({ url: "javascript:alert(1)" }), undated, good])).toBe(undated);
     expect(firstWellFormedReference([ref({ accessed: "not a date" }), good])).toBe(good);
-    expect(firstWellFormedReference([ref({ url: null })])).toBeNull();
+    // CHANGED 2026-12-14: with a publisher and no url this is a well-formed
+    // OFFLINE source, so it is returned. Nothing naming the source is still null.
+    expect(firstWellFormedReference([ref({ url: null })])).not.toBeNull();
+    expect(firstWellFormedReference([ref({ url: null, publisher: null, author: null })])).toBeNull();
     expect(firstWellFormedReference(null)).toBeNull();
   });
 });
