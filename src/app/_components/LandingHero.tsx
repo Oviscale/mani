@@ -56,7 +56,7 @@ const catSlug = (category: string) =>
 export default function LandingHero({ nodeCount, edgeCount, citedCount, imageCount, featured }: Props) {
   const cards = featured.slice(0, 8);
   return (
-    <section className="lh" aria-labelledby="lh-title">
+    <section id="landing" className="lh" aria-labelledby="lh-title">
       {/* Position, size, colour and delay for each square live in globals.css as
           .lh-sq:nth-child(n) rules — NOT inline styles, which the nonce-based CSP
           (style-src 'self' 'nonce-…') blocks, so inline-styled squares never render. */}

@@ -181,7 +181,7 @@ export default async function NodePage({ params }: Props) {
                 ))}
               </dl>
 
-              <h2 className="nd-eyebrow">Provenance</h2>
+              <h2 className="nd-eyebrow">Key facts</h2>
               <dl className="nd-facts">
                 <dt>Recorded</dt><dd><time dateTime={entity.recorded_at}>{ukDate(entity.recorded_at) ?? entity.recorded_at}</time></dd>
                 {hydratedOn && <dt>Last updated</dt>}
@@ -238,6 +238,7 @@ export default async function NodePage({ params }: Props) {
 
               <section aria-labelledby="nd-conn-h">
                 <h2 id="nd-conn-h">Connections{relations.length > 0 && <small> {relations.length} linked {relations.length === 1 ? "entry" : "entries"}</small>}</h2>
+                <p className="oa-section-intro">Follow the evidence trail through the published graph. Each relationship opens a permanent entry.</p>
                 {relations.length === 0 ? (
                   <p className="nd-empty">No published relationships yet.</p>
                 ) : (
@@ -302,6 +303,24 @@ export default async function NodePage({ params }: Props) {
                   {entity.media_rights && <p className="nd-note">Rights: {entity.media_rights}</p>}
                 </section>
               )}
+
+              <section className="oa-evidence" aria-labelledby="evidence-heading">
+                <h2 id="evidence-heading">Evidence and provenance</h2>
+                <div className="oa-evidence-card">
+                  <p className="oa-evidence-label">Source record</p>
+                  <dl>
+                    <dt>Source format</dt>
+                    <dd>{entity.source ? (source ? "External web source" : "Archive citation") : "Not recorded"}</dd>
+                    <dt>Archive record</dt>
+                    <dd><time dateTime={entity.recorded_at}>{ukDate(entity.recorded_at) ?? entity.recorded_at}</time></dd>
+                  </dl>
+                </div>
+                <ol className="oa-provenance-timeline">
+                  <li><strong>Recorded</strong><span>{ukDate(entity.recorded_at) ?? entity.recorded_at} · current published version</span></li>
+                  {entity.supersedes != null && <li><strong>Corrects an earlier record</strong><span>Previous version preserved in the archive</span></li>}
+                  <li><strong>Attribution</strong><span>{SITE_NAME} · MM2-BY</span></li>
+                </ol>
+              </section>
 
               <section aria-labelledby="nd-refs-h">
                 <h2 id="nd-refs-h">

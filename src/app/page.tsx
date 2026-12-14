@@ -82,8 +82,10 @@ export default async function Home() {
         <span className="oa-wm"><b>O</b>viscale</span>
         <span className="oa-sub">Manchester · an open knowledge graph</span>
         <nav className="oa-nav" aria-label="Primary navigation">
+          <a href="#landing">About</a>
           <a href="#graph-main">Explore</a>
           <a href="#contribute">Contribute</a>
+          <a href="/profile">Profile</a>
         </nav>
       </header>
 
@@ -100,7 +102,7 @@ export default async function Home() {
       </main>
 
       <footer className="oa-foot">
-        {graph.nodes.length.toLocaleString("en-GB")} things · {graph.edges.length.toLocaleString("en-GB")} links · data CC BY-SA 4.0
+        {graph.nodes.length.toLocaleString("en-GB")} things · {graph.edges.length.toLocaleString("en-GB")} links · data <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · MM2-BY: Manchester Mark Two
       </footer>
     </div>
   );
