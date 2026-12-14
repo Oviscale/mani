@@ -88,7 +88,9 @@ async function main() {
   const nodes = Array.isArray(graph?.nodes) ? graph.nodes : [];
   const entities = nodes
     .filter((n) => n && typeof n.slug === "string" && typeof n.label === "string")
-    .map((n) => ({ id: Number(n.id), slug: n.slug, label: n.label }));
+    // The type lets a disambiguated link such as "Victoria (queen)" be checked
+    // against what the target entity actually is before an edge is proposed.
+    .map((n) => ({ id: Number(n.id), slug: n.slug, label: n.label, type: typeof n.type === "string" ? n.type : null }));
   log({ level: "info", msg: "graph loaded", url: graphUrl, entities: entities.length });
 
   // Only entries whose cited source is an en.wikipedia article can be harvested.

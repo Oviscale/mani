@@ -9,8 +9,12 @@
 //      Harvesting must never invent subjects.
 //   2. A proposal carries the page the link was read from and a confidence below
 //      1.0, so nothing harvested reads as reviewed until a human reviews it.
+//   3. A link whose title carries a trailing "(disambiguator)" names ONE subject
+//      of several that share the name. It is matched only when the disambiguator
+//      is established as compatible with the target entity's type; otherwise the
+//      link is dropped. "Victoria (queen)" is not the railway station.
 
-export type HarvestEntity = { id: number; slug: string; label: string };
+export type HarvestEntity = { id: number; slug: string; label: string; type?: string | null };
 
 export type ProposedEdge = {
   src_slug: string;
@@ -28,6 +32,57 @@ export const HARVEST_REL = "linked from source";
 
 /** Harvested links are proposals, never facts. */
 export const HARVEST_CONFIDENCE = 0.5;
+
+/**
+ * The words a Wikipedia disambiguator uses for each Mani entity type. A
+ * disambiguator is compatible with a type only if one of that type's words
+ * appears in it as a whole word. Anything not listed here - a constituency, a
+ * year, a place name, "disambiguation" - is compatible with nothing, so the
+ * link is dropped rather than guessed at.
+ */
+const DISAMBIGUATOR_WORDS: Record<string, readonly string[]> = {
+  place: [
+    "city", "town", "village", "district", "suburb", "area", "ward", "borough", "county", "river", "canal",
+    "street", "road", "square", "park", "building", "station", "stadium", "venue", "nightclub", "theatre",
+    "museum", "library", "church", "cathedral", "hall", "mill", "bridge", "pub", "hotel", "airport",
+  ],
+  person: [
+    "queen", "king", "prince", "princess", "politician", "footballer", "cricketer", "musician", "singer",
+    "songwriter", "actor", "actress", "writer", "author", "poet", "novelist", "painter", "artist", "scientist",
+    "physicist", "chemist", "mathematician", "engineer", "architect", "activist", "suffragette", "comedian",
+    "broadcaster", "presenter", "journalist", "historian", "philosopher", "economist", "businessman",
+    "businesswoman", "industrialist", "inventor", "bishop", "boxer", "cyclist", "athlete", "composer",
+    "drummer", "guitarist", "bassist", "rapper", "dj",
+  ],
+  org: [
+    "company", "organisation", "organization", "club", "university", "college", "school", "charity",
+    "label", "brewery", "bank", "firm", "society", "union", "party", "retailer", "manufacturer",
+  ],
+  music: ["band", "group", "duo", "trio", "album", "song", "single", "ep", "orchestra", "choir"],
+  work: ["book", "novel", "film", "play", "poem", "painting", "magazine", "newspaper", "series", "programme", "sculpture"],
+  event: ["battle", "massacre", "riot", "strike", "festival", "war", "bombing", "disaster", "protest"],
+  media: ["photograph", "recording", "engraving", "map"],
+};
+
+/**
+ * The trailing parenthetical of a wiki title, lower-cased with underscores as
+ * spaces, or null when the title has none. A title that only OPENS with a
+ * parenthetical, such as "(What's the Story) Morning Glory?", has none.
+ */
+export function wikiDisambiguator(title: string): string | null {
+  const match = /\(([^)]*)\)\s*$/.exec(title.replace(/_/g, " ").trim());
+  if (!match || match.index === 0) return null;
+  const words = (match[1] ?? "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+  return words || null;
+}
+
+/** True only when the disambiguator is established as naming a subject of this type. */
+function disambiguatorFitsType(disambiguator: string, type: string | null | undefined): boolean {
+  const words = typeof type === "string" ? DISAMBIGUATOR_WORDS[type] : undefined;
+  if (!words) return false;
+  const present = new Set(disambiguator.split(" "));
+  return words.some((word) => present.has(word));
+}
 
 export function normaliseWikiTitle(title: string): string {
   return title
@@ -69,6 +124,10 @@ export function matchWikiLinks(links: readonly string[], entities: readonly Harv
     if (!key || seen.has(key)) continue;
     const hit = byTitle.get(key);
     if (!hit) continue;
+    // A disambiguated link is a different subject unless shown otherwise. It is
+    // skipped without being marked seen, so a later plain link can still match.
+    const disambiguator = wikiDisambiguator(link);
+    if (disambiguator && !disambiguatorFitsType(disambiguator, hit.type)) continue;
     seen.add(key);
     out.push(hit);
   }
