@@ -18,6 +18,7 @@ import { FACTS_COLUMN_AVAILABLE } from "../src/lib/db/content-repo.ts";
 import { validateManifest } from "../src/lib/content/media-manifest.ts";
 import { validateFacts, type FactRejection, type NodeFact } from "../src/lib/content/node-facts.ts";
 import { gradeHydration } from "../src/lib/content/hydration-grade.ts";
+import { accessedDateProblem } from "../src/lib/content/reference-quality.ts";
 import { buildHydrateStatement } from "../src/lib/db/hydrate-statement.ts";
 import type { GalleryImage, WikiReference } from "../src/lib/graph/shape.ts";
 
@@ -32,7 +33,6 @@ type NodeEntry = {
 };
 
 const REF_KINDS = new Set(["book", "web", "primary", "article"]);
-const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
 const SUMMARY_MAX = 20000; // mirrors migration 005 entities_summary_len_chk
 const here = path.dirname(fileURLToPath(import.meta.url));
 // `--manifest-dir <path>` reads the batch files from somewhere else, so the real
@@ -91,17 +91,13 @@ function checkEntry(e: NodeEntry): {
     // src/lib/content/reference-quality.ts. Until 14 December 2026 the script
     // refused one the library accepted, so the same reference was storable or
     // malformed depending on which code looked at it.
-    const accessedStated = r.accessed != null && !(typeof r.accessed === "string" && r.accessed.trim() === "");
-    if (accessedStated) {
-      if (typeof r.accessed !== "string" || !ISO_DATE.test(r.accessed)) {
-        problems.push(`reference accessed must be YYYY-MM-DD: ${r.title}`);
-        continue;
-      }
-      const when = new Date(`${r.accessed}T00:00:00Z`);
-      if (Number.isNaN(when.getTime()) || when.getTime() > Date.now()) {
-        problems.push(`reference accessed is not a real past date: ${r.title} (${r.accessed})`);
-        continue;
-      }
+    // ONE definition, shared with the library. This block used to carry its own
+    // regex plus `new Date()`, which rolls 2023-02-30 over to 2 March, so the
+    // script stored three impossible calendar dates the library called malformed.
+    const accessedFault = accessedDateProblem(r.accessed);
+    if (accessedFault) {
+      problems.push(`reference ${accessedFault}: ${r.title} (${JSON.stringify(r.accessed)})`);
+      continue;
     }
     references.push(r);
   }

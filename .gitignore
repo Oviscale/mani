@@ -53,3 +53,5 @@ docs/qa-reports/.latest-*
 test-results/
 playwright-report/
 .vitest/
+data/manifests/proposed-edges-*.json
+data/manifests/dropped-links-*.json

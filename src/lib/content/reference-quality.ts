@@ -1,4 +1,5 @@
-// What counts as a source. Pure, so the rule is unit-testable and the grader,
+// What counts as a source. Almost pure - the future-date test reads the clock,
+// and nothing else does - so the rule is unit-testable and the grader,
 // the hydration script and the node page all count the same thing.
 //
 // A reference ENTRY is not a source. Twenty entries that repeat one page are
@@ -49,15 +50,33 @@ function normalisedTitle(title: unknown): string {
  * Why a STATED accessed date cannot be trusted, or null. An absent date is not a
  * problem; a present one must be a real zero-padded YYYY-MM-DD day.
  */
-function accessedProblem(accessed: unknown): string | null {
+/**
+ * One day of slack on the future test. A reader at UTC+13 reaches their own
+ * "tomorrow" in UTC terms while it is still today here, and comparing against
+ * UTC midnight refused them their own date — in the UK, for an hour every
+ * summer night. Two days out is still refused.
+ */
+const FUTURE_SLACK_MS = 86_400_000;
+
+/**
+ * Why a STATED accessed date cannot be trusted, or null. An absent, null or
+ * empty date is not a problem; a present one must be a real zero-padded
+ * YYYY-MM-DD day that is not meaningfully in the future.
+ *
+ * Exported because `scripts/hydrate.ts` calls it. It used to carry its own regex
+ * plus `new Date()`, which rolls 2023-02-30 to 2 March, so the script STORED
+ * three impossible calendar dates this file called malformed. One definition now.
+ */
+export function accessedDateProblem(accessed: unknown): string | null {
   if (accessed === undefined || accessed === null) return null;
   if (typeof accessed === "string" && accessed.trim() === "") return null;
   if (!isRealIsoDate(accessed)) return "accessed is not a real YYYY-MM-DD date";
-  // A date nobody could have read the page on is a data error, not a citation.
-  // `scripts/hydrate.ts` has always refused one; this is the library agreeing
-  // with it, so a reference cannot be storable by one and malformed by the other.
-  if (Date.parse(`${accessed}T00:00:00Z`) > Date.now()) return "accessed is a date in the future";
+  if (Date.parse(`${accessed}T00:00:00Z`) > Date.now() + FUTURE_SLACK_MS) return "accessed is a date in the future";
   return null;
+}
+
+function accessedProblem(accessed: unknown): string | null {
+  return accessedDateProblem(accessed);
 }
 
 /** True when no url was stated at all, as against one stated and unusable. */

@@ -132,11 +132,24 @@ shown or graded, is **distinct, well-formed sources**
 - **`accessed` is optional, and validated only when present.** A stated date
   that is not a real zero-padded `YYYY-MM-DD` day, **or one in the future**, is a
   defect and makes the reference malformed; an absent, null or empty date does
-  not. Those two rules match `scripts/hydrate.ts` deliberately. Until
-  14 December 2026 the script refused an empty string and a future date while
-  `reference-quality.ts` accepted both, so the same reference was storable by one
-  and malformed by the other; the strict reading won on future dates, and
-  "empty means absent" won on empty strings. Revised
+  not. `scripts/hydrate.ts` **calls `accessedDateProblem` rather than carrying its
+  own rule**, so agreement on the date is structural, not a coincidence to be
+  re-checked. An earlier attempt on 14 December 2026 duplicated the logic and
+  claimed they agreed; they did not. The script's own regex plus `new Date()`
+  rolled `2023-02-30` over to 2 March, so it STORED three impossible calendar
+  dates this file called malformed. `tests/unit/accessed-date-agreement.test.ts`
+  feeds one fixture table to both.
+- **"Not in the future" allows one day of slack.** A reader at UTC+13 reaches
+  their own tomorrow in UTC terms while it is still today here; comparing against
+  UTC midnight refused a British contributor their own date for an hour every
+  summer night. Two days out is still refused.
+- **The script and the library still differ outside the date**, and this is not
+  yet reconciled: the script blocks the whole ENTRY on a bad `publisher` or a
+  `kind` outside `REF_KINDS` and never checks `url` at all, while this library
+  checks `url`, ignores `kind`, and skips the single offending reference rather
+  than failing the entry. Today's 476 manifest references trip none of it, so the
+  divergence is latent. Reconciling it means `checkEntry` calling
+  `referenceProblem` too. Revised
   14 December 2026: `accessed` was briefly required for a reference to count,
   which disqualified 389 of the 476 references in `data/manifests`. On that
   measurement 319 of the 325 reference-bearing manifest rows, which are 270
