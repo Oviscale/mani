@@ -22,7 +22,7 @@ const SKIP_DIRS = new Set(["node_modules", ".next", ".git", ".vercel", "test-res
 function sourceSignature(dir, base = dir) {
   const parts = [];
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-    if (entry.name === STAMP) continue;
+    if (entry.name === STAMP && dir === base) continue;
     const full = path.join(dir, entry.name);
     const rel = path.relative(base, full);
     if (entry.isSymbolicLink()) {
@@ -41,6 +41,7 @@ function sourceSignature(dir, base = dir) {
 function workspaceRootOf(appDir) {
   let dir = path.dirname(path.resolve(appDir));
   for (;;) {
+    if (fs.existsSync(path.join(dir, "pnpm-workspace.yaml"))) return dir;
     const pj = path.join(dir, "package.json");
     if (fs.existsSync(pj)) {
       try {
@@ -56,7 +57,7 @@ function workspaceRootOf(appDir) {
 }
 
 // Files a workspace install hands the build from outside the app: the root manifest and lockfiles.
-const ROOT_FILES = ["package.json", "package-lock.json", "yarn.lock", "pnpm-lock.yaml"];
+const ROOT_FILES = ["package.json", "package-lock.json", "yarn.lock", "pnpm-lock.yaml", "pnpm-workspace.yaml", "bun.lock", ".npmrc"];
 
 function hashFile(file) {
   const bytes = fs.readFileSync(file);
@@ -67,19 +68,23 @@ function hashFile(file) {
 // The target is signed in full, so an edit to a linked package forces a rerun.
 function linkedTargets(appDir) {
   const found = [];
-  const nodeModules = path.join(appDir, "node_modules");
-  if (!fs.existsSync(nodeModules)) return found;
-  for (const entry of fs.readdirSync(nodeModules, { withFileTypes: true })) {
-    const names = entry.name.startsWith("@")
-      ? fs.readdirSync(path.join(nodeModules, entry.name)).map((n) => entry.name + "/" + n)
-      : [entry.name];
-    for (const name of names) {
-      const full = path.join(nodeModules, name);
-      if (!fs.lstatSync(full).isSymbolicLink()) continue;
-      const target = fs.realpathSync(full);
-      const rel = path.relative(path.resolve(appDir), target);
-      if (rel === "" || (!rel.startsWith("..") && !path.isAbsolute(rel))) continue; // inside the app already
-      found.push({ name, target });
+  const roots = [path.join(appDir, "node_modules")];
+  const root = workspaceRootOf(appDir);
+  if (root) roots.push(path.join(root, "node_modules"));
+  for (const nodeModules of roots) {
+    if (!fs.existsSync(nodeModules)) continue;
+    for (const entry of fs.readdirSync(nodeModules, { withFileTypes: true })) {
+      const names = entry.name.startsWith("@")
+        ? fs.readdirSync(path.join(nodeModules, entry.name)).map((n) => entry.name + "/" + n)
+        : [entry.name];
+      for (const name of names) {
+        const full = path.join(nodeModules, name);
+        if (!fs.lstatSync(full).isSymbolicLink()) continue;
+        const target = fs.realpathSync(full);
+        const rel = path.relative(path.resolve(appDir), target);
+        if (rel === "" || (!rel.startsWith("..") && !path.isAbsolute(rel))) continue; // inside the app already
+        found.push({ name, target });
+      }
     }
   }
   return found;
@@ -123,6 +128,7 @@ function lockPathFor(appDir) {
 }
 
 function pidIsAlive(pid) {
+  if (!Number.isInteger(pid) || pid <= 0) return false;
   try {
     process.kill(pid, 0);
     return true;
