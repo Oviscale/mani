@@ -1,6 +1,6 @@
 // Ovi build gate. A production build of this app runs the app's own test script first.
-// Copied byte-for-byte into each gated app as scripts/ovi-build-gate.cjs. The audit test
-// (test_ovi_build_gate.py) compares every copy against this file.
+// Copied byte-for-byte into each gated app as scripts/ovi-build-gate.cjs. Copies are synced
+// by hand; keep them identical to this file.
 "use strict";
 const { execSync } = require("node:child_process");
 const fs = require("node:fs");
@@ -51,14 +51,22 @@ function requireGate(appDir, phase) {
     throw new Error("ovi-build-gate: no test script in package.json; production build blocked");
   }
   console.log(`ovi-build-gate: running "${test}" before the production build`);
+  let out = "";
   try {
-    execSync("npm test", {
+    out = execSync("npm test", {
       cwd: appDir,
-      stdio: "inherit",
+      encoding: "utf8",
+      stdio: ["ignore", "pipe", "pipe"],
       env: { ...process.env, OVI_GATE_IN_TEST: "1" },
     });
   } catch (e) {
+    process.stdout.write(String(e.stdout || "") + String(e.stderr || ""));
     throw new Error("ovi-build-gate: tests failed; production build blocked");
+  }
+  process.stdout.write(out);
+  // Exit 0 with no tests run is not a pass: node --test and vitest both do this.
+  if (/\b(tests|Tests)\s+(0|no tests)\b|No test files found|\u2139 tests 0\b/.test(out)) {
+    throw new Error("ovi-build-gate: no tests ran; production build blocked");
   }
   fs.writeFileSync(stamp, new Date().toISOString() + "\n");
 }
