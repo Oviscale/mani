@@ -55,3 +55,4 @@ playwright-report/
 .vitest/
 data/manifests/proposed-edges-*.json
 data/manifests/dropped-links-*.json
+.ovi-gate-passed
