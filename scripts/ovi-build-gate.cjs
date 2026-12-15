@@ -5,13 +5,11 @@
 const { execSync } = require("node:child_process");
 const crypto = require("node:crypto");
 const fs = require("node:fs");
+const os = require("node:os");
 const path = require("node:path");
 
 const PHASE_PRODUCTION_BUILD = "phase-production-build";
 const STAMP = ".ovi-gate-passed";
-// Written only while the gate's own test run is alive. The inner run is honoured only when its
-// OVI_GATE_IN_TEST value matches this file, so a flag set in a Vercel/CI environment proves nothing.
-const LOCK = ".ovi-gate-running";
 // Next loads the config several times per build; one passing run covers those loads.
 const REUSE_MS = 10 * 60 * 1000;
 const LOCK_MAX_MS = 30 * 60 * 1000;
@@ -24,7 +22,7 @@ const SKIP_DIRS = new Set(["node_modules", ".next", ".git", ".vercel", "test-res
 function sourceSignature(dir, base = dir) {
   const parts = [];
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-    if (entry.name === STAMP || entry.name === LOCK) continue;
+    if (entry.name === STAMP) continue;
     const full = path.join(dir, entry.name);
     const rel = path.relative(base, full);
     if (entry.isSymbolicLink()) {
@@ -40,7 +38,7 @@ function sourceSignature(dir, base = dir) {
 }
 
 function stampIsFresh(appDir, stamp) {
-  // A build on Vercel always runs the tests: a stamp uploaded from a laptop proves nothing there.
+  // A build on Vercel or in CI always runs the tests: a stamp uploaded from a laptop proves nothing there.
   if (process.env.VERCEL || process.env.CI) return false;
   if (!fs.existsSync(stamp)) return false;
   const [written, signature] = fs.readFileSync(stamp, "utf8").split("\n", 2);
@@ -51,13 +49,32 @@ function stampIsFresh(appDir, stamp) {
   return signature === sourceSignature(appDir).join(";");
 }
 
+// The lock lives in the OS temp folder, never in the app: nothing can commit it or check it out.
+// It records the token and the PID of the gate run that wrote it.
+function lockPathFor(appDir) {
+  const key = crypto.createHash("sha256").update(path.resolve(appDir)).digest("hex").slice(0, 32);
+  return path.join(os.tmpdir(), "ovi-gate-" + key + ".lock");
+}
+
+function pidIsAlive(pid) {
+  try {
+    process.kill(pid, 0);
+    return true;
+  } catch (e) {
+    return e.code === "EPERM";
+  }
+}
+
+// True only when this process tree is inside a live gate run for this app: the env token matches
+// the lock, the lock is recent, and the gate process that wrote it is still running.
 function insideOwnTestRun(appDir) {
   const token = process.env.OVI_GATE_IN_TEST;
   if (!token) return false;
-  const lock = path.join(appDir, LOCK);
   try {
+    const lock = lockPathFor(appDir);
+    const [lockToken, pidText] = fs.readFileSync(lock, "utf8").split("\n", 2);
     const fresh = Date.now() - fs.statSync(lock).mtimeMs < LOCK_MAX_MS;
-    return fresh && fs.readFileSync(lock, "utf8") === token;
+    return fresh && lockToken === token && pidIsAlive(Number(pidText));
   } catch {
     return false;
   }
@@ -81,8 +98,8 @@ function requireGate(appDir, phase) {
   // Snapshot the code BEFORE the tests run: an edit made during the run must not be stamped as tested.
   const before = sourceSignature(appDir).join(";");
   const token = crypto.randomBytes(16).toString("hex");
-  const lock = path.join(appDir, LOCK);
-  fs.writeFileSync(lock, token);
+  const lock = lockPathFor(appDir);
+  fs.writeFileSync(lock, token + "\n" + process.pid + "\n");
   let out = "";
   try {
     out = execSync("npm test", {
@@ -111,4 +128,4 @@ function requireGate(appDir, phase) {
   }
 }
 
-module.exports = { requireGate, PHASE_PRODUCTION_BUILD };
+module.exports = { requireGate, lockPathFor, PHASE_PRODUCTION_BUILD };
