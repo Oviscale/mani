@@ -12,28 +12,29 @@ const STAMP = ".ovi-gate-passed";
 const REUSE_MS = 10 * 60 * 1000;
 const SKIP_DIRS = new Set(["node_modules", ".next", ".git", ".vercel", "test-results"]);
 
-// Newest mtime of any source file under the app. A stamp older than this is stale:
-// the code changed after the tests last passed, so the tests must run again.
-function newestSourceMtime(dir) {
-  let newest = 0;
+// Every source file as path:size:mtime. Deleting or adding a file changes this too.
+function sourceSignature(dir, base = dir) {
+  const parts = [];
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
     if (entry.name === STAMP) continue;
     const full = path.join(dir, entry.name);
     if (entry.isDirectory()) {
-      if (!SKIP_DIRS.has(entry.name)) newest = Math.max(newest, newestSourceMtime(full));
+      if (!SKIP_DIRS.has(entry.name)) parts.push(...sourceSignature(full, base));
     } else {
-      newest = Math.max(newest, fs.statSync(full).mtimeMs);
+      const st = fs.statSync(full);
+      parts.push(path.relative(base, full) + ":" + st.size + ":" + st.mtimeMs);
     }
   }
-  return newest;
+  return parts.sort();
 }
 
 function stampIsFresh(appDir, stamp) {
   // A build on Vercel always runs the tests: a stamp uploaded from a laptop proves nothing there.
   if (process.env.VERCEL || process.env.CI) return false;
   if (!fs.existsSync(stamp)) return false;
-  const passedAt = fs.statSync(stamp).mtimeMs;
-  return Date.now() - passedAt < REUSE_MS && passedAt >= newestSourceMtime(appDir);
+  const [written, signature] = fs.readFileSync(stamp, "utf8").split("\n", 2);
+  const passedAt = Date.parse(written);
+  return Date.now() - passedAt < REUSE_MS && signature === sourceSignature(appDir).join(";");
 }
 
 function requireGate(appDir, phase) {
@@ -65,10 +66,10 @@ function requireGate(appDir, phase) {
   }
   process.stdout.write(out);
   // Exit 0 with no tests run is not a pass: node --test and vitest both do this.
-  if (/\b(tests|Tests)\s+(0|no tests)\b|No test files found|\u2139 tests 0\b/.test(out)) {
+  if (/\b(tests|Tests)\s+(0|no tests)\b|No test files found|ℹ tests 0\b/.test(out)) {
     throw new Error("ovi-build-gate: no tests ran; production build blocked");
   }
-  fs.writeFileSync(stamp, new Date().toISOString() + "\n");
+  fs.writeFileSync(stamp, new Date().toISOString() + "\n" + sourceSignature(appDir).join(";") + "\n");
 }
 
 module.exports = { requireGate, PHASE_PRODUCTION_BUILD };
