@@ -37,6 +37,72 @@ function sourceSignature(dir, base = dir) {
   return parts.sort();
 }
 
+// The nearest ancestor package.json that declares npm workspaces, or null for a standalone app.
+function workspaceRootOf(appDir) {
+  let dir = path.dirname(path.resolve(appDir));
+  for (;;) {
+    const pj = path.join(dir, "package.json");
+    if (fs.existsSync(pj)) {
+      try {
+        if (JSON.parse(fs.readFileSync(pj, "utf8")).workspaces) return dir;
+      } catch {
+        // an unreadable package.json cannot declare workspaces; keep looking upward
+      }
+    }
+    const parent = path.dirname(dir);
+    if (parent === dir) return null;
+    dir = parent;
+  }
+}
+
+// Files a workspace install hands the build from outside the app: the root manifest and lockfiles.
+const ROOT_FILES = ["package.json", "package-lock.json", "yarn.lock", "pnpm-lock.yaml"];
+
+function hashFile(file) {
+  const bytes = fs.readFileSync(file);
+  return bytes.length + ":" + crypto.createHash("sha256").update(bytes).digest("hex");
+}
+
+// Top-level dependencies that are links (workspace packages) whose target lies outside the app.
+// The target is signed in full, so an edit to a linked package forces a rerun.
+function linkedTargets(appDir) {
+  const found = [];
+  const nodeModules = path.join(appDir, "node_modules");
+  if (!fs.existsSync(nodeModules)) return found;
+  for (const entry of fs.readdirSync(nodeModules, { withFileTypes: true })) {
+    const names = entry.name.startsWith("@")
+      ? fs.readdirSync(path.join(nodeModules, entry.name)).map((n) => entry.name + "/" + n)
+      : [entry.name];
+    for (const name of names) {
+      const full = path.join(nodeModules, name);
+      if (!fs.lstatSync(full).isSymbolicLink()) continue;
+      const target = fs.realpathSync(full);
+      const rel = path.relative(path.resolve(appDir), target);
+      if (rel === "" || (!rel.startsWith("..") && !path.isAbsolute(rel))) continue; // inside the app already
+      found.push({ name, target });
+    }
+  }
+  return found;
+}
+
+// Everything the build reads that sourceSignature(appDir) cannot see: the workspace root's
+// manifest and lockfiles, and the source of any linked workspace package.
+// Not covered: the installed contents of hoisted node_modules; the lockfile is the proxy for those.
+function gateSignature(appDir) {
+  const parts = sourceSignature(appDir);
+  const root = workspaceRootOf(appDir);
+  if (root) {
+    for (const name of ROOT_FILES) {
+      const file = path.join(root, name);
+      if (fs.existsSync(file)) parts.push("root:" + name + ":" + hashFile(file));
+    }
+  }
+  for (const { name, target } of linkedTargets(appDir)) {
+    for (const p of sourceSignature(target)) parts.push("link:" + name + ":" + p);
+  }
+  return parts.sort();
+}
+
 function stampIsFresh(appDir, stamp) {
   // A build on Vercel or in CI always runs the tests: a stamp uploaded from a laptop proves nothing there.
   if (process.env.VERCEL || process.env.CI) return false;
@@ -46,7 +112,7 @@ function stampIsFresh(appDir, stamp) {
   const age = Date.now() - passedAt;
   if (!(age >= 0 && age < REUSE_MS)) return false; // NaN, future-dated or expired
   if (signature.split(";").some((p) => p.includes(":symlink:"))) return false;
-  return signature === sourceSignature(appDir).join(";");
+  return signature === gateSignature(appDir).join(";");
 }
 
 // The lock lives in the OS temp folder, never in the app: nothing can commit it or check it out.
@@ -96,7 +162,7 @@ function requireGate(appDir, phase) {
   }
   console.log(`ovi-build-gate: running "${test}" before the production build`);
   // Snapshot the code BEFORE the tests run: an edit made during the run must not be stamped as tested.
-  const before = sourceSignature(appDir).join(";");
+  const before = gateSignature(appDir).join(";");
   const token = crypto.randomBytes(16).toString("hex");
   const lock = lockPathFor(appDir);
   fs.writeFileSync(lock, token + "\n" + process.pid + "\n");
@@ -120,7 +186,7 @@ function requireGate(appDir, phase) {
     throw new Error("ovi-build-gate: no tests ran; production build blocked");
   }
   // Stamp only when the code did not change while the tests ran (fail closed: no stamp, tests run again).
-  const after = sourceSignature(appDir).join(";");
+  const after = gateSignature(appDir).join(";");
   if (after === before && !after.includes(":symlink:")) {
     fs.writeFileSync(stamp, new Date().toISOString() + "\n" + after + "\n");
   } else {
