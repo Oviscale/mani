@@ -1,6 +1,14 @@
 // Ovi build gate. A production build of this app runs the app's own test script first.
 // Copied byte-for-byte into each gated app as scripts/ovi-build-gate.cjs. Copies are synced
 // by hand; keep them identical to this file.
+// KNOWN LIMITS (documented 16 Dec 2026; reviewed by Fable and council, not closed):
+//  - Env vars, a tsconfig reached through "extends", and installed node_modules contents are not signed.
+//    The lockfile stands in for installed packages.
+//  - Transitive pnpm workspace packages (linked only inside another package's node_modules) are not signed.
+//  - Monorepos with no "workspaces" key and no pnpm-workspace.yaml (for example lerna) are not detected.
+//  - A relative import from outside the app, with no link, is not signed.
+//  - Any file change during the test run (including a revert) stops the stamp from being written.
+//  - Gate-run locks live in the OS temp folder and are checked by token, PID and age only.
 "use strict";
 const { execSync } = require("node:child_process");
 const crypto = require("node:crypto");
@@ -155,6 +163,29 @@ function insideOwnTestRun(appDir) {
   }
 }
 
+// True if any file under the app (or a workspace root manifest/lockfile) was modified at or after `since`.
+// A file edited and reverted during the run leaves the signature unchanged, so the timestamp catches it.
+function changedSince(dir, since, base = dir) {
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    if (entry.name === STAMP && dir === base) continue;
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      if (dir === base && SKIP_DIRS.has(entry.name)) continue;
+      if (changedSince(full, since, base)) return true;
+    } else if (fs.lstatSync(full).mtimeMs >= since) {
+      return true;
+    }
+  }
+  const root = dir === base ? workspaceRootOf(dir) : null;
+  if (root) {
+    for (const name of ROOT_FILES) {
+      const file = path.join(root, name);
+      if (fs.existsSync(file) && fs.lstatSync(file).mtimeMs >= since) return true;
+    }
+  }
+  return false;
+}
+
 function requireGate(appDir, phase) {
   if (phase !== PHASE_PRODUCTION_BUILD) return;
   // The test run may itself build the app; inside our own run the gate stands aside (no recursion).
@@ -172,6 +203,7 @@ function requireGate(appDir, phase) {
   console.log(`ovi-build-gate: running "${test}" before the production build`);
   // Snapshot the code BEFORE the tests run: an edit made during the run must not be stamped as tested.
   const before = gateSignature(appDir).join(";");
+  const runStart = Date.now();
   const token = crypto.randomBytes(16).toString("hex");
   const lock = lockPathFor(appDir);
   fs.writeFileSync(lock, token + "\n" + process.pid + "\n");
@@ -196,7 +228,8 @@ function requireGate(appDir, phase) {
   }
   // Stamp only when the code did not change while the tests ran (fail closed: no stamp, tests run again).
   const after = gateSignature(appDir).join(";");
-  if (after === before && !after.includes(":symlink:")) {
+  const touched = changedSince(appDir, runStart);
+  if (after === before && !touched && !after.includes(":symlink:")) {
     fs.writeFileSync(stamp, new Date().toISOString() + "\n" + after + "\n");
   } else {
     console.log("ovi-build-gate: code changed during the test run or contains a symlink; not stamped");
