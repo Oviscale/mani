@@ -57,7 +57,7 @@ function workspaceRootOf(appDir) {
 }
 
 // Files a workspace install hands the build from outside the app: the root manifest and lockfiles.
-const ROOT_FILES = ["package.json", "package-lock.json", "yarn.lock", "pnpm-lock.yaml", "pnpm-workspace.yaml", "bun.lock", ".npmrc"];
+const ROOT_FILES = ["package.json", "package-lock.json", "npm-shrinkwrap.json", "yarn.lock", ".yarnrc.yml", "pnpm-lock.yaml", "pnpm-workspace.yaml", "bun.lock", "bun.lockb", ".npmrc"];
 
 function hashFile(file) {
   const bytes = fs.readFileSync(file);
@@ -146,7 +146,10 @@ function insideOwnTestRun(appDir) {
     const lock = lockPathFor(appDir);
     const [lockToken, pidText] = fs.readFileSync(lock, "utf8").split("\n", 2);
     const fresh = Date.now() - fs.statSync(lock).mtimeMs < LOCK_MAX_MS;
-    return fresh && lockToken === token && pidIsAlive(Number(pidText));
+    const age = Date.now() - fs.statSync(lock).mtimeMs;
+    const owner = Number(pidText);
+    // The PID must be the gate run that spawned this process, not any live process.
+    return age >= 0 && fresh && lockToken === token && String(owner) === process.env.OVI_GATE_PID && pidIsAlive(owner);
   } catch {
     return false;
   }
@@ -178,7 +181,7 @@ function requireGate(appDir, phase) {
       cwd: appDir,
       encoding: "utf8",
       stdio: ["ignore", "pipe", "pipe"],
-      env: { ...process.env, OVI_GATE_IN_TEST: token },
+      env: { ...process.env, OVI_GATE_IN_TEST: token, OVI_GATE_PID: String(process.pid) },
     });
   } catch (e) {
     process.stdout.write(String(e.stdout || "") + String(e.stderr || ""));
