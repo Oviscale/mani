@@ -176,6 +176,12 @@ function changedSince(dir, since, base = dir) {
       return true;
     }
   }
+  if (dir === base) {
+    // Linked workspace packages are signed by gateSignature, so an edit to one must also block the stamp.
+    for (const { target } of linkedTargets(base)) {
+      if (changedSince(target, since, target)) return true;
+    }
+  }
   const root = dir === base ? workspaceRootOf(dir) : null;
   if (root) {
     for (const name of ROOT_FILES) {
