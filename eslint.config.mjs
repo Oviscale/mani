@@ -5,6 +5,14 @@ import nextTs from "eslint-config-next/typescript";
 export default defineConfig([
   ...nextVitals,
   ...nextTs,
+  {
+    // CommonJS files (such as scripts/ovi-build-gate.cjs, loaded by next.config.ts) must use
+    // require(); the TypeScript preset's ban on require() imports only fits ES modules.
+    files: ["**/*.cjs"],
+    rules: {
+      "@typescript-eslint/no-require-imports": "off",
+    },
+  },
   globalIgnores([
     ".next/**",
     ".vercel/**",
