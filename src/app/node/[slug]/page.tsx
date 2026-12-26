@@ -133,7 +133,7 @@ export default async function NodePage({ params }: Props) {
         <header className="nd-stage">
           {hasImage ? (
             <figure className="nd-hero">
-              <CommonsImage original={entity.media_url ?? null} width={900} alt={entity.media_alt || entity.media_caption || entity.label} eager sizes="(max-width: 768px) 100vw, 640px" />
+              <CommonsImage original={entity.media_url ?? null} width={900} alt={entity.media_alt || entity.media_caption || entity.label} eager sizes="100vw" />
               {entity.media_caption && (
                 <figcaption>
                   {entity.media_caption}

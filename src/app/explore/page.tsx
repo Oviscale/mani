@@ -25,7 +25,7 @@ export default async function Explore() {
   try {
     graph = await fetchGraph();
   } catch {
-    graph = { nodes: [], edges: [] };
+    graph = { nodes: [], edges: [], truncated: false };
   }
   const nonce = (await headers()).get("x-nonce") ?? undefined;
 

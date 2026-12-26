@@ -1,5 +1,13 @@
 import Link from "next/link";
 
+// Rendered per request so the CSP nonce reaches its script tags. src/proxy.ts
+// mints a nonce per request and puts it in script-src; a statically prerendered
+// route is built before any request exists, so its scripts carry no nonce while
+// the header still carries one, and the browser blocks every chunk. Removing
+// this line is caught by tests/unit/csp-nonce-routes.test.ts.
+export const dynamic = "force-dynamic";
+
+
 export const metadata = { title: "Sign in" };
 
 export default function LoginPage() {

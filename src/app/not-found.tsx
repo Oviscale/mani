@@ -1,6 +1,17 @@
 import Link from "next/link";
 
-export const metadata = { title: "Page not found", robots: { index: false, follow: false } };
+// The site-wide metadata in layout.tsx sets alternates: { canonical: "/" }, so
+// without an override a 404 told crawlers it was canonically the homepage.
+export const metadata = {
+  title: "Page not found",
+  robots: { index: false, follow: false },
+  alternates: { canonical: null },
+};
+
+// Per request, so the nonce reaches the scripts. A 404 served nonce-free script
+// tags under a nonce-bearing header, which blocked all JavaScript on every
+// missing route.
+export const dynamic = "force-dynamic";
 
 // Custom 404. Next.js's built-in not-found page applies an inline `style` attribute,
 // which the nonce-based CSP (style-src 'self' 'nonce-…', no 'unsafe-inline') blocks,

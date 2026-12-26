@@ -110,7 +110,12 @@ export function firstHttpUrl(candidates: (string | null | undefined)[]): string 
   }
   return null;
 }
-export type GraphPayload = { nodes: GraphNode[]; edges: GraphEdge[] };
+export type GraphPayload = {
+  nodes: GraphNode[];
+  edges: GraphEdge[];
+  /** True when more rows exist than were returned. Never silently false. */
+  truncated: boolean;
+};
 
 /** Current = not superseded (the live half of the bitemporal record). */
 export function currentRows<T extends { superseded_at: string | null }>(rows: T[]): T[] {
@@ -121,8 +126,24 @@ export function currentRows<T extends { superseded_at: string | null }>(rows: T[
  * Build the graph payload the API and front end consume: current, published
  * entities and the current edges that connect two of them, with node degree.
  */
-export function toGraphPayload(entities: EntityRow[], edges: EdgeRow[]): GraphPayload {
-  const live = currentRows(entities).filter((e) => e.status === "published");
+/**
+ * `requested` is the row count the caller asked for. fetchGraph asks the
+ * database for one more than that, so receiving requested + 1 rows proves at
+ * least one more exists: the probe row is dropped and `truncated` is set.
+ *
+ * Without it the cap was silent. fetchGraph(limit = 5000) returned exactly 5000
+ * rows and validation.ts refused any limit above 5000, so the 5,001st entry and
+ * every edge touching it disappeared with no error and no flag.
+ */
+export function toGraphPayload(
+  entities: EntityRow[],
+  edges: EdgeRow[],
+  options?: { requested: number },
+): GraphPayload {
+  const published = currentRows(entities).filter((e) => e.status === "published");
+  const requested = options?.requested;
+  const truncated = requested !== undefined && published.length > requested;
+  const live = truncated ? published.slice(0, requested) : published;
   const ids = new Set(live.map((e) => e.id));
   const liveEdges = currentRows(edges).filter((e) => ids.has(e.src) && ids.has(e.dst));
 
@@ -133,6 +154,7 @@ export function toGraphPayload(entities: EntityRow[], edges: EdgeRow[]): GraphPa
   }
 
   return {
+    truncated,
     nodes: live.map((e) => {
       const refs = Array.isArray(e.references_json) ? e.references_json : [];
       const refUrls = refs.map((r) => (r && typeof r.url === "string" ? r.url : null));
