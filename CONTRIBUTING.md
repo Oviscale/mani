@@ -42,7 +42,7 @@ entries join across the graph.
 | `isBasedOn` | The source or provenance: a link, book, record or archive reference | |
 | `contributor` | An internal opaque id, anonymous in public. Set automatically | `mk2:contrib/...` |
 
-Choose the one category that fits best. The twenty categories are listed in the
+Choose the one category that fits best. The twenty-two categories are listed in the
 [README](README.md#what-is-in-it).
 
 ## Review

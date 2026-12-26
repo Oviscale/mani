@@ -14,9 +14,23 @@ describe("submissionSchema", () => {
     expect(submissionSchema.safeParse(good).success).toBe(true);
   });
 
-  it("knows all twenty categories", () => {
-    expect(CATEGORIES).toHaveLength(20);
+  it("knows all twenty-two categories", () => {
+    expect(CATEGORIES).toHaveLength(22);
     expect(submissionSchema.safeParse({ ...good, category: "Owt Else" }).success).toBe(true);
+  });
+
+  it("accepts Faith & Worship and Migration & Settlement", () => {
+    expect(submissionSchema.safeParse({ ...good, category: "Faith & Worship" }).success).toBe(true);
+    expect(submissionSchema.safeParse({ ...good, category: "Migration & Settlement" }).success).toBe(true);
+  });
+
+  it("CONTROL a category that was never added is still rejected", () => {
+    expect(submissionSchema.safeParse({ ...good, category: "Faith and Worship" }).success).toBe(false);
+    expect(submissionSchema.safeParse({ ...good, category: "Black History" }).success).toBe(false);
+  });
+
+  it("Owt Else stays the last category so it reads as the catch-all", () => {
+    expect(CATEGORIES[CATEGORIES.length - 1]).toBe("Owt Else");
   });
 
   it.each([

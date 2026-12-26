@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import Graph from "graphology";
 import type Sigma from "sigma";
 import { isHub } from "@/lib/graph/layout";
-import { CATEGORIES } from "@/lib/http/validation";
+import { CATEGORY_SLOTS, categorySlot } from "@/lib/graph/palette";
 
 export type GNode = {
   id: number;
@@ -28,7 +28,6 @@ type GraphView = "atlas" | "constellation" | "living-map";
 type EvidenceState = "evidenced" | "unverified";
 type GraphTokens = { bg: string; seed: string; halo: string; edge: string; edgeDirect: string };
 
-const CATEGORY_SLOTS = 20;
 const RELATED_LIMIT = 12;
 const SEED_DECORATION_KEYS = ["seed-halo", "seed-ring", "seed-gap"] as const;
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"] as const;
@@ -58,15 +57,6 @@ function evidenceState(node: GNode): EvidenceState {
 function hashNumber(value: number): number {
   const x = Math.sin(value * 12.9898) * 43758.5453;
   return x - Math.floor(x);
-}
-
-/** Stable palette slot (0-19) for a category; the colours themselves live in globals.css as --cat-N. */
-function categorySlot(category: string): number {
-  const known = (CATEGORIES as readonly string[]).indexOf(category);
-  if (known >= 0) return known % CATEGORY_SLOTS;
-  let hash = 0;
-  for (let index = 0; index < category.length; index += 1) hash = (hash * 31 + category.charCodeAt(index)) >>> 0;
-  return hash % CATEGORY_SLOTS;
 }
 
 function capitalise(value: string): string {

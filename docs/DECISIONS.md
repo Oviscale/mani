@@ -21,7 +21,7 @@ Oviscale GitHub organisation.
 1. The application is hosted on **Vercel**, with the database on **Neon Postgres**.
 2. The public repository is `Oviscale/manchester-mark-two`, in a new Oviscale GitHub organisation.
 3. Code is licensed under **Apache-2.0**. Data is licensed under **CC BY-SA 4.0**.
-4. The project is built in full, in phases, as the specification describes. All twenty categories
+4. The project is built in full, in phases, as the specification describes. All twenty-two categories
    launch together.
 
 **Consequences.**

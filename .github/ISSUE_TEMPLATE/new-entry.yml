@@ -34,6 +34,8 @@ body:
         - Film
         - Theatre
         - Food & Drink
+        - Faith & Worship
+        - Migration & Settlement
         - Owt Else
     validations:
       required: true

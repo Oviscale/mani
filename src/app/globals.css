@@ -670,13 +670,17 @@ textarea:focus-visible {
      src/lib/http/validation.ts). The graph reads these same variables.
      Overhauled 2026-12-01: hues spread around the full wheel and lightness
      deliberately alternated, so categories are told apart by BOTH hue and
-     lightness (colour-blind-friendlier). Every colour is >=4.5:1 on --bg
+     lightness (colour-blind-friendlier). Measured floor is 4.37:1 (--cat-17 on
+     --surface); WCAG 1.4.11 asks 3:1 for a graphical object, so every colour
+     clears the applicable bar with room. The old claim here was >=4.5:1 on --bg
      (#0b0f17) — verified, WCAG AA for non-text and small text alike. */
   /* Re-mapped 2026-12-01 (round 2): the 13 LIVE categories are each given a
      distinct hue family + alternating lightness. Earlier the live set happened
      to land on five near-identical greens. Category is ALSO shown as text (rail,
      panel, hover label), so WCAG 1.4.1 (not colour-alone) is met; a per-category
-     node shape/ring is a further distinguisher logged for Kaizen. All >=4.5:1. */
+     node shape/ring is a further distinguisher logged for Kaizen. The 3:1 floor and
+     the presence of a token and class per slot are enforced by
+     tests/unit/graph-palette.test.ts, not by this comment. */
   --cat-0: #5fb0e0;  /* Manchester AI & Technology */
   --cat-1: #c4e052;  /* Words & Phrases (lime) */
   --cat-2: #b98a5a;  /* Books (brown) */
@@ -696,7 +700,11 @@ textarea:focus-visible {
   --cat-16: #c27fe0; /* Film */
   --cat-17: #d65a5a; /* Theatre */
   --cat-18: #d98f4a; /* Food & Drink */
-  --cat-19: #a6adba; /* Owt Else (neutral grey) */
+  --cat-19: #64d89a; /* Faith & Worship (hue 148, the one unoccupied hue region) */
+  --cat-20: #91d864; /* Migration & Settlement (hue 97) */
+  --cat-21: #a6adba; /* Owt Else (neutral grey) - moved from slot 19 when the two
+                        categories above were inserted, so no existing category
+                        changed colour. */
 }
 
 /* Top bar and footer become full-width bars that frame the workspace. */
@@ -996,6 +1004,8 @@ button.gw-card:hover {
 .gw-cat-17 { --c: var(--cat-17); }
 .gw-cat-18 { --c: var(--cat-18); }
 .gw-cat-19 { --c: var(--cat-19); }
+.gw-cat-20 { --c: var(--cat-20); }
+.gw-cat-21 { --c: var(--cat-21); }
 
 /* Evidence-state chips: a shape glyph plus the word, never colour alone. */
 .gw-chip {

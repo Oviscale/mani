@@ -20,7 +20,7 @@ history, and linked together so that one question can reach across every categor
 
 ## What is in it
 
-Twenty categories, all launching together:
+Twenty-two categories, all launching together:
 
 - Manchester AI & Technology
 - Words & Phrases
@@ -41,6 +41,8 @@ Twenty categories, all launching together:
 - Film
 - Theatre
 - Food & Drink
+- Faith & Worship
+- Migration & Settlement
 - Owt Else
 
 Every entry carries five shared properties: where it is, when it was true, when it was recorded,

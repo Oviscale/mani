@@ -88,6 +88,8 @@ const TYPE_BY_CATEGORY: Record<Category, EntityType> = {
   Film: "work",
   Theatre: "event",
   "Food & Drink": "place",
+  "Faith & Worship": "place",
+  "Migration & Settlement": "event",
   "Owt Else": "work",
 };
 

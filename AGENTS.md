@@ -21,8 +21,11 @@ for how entries are tagged.
    new one — nothing is overwritten. Every entry carries an origin tag. The
    decision ledger is append-only. Takedowns leave an auditable record.
 3. **Nothing costs money per submission.** The target is 2.3 million entries.
-4. **All twenty categories launch together.** Someone with no interest in football
-   will still write about theatre.
+4. **All twenty-two categories launch together.** Someone with no interest in
+   football will still write about theatre. Faith & Worship and Migration &
+   Settlement were added on 26 December 2026 at the owner's instruction: the
+   original twenty had no home for a mosque, a temple, a gurdwara, a carnival or
+   a Pan-African congress, so all of them collapsed into Community Groups.
 5. **The agent read path is a feature; the agent write path ships OFF behind one
    flag** until the owner turns it on.
 6. **Data is CC BY-SA 4.0; code is Apache-2.0.** Reuse of data requires attribution

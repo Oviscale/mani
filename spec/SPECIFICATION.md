@@ -26,15 +26,23 @@ entries**; anyone can take a full copy away.
 - **Is not:** a social network, a per-submission paid service, or a place that
   silently rewrites itself. **Nothing costs money per submission.**
 
-## 3. Categories (all twenty launch together)
+## 3. Categories (all twenty-two launch together)
 
 Manchester AI & Technology (leads); Words & Phrases; Books; Academia; Research
 Papers; Why You Love Manchester; Businesses; Community Groups; Political &
 Community Leaders; Picture Archive; Music; Art; Football; Sport; Engineering;
-Fashion; Film; Theatre; Food & Drink; Owt Else.
+Fashion; Film; Theatre; Food & Drink; Faith & Worship; Migration & Settlement;
+Owt Else.
 
-Rationale for launching all twenty: someone with no interest in football will
+Rationale for launching all twenty-two: someone with no interest in football will
 still write about theatre — cutting categories cuts the reason people turn up.
+
+Faith & Worship and Migration & Settlement were added on 26 December 2026. The
+original twenty carried no faith category and no migration category, so a mosque,
+a temple, a gurdwara, a carnival and the 1945 Pan-African Congress all had to be
+filed under Community Groups, which buried the material the graph most needs to
+surface. Faith & Worship defaults to the `place` entity type and Migration &
+Settlement to `event`; a submitter's explicit type always wins.
 
 ## 4. The entry model
 

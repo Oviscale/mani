@@ -20,6 +20,8 @@ export const CATEGORIES = [
   "Film",
   "Theatre",
   "Food & Drink",
+  "Faith & Worship",
+  "Migration & Settlement",
   "Owt Else",
 ] as const;
 
