@@ -79,7 +79,7 @@ export default function LandingHero({ nodeCount, edgeCount, citedCount, imageCou
           connected map of the city. Every entry shows the sources behind it, and how many.
         </p>
         <div className="lh-cta">
-          <a className="lh-btn lh-btn--primary" href="#graph-main">Explore the graph →</a>
+          <a className="lh-btn lh-btn--primary" href="/explore">Explore the graph →</a>
           <a className="lh-btn lh-btn--ghost" href="#lh-featured">See what&rsquo;s inside</a>
         </div>
         <dl className="lh-stat">

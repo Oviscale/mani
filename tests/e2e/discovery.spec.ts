@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 
 test.describe("public discovery", () => {
   test("home exposes an accessible graph/list switch", async ({ page }) => {
-    await page.goto("/");
+    await page.goto("/explore");
     await expect(page.getByRole("heading", { name: /Manchester, as one knowledge graph/i })).toBeAttached();
     await expect(page.getByRole("button", { name: "Graph", exact: true })).toBeVisible();
     await expect(page.getByRole("button", { name: "List", exact: true })).toBeVisible();
@@ -21,7 +21,7 @@ test.describe("public discovery", () => {
   });
 
   test("graph presentation modes use the real renderer and distinct layouts", async ({ page }) => {
-    await page.goto("/");
+    await page.goto("/explore");
     await expect(page.locator('[data-renderer="sigma-graphology"]')).toBeVisible();
     const graph = page.locator('[data-renderer="sigma-graphology"]');
     for (const [label, value] of [["Atlas", "atlas"], ["Constellation", "constellation"], ["Timeline", "timeline"]] as const) {
@@ -32,7 +32,7 @@ test.describe("public discovery", () => {
   });
 
   test("selected nodes expose a permanent entry and evidence state", async ({ page }) => {
-    await page.goto("/");
+    await page.goto("/explore");
     await page.getByRole("button", { name: "List", exact: true }).click();
     await page.getByRole("button", { name: /Alan Turing person/ }).click();
     const panel = page.getByRole("complementary");
@@ -60,7 +60,7 @@ test.describe("public discovery", () => {
   });
 
   test("landing page exposes product, profile, and contribution journeys", async ({ page }) => {
-    await page.goto("/");
+    await page.goto("/explore");
     await expect(page.getByRole("heading", { level: 1, name: /Everything that makes Manchester, Manchester/i })).toBeVisible();
     await expect(page.getByRole("link", { name: "Explore the graph" })).toHaveAttribute("href", "#graph-main");
     await page.getByRole("link", { name: "Profile" }).click();

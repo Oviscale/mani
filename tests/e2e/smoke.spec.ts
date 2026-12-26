@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 // Read-only production smoke. Never POSTs or creates submissions.
 test.describe("production smoke", () => {
   test("home renders the footer and the sigma graph canvas", async ({ page }) => {
-    const response = await page.goto("/");
+    const response = await page.goto("/explore");
     expect(response?.status()).toBe(200);
     await expect(page.locator(".oa-foot")).toBeVisible();
     await expect(page.locator(".oa-foot")).toContainText("things");
@@ -11,7 +11,7 @@ test.describe("production smoke", () => {
   });
 
   test("graph presentation modes Atlas, Constellation and Living Map each apply", async ({ page }) => {
-    await page.goto("/");
+    await page.goto("/explore");
     const graph = page.locator('[data-renderer="sigma-graphology"]');
     for (const [label, value] of [["Atlas", "atlas"], ["Constellation", "constellation"], ["Timeline", "timeline"]] as const) {
       await page.getByRole("button", { name: label, exact: true }).click();
@@ -59,7 +59,7 @@ test.describe("production smoke", () => {
     page.on("console", (msg) => {
       if (msg.type() === "error") errors.push(msg.text());
     });
-    await page.goto("/");
+    await page.goto("/explore");
     await expect(page.locator('[data-renderer="sigma-graphology"]')).toBeVisible();
     await page.waitForLoadState("networkidle");
     expect(errors, `console errors:\n${errors.join("\n")}`).toEqual([]);

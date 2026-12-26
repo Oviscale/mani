@@ -2,6 +2,8 @@ import type { Metadata, Viewport } from "next";
 import { Hanken_Grotesk, IBM_Plex_Mono, Fraunces } from "next/font/google";
 import { PUBLIC_SITE_URL, SITE_DESCRIPTION, SITE_NAME } from "@/lib/site";
 import { jsonLdScript, siteJsonLd } from "@/lib/graph/jsonld";
+import { SiteHeader } from "@/app/_components/SiteHeader";
+import { SiteFooter } from "@/app/_components/SiteFooter";
 import "./globals.css";
 
 const ui = Hanken_Grotesk({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-ui", display: "swap" });
@@ -28,7 +30,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {/* Site-wide WebSite + Organization structured data: a stable, machine-readable
             identity for AI answer engines to attribute and link back to. */}
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript(siteJsonLd()) }} />
-        {children}
+        {/* The shell renders here so every public route carries it. It was
+            previously inline in page.tsx, so node, search and category pages had
+            no navigation and no footer. */}
+        <a className="oa-skip-link" href="#main-content">Skip to content</a>
+        <SiteHeader />
+        <div id="main-content">{children}</div>
+        <SiteFooter />
       </body>
     </html>
   );

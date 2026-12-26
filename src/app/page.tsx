@@ -1,8 +1,5 @@
 import { headers } from "next/headers";
-import NodeAscentGraph from "./_components/NodeAscentGraph";
-import ContributePanel from "./_components/ContributePanel";
 import LandingHero, { type FeaturedCard } from "./_components/LandingHero";
-import { fetchGraph } from "@/lib/db/graph-repo";
 import { query } from "@/lib/db/client";
 import { jsonLdScript } from "@/lib/graph/jsonld";
 
@@ -42,11 +39,21 @@ async function fetchLanding(): Promise<{ featured: FeaturedCard[]; cited: number
 }
 
 export default async function Home() {
-  let graph: { nodes: Awaited<ReturnType<typeof fetchGraph>>["nodes"]; edges: Awaited<ReturnType<typeof fetchGraph>>["edges"] };
+  // Counts only. The homepage used to call fetchGraph(5000) and ship sigma to
+  // every visitor so it could read two array lengths; the graph itself now
+  // lives on /explore.
+  let graph = { nodes: 0, edges: 0 };
   try {
-    graph = await fetchGraph(5000);
+    const totals = await query<{ nodes: number; edges: number }>(
+      `select (select count(*) from entities where superseded_at is null and status = 'published')::int as nodes,
+              (select count(*) from edges e
+                 join entities a on a.id = e.src and a.superseded_at is null and a.status = 'published'
+                 join entities b on b.id = e.dst and b.superseded_at is null and b.status = 'published'
+               where e.superseded_at is null)::int as edges`,
+    );
+    graph = { nodes: totals[0]?.nodes ?? 0, edges: totals[0]?.edges ?? 0 };
   } catch {
-    graph = { nodes: [], edges: [] };
+    graph = { nodes: 0, edges: 0 };
   }
   const { featured, cited, images } = await fetchLanding();
   // The strict nonce-based CSP (script-src 'nonce-…' 'strict-dynamic', no
@@ -68,42 +75,7 @@ export default async function Home() {
   return (
     <div className="oa-stage">
       <script type="application/ld+json" nonce={nonce} dangerouslySetInnerHTML={{ __html: jsonLdScript(ld) }} />
-      <a className="oa-skip-link" href="#graph-main">Skip to graph content</a>
-      <header className="oa-brand" aria-label="Manchester Mark Two">
-        <svg className="oa-logo" viewBox="0 0 64 64" aria-hidden="true">
-          <g fill="#E6EAF0">
-            <circle cx="32" cy="10" r="3.4" /><circle cx="44.93" cy="49.8" r="3.4" /><circle cx="32" cy="54" r="3.4" />
-            <circle cx="19.07" cy="49.8" r="3.4" /><circle cx="11.08" cy="38.8" r="3.4" /><circle cx="11.08" cy="25.2" r="3.4" />
-            <circle cx="19.07" cy="14.2" r="3.4" /><circle cx="32" cy="32" r="3" />
-          </g>
-          <path d="M43 12.95 A22 22 0 0 1 51.05 43" fill="none" stroke="#22D3AA" strokeWidth="10" strokeLinecap="round" />
-          <circle cx="51.05" cy="43" r="6.2" fill="#22D3AA" />
-        </svg>
-        <span className="oa-wm"><b>O</b>viscale</span>
-        <span className="oa-sub">Manchester · an open knowledge graph</span>
-        <nav className="oa-nav" aria-label="Primary navigation">
-          <a href="#landing">About</a>
-          <a href="#graph-main">Explore</a>
-          <a href="#contribute">Contribute</a>
-          <a href="/profile">Profile</a>
-        </nav>
-      </header>
-
-      <LandingHero nodeCount={graph.nodes.length} edgeCount={graph.edges.length} citedCount={cited} imageCount={images} featured={featured} />
-
-      <main id="graph-main" className="oa-screen">
-        <p className="sr-only">An open, public knowledge graph of Greater Manchester, an Oviscale project.</p>
-        <section aria-label="Graph exploration" className="oa-graph-region">
-          <NodeAscentGraph nodes={graph.nodes} edges={graph.edges} />
-        </section>
-        <section id="contribute" aria-label="Contribution">
-          <ContributePanel />
-        </section>
-      </main>
-
-      <footer className="oa-foot">
-        {graph.nodes.length.toLocaleString("en-GB")} things · {graph.edges.length.toLocaleString("en-GB")} links · data <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · MM2-BY: Manchester Mark Two
-      </footer>
+      <LandingHero nodeCount={graph.nodes} edgeCount={graph.edges} citedCount={cited} imageCount={images} featured={featured} />
     </div>
   );
 }

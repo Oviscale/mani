@@ -1775,3 +1775,40 @@ button.gw-card:hover {
 .nf-sub { color: var(--ink); opacity: 0.8; margin: 0 0 28px; line-height: 1.55; }
 .nf-home { display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 8px; background: var(--teal, #22d3aa); color: #06131d; font-weight: 600; text-decoration: none; }
 .nf-home:hover { filter: brightness(1.08); }
+
+/* ---- Shared shell additions (Workstream B) ------------------------------
+   The header and footer moved out of page.tsx into the root layout, so they
+   now render on every route rather than on the homepage alone. */
+
+.oa-brandmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: none;
+  color: inherit;
+  /* 24px minimum target (WCAG 2.2, 2.5.8). */
+  min-height: 24px;
+}
+.oa-brandmark:hover .oa-wm { text-decoration: underline; }
+
+/* Readable prose column for /contribute and any future text route. */
+.oa-prose {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 4rem;
+  /* Never below 12px: 11.84px text was in use on node pages (WCAG 2.2, 1.4.4). */
+  font-size: 1rem;
+  line-height: 1.65;
+}
+.oa-prose h1 { font-size: clamp(1.75rem, 4vw, 2.4rem); line-height: 1.15; margin: 0 0 1rem; }
+.oa-prose h2 { font-size: 1.2rem; margin: 2.2rem 0 0.5rem; }
+.oa-prose p { margin: 0.75rem 0; }
+.oa-prose a { color: var(--accent, #22D3AA); }
+
+.oa-cat-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 0.25rem 1.5rem;
+  margin: 0.75rem 0 0;
+  padding-left: 1.1rem;
+}
