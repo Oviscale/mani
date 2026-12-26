@@ -46,3 +46,63 @@ export function degreeMap(edges: { src: number; dst: number }[]): Map<number, nu
 export function isHub(degree: number, maxDegree: number): boolean {
   return maxDegree > 0 && degree >= Math.max(5, maxDegree * 0.45);
 }
+
+/**
+ * Timeline placement.
+ *
+ * An undated entry is a distinct state, not a year to guess. The formula this
+ * replaces read `node.temporalFrom ?? 1900 + Math.round(hashNumber(node.id) * 126)`,
+ * so every undated entry was placed at a height derived from a hash of its id,
+ * under a legend reading "older -> recent". The live graph returns
+ * temporalFrom null for 270 of 270 entries, so every position on that axis was
+ * fabricated. A discriminated union makes that unwriteable rather than merely
+ * discouraged: there is no year to read on an undated placement.
+ */
+export type TimelinePlacement =
+  | { kind: "dated"; year: number; x: number; y: number }
+  | { kind: "undated"; x: number; y: number };
+
+/** Undated entries sit in their own lane below every possible dated year. */
+export const UNDATED_LANE_Y = 1200;
+
+const YEAR_PIXELS = 3;
+const YEAR_ORIGIN = 1960;
+const STAGGER_LANES = 7;
+const STAGGER_PIXELS = 38;
+
+export function timelinePlacement(input: {
+  id: number;
+  temporalFrom: number | null;
+  groupNumber: number;
+  groupCount: number;
+  inGroup: number;
+}): TimelinePlacement {
+  const x = input.groupNumber * 250 - input.groupCount * 125;
+  if (input.temporalFrom == null) {
+    // No per-node stagger from the id: two undated entries must not read as
+    // differently dated. They stagger by position within the group only.
+    return { kind: "undated", x, y: UNDATED_LANE_Y + (input.inGroup % STAGGER_LANES) * STAGGER_PIXELS };
+  }
+  return {
+    kind: "dated",
+    year: input.temporalFrom,
+    x,
+    y: (input.temporalFrom - YEAR_ORIGIN) * YEAR_PIXELS + (input.inGroup % STAGGER_LANES) * STAGGER_PIXELS,
+  };
+}
+
+/** What the legend is allowed to claim: the real counts and the real span. */
+export function timelineSummary(nodes: readonly { temporalFrom: number | null }[]): {
+  dated: number;
+  undated: number;
+  minYear: number | null;
+  maxYear: number | null;
+} {
+  const years = nodes.flatMap((node) => (node.temporalFrom == null ? [] : [node.temporalFrom]));
+  return {
+    dated: years.length,
+    undated: nodes.length - years.length,
+    minYear: years.length === 0 ? null : Math.min(...years),
+    maxYear: years.length === 0 ? null : Math.max(...years),
+  };
+}

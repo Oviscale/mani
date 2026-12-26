@@ -24,7 +24,7 @@ test.describe("public discovery", () => {
     await page.goto("/");
     await expect(page.locator('[data-renderer="sigma-graphology"]')).toBeVisible();
     const graph = page.locator('[data-renderer="sigma-graphology"]');
-    for (const [label, value] of [["Atlas", "atlas"], ["Constellation", "constellation"], ["Living Map", "living-map"]] as const) {
+    for (const [label, value] of [["Atlas", "atlas"], ["Constellation", "constellation"], ["Timeline", "timeline"]] as const) {
       await page.getByRole("button", { name: label, exact: true }).click();
       await expect(graph).toHaveAttribute("data-graph-view", value);
       await expect(page.getByRole("button", { name: label, exact: true })).toHaveAttribute("aria-pressed", "true");

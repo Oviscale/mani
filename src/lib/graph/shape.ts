@@ -1,5 +1,7 @@
 // Pure graph-shaping logic. No DB access here, so it is fully unit-testable.
 
+import { evidenceTier, type EvidenceTier } from "@/lib/content/evidence-tier";
+
 /**
  * A print or online reference backing a hydrated entry.
  *
@@ -88,6 +90,8 @@ export type GraphNode = {
   degree: number;
   /** True if the entry has a usable evidence URL — a cited source or a reference link. */
   evidenced: boolean;
+  /** 0 none, 1 one or two pages, 2 three or four, 3 five or more. */
+  evidenceTier: EvidenceTier;
   /** The first usable http(s) evidence URL, for the "Source" row; null when none. */
   sourceUrl: string | null;
 };
@@ -132,7 +136,11 @@ export function toGraphPayload(entities: EntityRow[], edges: EdgeRow[]): GraphPa
     nodes: live.map((e) => {
       const refs = Array.isArray(e.references_json) ? e.references_json : [];
       const refUrls = refs.map((r) => (r && typeof r.url === "string" ? r.url : null));
-      const sourceUrl = firstHttpUrl([e.source, ...refUrls]);
+      // Hydrated references come FIRST. The old order put e.source ahead of
+      // them, so a wrong seed source could never be corrected by hydration -
+      // and seed-caribbean.ts made that source a mandatory positional field.
+      const sourceUrl = firstHttpUrl([...refUrls, e.source]);
+      const tier = evidenceTier({ pages: [...refUrls, e.source] });
       return {
         id: e.id,
         slug: e.slug,
@@ -146,7 +154,8 @@ export function toGraphPayload(entities: EntityRow[], edges: EdgeRow[]): GraphPa
         contributorId: e.contributor_id,
         recordedAt: e.recorded_at,
         degree: degree.get(e.id) ?? 0,
-        evidenced: sourceUrl != null,
+        evidenced: tier > 0,
+        evidenceTier: tier,
         sourceUrl,
       };
     }),

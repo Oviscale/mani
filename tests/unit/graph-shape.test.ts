@@ -83,3 +83,75 @@ describe("planCorrection", () => {
     });
   });
 });
+
+describe("evidence tier on the graph payload", () => {
+  const ref = (url: string, title = "T") => ({ kind: "web" as const, title, url });
+
+  it("prefers a hydrated reference over a legacy seed source", () => {
+    // The defect: firstHttpUrl([e.source, ...refUrls]) put the seed value first,
+    // so hydration could never correct a wrong seed source. seed-caribbean.ts
+    // made that URL mandatory, which is how Ada Phillips came to cite the
+    // article about Kath Locke.
+    const [n] = toGraphPayload(
+      [
+        ent(1, {
+          source: "https://en.wikipedia.org/wiki/Kath_Locke",
+          references_json: [ref("https://racearchive.org.uk/ada-phillips")],
+        }),
+      ],
+      [],
+    ).nodes;
+    expect(n?.sourceUrl).toBe("https://racearchive.org.uk/ada-phillips");
+  });
+
+  it("still falls back to the seed source when nothing is hydrated", () => {
+    const [n] = toGraphPayload([ent(1, { source: "https://example.org/a", references_json: null })], []).nodes;
+    expect(n?.sourceUrl).toBe("https://example.org/a");
+  });
+
+  it("reports a tier, not only a boolean", () => {
+    const [n] = toGraphPayload([ent(1, { source: null, references_json: null })], []).nodes;
+    expect(n?.evidenceTier).toBe(0);
+  });
+
+  it("CONTROL five Wikipedia articles do not out-rank one real publisher", () => {
+    const [wikiOnly] = toGraphPayload(
+      [
+        ent(1, {
+          source: null,
+          references_json: ["A", "B", "C", "D", "E"].map((t) => ref(`https://en.wikipedia.org/wiki/${t}`, t)),
+        }),
+      ],
+      [],
+    ).nodes;
+    // Five articles on one host are one page, so this is tier 1, not tier 3.
+    expect(wikiOnly?.evidenceTier).toBe(1);
+  });
+
+  it("reaches tier 2 on three distinct publishers", () => {
+    const [n] = toGraphPayload(
+      [
+        ent(1, {
+          source: null,
+          references_json: [
+            ref("https://en.wikipedia.org/wiki/X"),
+            ref("https://racearchive.org.uk/a"),
+            ref("https://manchester.gov.uk/b"),
+          ],
+        }),
+      ],
+      [],
+    ).nodes;
+    expect(n?.evidenceTier).toBe(2);
+  });
+
+  it("keeps evidenced in step with the tier so the two cannot drift", () => {
+    const rows = [
+      ent(1, { source: null, references_json: null }),
+      ent(2, { source: "https://example.org/a", references_json: null }),
+    ];
+    for (const node of toGraphPayload(rows, []).nodes) {
+      expect(node.evidenced).toBe(node.evidenceTier > 0);
+    }
+  });
+});

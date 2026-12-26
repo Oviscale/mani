@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import Graph from "graphology";
 import type Sigma from "sigma";
-import { isHub } from "@/lib/graph/layout";
+import { isHub, timelinePlacement, timelineSummary } from "@/lib/graph/layout";
 import { CATEGORY_SLOTS, categorySlot } from "@/lib/graph/palette";
 
 export type GNode = {
@@ -24,7 +24,7 @@ export type GNode = {
 };
 export type GEdge = { src: number; dst: number; rel: string; confidence: number };
 
-type GraphView = "atlas" | "constellation" | "living-map";
+type GraphView = "atlas" | "constellation" | "timeline";
 type EvidenceState = "evidenced" | "unverified";
 type GraphTokens = { bg: string; seed: string; halo: string; edge: string; edgeDirect: string };
 
@@ -35,7 +35,7 @@ const FALLBACK_TOKENS: GraphTokens = { bg: "#0b1017", seed: "#22D3AA", halo: "rg
 const MODE_NOTES: Record<GraphView, string> = {
   atlas: "Atlas: clusters by community",
   constellation: "Constellation: orbits by community",
-  "living-map": "Living Map: time-ordered flow",
+  timeline: "Timeline: ordered by recorded date",
 };
 
 function safeSource(value: string | null): URL | null {
@@ -117,8 +117,8 @@ function layoutNodes(nodes: GNode[], view: GraphView): Map<number, { x: number; 
       const a = (inGroup / groupSize) * Math.PI * 2 + groupNumber * 0.55;
       result.set(node.id, { x: Math.cos(a) * orbit, y: Math.sin(a) * orbit });
     } else {
-      const year = node.temporalFrom ?? 1900 + Math.round(hashNumber(node.id) * 126);
-      result.set(node.id, { x: groupNumber * 250 - groupCount * 125, y: (year - 1960) * 3 + (inGroup % 7) * 38 });
+      const placed = timelinePlacement({ id: node.id, temporalFrom: node.temporalFrom, groupNumber, groupCount, inGroup });
+      result.set(node.id, { x: placed.x, y: placed.y });
     }
   });
   return result;
@@ -251,6 +251,11 @@ export default function NodeAscentGraph({ nodes, edges }: { nodes: GNode[]; edge
     for (const node of visibleNodes) counts.set(node.category, (counts.get(node.category) ?? 0) + 1);
     return Array.from(counts.entries()).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([category]) => category);
   }, [visibleNodes]);
+
+  // What the legend is allowed to claim. Read from the visible entries, never
+  // assumed: the live graph currently returns no date at all, so the legend has
+  // to say that rather than imply a span.
+  const timeSpan = useMemo(() => timelineSummary(visibleNodes), [visibleNodes]);
 
   useEffect(() => {
     const container = containerRef.current;
@@ -494,10 +499,10 @@ export default function NodeAscentGraph({ nodes, edges }: { nodes: GNode[]; edge
               <input id="gw-ask-input" type="text" placeholder="Ask the archive…" autoComplete="off" aria-describedby="gw-ask-note" />
               <button type="submit">Ask</button>
             </form>
-            <div className="gw-segmented gw-modes" role="group" aria-label="Graph presentation"><button type="button" aria-pressed={graphView === "atlas"} onClick={() => setGraphView("atlas")}>Atlas</button><button type="button" aria-pressed={graphView === "constellation"} onClick={() => setGraphView("constellation")}>Constellation</button><button type="button" aria-pressed={graphView === "living-map"} onClick={() => setGraphView("living-map")}>Living Map</button></div>
+            <div className="gw-segmented gw-modes" role="group" aria-label="Graph presentation"><button type="button" aria-pressed={graphView === "atlas"} onClick={() => setGraphView("atlas")}>Atlas</button><button type="button" aria-pressed={graphView === "constellation"} onClick={() => setGraphView("constellation")}>Constellation</button><button type="button" aria-pressed={graphView === "timeline"} onClick={() => setGraphView("timeline")}>Timeline</button></div>
           </div>
           <p className="gw-mode-caption">
-            Each is a distinct layout. Atlas: clusters by community · Constellation: orbits by community · Living Map: time-ordered flow.
+            Each is a distinct layout. Atlas: clusters by community · Constellation: orbits by community · Timeline: ordered by recorded date, with undated entries in their own lane.
             <span className="sr-only" aria-live="polite"> Showing {MODE_NOTES[graphView]}.</span>
           </p>
           <p className="gw-ask-note" id="gw-ask-note" role="status">{askNotice ? "Ask the archive is a preview and is not connected yet. Use “Filter entries” to narrow the graph." : "Ask the archive is a preview, not yet connected."}</p>
@@ -523,7 +528,9 @@ export default function NodeAscentGraph({ nodes, edges }: { nodes: GNode[]; edge
             </ul>
             <p className="gw-scale">
               <span className="gw-ramp" aria-hidden="true"><i className="gw-ramp-a1" /><i className="gw-ramp-a2" /><i className="gw-ramp-a3" /><i className="gw-ramp-a4" /></span>
-              older → recent (undated solid)
+              {timeSpan.dated === 0
+                ? `no entry carries a date yet (${timeSpan.undated} undated)`
+                : `${timeSpan.minYear}–${timeSpan.maxYear}, older → recent · ${timeSpan.undated} undated`}
               <span aria-hidden="true">·</span>
               <span className="gw-ramp" aria-hidden="true"><i className="gw-ramp-s1" /><i className="gw-ramp-s2" /><i className="gw-ramp-s3" /></span>
               size = relationships

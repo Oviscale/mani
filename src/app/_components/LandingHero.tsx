@@ -3,6 +3,7 @@
 // full copy and the real, cited node cards. The ambient squares are a fixed,
 // deterministic set so the server and client markup always match.
 
+import { PUBLIC_STATS } from "@/lib/stats/public-stats";
 import { CommonsImage } from "@/app/_components/CommonsImage";
 
 export type FeaturedCard = {
@@ -69,23 +70,23 @@ export default function LandingHero({ nodeCount, edgeCount, citedCount, imageCou
       </div>
 
       <div className="lh-wrap">
-        <p className="lh-eyebrow">Greater Manchester · mapped and cited</p>
+        <p className="lh-eyebrow">Greater Manchester · mapped and sourced</p>
         <h1 id="lh-title" className="lh-title">
           Everything that makes <em>Manchester</em>, Manchester.
         </h1>
         <p className="lh-sub">
           People, places, football, music, co-ops and the words we actually say, gathered into one
-          connected map of the city, with every entry traced back to a real source.
+          connected map of the city. Every entry shows the sources behind it, and how many.
         </p>
         <div className="lh-cta">
           <a className="lh-btn lh-btn--primary" href="#graph-main">Explore the graph →</a>
           <a className="lh-btn lh-btn--ghost" href="#lh-featured">See what&rsquo;s inside</a>
         </div>
         <dl className="lh-stat">
-          <div><dt>{nodeCount.toLocaleString("en-GB")}</dt><dd>Entries</dd></div>
-          <div><dt>{edgeCount.toLocaleString("en-GB")}</dt><dd>Connections</dd></div>
-          <div><dt>{citedCount.toLocaleString("en-GB")}</dt><dd>Written &amp; cited</dd></div>
-          <div><dt>{imageCount.toLocaleString("en-GB")}</dt><dd>CC images</dd></div>
+          <div><dt>{nodeCount.toLocaleString("en-GB")}</dt><dd>{PUBLIC_STATS.entries.label}</dd></div>
+          <div><dt>{edgeCount.toLocaleString("en-GB")}</dt><dd>{PUBLIC_STATS.connections.label}</dd></div>
+          <div><dt>{citedCount.toLocaleString("en-GB")}</dt><dd>{PUBLIC_STATS.writtenUp.label}</dd></div>
+          <div><dt>{imageCount.toLocaleString("en-GB")}</dt><dd>{PUBLIC_STATS.images.label}</dd></div>
         </dl>
 
         {cards.length > 0 && (

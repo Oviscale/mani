@@ -13,7 +13,7 @@ test.describe("production smoke", () => {
   test("graph presentation modes Atlas, Constellation and Living Map each apply", async ({ page }) => {
     await page.goto("/");
     const graph = page.locator('[data-renderer="sigma-graphology"]');
-    for (const [label, value] of [["Atlas", "atlas"], ["Constellation", "constellation"], ["Living Map", "living-map"]] as const) {
+    for (const [label, value] of [["Atlas", "atlas"], ["Constellation", "constellation"], ["Timeline", "timeline"]] as const) {
       await page.getByRole("button", { name: label, exact: true }).click();
       await expect(graph).toHaveAttribute("data-graph-view", value);
     }

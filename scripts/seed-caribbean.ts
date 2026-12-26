@@ -2,55 +2,71 @@
 // Every entity is sourced (see the fourth column). Default contributor: Edwin Luther.
 // Idempotent. Usage: node --env-file=.env.local scripts/seed-caribbean.ts
 import { Pool } from "@neondatabase/serverless";
+import { resolveSharedSources, validateSeed, type SeedEntity } from "../src/lib/content/seed-record.ts";
 
 const COMMUNITY = "caribbean-manchester";
 const ORIGIN = "caribbean-2026-11";
 const CONTRIB = "mani:contrib/edwin-luther";
 
-// [label, type, category, sourceUrl]
-const E: [string, string, string, string][] = [
-  ["Moss Side", "place", "Why You Love Manchester", "https://en.wikipedia.org/wiki/Moss_Side"],
-  ["Hulme", "place", "Why You Love Manchester", "https://en.wikipedia.org/wiki/Moss_Side"],
-  ["Chorlton-on-Medlock Town Hall", "place", "Why You Love Manchester", "https://historicengland.org.uk/listing/the-list/list-entry/1283062"],
-  ["Kath Locke", "person", "Political & Community Leaders", "https://en.wikipedia.org/wiki/Kath_Locke"],
-  ["Elouise Edwards", "person", "Political & Community Leaders", "https://en.wikipedia.org/wiki/Elouise_Edwards"],
-  ["Ada Phillips", "person", "Political & Community Leaders", "https://en.wikipedia.org/wiki/Kath_Locke"],
-  ["Coca Clarke", "person", "Political & Community Leaders", "https://themeteor.org/2018/09/02/black-power-activist-coca-clarke/"],
-  ["Len Johnson", "person", "Political & Community Leaders", "https://en.wikipedia.org/wiki/Len_Johnson_(boxer)"],
-  ["Ras Makonnen", "person", "Political & Community Leaders", "https://www.racearchive.org.uk/?p=5431"],
-  ["Peter Milliard", "person", "Political & Community Leaders", "https://www.racearchive.org.uk/?p=5235"],
-  ["Louise Da-Cocodia", "person", "Political & Community Leaders", "https://en.wikipedia.org/wiki/Louise_Da-Cocodia"],
-  ["Olive Morris", "person", "Political & Community Leaders", "https://en.wikipedia.org/wiki/Olive_Morris"],
-  ["Erinma Bell", "person", "Political & Community Leaders", "https://themeteor.org/2020/10/30/dr-erinma-bell/"],
-  ["Locita Brandy", "person", "Political & Community Leaders", "https://en.wikipedia.org/wiki/Manchester_Caribbean_Carnival"],
-  ["Kwame Nkrumah", "person", "Political & Community Leaders", "https://www.manchester.ac.uk/discover/news/manchesters-role-in-the-african-independence-movement/"],
-  ["Jomo Kenyatta", "person", "Political & Community Leaders", "https://www.manchester.ac.uk/discover/news/manchesters-role-in-the-african-independence-movement/"],
-  ["George Padmore", "person", "Political & Community Leaders", "https://www.mmu.ac.uk/news-and-events/news/story/university-marks-80th-anniversary-historic-fifth-pan-african-congress"],
-  ["Ahmed Iqbal Ullah", "person", "Political & Community Leaders", "https://www.library.manchester.ac.uk/aiu-race-centre/about/history/"],
-  ["Shirin Hirsch", "person", "Academia", "https://mmu.ac.uk/staff/profile/dr-shirin-hirsch"],
-  ["SuAndi", "person", "Art", "https://en.wikipedia.org/wiki/SuAndi"],
-  ["Kath Locke Centre", "org", "Community Groups", "https://www.thebiglifegroup.com/service/kath-locke-centre/"],
-  ["Abasindi Co-operative", "org", "Community Groups", "https://en.wikipedia.org/wiki/Kath_Locke"],
-  ["Manchester Black Women's Co-operative", "org", "Community Groups", "https://en.wikipedia.org/wiki/Kath_Locke"],
-  ["West Indian Sports & Social Club", "org", "Community Groups", "https://britbrief.co.uk/business/property/manchesters-windrush-club-faces-demolition-threat.html"],
-  ["Moss Side Millennium Powerhouse", "org", "Community Groups", "https://youthcharter.org/youthwise-project/moss-side-millennium-powerhouse"],
-  ["Windrush Millennium Centre", "org", "Community Groups", "https://en.wikipedia.org/wiki/Moss_Side"],
-  ["Ahmed Iqbal Ullah RACE Centre", "org", "Academia", "https://www.library.manchester.ac.uk/aiu-race-centre/about/history/"],
-  ["Nigerian Community Greater Manchester", "org", "Community Groups", "https://opencharities.uk/ew/1186245"],
-  ["Niamos Centre", "org", "Community Groups", "https://en.wikipedia.org/wiki/Elouise_Edwards"],
-  ["Arawak Walton Housing Association", "org", "Community Groups", "https://en.wikipedia.org/wiki/Elouise_Edwards"],
-  ["New International Club", "org", "Community Groups", "https://en.wikipedia.org/wiki/Len_Johnson_(boxer)"],
-  ["CARISMA", "org", "Community Groups", "https://themeteor.org/2020/10/30/dr-erinma-bell/"],
-  ["National Black Arts Alliance", "org", "Art", "https://en.wikipedia.org/wiki/SuAndi"],
-  ["Fifth Pan-African Congress", "event", "Why You Love Manchester", "https://www.manchester.ac.uk/discover/news/manchesters-role-in-the-african-independence-movement/"],
-  ["Roots Festival", "event", "Owt Else", "https://en.wikipedia.org/wiki/Elouise_Edwards"],
-  ["Manchester Caribbean Carnival", "event", "Why You Love Manchester", "https://en.wikipedia.org/wiki/Manchester_Caribbean_Carnival"],
-  ["1981 Moss Side riot", "event", "Why You Love Manchester", "https://en.wikipedia.org/wiki/1981_Moss_Side_riot"],
-  ["Windrush Generations: Manchester Voices", "event", "Picture Archive", "https://www.creativetourist.com/event/windrush-generations-manchester-voices/"],
-  ["Red commemorative plaque, 1945 Congress", "work", "Why You Love Manchester", "https://en.wikipedia.org/wiki/Kath_Locke"],
-  ["In the Shadow of Enoch Powell", "work", "Books", "https://mmu.ac.uk/staff/profile/dr-shirin-hirsch"],
-  ["Photojournalism and the Moss Side Riots of 1981", "work", "Books", "https://mmu.ac.uk/staff/profile/dr-shirin-hirsch"],
-  ["SussedBlackWoman", "media", "Picture Archive", "https://en.wikipedia.org/wiki/SuAndi"],
+// Seeds the Caribbean / African-Caribbean & Pan-African community of Manchester.
+// Idempotent. Usage: node --env-file=.env.local scripts/seed-caribbean.ts
+//
+// SOURCES. Each row says how its page relates to its subject, because the
+// original four-tuple [label, type, category, sourceUrl] made the URL a
+// mandatory positional field and "no source" unexpressible. Rows written under
+// that type entered the nearest page that mentioned the subject: Hulme carried
+// the article about Moss Side, Ada Phillips the article about Kath Locke,
+// Locita Brandy the article about a carnival. The header here used to claim
+// "Every entity is sourced (see the fourth column)".
+//
+// The 20 rows marked `mentions` below were derived, not guessed: for each of
+// the 10 shared URLs the row whose label matches the page identifier keeps
+// `about` and the rest were downgraded. A mention is still evidence and is
+// still stored; it just cannot be presented as a page about the subject, and it
+// cannot carry a high evidence tier on its own.
+const E: SeedEntity[] = [
+  { label: "Moss Side", type: "place", category: "Why You Love Manchester", source: { url: "https://en.wikipedia.org/wiki/Moss_Side", relation: "about" } },
+  { label: "Hulme", type: "place", category: "Why You Love Manchester", source: { url: "https://en.wikipedia.org/wiki/Moss_Side", relation: "mentions" } },
+  { label: "Chorlton-on-Medlock Town Hall", type: "place", category: "Why You Love Manchester", source: { url: "https://historicengland.org.uk/listing/the-list/list-entry/1283062", relation: "about" } },
+  { label: "Kath Locke", type: "person", category: "Political & Community Leaders", source: { url: "https://en.wikipedia.org/wiki/Kath_Locke", relation: "about" } },
+  { label: "Elouise Edwards", type: "person", category: "Political & Community Leaders", source: { url: "https://en.wikipedia.org/wiki/Elouise_Edwards", relation: "about" } },
+  { label: "Ada Phillips", type: "person", category: "Political & Community Leaders", source: { url: "https://en.wikipedia.org/wiki/Kath_Locke", relation: "mentions" } },
+  { label: "Coca Clarke", type: "person", category: "Political & Community Leaders", source: { url: "https://themeteor.org/2018/09/02/black-power-activist-coca-clarke/", relation: "about" } },
+  { label: "Len Johnson", type: "person", category: "Political & Community Leaders", source: { url: "https://en.wikipedia.org/wiki/Len_Johnson_(boxer)", relation: "about" } },
+  { label: "Ras Makonnen", type: "person", category: "Political & Community Leaders", source: { url: "https://www.racearchive.org.uk/?p=5431", relation: "about" } },
+  { label: "Peter Milliard", type: "person", category: "Political & Community Leaders", source: { url: "https://www.racearchive.org.uk/?p=5235", relation: "about" } },
+  { label: "Louise Da-Cocodia", type: "person", category: "Political & Community Leaders", source: { url: "https://en.wikipedia.org/wiki/Louise_Da-Cocodia", relation: "about" } },
+  { label: "Olive Morris", type: "person", category: "Political & Community Leaders", source: { url: "https://en.wikipedia.org/wiki/Olive_Morris", relation: "about" } },
+  { label: "Erinma Bell", type: "person", category: "Political & Community Leaders", source: { url: "https://themeteor.org/2020/10/30/dr-erinma-bell/", relation: "about" } },
+  { label: "Locita Brandy", type: "person", category: "Political & Community Leaders", source: { url: "https://en.wikipedia.org/wiki/Manchester_Caribbean_Carnival", relation: "mentions" } },
+  { label: "Kwame Nkrumah", type: "person", category: "Political & Community Leaders", source: { url: "https://www.manchester.ac.uk/discover/news/manchesters-role-in-the-african-independence-movement/", relation: "about" } },
+  { label: "Jomo Kenyatta", type: "person", category: "Political & Community Leaders", source: { url: "https://www.manchester.ac.uk/discover/news/manchesters-role-in-the-african-independence-movement/", relation: "mentions" } },
+  { label: "George Padmore", type: "person", category: "Political & Community Leaders", source: { url: "https://www.mmu.ac.uk/news-and-events/news/story/university-marks-80th-anniversary-historic-fifth-pan-african-congress", relation: "about" } },
+  { label: "Ahmed Iqbal Ullah", type: "person", category: "Political & Community Leaders", source: { url: "https://www.library.manchester.ac.uk/aiu-race-centre/about/history/", relation: "about" } },
+  { label: "Shirin Hirsch", type: "person", category: "Academia", source: { url: "https://mmu.ac.uk/staff/profile/dr-shirin-hirsch", relation: "about" } },
+  { label: "SuAndi", type: "person", category: "Art", source: { url: "https://en.wikipedia.org/wiki/SuAndi", relation: "about" } },
+  { label: "Kath Locke Centre", type: "org", category: "Community Groups", source: { url: "https://www.thebiglifegroup.com/service/kath-locke-centre/", relation: "about" } },
+  { label: "Abasindi Co-operative", type: "org", category: "Community Groups", source: { url: "https://en.wikipedia.org/wiki/Kath_Locke", relation: "mentions" } },
+  { label: "Manchester Black Women's Co-operative", type: "org", category: "Community Groups", source: { url: "https://en.wikipedia.org/wiki/Kath_Locke", relation: "mentions" } },
+  { label: "West Indian Sports & Social Club", type: "org", category: "Community Groups", source: { url: "https://britbrief.co.uk/business/property/manchesters-windrush-club-faces-demolition-threat.html", relation: "about" } },
+  { label: "Moss Side Millennium Powerhouse", type: "org", category: "Community Groups", source: { url: "https://youthcharter.org/youthwise-project/moss-side-millennium-powerhouse", relation: "about" } },
+  { label: "Windrush Millennium Centre", type: "org", category: "Community Groups", source: { url: "https://en.wikipedia.org/wiki/Moss_Side", relation: "mentions" } },
+  { label: "Ahmed Iqbal Ullah RACE Centre", type: "org", category: "Academia", source: { url: "https://www.library.manchester.ac.uk/aiu-race-centre/about/history/", relation: "mentions" } },
+  { label: "Nigerian Community Greater Manchester", type: "org", category: "Community Groups", source: { url: "https://opencharities.uk/ew/1186245", relation: "about" } },
+  { label: "Niamos Centre", type: "org", category: "Community Groups", source: { url: "https://en.wikipedia.org/wiki/Elouise_Edwards", relation: "mentions" } },
+  { label: "Arawak Walton Housing Association", type: "org", category: "Community Groups", source: { url: "https://en.wikipedia.org/wiki/Elouise_Edwards", relation: "mentions" } },
+  { label: "New International Club", type: "org", category: "Community Groups", source: { url: "https://en.wikipedia.org/wiki/Len_Johnson_(boxer)", relation: "mentions" } },
+  { label: "CARISMA", type: "org", category: "Community Groups", source: { url: "https://themeteor.org/2020/10/30/dr-erinma-bell/", relation: "mentions" } },
+  { label: "National Black Arts Alliance", type: "org", category: "Art", source: { url: "https://en.wikipedia.org/wiki/SuAndi", relation: "mentions" } },
+  { label: "Fifth Pan-African Congress", type: "event", category: "Why You Love Manchester", source: { url: "https://www.manchester.ac.uk/discover/news/manchesters-role-in-the-african-independence-movement/", relation: "mentions" } },
+  { label: "Roots Festival", type: "event", category: "Owt Else", source: { url: "https://en.wikipedia.org/wiki/Elouise_Edwards", relation: "mentions" } },
+  { label: "Manchester Caribbean Carnival", type: "event", category: "Why You Love Manchester", source: { url: "https://en.wikipedia.org/wiki/Manchester_Caribbean_Carnival", relation: "about" } },
+  { label: "1981 Moss Side riot", type: "event", category: "Why You Love Manchester", source: { url: "https://en.wikipedia.org/wiki/1981_Moss_Side_riot", relation: "about" } },
+  { label: "Windrush Generations: Manchester Voices", type: "event", category: "Picture Archive", source: { url: "https://www.creativetourist.com/event/windrush-generations-manchester-voices/", relation: "about" } },
+  { label: "Red commemorative plaque, 1945 Congress", type: "work", category: "Why You Love Manchester", source: { url: "https://en.wikipedia.org/wiki/Kath_Locke", relation: "mentions" } },
+  { label: "In the Shadow of Enoch Powell", type: "work", category: "Books", source: { url: "https://mmu.ac.uk/staff/profile/dr-shirin-hirsch", relation: "mentions" } },
+  { label: "Photojournalism and the Moss Side Riots of 1981", type: "work", category: "Books", source: { url: "https://mmu.ac.uk/staff/profile/dr-shirin-hirsch", relation: "mentions" } },
+  { label: "SussedBlackWoman", type: "media", category: "Picture Archive", source: { url: "https://en.wikipedia.org/wiki/SuAndi", relation: "mentions" } },
 ];
 
 // [srcLabel, rel, dstLabel] — "Manchester" resolves to the existing Manchester node.
@@ -97,12 +113,31 @@ async function main() {
       "insert into contributors (id, display_name) values ($1, 'Edwin Luther') on conflict (id) do nothing",
       [CONTRIB],
     );
-    for (const [label, type, category, source] of E) {
+    // Fail closed on a malformed row, and downgrade any second claim on a page
+    // already held as the about-source of another entity. Both are reported.
+    const problems = validateSeed(E);
+    if (problems.length > 0) {
+      console.error(JSON.stringify({ level: "error", msg: "caribbean seed rejected", problems }));
+      process.exit(1);
+    }
+    const { resolved: entities, downgraded } = resolveSharedSources(E);
+    if (downgraded.length > 0) {
+      console.warn(JSON.stringify({ level: "warn", msg: "sources downgraded to mentions", downgraded }));
+    }
+    for (const { label, type, category, source } of entities) {
+      // `source` is the page ABOUT this entity, so a mentions-only page does not
+      // go there - that is what made the badge claim more than the page supported.
+      // It is kept as a reference instead, so the evidence survives and still
+      // counts toward the evidence tier.
+      const aboutUrl = source?.relation === "about" ? source.url : null;
+      const references = source === undefined || source.relation === "about"
+        ? null
+        : JSON.stringify([{ kind: "web", title: label, url: source.url, note: `page is ${source.relation}, not about, this subject` }]);
       const r = await client.query(
-        `insert into entities (slug, label, type, category, community, content_location, source, origin_tag, contributor_id, status)
-         values ($1,$2,$3,$4,$5,$6,$7,$8,$9,'published')
+        `insert into entities (slug, label, type, category, community, content_location, source, references_json, origin_tag, contributor_id, status)
+         values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,'published')
          on conflict (slug) do nothing returning id`,
-        [slug(label), label, type, category, COMMUNITY, type === "place" ? label : "Moss Side, Manchester", source, ORIGIN, CONTRIB],
+        [slug(label), label, type, category, COMMUNITY, type === "place" ? label : "Moss Side, Manchester", aboutUrl, references, ORIGIN, CONTRIB],
       );
       if (r.rowCount) ents++;
     }
