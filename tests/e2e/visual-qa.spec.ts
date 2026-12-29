@@ -3,6 +3,7 @@ import {
   brokenImages,
   consoleDefects,
   deadLinks,
+  duplicateRequests,
   formatDefects,
   headingDefect,
   invisibleImages,
@@ -240,6 +241,16 @@ for (const route of ROUTES) {
       const page = await context.newPage();
       try {
         const problems: string[] = [];
+        // Static assets the page fetched, to catch a file downloaded twice.
+        // Query strings are stripped: Next appends a deployment id that is the
+        // same on both requests, but keeping it would make any cache-busted
+        // pair look like two different files.
+        const assetRequests: string[] = [];
+        page.on("request", (req) => {
+          if (/\.(woff2?|js|css|png|jpe?g|svg|webp|avif)(\?|$)/.test(req.url())) {
+            assetRequests.push(req.url().split("?")[0]!);
+          }
+        });
         page.on("console", (msg) => {
           // Warnings count. The only one this site produced was an
           // "Unrecognized feature: 'interest-cohort'" from a Permissions-Policy
@@ -284,6 +295,7 @@ for (const route of ROUTES) {
 
         const defects: Defect[] = [
           ...consoleDefects(problems, IGNORED_CONSOLE),
+          ...duplicateRequests(assetRequests),
           ...brokenImages(images),
           ...missingAltText(images),
           ...upscaledImages(images),

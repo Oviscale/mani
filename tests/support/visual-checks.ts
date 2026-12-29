@@ -198,3 +198,29 @@ export function formatDefects(route: string, viewport: number, defects: readonly
   const lines = defects.map((d) => `  [${d.kind}] ${d.where}\n      ${d.detail}`);
   return `${defects.length} visual defect(s) on ${route} at ${viewport}px:\n${lines.join("\n")}`;
 }
+
+/**
+ * A resource the page fetched more than once.
+ *
+ * Found by measurement, not by review: the single font file Next preloaded was
+ * requested twice on every page of the deployed preview, because the preload
+ * link never matched the @font-face request. The response was cacheable and
+ * CORS-clean, document.fonts confirmed the face was applied, and nothing failed
+ * — so no existing check could see it. A duplicate download of the primary font
+ * on every page view is a real cost that reports as success.
+ *
+ * `allowance` exists because a legitimate page can request one URL twice: a
+ * navigation that is retried, or an image used in two places before the cache
+ * warms. Two identical font or script fetches is not that.
+ */
+export function duplicateRequests(urls: readonly string[], allowance = 1): Defect[] {
+  const counts = new Map<string, number>();
+  for (const url of urls) counts.set(url, (counts.get(url) ?? 0) + 1);
+  return Array.from(counts.entries())
+    .filter(([, count]) => count > allowance)
+    .map(([url, count]) => ({
+      kind: "duplicate-request",
+      where: url,
+      detail: `requested ${count} times; a preload that does not match its eventual request downloads the file twice`,
+    }));
+}

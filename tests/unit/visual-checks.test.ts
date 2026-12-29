@@ -3,6 +3,7 @@ import {
   brokenImages,
   consoleDefects,
   deadLinks,
+  duplicateRequests,
   formatDefects,
   headingDefect,
   invisibleImages,
@@ -440,5 +441,39 @@ describe("srcset density correction", () => {
     // 500px slot is 0.6x whatever the screen is.
     expect(upscaledImages([img({ naturalWidth: 300, clientWidth: 500, devicePixelRatio: 1, hasWidthDescriptorSrcset: true })])).toHaveLength(1);
     expect(upscaledImages([img({ naturalWidth: 300, clientWidth: 500, devicePixelRatio: 3, hasWidthDescriptorSrcset: true })])).toHaveLength(1);
+  });
+});
+
+describe("duplicateRequests", () => {
+  it("passes a page that fetches each resource once", () => {
+    expect(duplicateRequests(["/a.woff2", "/b.woff2", "/c.js"])).toEqual([]);
+  });
+
+  it("CONTROL: flags the double font fetch measured on the preview", () => {
+    // 313510e2713fb214-s.p.woff2 was requested twice on every page because
+    // Next's preload link never matched the @font-face request.
+    const defects = duplicateRequests([
+      "/_next/static/media/313510e2713fb214-s.p.woff2",
+      "/_next/static/media/313510e2713fb214-s.p.woff2",
+      "/_next/static/media/cdec7fa3927eb560-s.woff2",
+    ]);
+    expect(defects).toHaveLength(1);
+    expect(defects[0]!.kind).toBe("duplicate-request");
+    expect(defects[0]!.where).toContain("313510e2713fb214");
+    expect(defects[0]!.detail).toContain("requested 2 times");
+  });
+
+  it("CONTROL: counts every repeat, not just the first", () => {
+    const defects = duplicateRequests(["/x", "/x", "/x", "/y", "/y"]);
+    expect(defects).toHaveLength(2);
+    expect(defects.find((d) => d.where === "/x")!.detail).toContain("3 times");
+  });
+
+  it("honours the allowance exactly", () => {
+    // allowance 1 means one fetch is fine and two is not; raising it to 2 must
+    // change that answer, or the parameter does nothing.
+    expect(duplicateRequests(["/x", "/x"], 1)).toHaveLength(1);
+    expect(duplicateRequests(["/x", "/x"], 2)).toEqual([]);
+    expect(duplicateRequests(["/x", "/x", "/x"], 2)).toHaveLength(1);
   });
 });

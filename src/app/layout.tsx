@@ -15,11 +15,21 @@ import "./globals.css";
 // preloading all of them everywhere, including on /login and /profile, which
 // render a card of body text.
 //
-// So only the UI face is preloaded. It sets every paragraph, label and nav item
-// on every route, so it is genuinely render-blocking content. The display and
-// mono faces swap in, which is what display: "swap" already promised; the cost
-// is a reflow on the headings rather than a warning on every page.
-const ui = Hanken_Grotesk({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-ui", display: "swap" });
+// Nothing is preloaded, including the UI face, because the preload was not
+// working. Measured against the deployed preview: the one file Next preloaded,
+// 313510e2713fb214-s.p.woff2, was requested TWICE on every page. The preload
+// never matched the @font-face request, so each page downloaded its primary
+// latin font twice and Chrome warned that the preload went unused - while
+// document.fonts confirmed the face WAS loaded and applied to body and h1.
+//
+// The response is not at fault: Cache-Control is public, max-age=31536000,
+// immutable and Access-Control-Allow-Origin is *. Next emits the link with
+// crossorigin="" (correct for a font) and nonce="" - an empty nonce, which is
+// where the match most likely fails. Rather than work around the framework,
+// the link is gone: one fetch instead of two, and the metric-matched
+// "Hanken Grotesk Fallback" that next/font already generates covers the gap
+// that display: "swap" opens.
+const ui = Hanken_Grotesk({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-ui", display: "swap", preload: false });
 const mono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-mono", display: "swap", preload: false });
 const display = Fraunces({ subsets: ["latin"], weight: ["400", "600", "900"], style: ["normal", "italic"], variable: "--font-display", display: "swap", preload: false });
 
