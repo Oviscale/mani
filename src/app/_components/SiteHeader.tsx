@@ -9,7 +9,7 @@ import { PRIMARY_NAV } from "@/lib/site-nav";
 export function SiteHeader() {
   return (
     <header className="oa-brand" aria-label="Manchester Mark Two">
-      <Link className="oa-brandmark" href="/" aria-label="Manchester, an open knowledge graph: home">
+      <Link className="oa-brandmark" href="/" aria-label="Oviscale: Manchester, an open knowledge graph, home">
         <svg className="oa-logo" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
           <g fill="#E6EAF0">
             <circle cx="32" cy="10" r="3.4" /><circle cx="44.93" cy="49.8" r="3.4" /><circle cx="32" cy="54" r="3.4" />

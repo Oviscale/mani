@@ -1,5 +1,10 @@
 :root {
   color-scheme: dark;
+  /* The fixed site footer's full height: 60px of content plus its 1px top
+     border. Every scrolling page reserves at least this much at the bottom, so
+     the footer never covers the last line. Hardcoding it in each shell is how
+     /search, /category, /login and /profile each ended up a few pixels short. */
+  --oa-foot-h: 61px;
   --bg: #0b0f17;
   --panel: #141b27;
   --panel-bd: #222c3c;
@@ -366,7 +371,7 @@ textarea:focus-visible {
 .oa-section-heading p:last-child { color: var(--dim); }
 /* 72px top, not 32px: the back link is the first thing in this wrapper and 32px
    left it under the 56px fixed header on /login and /profile. */
-.oa-simple-page { min-height: 100vh; padding: 72px 24px 32px; background: radial-gradient(circle at 70% 20%, rgba(34, 211, 170, .12), transparent 30%); }
+.oa-simple-page { min-height: 100vh; padding: 72px 24px calc(var(--oa-foot-h) + 16px); background: radial-gradient(circle at 70% 20%, rgba(34, 211, 170, .12), transparent 30%); }
 .oa-simple-nav { max-width: 900px; margin: 0 auto; font: 12px var(--mono); }
 .oa-simple-nav a { color: var(--text); text-decoration: none; }
 .oa-auth-card, .oa-profile-card { max-width: 720px; margin: 12vh auto 0; }
@@ -573,7 +578,7 @@ textarea:focus-visible {
   /* The 56px floor is the fixed header. the clamp gave 46px at 768, and a max-width:640px rule below gave 18px at 390,
      so the breadcrumb link sat under the header and could not be clicked at
      either width on /search and /category. Measured at all three widths. */
-  padding: clamp(56px, 6vw, 72px) clamp(18px, 7vw, 120px);
+  padding: clamp(56px, 6vw, 72px) clamp(18px, 7vw, 120px) calc(var(--oa-foot-h) + 16px);
   background: var(--bg);
   color: var(--text);
 }
@@ -615,7 +620,7 @@ textarea:focus-visible {
      so the breadcrumb link sat at y=20 under the 56px fixed header and could not
      be clicked at any scroll position on /search and /category at 390px. The
      clamp fix alone was a no-op here. */
-  .oa-content-shell { padding: 56px 12px 40px; }
+  .oa-content-shell { padding: 56px 12px calc(var(--oa-foot-h) + 16px); }
   .oa-content-shell article { padding: 22px 18px; }
   .oa-content-shell > nav { margin-bottom: 18px; line-height: 1.6; }
 }
@@ -733,7 +738,15 @@ textarea:focus-visible {
   right: 0;
   display: flex;
   align-items: center;
-  min-height: 60px;
+  /* Minus the 1px top border, so the rendered height is exactly --oa-foot-h. */
+  min-height: calc(var(--oa-foot-h) - 1px);
+  /* Without wrapping, every run of text in here is a flex item that shrinks to
+     its narrowest word: at 390px the licence link rendered as a four-line
+     column reading "CC / BY- / SA / 4.0". Wrapping moves an item to the next
+     row instead of crushing it. */
+  flex-wrap: wrap;
+  column-gap: 4px;
+  row-gap: 2px;
   padding: 0 180px 0 20px;
   background: var(--panel-ink);
   border-top: 1px solid var(--line);
@@ -1586,8 +1599,16 @@ button.gw-card:hover {
   .oa-nav {
     margin-left: auto;
   }
+  /* The footer wraps to four rows at 390px once the fixed "Add an entry" button
+     is kept clear of it, so the whole page's reserved space is redefined here
+     rather than on .oa-foot alone — the shells read this variable too, and a
+     value set on the footer would not reach them. 112px measured at 103px plus
+     one row of headroom, since the counts grow as the archive does. */
+  :root {
+    --oa-foot-h: 112px;
+  }
   .oa-foot {
-    padding: 0 140px 0 12px;
+    padding: 8px 128px 8px 12px;
   }
   .gw-context {
     padding: 10px 16px;
@@ -1665,7 +1686,10 @@ button.gw-card:hover {
    y=0 under the header and neither of its links could be clicked at any scroll
    position, so a node page had no way back to its category. Measured, not
    reviewed: elementFromPoint at the link centre returned the header. */
-.nd { background: var(--bg); color: var(--ink); min-height: 100vh; padding-top: 56px; padding-bottom: 64px; }
+/* The node page reserves the footer's height from the same variable as every
+   other shell. It held a hardcoded 64px, so when the footer wrapped to 112px
+   at a phone width the "Permanent URL" link went under it. */
+.nd { background: var(--bg); color: var(--ink); min-height: 100vh; padding-top: 56px; padding-bottom: calc(var(--oa-foot-h) + 16px); }
 .nd .nd-crumbs { max-width: 1240px; margin: 0 auto; padding: 16px; display: flex; flex-wrap: wrap; gap: 0.5em; font-size: 0.84rem; color: var(--muted); }
 .nd .nd-crumbs a { color: var(--muted); text-decoration: none; }
 .nd .nd-crumbs a:hover { color: var(--ink); text-decoration: underline; }
@@ -1829,4 +1853,59 @@ button.gw-card:hover {
   gap: 0.25rem 1.5rem;
   margin: 0.75rem 0 0;
   padding-left: 1.1rem;
+}
+
+/* ---------- header on a narrow phone ----------
+   The header needed 410px: logo and wordmark 103, four nav links 286, gaps and
+   padding. It is position: fixed, so anything past the right edge cannot be
+   scrolled to and the document reports no horizontal overflow for it. At 390px
+   "Profile" lost 20px; at 360px it lost 50 of its 62; at 320px it was gone.
+   Below 420px the wordmark gives way to the logo alone (the link keeps its
+   accessible name) and the nav tightens. Targets stay 44px tall. */
+@media (max-width: 419.98px) {
+  .oa-brand { gap: 6px; padding: 0 8px; }
+  .oa-brandmark { min-width: 28px; }
+  .oa-brandmark .oa-wm { display: none; }
+  .oa-nav { gap: 2px; margin-left: auto; }
+  .oa-nav a { padding: 0 4px; }
+}
+
+/* WCAG 2.2 AA, 2.5.8 Target Size (Minimum). Measured in a real browser at
+   tests/e2e/target-size.spec.ts, not read off the stylesheet: the table of
+   contents rendered its links 17 to 19px tall, the citation back-links 23.1 by
+   15, and the breadcrumb, footer and key-fact links 15 to 18.
+
+   The hit area is grown with padding rather than by making each link a flex or
+   block box. An inline-flex link is atomic: it cannot break across lines, and at
+   390px the footer's licence and "Add an entry" links each collapsed into a
+   four-line column. Padding on an inline box leaves the line box alone and still
+   enlarges the rectangle a pointer has to hit, which is what 2.5.8 measures. */
+.nd-crumbs a,
+.oa-content-shell > nav a,
+.oa-foot a,
+.nd-meta a {
+  padding-block: 5px;
+}
+.nd-facts dd a {
+  padding-block: 4px;
+}
+/* nowrap because at 390px a two-digit back-link wrapped between its arrow and
+   its number, leaving an 18.4px-wide target two lines tall. */
+.nd-refnum a {
+  display: inline-block;
+  min-width: 24px;
+  padding: 5px 3px;
+  text-align: center;
+  white-space: nowrap;
+}
+/* Each entry is its own line, so an inline-block here cannot strand a long
+   heading; the extra row margin keeps the enlarged areas from overlapping, which
+   would make the boundary between two entries ambiguous to click. */
+.nd-toc a {
+  display: inline-block;
+  min-height: 24px;
+  padding-block: 2px;
+}
+.nd-toc li {
+  margin: 5px 0;
 }

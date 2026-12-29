@@ -117,12 +117,21 @@ export async function fetchCategoryPage(category: string, limit: number, offset:
   return { rows: rows.map(normaliseTimestamps), total: count[0]?.count ?? 0 };
 }
 
+// ILIKE reads % as "any run of characters" and _ as "any single character", so a
+// term the user typed decides what the pattern means: "100%" matched every
+// published entity and "a_b" matched any three characters. The backslash is
+// escaped FIRST, otherwise escaping % would leave the backslash it added free to
+// be read as the escape of a wildcard the user supplied.
+function escapeLikeTerm(term: string): string {
+  return term.replace(/\\/g, "\\\\").replace(/[%_]/g, (char) => `\\${char}`);
+}
+
 export async function searchPublishedEntities(term: string, limit: number): Promise<EntityRow[]> {
-  const pattern = `%${term}%`;
+  const pattern = `%${escapeLikeTerm(term)}%`;
   const rows = await query<EntityRow>(
     `select ${ENTITY_COLS} from entities
        where superseded_at is null and status = 'published'
-         and (label ilike $1 or category ilike $1 or source ilike $1)
+         and (label ilike $1 escape '\\' or category ilike $1 escape '\\' or source ilike $1 escape '\\')
        order by label, id limit $2`,
      [pattern, limit],
   );

@@ -1,10 +1,16 @@
 import Link from "next/link";
+import type { Metadata } from "next";
 import { searchPublishedEntities } from "@/lib/db/content-repo";
+import { searchTerm } from "@/lib/content/routes";
 
 export const dynamic = "force-dynamic";
 
-export default async function SearchPage({ searchParams }: { searchParams: Promise<{ q?: string }> }) {
-  const q = ((await searchParams).q ?? "").trim().slice(0, 100);
+// Without this the page inherited the homepage title and the homepage canonical
+// from layout.tsx, so crawlers were told /search was a duplicate of /.
+export const metadata: Metadata = { title: "Search", alternates: { canonical: "/search" } };
+
+export default async function SearchPage({ searchParams }: { searchParams: Promise<{ q?: string | string[] }> }) {
+  const q = searchTerm((await searchParams).q);
   const rows = q ? await searchPublishedEntities(q, 50) : [];
   return (
     <div className="oa-content-shell">

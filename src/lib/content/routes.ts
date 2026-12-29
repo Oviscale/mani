@@ -33,3 +33,21 @@ export function pageOffset(page: number, pageSize = CONTENT_PAGE_SIZE): number {
 export function publicPath(kind: "node" | "category", value: string): string {
   return `/${kind}/${kind === "category" ? categorySlug(value as Category) : encodeURIComponent(value)}`;
 }
+
+/**
+ * The search box's value, made safe to hand to the database.
+ *
+ * Two inputs returned a 500 in production. A NUL byte, because Postgres refuses
+ * one in a text parameter. And a repeated parameter (?q=a&q=b), because Next
+ * passes it as an array and the page called .trim() on it. Control characters
+ * are removed, whitespace runs collapse to one space, and the first value of a
+ * repeated parameter is the one used.
+ */
+export function searchTerm(value: string | readonly string[] | undefined): string {
+  const first = typeof value === "string" ? value : value?.[0] ?? "";
+  return first
+    .replace(/[\t\n\r]+/g, " ")
+    .replace(/\p{Cc}/gu, "")
+    .trim()
+    .slice(0, 100);
+}

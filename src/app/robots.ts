@@ -14,7 +14,10 @@ import { publicUrl } from "@/lib/site";
 //               Mode use the normal Search index). Google-Extended only governs Gemini
 //               *training* and does NOT affect Search, so we allow it for reach.
 //   Perplexity— PerplexityBot (search index).
-// Only /api/ is withheld from every agent; everything else is open.
+// /api/ is withheld from every agent EXCEPT /api/graph, which llms.txt tells an agent
+// to read. A compliant crawler obeys robots.txt, so a blanket /api/ disallow made that
+// invitation unreachable: the one surface built for machines was the one they could not
+// fetch. Allow is more specific than Disallow, so the narrower rule wins.
 const AI_SEARCH_AGENTS = [
   "OAI-SearchBot",
   "GPTBot",
@@ -26,11 +29,14 @@ const AI_SEARCH_AGENTS = [
   "PerplexityBot",
 ];
 
+// The site itself, plus every API path llms.txt advertises.
+const AGENT_READABLE = ["/", "/api/graph"];
+
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
-      { userAgent: "*", allow: "/", disallow: "/api/" },
-      { userAgent: AI_SEARCH_AGENTS, allow: "/", disallow: "/api/" },
+      { userAgent: "*", allow: AGENT_READABLE, disallow: "/api/" },
+      { userAgent: AI_SEARCH_AGENTS, allow: AGENT_READABLE, disallow: "/api/" },
     ],
     sitemap: publicUrl("/sitemap.xml"),
     host: publicUrl("/"),
