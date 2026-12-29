@@ -186,8 +186,27 @@ export function tinyText(entries: readonly TextObservation[], floorPx = 12): Def
  * cannot suppress. The list is passed in rather than kept here so a spec cannot
  * quietly grow it: every entry is visible at the call site.
  */
+/**
+ * A GPU driver performance diagnostic emitted by the renderer process, not by
+ * the page.
+ *
+ * Found by measurement on the GitHub runner: four of 41 cases failed, all on
+ * /explore, all carrying
+ *   warning: [.WebGL-0x...]GL Driver Message (OpenGL, Performance, ...): GPU stall...
+ * /explore is the only WebGL route, the runner renders WebGL in software, and
+ * the same sweep against the same deployment from real Chrome reports none of
+ * these. The anchor is the bracketed renderer-process tag immediately followed
+ * by "GL Driver Message (", plus the Performance severity class — page script
+ * calling console.warn cannot produce that prefix, and a driver message of any
+ * other class is still reported.
+ */
+export function isRendererDriverNoise(message: string): boolean {
+  return /^warning: \[\.[A-Za-z]+-0x[0-9a-f]+\]GL Driver Message \([^)]*\bPerformance\b[^)]*\):/.test(message);
+}
+
 export function consoleDefects(messages: readonly string[], ignore: readonly string[] = []): Defect[] {
   return messages
+    .filter((m) => !isRendererDriverNoise(m))
     .filter((m) => !ignore.some((i) => m.includes(i)))
     .map((m) => ({ kind: "console-error", where: "console", detail: m }));
 }

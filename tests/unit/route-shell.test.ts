@@ -158,6 +158,42 @@ describe("the routes that returned 404 in production", () => {
   });
 });
 
+describe("the visual QA sweep runs in CI, or says it did not", () => {
+  const ci = readFileSync(".github/workflows/ci.yml", "utf8");
+  const job = /\n  visual-qa:\n[\s\S]*?(?=\n  [a-z-]+:\n)/.exec(ci);
+
+  it("declares the job at all", () => {
+    expect(job, "no visual-qa job found in .github/workflows/ci.yml").not.toBeNull();
+  });
+
+  it("resolves its target from the dispatch input or the repository variable", () => {
+    // The repository variable was unset for the whole of the sweep's first
+    // life, so every push to main reported this job as a failure. Pinning both
+    // sources keeps a future edit from dropping one of them and leaving the
+    // job dispatch-only again.
+    expect(job![0]).toContain("inputs.visual_qa_base_url");
+    expect(job![0]).toContain("vars.VISUAL_QA_BASE_URL");
+    expect(ci).toContain("visual_qa_base_url:");
+  });
+
+  it("FAILS rather than skips when no target resolves", () => {
+    // A skip is the dangerous outcome: a green tick for a sweep that measured
+    // nothing. The guard must raise an error annotation and exit non-zero.
+    expect(job![0]).toMatch(/::error::/);
+    expect(job![0]).toMatch(/exit 1/);
+    expect(job![0]).not.toMatch(/continue-on-error:\s*true/);
+  });
+
+  it("runs on a push to main, not only on dispatch", () => {
+    expect(job![0]).toContain("github.event_name == 'push'");
+  });
+
+  it("keeps the evidence when it fails", () => {
+    expect(job![0]).toContain("upload-artifact");
+    expect(job![0]).toContain("playwright-report/");
+  });
+});
+
 describe("the visual QA sweep's own budget", () => {
   const config = readFileSync("playwright.config.ts", "utf8");
 

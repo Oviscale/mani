@@ -477,3 +477,52 @@ describe("duplicateRequests", () => {
     expect(duplicateRequests(["/x", "/x", "/x"], 2)).toHaveLength(1);
   });
 });
+
+describe("a GPU driver performance message is the runner's, not the page's", () => {
+  // Four of 41 cases failed on the GitHub runner, all on /explore, all with the
+  // same message. /explore is the only WebGL route (Sigma.js), and the runner
+  // renders WebGL through a software GL stack that emits performance
+  // diagnostics the local real-Chrome run never produces. The message carries a
+  // renderer-process tag that page JavaScript cannot forge through
+  // console.warn, so the rule is anchored on that tag plus the Performance
+  // class — not on the words "GL Driver Message".
+  const real =
+    "warning: [.WebGL-0x24c400391400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels";
+
+  it("drops the real runner message", () => {
+    expect(consoleDefects([real])).toEqual([]);
+  });
+
+  it("CONTROL keeps a GL driver message that is not a Performance class", () => {
+    const err = real.replace("Performance", "Error");
+    expect(consoleDefects([err])).toHaveLength(1);
+  });
+
+  it("CONTROL keeps a page-authored message that merely says GL Driver Message", () => {
+    expect(
+      consoleDefects(["error: GL Driver Message (OpenGL, Performance): something our code logged"]),
+    ).toHaveLength(1);
+  });
+
+  it("CONTROL keeps an ERROR-level driver message, tag and Performance class alike", () => {
+    // Without this row the leading "warning: " anchor can be deleted and every
+    // test still passes, so an error-level driver diagnostic would be dropped
+    // silently. Found by mutation, not by review.
+    const err = real.replace("warning: ", "error: ");
+    expect(consoleDefects([err])).toHaveLength(1);
+  });
+
+  it("CONTROL keeps a warning with a renderer tag but no driver message", () => {
+    expect(
+      consoleDefects(["warning: [.WebGL-0x24c400391400]texture bound to an incomplete framebuffer"]),
+    ).toHaveLength(1);
+  });
+
+  it("CONTROL still reports an ordinary console error", () => {
+    expect(consoleDefects(["error: Uncaught TypeError: x is not a function"])).toHaveLength(1);
+  });
+
+  it("CONTROL the explicit ignore list still works alongside the rule", () => {
+    expect(consoleDefects(["error: a known thing"], ["a known thing"])).toEqual([]);
+  });
+});
