@@ -37,7 +37,11 @@ export type ApplySummary = {
 };
 
 /** Where the ledger row's fixed fields live, so a test can pin them. */
-export const LEDGER_ACTION = "corrected";
+// Hydration enriches an entry in place; it does not close-and-link it. Until
+// 29 Dec 2026 it wrote 'corrected', which made 753 ledger rows indistinguishable
+// from a real correction. 'corrected' now means only what src/lib/db/correction-repo.ts
+// does; migrations/008 admits 'hydrated' to the ledger vocabulary.
+export const LEDGER_ACTION = "hydrated";
 export const LEDGER_ACTOR = "mani:hydrate";
 export const LEDGER_SQL = "insert into decision_ledger (entity_id, action, reason, actor) values ($1, $2, $3, $4)";
 export const ENTITY_ID_SQL = "select id from entities where slug = $1 and superseded_at is null";

@@ -73,7 +73,7 @@ async function main() {
       const r = await client.query(
         `insert into entities (slug, label, type, category, community, content_location, origin_tag, contributor_id, status)
          values ($1,$2,$3,$4,$5,$6,'seed-2026-11-06','mani:contrib/seed','published')
-         on conflict (slug) do nothing returning id`,
+         on conflict (slug) where superseded_at is null do nothing returning id`,
         [s, label, type, category, community, type === "place" ? label : "Manchester"],
       );
       if (r.rowCount) ents++;
@@ -82,6 +82,10 @@ async function main() {
       const r = await client.query(
         `insert into edges (src, dst, rel) select e1.id, e2.id, $3 from entities e1, entities e2
          where e1.slug = $1 and e2.slug = $2
+           -- CURRENT versions only. Without this, once any slug has a closed
+           -- version the join matches both rows, crosses them, and seeds edges
+           -- against history that the graph reader then silently drops.
+           and e1.superseded_at is null and e2.superseded_at is null
            and not exists (select 1 from edges x where x.src = e1.id and x.dst = e2.id and x.rel = $3)`,
         [a, b, rel],
       );

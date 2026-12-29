@@ -15,7 +15,7 @@ create table if not exists entities (
   slug             text not null unique,
   label            text not null,
   type             text not null,                 -- place|person|org|music|work|event|media
-  category         text not null,                 -- one of the twenty-two categories
+  category         text not null,                 -- one of the twenty categories
   community        text,                          -- cluster/hub key that drives the graph layout
   -- the five shared properties, on every entry
   content_location text,                          -- a place id (ONS/Wikidata) or name

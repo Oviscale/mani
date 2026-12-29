@@ -118,8 +118,8 @@ describe("the ledger row, which is the only record that a write happened", () =>
     expect(f.ledger()).toHaveLength(1);
     // Literals, not the exported constants: a test that reads the value it pins
     // moves with it and cannot fail.
-    expect(f.ledger()[0]?.params).toEqual([42, "corrected", "hydrated: 3 refs, 1 image(s)", "mani:hydrate"]);
-    expect(LEDGER_ACTION).toBe("corrected");
+    expect(f.ledger()[0]?.params).toEqual([42, "hydrated", "hydrated: 3 refs, 1 image(s)", "mani:hydrate"]);
+    expect(LEDGER_ACTION).toBe("hydrated");
     expect(LEDGER_ACTOR).toBe("mani:hydrate");
   });
 

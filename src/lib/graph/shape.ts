@@ -184,15 +184,3 @@ export function toGraphPayload(
     edges: liveEdges.map((e) => ({ src: e.src, dst: e.dst, rel: e.rel, confidence: e.confidence })),
   };
 }
-
-/**
- * The bitemporal "close-and-link" transition for a correction: close the old row
- * (set superseded_at) and link the new row to it (supersedes). Nothing is ever
- * overwritten — this only describes the two writes to perform.
- */
-export function planCorrection(prevId: number, at: string): {
-  closePrev: { id: number; superseded_at: string };
-  linkNewTo: number;
-} {
-  return { closePrev: { id: prevId, superseded_at: at }, linkNewTo: prevId };
-}

@@ -93,7 +93,7 @@ async function main() {
         if (res.rowCount === 0) { await client.query("ROLLBACK"); summary.notFound.push(r.e.slug); continue; }
         const idRes = await client.query("select id from entities where slug = $1 and superseded_at is null", [r.e.slug]);
         await client.query(
-          "insert into decision_ledger (entity_id, action, reason, actor) values ($1, 'corrected', $2, 'mani:hydrate')",
+          "insert into decision_ledger (entity_id, action, reason, actor) values ($1, 'hydrated', $2, 'mani:hydrate')",
           [idRes.rows[0]?.id, `image added: ${a.licence_label}`],
         );
         await client.query("COMMIT");

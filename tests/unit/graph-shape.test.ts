@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { toGraphPayload, currentRows, planCorrection, type EntityRow, type EdgeRow } from "@/lib/graph/shape";
+import { toGraphPayload, currentRows, type EntityRow, type EdgeRow } from "@/lib/graph/shape";
 
 function ent(id: number, over: Partial<EntityRow> = {}): EntityRow {
   return {
@@ -72,15 +72,6 @@ describe("toGraphPayload", () => {
   it("drops superseded edges", () => {
     const p = toGraphPayload([ent(1), ent(2)], [edge(1, 2, { superseded_at: "2026-11-06T03:00:00Z" })]);
     expect(p.edges).toHaveLength(0);
-  });
-});
-
-describe("planCorrection", () => {
-  it("closes the previous row and links the new one to it", () => {
-    expect(planCorrection(7, "2026-11-06T04:00:00Z")).toEqual({
-      closePrev: { id: 7, superseded_at: "2026-11-06T04:00:00Z" },
-      linkNewTo: 7,
-    });
   });
 });
 
