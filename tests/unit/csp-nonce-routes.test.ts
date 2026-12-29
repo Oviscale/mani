@@ -1,4 +1,5 @@
-import { readFileSync, readdirSync, existsSync } from "node:fs";
+import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
@@ -68,8 +69,25 @@ describe("CSP nonce reaches every HTML route", () => {
   });
 
   it("CONTROL a route with no rendering mode is detected", () => {
-    // Proves the check above can fail.
-    expect(/export const dynamic\s*=/.test("export default function X() { return null; }")).toBe(false);
+    // Proves the check above can fail, by running `isDynamic` ITSELF over files
+    // on disk rather than re-typing its regex. The re-typed version was
+    // `/export const dynamic\s*=/`, which is LOOSER than isDynamic - it accepts
+    // any value, where isDynamic requires force-dynamic or force-static - so the
+    // control could have passed while the real rule was broken.
+    const dir = mkdtempSync(join(tmpdir(), "mani-csp-control-"));
+    try {
+      const bare = join(dir, "bare.tsx");
+      const valued = join(dir, "valued.tsx");
+      const wrongValue = join(dir, "wrong.tsx");
+      writeFileSync(bare, "export default function X() { return null; }\n");
+      writeFileSync(valued, 'export const dynamic = "force-dynamic";\nexport default function X() { return null; }\n');
+      writeFileSync(wrongValue, 'export const dynamic = "auto";\nexport default function X() { return null; }\n');
+      expect(isDynamic(bare), "a route with no rendering mode read as dynamic").toBe(false);
+      expect(isDynamic(valued), "a route with force-dynamic did not read as dynamic").toBe(true);
+      expect(isDynamic(wrongValue), "a rendering mode that does not pin rendering read as dynamic").toBe(false);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
   });
 
   it("keeps the nonce in the script-src directive", () => {

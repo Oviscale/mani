@@ -32,15 +32,16 @@ describe("node hero image sizing", () => {
   it("requests a ladder wide enough for a 1440px slot", () => {
     // commonsSrcSet builds width/2, width and width*2, so the top rung has to
     // reach at least 1440 for a desktop hero.
+    //
+    // The ladder was never the defect: the previous width of 900 already gave an
+    // 1800px top rung. The HINT was wrong. That used to be recorded as a CONTROL
+    // row asserting `expect(900 * 2).toBeGreaterThanOrEqual(1440)`, which is
+    // arithmetic on two literals - it cannot fail, and it cannot fail for any
+    // reason connected to this repository. It was the only such assertion in the
+    // suite. The note belongs in a comment; a test that can only pass is not one.
     const hero = nodePage.split("\n").find((line) => line.includes("CommonsImage") && line.includes("eager"));
     const width = Number(/width=\{(\d+)\}/.exec(hero ?? "")?.[1]);
     expect(width * 2).toBeGreaterThanOrEqual(1440);
-  });
-
-  it("CONTROL the previous width was not wide enough on its own", () => {
-    // width 900 gave a 1800px top rung, so the ladder was never the problem -
-    // the hint was. Recorded so the fix is not mistaken for a bigger upload.
-    expect(900 * 2).toBeGreaterThanOrEqual(1440);
   });
 });
 
