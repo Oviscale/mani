@@ -120,7 +120,7 @@ export default async function NodePage({ params }: Props) {
   const toc = body.sections.filter((s) => s.level === 2 || s.level === 3);
 
   return (
-    <section className="nd" aria-labelledby="nd-title">
+    <div className="nd">
       <script type="application/ld+json" nonce={nonce} dangerouslySetInnerHTML={{ __html: jsonLdScript({ ...entityJsonLd(entity), url: publicUrl(canonical) }) }} />
 
       <nav className="nd-crumbs" aria-label="Breadcrumb">
@@ -386,7 +386,7 @@ export default async function NodePage({ params }: Props) {
           </div>
         </div>
       </article>
-    </section>
+    </div>
   );
 }
 

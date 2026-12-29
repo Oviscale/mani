@@ -19,13 +19,13 @@ export const dynamic = "force-dynamic";
 // classes from globals.css instead, so a 404 is clean and on-theme.
 export default function NotFound() {
   return (
-    <section className="nf" aria-labelledby="nf-title">
+    <div className="nf">
       <div className="nf-card">
         <p className="nf-code" aria-hidden="true">404</p>
         <h1 id="nf-title" className="nf-title">This page isn&rsquo;t in the graph</h1>
         <p className="nf-sub">The entry or page you were looking for doesn&rsquo;t exist, or it may have moved.</p>
         <Link className="nf-home" href="/">Back to Manchester Mark Two</Link>
       </div>
-    </section>
+    </div>
   );
 }

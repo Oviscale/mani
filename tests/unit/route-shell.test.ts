@@ -84,6 +84,26 @@ describe("the homepage ships no graph", () => {
     }
   });
 
+  it("does not wrap the whole of main in a second landmark", () => {
+    // The node and 404 pages were <main aria-labelledby="…">. Converting them to
+    // a labelled <section> kept the string but produced a named region wrapping
+    // all of main: a second landmark over the same content, which is noise in a
+    // landmark list rather than a route to anything. Chrome reported an unnamed
+    // main containing a named region. The h1 inside already names the page.
+    // Only the OUTER wrapper. The node page's own subsections - Summary,
+    // Connections, Gallery, Evidence, References - are labelled regions on
+    // purpose and are each a real destination; a first version of this test
+    // failed on those, which was the test being wrong, not the page.
+    for (const [route, labelId] of [["src/app/node/[slug]/page.tsx", "nd-title"], ["src/app/not-found.tsx", "nf-title"]] as const) {
+      const source = readFileSync(route, "utf8");
+      expect(source, route).not.toContain(`aria-labelledby="${labelId}"`);
+      expect(source, route).not.toMatch(/<main/);
+      // The h1 that used to supply the landmark name is still there and still
+      // carries the id, so the page is named for anyone reading the outline.
+      expect(source, route).toContain(`id="${labelId}"`);
+    }
+  });
+
   it("gives the site-wide JSON-LD block the request nonce", () => {
     // Consistency with the other script elements, not a CSP requirement. An
     // earlier version of this test claimed the un-nonced block was "refused on
