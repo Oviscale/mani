@@ -43,6 +43,15 @@ export default defineConfig({
     {
       name: "visual-qa",
       testMatch: /visual-qa\.spec\.ts/,
+      // Four times the default. A case here navigates a DEPLOYED site, scrolls
+      // the document to load every lazy image, waits for the network to settle
+      // twice, and fetches each link it finds. At 30s, /search?q=Manchester and
+      // /node/manchester - the two routes with the most images and links -
+      // timed out at all four viewport-and-density combinations while every
+      // other route passed. A timed-out case measured nothing and reported a
+      // failure, which is the same defect as a case that measures nothing and
+      // reports success.
+      timeout: 120_000,
       use: { channel: "chrome" },
     },
   ],

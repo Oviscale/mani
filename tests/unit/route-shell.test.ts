@@ -157,3 +157,36 @@ describe("the routes that returned 404 in production", () => {
     expect(contribute.toLowerCase()).not.toContain("independent source");
   });
 });
+
+describe("the visual QA sweep's own budget", () => {
+  const config = readFileSync("playwright.config.ts", "utf8");
+
+  it("gives the sweep more time than the default case", () => {
+    // /search?q=Manchester and /node/manchester timed out at all four
+    // viewport-and-density combinations on a 30s budget while the other eight
+    // routes passed, so eight cases reported a failure having measured nothing.
+    // A case that measures nothing is the failure mode this suite exists to
+    // avoid, whichever way it then reports.
+    const project = /name:\s*"visual-qa",[\s\S]*?\n    \}/.exec(config);
+    expect(project, "no visual-qa project found in playwright.config.ts").not.toBeNull();
+    const timeout = /timeout:\s*([0-9_]+)/.exec(project![0]);
+    expect(timeout, "the visual-qa project declares no timeout of its own").not.toBeNull();
+    expect(Number(timeout![1]!.replace(/_/g, ""))).toBeGreaterThanOrEqual(90_000);
+  });
+
+  it("keeps the sweep out of the two device projects", () => {
+    // It sets its own viewport and device pixel ratio per case, so running it
+    // under both device projects ran every case twice at overridden settings.
+    expect((config.match(/testIgnore: \/visual-qa/g) ?? []).length).toBe(2);
+    expect(config).toContain("testMatch: /visual-qa");
+  });
+
+  it("bounds the lazy-image scroll", () => {
+    // Unbounded, the walk spent the whole case budget on a tall archive page.
+    const spec = readFileSync("tests/e2e/visual-qa.spec.ts", "utf8");
+    expect(spec).toContain("maxSteps");
+    // And the settle wait after it must not be able to fail the case: a page
+    // that never goes idle should still be measured.
+    expect(spec).toMatch(/waitForLoadState\("networkidle", \{ timeout: [0-9_]+ \}\)\.catch/);
+  });
+});

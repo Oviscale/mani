@@ -21,20 +21,20 @@
   "dependencies": {
     "@neondatabase/serverless": "1.2.2",
     "graphology": "0.26.0",
-    "next": "16.5.1",
+    "next": "16.5.3",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "sigma": "3.0.2",
+    "sigma": "3.0.3",
     "zod": "4.6.7"
   },
   "devDependencies": {
-    "@playwright/test": "1.65.2",
-    "@types/node": "24.19.4",
-    "@types/react": "19.3.0",
+    "@playwright/test": "1.66.1",
+    "@types/node": "24.19.5",
+    "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
     "@vitest/coverage-v8": "5.1.2",
     "eslint": "9.39.5",
-    "eslint-config-next": "16.5.1",
+    "eslint-config-next": "16.5.3",
     "typescript": "5.9.3",
     "vitest": "5.1.2"
   }

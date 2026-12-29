@@ -147,13 +147,19 @@ async function collectImages(page: Page): Promise<ImageObservation[]> {
   // and back before measuring so they enter the viewport and load.
   await page.evaluate(async () => {
     const step = window.innerHeight;
-    for (let y = 0; y < document.body.scrollHeight; y += step) {
+    // Bounded. An archive page can be tens of thousands of pixels tall, and an
+    // unbounded walk at 60ms a step spent the whole case budget scrolling.
+    const maxSteps = 25;
+    for (let i = 0, y = 0; i < maxSteps && y < document.body.scrollHeight; i += 1, y += step) {
       window.scrollTo(0, y);
       await new Promise((r) => setTimeout(r, 60));
     }
     window.scrollTo(0, 0);
   });
-  await page.waitForLoadState("networkidle");
+  // Bounded and non-fatal: a page whose network never settles still gets
+  // measured, and whether its images finished is then visible in the
+  // observations themselves rather than as a timeout with no data.
+  await page.waitForLoadState("networkidle", { timeout: 15_000 }).catch(() => {});
 
   return page.evaluate(() => {
     const describe = (el: Element): string => {
