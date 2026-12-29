@@ -9,7 +9,7 @@ import { parseNodeBody, citationStats, type BodyParagraph } from "@/lib/content/
 import { parseFacts } from "@/lib/content/node-facts";
 import { countDistinctSources, firstLinkableReference } from "@/lib/content/reference-quality";
 import { CommonsImage } from "@/app/_components/CommonsImage";
-import { publicUrl, SITE_NAME } from "@/lib/site";
+import { publicUrl, routeMetadata, SITE_NAME } from "@/lib/site";
 import type { EntityRow, GalleryImage, WikiReference } from "@/lib/graph/shape";
 
 export const dynamic = "force-dynamic";
@@ -67,13 +67,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const entity = await fetchPublishedEntity(slug);
   if (!entity) return { title: "Entry not found", robots: { index: false, follow: false } };
-  const canonical = `/node/${encodeURIComponent(entity.slug)}`;
-  return {
+  return routeMetadata({
+    path: `/node/${encodeURIComponent(entity.slug)}`,
     title: entity.label,
     description: `${entity.label}: ${entity.category} in the ${SITE_NAME} knowledge graph.`,
-    alternates: { canonical },
-    openGraph: { type: "article", url: publicUrl(canonical), title: entity.label },
-  };
+    type: "article",
+  });
 }
 
 export default async function NodePage({ params }: Props) {

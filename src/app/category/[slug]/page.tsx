@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { fetchCategoryPage } from "@/lib/db/content-repo";
 import { categoryFromSlug, CONTENT_PAGE_SIZE, pageNumber, pageOffset } from "@/lib/content/routes";
+import { routeMetadata } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
 
@@ -11,7 +12,8 @@ type Props = { params: Promise<{ slug: string }>; searchParams: Promise<{ page?:
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const category = categoryFromSlug(slug);
-  return category ? { title: category, alternates: { canonical: `/category/${slug}` } } : { title: "Category not found" };
+  if (!category) return { title: "Category not found" };
+  return routeMetadata({ path: `/category/${slug}`, title: category });
 }
 
 export default async function CategoryPage({ params, searchParams }: Props) {

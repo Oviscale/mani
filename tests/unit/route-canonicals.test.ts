@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import { publicUrl } from "@/lib/site";
 
 // layout.tsx sets alternates: { canonical: "/" } for the whole site. A route
 // that does not override it tells crawlers it is a duplicate of the homepage.
@@ -46,5 +47,55 @@ describe("each public route names itself as canonical", () => {
 
   it("CONTROL the layout is where the inherited homepage canonical comes from", () => {
     expect(readFileSync("src/app/layout.tsx", "utf8")).toMatch(/alternates:\s*\{\s*canonical:\s*"\/"/);
+  });
+});
+
+// A canonical fixes what a crawler indexes; og:url and og:title fix what a
+// human sees when the link is pasted into Slack, WhatsApp or LinkedIn. They are
+// separate tags and the canonical work did not touch them. Measured on
+// production at f45ddbc: /explore, /search, /contribute, /login, /profile and
+// every /category/* served
+//   <meta property="og:url" content="https://mani.oviscale.com">
+//   <meta property="og:title" content="Manchester Mark Two: The Deep Manchester Knowledge Graph">
+// so sharing any of them previewed as the homepage. /node/[slug] was already
+// correct, which is why a spot check of one route passed.
+describe("each public route previews as itself when shared", () => {
+  for (const [file, path] of OWN_CANONICAL) {
+    it(`${path} carries its own og:url and og:title`, async () => {
+      const mod = (await import(`@/${file.replace("src/", "").replace(/\.tsx$/, "")}`)) as {
+        metadata?: { title?: unknown; openGraph?: { url?: unknown; title?: unknown } };
+      };
+      expect(mod.metadata?.openGraph?.url, `${file} inherits the homepage og:url`).toBe(publicUrl(path));
+      expect(mod.metadata?.openGraph?.title, `${file} inherits the homepage og:title`).toBe(mod.metadata?.title);
+    });
+  }
+
+  // The real exported function with its real argument shape, not a cast of the
+  // module. An earlier version re-declared generateMetadata's signature here and
+  // omitted searchParams, which tsc caught: a hand-written signature in a test
+  // is a second source of truth that can drift from the route it pins.
+  const categoryMetadata = async (slug: string) => {
+    const mod = await import("@/app/category/[slug]/page");
+    const meta = await mod.generateMetadata({
+      params: Promise.resolve({ slug }),
+      searchParams: Promise.resolve({}),
+    });
+    return { meta, og: meta.openGraph as { url?: unknown; title?: unknown } | undefined };
+  };
+
+  it("a category page previews as that category, not as the homepage", async () => {
+    const { meta, og } = await categoryMetadata("books");
+    expect(og?.url).toBe(publicUrl("/category/books"));
+    expect(og?.title).toBe(meta.title);
+  });
+
+  it("CONTROL an unknown category still returns metadata and does not fabricate a URL", async () => {
+    const { meta, og } = await categoryMetadata("not-a-category");
+    expect(meta.title).toBe("Category not found");
+    expect(og?.url).toBeUndefined();
+  });
+
+  it("CONTROL the homepage og:url in the layout is what the routes were inheriting", () => {
+    expect(readFileSync("src/app/layout.tsx", "utf8")).toMatch(/openGraph:\s*\{[\s\S]*?url:\s*PUBLIC_SITE_URL/);
   });
 });

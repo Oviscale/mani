@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import ContributePanel from "../_components/ContributePanel";
 import { CATEGORIES } from "@/lib/http/validation";
+import { routeMetadata } from "@/lib/site";
 
 // Rendered per request so the CSP nonce reaches its script tags. src/proxy.ts
 // mints a nonce per request and puts it in script-src; a statically prerendered
@@ -20,11 +21,11 @@ export const dynamic = "force-dynamic";
  * The sourcing guidance below is server-rendered, so it is readable with no
  * JavaScript at all. The form itself still needs it; that is the remaining gap.
  */
-export const metadata: Metadata = {
+export const metadata: Metadata = routeMetadata({
+  path: "/contribute",
   title: "Add an entry",
   description: "How to add an entry to the Manchester knowledge graph, and what counts as a source.",
-  alternates: { canonical: "/contribute" },
-};
+});
 
 export default function Contribute() {
   return (

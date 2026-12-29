@@ -2,12 +2,13 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { searchPublishedEntities } from "@/lib/db/content-repo";
 import { searchTerm } from "@/lib/content/routes";
+import { routeMetadata } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
 
 // Without this the page inherited the homepage title and the homepage canonical
 // from layout.tsx, so crawlers were told /search was a duplicate of /.
-export const metadata: Metadata = { title: "Search", alternates: { canonical: "/search" } };
+export const metadata: Metadata = routeMetadata({ path: "/search", title: "Search" });
 
 export default async function SearchPage({ searchParams }: { searchParams: Promise<{ q?: string | string[] }> }) {
   const q = searchTerm((await searchParams).q);

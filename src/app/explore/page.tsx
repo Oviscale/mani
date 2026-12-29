@@ -3,6 +3,7 @@ import { headers } from "next/headers";
 import NodeAscentGraph from "../_components/NodeAscentGraph";
 import { fetchGraph } from "@/lib/db/graph-repo";
 import { jsonLdScript } from "@/lib/graph/jsonld";
+import { routeMetadata } from "@/lib/site";
 
 /**
  * The graph, on its own route.
@@ -14,11 +15,11 @@ import { jsonLdScript } from "@/lib/graph/jsonld";
  */
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = routeMetadata({
+  path: "/explore",
   title: "Explore the graph",
   description: "Explore Greater Manchester as a connected graph of people, places, makers and moments.",
-  alternates: { canonical: "/explore" },
-};
+});
 
 export default async function Explore() {
   let graph: Awaited<ReturnType<typeof fetchGraph>>;
