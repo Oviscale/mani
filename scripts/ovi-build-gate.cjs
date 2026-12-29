@@ -227,7 +227,18 @@ function requireGate(appDir, phase) {
   } finally {
     fs.rmSync(lock, { force: true });
   }
-  process.stdout.write(out);
+  // The tally only, not the body. Echoing the whole passing run put every
+  // test file's captured console output into the Vercel build log, including
+  // scripts/hydrate.ts logging at level "error" on a path its own tests
+  // exercise on purpose. Every deployment therefore showed errors while being
+  // Ready. The zero-test guard below still reads the full output, and a failing
+  // run above still prints everything. Falls back to the full output if no
+  // tally line matches, so this can never print nothing.
+  const tally = out
+    .split("\n")
+    .filter((l) => /Test Files|Tests\s+\d|No test files found|Duration/.test(l))
+    .join("\n");
+  process.stdout.write((tally === "" ? out : tally) + "\n");
   // Exit 0 with no tests run is not a pass: node --test and vitest both do this.
   if (/\b(tests|Tests)\s+(0|no tests)\b|No test files found|ℹ tests 0\b/.test(out)) {
     throw new Error("ovi-build-gate: no tests ran; production build blocked");

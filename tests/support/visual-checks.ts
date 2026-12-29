@@ -211,6 +211,47 @@ export function consoleDefects(messages: readonly string[], ignore: readonly str
     .map((m) => ({ kind: "console-error", where: "console", detail: m }));
 }
 
+export type ControlObservation = {
+  /** The accessible name or visible text, trimmed, for a message a person can act on. */
+  readonly label: string;
+  readonly selector: string;
+  /**
+   * The element the centre of this control hit-tests to, when that element is
+   * not the control and does not contain it; `null` when the control itself is
+   * on top. Recorded as TAG.className so a message names the thing in the way.
+   */
+  readonly coveredBy: string | null;
+  /**
+   * Whether the control was scrolled to the middle of the viewport before the
+   * hit test.
+   *
+   * This is the whole difference between a defect and noise. An element under
+   * the fixed footer at the current scroll offset is usually reachable one
+   * scroll later; an element under the fixed header is not reachable at any
+   * offset, because scrolling moves it further up and further under. Only a
+   * reading taken after scrolling distinguishes the two.
+   */
+  readonly scrolledIntoView: boolean;
+};
+
+/**
+ * A control the page covers wherever the page is scrolled to.
+ *
+ * Not a style complaint: a covered control cannot be clicked at all, so a route
+ * whose only way back is covered has no way back. Found by measurement after the
+ * per-route <main> elements were collapsed into one layout landmark, which left
+ * two wrappers with no offset below the 56px fixed header.
+ */
+export function unreachableControls(controls: readonly ControlObservation[]): Defect[] {
+  return controls
+    .filter((c) => c.scrolledIntoView && c.coveredBy !== null)
+    .map((c) => ({
+      kind: "unreachable-control" as const,
+      where: c.selector,
+      detail: `"${c.label}" is covered by ${c.coveredBy} after being scrolled into view, so it cannot be clicked at any scroll position`,
+    }));
+}
+
 /** One readable block, so a failure names every defect rather than the first. */
 export function formatDefects(route: string, viewport: number, defects: readonly Defect[]): string {
   if (defects.length === 0) return "";

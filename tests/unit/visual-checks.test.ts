@@ -13,6 +13,8 @@ import {
   upscaledImages,
   type Defect,
   type ImageObservation,
+  unreachableControls,
+  type ControlObservation,
 } from "../support/visual-checks";
 
 /**
@@ -524,5 +526,52 @@ describe("a GPU driver performance message is the runner's, not the page's", () 
 
   it("CONTROL the explicit ignore list still works alongside the rule", () => {
     expect(consoleDefects(["error: a known thing"], ["a known thing"])).toEqual([]);
+  });
+});
+
+describe("a control the fixed chrome covers at every scroll position", () => {
+  // Found by measurement, not review. Collapsing the per-route <main> elements
+  // into one layout landmark left two wrappers with no offset below the 56px
+  // fixed header: both breadcrumb links on /node/* and the back link on /login
+  // and /profile were covered by it. A covered control is not merely awkward —
+  // it cannot be clicked at any scroll offset, so the route has no way back.
+  // No existing check could see it: the links resolve, return 200 and have
+  // accessible names, so dead-link, heading and console checks all pass.
+  const covered = (label: string, coveredBy: string): ControlObservation => ({
+    label, selector: "a", coveredBy, scrolledIntoView: true,
+  });
+
+  it("reports a control still covered after being scrolled into view", () => {
+    const d = unreachableControls([covered("Why You Love Manchester", "HEADER.oa-brand")]);
+    expect(d).toHaveLength(1);
+    expect(d[0]!.kind).toBe("unreachable-control");
+    expect(d[0]!.detail).toContain("HEADER.oa-brand");
+    expect(d[0]!.detail).toContain("Why You Love Manchester");
+  });
+
+  it("CONTROL says nothing about a control nothing covers", () => {
+    expect(unreachableControls([{ label: "Explore", selector: "a", coveredBy: null, scrolledIntoView: true }]))
+      .toEqual([]);
+  });
+
+  it("CONTROL does not report a control that was never scrolled into view", () => {
+    // Without the scroll the reading is a scroll-position artifact: an element
+    // under the fixed footer right now may sit clear of it once scrolled. Six
+    // such readings on /search, /category and /explore were not defects.
+    expect(unreachableControls([covered("Longsight", "FOOTER.oa-foot")].map((o) => ({ ...o, scrolledIntoView: false }))))
+      .toEqual([]);
+  });
+
+  it("CONTROL reports every covered control, not only the first", () => {
+    expect(unreachableControls([
+      covered("Manchester Mark Two", "SPAN.oa-wm"),
+      covered("Why You Love Manchester", "SPAN.oa-sub"),
+    ])).toHaveLength(2);
+  });
+
+  it("CONTROL an empty collection is not a pass on its own", () => {
+    // The spec asserts separately that it collected controls; this row only
+    // fixes the contract that nothing is invented from nothing.
+    expect(unreachableControls([])).toEqual([]);
   });
 });

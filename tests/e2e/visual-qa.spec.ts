@@ -1,3 +1,5 @@
+import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
 import { expect, test, type BrowserContext, type Page } from "@playwright/test";
 import {
   brokenImages,
@@ -15,7 +17,9 @@ import {
   type ImageObservation,
   type LinkObservation,
   type TextObservation,
+  unreachableControls,
 } from "../support/visual-checks";
+import { collectControls } from "../support/collect-controls";
 
 /**
  * The visual QA sweep: browser faults, broken and badly placed images, and
@@ -232,7 +236,31 @@ async function widestOverflowingSelector(page: Page, viewportWidth: number): Pro
 }
 
 /** Proves to the suite that the sweep executed rather than skipping. */
-let casesRun = 0;
+/**
+ * Where each finished case leaves its marker.
+ *
+ * On disk, not in a module variable. Playwright restarts the worker after a
+ * failure, which reset the old in-memory counter: a production run that passed
+ * 16 cases still reported "no visual QA case completed", because the counter
+ * only held cases since the last failure. A marker file survives the restart.
+ * Markers older than this process are ignored, so a previous run cannot vouch
+ * for this one.
+ */
+const CASE_MARKS = join("test-results", ".sweep-cases");
+const RUN_START = Date.now();
+
+function markCaseRan(name: string): void {
+  mkdirSync(CASE_MARKS, { recursive: true });
+  writeFileSync(join(CASE_MARKS, name.replace(/[^a-z0-9]+/gi, "-")), String(Date.now()));
+}
+
+function casesRanThisRun(): number {
+  if (!existsSync(CASE_MARKS)) return 0;
+  return readdirSync(CASE_MARKS).filter((f) => {
+    const at = Number(readFileSync(join(CASE_MARKS, f), "utf8"));
+    return Number.isFinite(at) && at >= RUN_START - 60_000;
+  }).length;
+}
 
 for (const route of ROUTES) {
   for (const { width, dpr } of VIEWPORTS) {
@@ -282,6 +310,7 @@ for (const route of ROUTES) {
         const h1Texts = await page.locator("h1").allTextContents();
         const scrollWidth = await page.evaluate(() => document.documentElement.scrollWidth);
         const text = await collectText(page);
+        const controls = await collectControls(page);
         const measuredDpr = await page.evaluate(() => window.devicePixelRatio);
 
         // A sweep that collected nothing reports clean. These guards are the
@@ -289,6 +318,7 @@ for (const route of ROUTES) {
         expect(measuredDpr, "the context did not take the requested device pixel ratio").toBe(dpr);
         expect(links.length, `collected no links on ${route.path}: the collector is broken, not the page`).toBeGreaterThan(0);
         expect(text.length, `collected no text on ${route.path}`).toBeGreaterThan(5);
+        expect(controls.length, `collected no controls on ${route.path}: the collector is broken, not the page`).toBeGreaterThan(0);
         if (route.mustHaveImage) {
           // /, /node/manchester and /node/photograph-no-1012 each render a
           // photograph. Zero images there means the database call failed and the
@@ -310,11 +340,12 @@ for (const route of ROUTES) {
           ...headingDefect(route.path, h1Texts),
           ...tinyText(text),
           ...overflowDefect(scrollWidth, width, widest, 2),
+          ...unreachableControls(controls),
         ];
 
         const report = formatDefects(`${route.path} (dpr ${dpr})`, width, defects);
         expect(report, report).toBe("");
-        casesRun += 1;
+        markCaseRan(`${route.path}-${width}-${dpr}`);
       } finally {
         await context.close();
       }
@@ -325,5 +356,5 @@ for (const route of ROUTES) {
 test("the sweep actually ran", async () => {
   // The guard against the whole file skipping and exiting green. It runs last
   // because Playwright orders tests by declaration within a file.
-  expect(casesRun, "no visual QA case completed: the sweep was skipped or every case failed before its assertions").toBeGreaterThan(0);
+  expect(casesRanThisRun(), "no visual QA case completed: the sweep was skipped or every case failed before its assertions").toBeGreaterThan(0);
 });
