@@ -22,7 +22,11 @@ export function securityHeaders(nonce: string, isDev: boolean): Record<string, s
     "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
     "x-content-type-options": "nosniff",
     "referrer-policy": "strict-origin-when-cross-origin",
-    "permissions-policy": "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()",
+    // interest-cohort was removed in 2026: Chrome dropped FLoC, no longer
+    // recognises the feature, and logs "Unrecognized feature" for it on every
+    // response. Opting out of an API that no longer exists costs a warning on
+    // every page, which is exactly where a real warning gets missed.
+    "permissions-policy": "camera=(), microphone=(), geolocation=(), payment=(), usb=()",
     "x-frame-options": "DENY",
     "cross-origin-opener-policy": "same-origin",
   };

@@ -85,10 +85,27 @@ describe("the homepage ships no graph", () => {
   });
 
   it("gives the site-wide JSON-LD block the request nonce", () => {
-    // script-src is nonce-based with no 'unsafe-inline', so this block was
-    // refused on every route and the site identity never reached a crawler.
+    // Consistency with the other script elements, not a CSP requirement. An
+    // earlier version of this test claimed the un-nonced block was "refused on
+    // every route". That was false: measured in real Chrome against a fixture
+    // serving script-src 'self' 'nonce-…' 'strict-dynamic', an un-nonced
+    // application/ld+json block stays in the DOM, parses, and logs nothing,
+    // while an un-nonced inline <script> beside it is refused. A data block is
+    // never executed, so script-src never applies. Kept because it costs
+    // nothing and a future change of type would then be covered.
     const layout = readFileSync("src/app/layout.tsx", "utf8");
     expect(layout).toMatch(/type="application\/ld\+json" nonce=\{nonce\}/);
+  });
+
+  it("keeps exactly one h1 on the explore route whichever view is showing", () => {
+    // The list view carried its own h1 from when the graph was the homepage,
+    // so /explore rendered two in list view and one in graph view: the h1 count
+    // changed with a button press. A live check of the deployed preview
+    // measured 2 on /explore and 1 everywhere else.
+    const explore = readFileSync("src/app/explore/page.tsx", "utf8");
+    const graph = readFileSync("src/app/_components/NodeAscentGraph.tsx", "utf8");
+    expect((explore.match(/<h1/g) ?? []).length).toBe(1);
+    expect(graph).not.toContain("<h1");
   });
 
   it("sends the primary call to action to the graph route", () => {

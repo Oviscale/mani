@@ -515,7 +515,7 @@ export default function NodeAscentGraph({ nodes, edges }: { nodes: GNode[]; edge
               <button type="button" aria-label={selectedNode ? "Recentre on selected entry" : "Reset the graph view"} onClick={recentre}><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" aria-hidden="true" focusable="false"><circle cx="7" cy="7" r="3.2" /><path d="M7 1v2M7 11v2M1 7h2M11 7h2" /></svg></button>
             </div>
             <section id={listId} className={viewMode === "list" ? "oa-list-view" : "oa-list-view oa-list-view--alternative"} aria-label="Manchester knowledge graph list">
-              <h1 id="graph-list-heading">Manchester, as one knowledge graph</h1><h2>Graph results</h2><p className="oa-list-intro">Use the list to browse every result with a keyboard or screen reader. Select a result to inspect its connections.</p>
+              <h2 id="graph-list-heading">Manchester, as one knowledge graph</h2><h3>Graph results</h3><p className="oa-list-intro">Use the list to browse every result with a keyboard or screen reader. Select a result to inspect its connections.</p>
               <ul>{visibleNodes.map((node) => <li key={node.id}><button type="button" className="oa-node-button" onClick={() => selectNode(node.id)}><strong>{node.label}</strong><span>{node.type}, {node.category}.</span></button></li>)}</ul>
             </section>
           </div>

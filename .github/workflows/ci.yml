@@ -6,6 +6,12 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
+    inputs:
+      visual_qa_base_url:
+        description: "Deployed URL to sweep (a Vercel preview or production). Overrides the VISUAL_QA_BASE_URL variable."
+        required: false
+        type: string
 
 permissions:
   contents: read
@@ -39,6 +45,54 @@ jobs:
           if git grep -nE '([A-Za-z]:\\\\Users\\\\|/Users/|/home/|/private/var/)' -- . ':(exclude)package-lock.json' ':(exclude).github/workflows/ci.yml' ':(exclude)docs/evidence/**'; then
             echo "::error::Machine-local path found in tracked files"; exit 1
           fi
+
+  # The visual QA sweep needs a RUNNING deployment with a database behind it:
+  # it measures rendered pixels, resolved links and console output, none of
+  # which a build produces. It therefore cannot run on a pull_request event,
+  # which has no deployment. It runs on a push to main and on demand.
+  #
+  # An earlier version of the sweep existed in the repo and no workflow ran it
+  # at all, so a spec that could have passed while measuring nothing also had
+  # nothing checking that it ran. That is the failure this job closes.
+  visual-qa:
+    name: visual QA sweep (deployed)
+    if: github.event_name == 'workflow_dispatch' || github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+          cache: npm
+      - run: npm ci
+      - name: Resolve the target URL, or fail saying so
+        id: target
+        shell: bash
+        env:
+          INPUT_URL: ${{ inputs.visual_qa_base_url }}
+          VAR_URL: ${{ vars.VISUAL_QA_BASE_URL }}
+        run: |
+          URL="${INPUT_URL:-$VAR_URL}"
+          if [ -z "$URL" ]; then
+            echo "::error::No target URL. Set the VISUAL_QA_BASE_URL repository variable, or pass visual_qa_base_url when dispatching. Refusing to report a sweep that did not run."
+            exit 1
+          fi
+          echo "url=$URL" >> "$GITHUB_OUTPUT"
+      - name: Install real Chrome for Playwright
+        run: npx playwright install --with-deps chrome
+      - name: Sweep
+        env:
+          E2E_BASE_URL: ${{ steps.target.outputs.url }}
+        run: npx playwright test tests/e2e/visual-qa.spec.ts --reporter=list
+      - name: Keep the failure evidence
+        if: failure()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: visual-qa-evidence
+          path: |
+            test-results/
+            playwright-report/
+          retention-days: 14
 
   secret-scan:
     name: secret scan

@@ -96,7 +96,7 @@ export default function LandingHero({ nodeCount, edgeCount, citedCount, imageCou
                 <a className="lh-card" data-cat={catSlug(c.category)} href={`/node/${encodeURIComponent(c.slug)}`}>
                   {c.media_url ? (
                     <span className="lh-card-img">
-                      <CommonsImage original={c.media_url} width={400} alt={c.media_alt || c.label} sizes="(max-width: 640px) 45vw, 250px" />
+                      <CommonsImage original={c.media_url} width={400} alt={c.media_alt || c.label} sizes="(max-width: 860px) 50vw, (max-width: 1200px) 25vw, 250px" />
                     </span>
                   ) : (
                     // No reviewed image: a palette tile matching the hero squares, not a

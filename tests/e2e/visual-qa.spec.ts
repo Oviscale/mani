@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type BrowserContext, type Page } from "@playwright/test";
 import {
   brokenImages,
   consoleDefects,
@@ -18,65 +18,142 @@ import {
 
 /**
  * The visual QA sweep: browser faults, broken and badly placed images, and
- * navigation that does not resolve, on every public route at three widths.
+ * navigation that does not resolve, across every public route.
  *
  * What this catches that the existing suites do not. axe-core reports zero WCAG
  * A/AA violations across this site and still says nothing about an image painted
  * at 2.25x its source, a decoded image collapsed to zero height, a nav link that
- * 404s, or a page with two h1 elements. Those are the defects a person sees
- * first, and every one of them was live in production at some point this month.
+ * 404s, or a route whose h1 count changes with a button press. Every one of
+ * those has been live on this site, and the first run of this sweep against a
+ * deployed preview failed 27 of 28 cases on real defects.
  *
- * The judgements live in tests/support/visual-checks.ts and each has a control
- * row proving it objects to a known-bad input. This file only collects. That
- * split exists because a browser check whose selector stops matching reports
- * clean, so this file asserts it collected something before it judges it.
+ * The judgements live in tests/support/visual-checks.ts, each with control rows
+ * that feed it a known-bad input and require it to object. This file only
+ * collects — with one deliberate exception noted at collectText.
+ *
+ * An adversarial review of the first version found four ways this file could
+ * pass while measuring nothing, and each is now closed:
+ *
+ *  - It skipped on `testInfo.project.name !== "desktop-chrome"`, so running with
+ *    `--project=mobile-390`, or renaming that project, skipped all 28 cases and
+ *    exited green. The sweep now builds its own contexts and depends on no
+ *    project name at all.
+ *  - The collector decided what counted as small text before `tinyText` saw it,
+ *    so widening the collector's own filter silenced the check with every
+ *    control row still passing.
+ *  - Four of five collectors could return an empty set on a route with no images
+ *    and read clean, and both /ual and /explore swallow a database failure, so
+ *    an outage rendered an empty page that passed. Routes that must carry an
+ *    image now assert they found one.
+ *  - devicePixelRatio was 1 in every case, so the device-pixel branch of
+ *    upscaledImages was never exercised outside a unit fixture. The sweep now
+ *    includes a 2x pass.
  */
 
-const ROUTES = [
-  "/",
-  "/explore",
-  "/contribute",
-  "/search?q=Manchester",
-  "/node/manchester",
-  "/node/photograph-no-1012",
-  "/node/1981-moss-side-riot",
-  "/profile",
-  "/login",
-] as const;
-
-const WIDTHS = [390, 768, 1440] as const;
+/** Route, and whether it must render at least one image for the sweep to trust itself. */
+const ROUTES: readonly { path: string; mustHaveImage: boolean }[] = [
+  { path: "/", mustHaveImage: true },
+  { path: "/explore", mustHaveImage: false },
+  { path: "/contribute", mustHaveImage: false },
+  { path: "/search?q=Manchester", mustHaveImage: false },
+  { path: "/node/manchester", mustHaveImage: true },
+  { path: "/node/photograph-no-1012", mustHaveImage: true },
+  { path: "/node/1981-moss-side-riot", mustHaveImage: false },
+  { path: "/category/why-you-love-manchester", mustHaveImage: false },
+  { path: "/profile", mustHaveImage: false },
+  { path: "/login", mustHaveImage: false },
+];
 
 /**
- * Console noise this archive cannot suppress. Kept deliberately short and in
- * the open: every entry here is a check that no longer runs. A CSP refusal, a
- * failed chunk or a React error must never be added.
+ * Width and device pixel ratio together. The 2x pass is the point of the pair:
+ * at dpr 2 a source that exactly fills its CSS slot carries half the pixels the
+ * screen will paint, and the node hero's thumbnail ladder stops at 1920w.
  */
-const IGNORED_CONSOLE = [
-  // next/image emits this for a remote host it was told to allow; it is a build
-  // configuration note, not a page fault.
-  "Image with src",
-] as const;
+const VIEWPORTS: readonly { width: number; dpr: number }[] = [
+  { width: 390, dpr: 2 },
+  { width: 768, dpr: 1 },
+  { width: 1440, dpr: 1 },
+  { width: 1440, dpr: 2 },
+];
 
-/** One status per unique href for the whole file, so a shared nav is fetched once. */
+/**
+ * Console output this archive cannot suppress. Deliberately EMPTY.
+ *
+ * It previously held "Image with src", justified by a comment saying next/image
+ * warns about allowed remote hosts. next/image is not imported anywhere in src —
+ * the app renders a raw <img> — and every Next message with that prefix is
+ * development-only, so against a production build the entry matched nothing and
+ * against a dev server it would have swallowed real render crashes. As a
+ * substring it also swallowed any application error containing the phrase.
+ *
+ * Every entry added here is a check that stops running. A CSP refusal, a failed
+ * chunk or a React error must never be added.
+ */
+const IGNORED_CONSOLE: readonly string[] = [];
+
+/** One status per unique URL for the whole file, so a shared shell is fetched once. */
 const linkStatus = new Map<string, number>();
 
-async function collectLinkStatuses(page: Page): Promise<LinkObservation[]> {
-  const hrefs: string[] = await page.evaluate(() =>
-    Array.from(new Set(
-      Array.from(document.querySelectorAll<HTMLAnchorElement>("a[href]"))
-        .map((a) => a.getAttribute("href") ?? "")
-        .filter((h) => h.startsWith("/") && !h.startsWith("//")),
-    )),
+async function collectLinkStatuses(page: Page, baseOrigin: string): Promise<LinkObservation[]> {
+  // Resolved through the DOM, so a relative href, an absolute same-origin URL
+  // and a root-relative path are all normalised the same way. The first version
+  // read the raw attribute and only accepted one that began with "/", so
+  // "node/x", "https://mani.oviscale.com/x" and "#graph-main" were never checked.
+  const hrefs: string[] = await page.evaluate(
+    (origin) =>
+      Array.from(
+        new Set(
+          Array.from(document.querySelectorAll<HTMLAnchorElement>("a[href]"))
+            .map((a) => {
+              const raw = a.getAttribute("href") ?? "";
+              // A fragment is checked against the document, not the network.
+              if (raw.startsWith("#")) return raw.length > 1 && document.getElementById(raw.slice(1)) === null ? `FRAGMENT_MISSING:${raw}` : "";
+              try {
+                const url = new URL(a.href);
+                return url.origin === origin ? url.pathname + url.search : "";
+              } catch {
+                return "";
+              }
+            })
+            .filter((h) => h !== ""),
+        ),
+      ),
+    baseOrigin,
   );
+
+  const observed: LinkObservation[] = [];
   for (const href of hrefs) {
-    if (linkStatus.has(href)) continue;
-    const response = await page.request.get(href, { maxRedirects: 0, failOnStatusCode: false }).catch(() => null);
-    linkStatus.set(href, response ? response.status() : 0);
+    if (href.startsWith("FRAGMENT_MISSING:")) {
+      // An in-page anchor pointing at an id that is not in the document: the
+      // defect class the hero's old href="#graph-main" belonged to.
+      observed.push({ href: href.replace("FRAGMENT_MISSING:", ""), status: 0 });
+      continue;
+    }
+    if (!linkStatus.has(href)) {
+      // Redirects ARE followed. Not following them meant a link that redirected
+      // to a 404 passed, because deadLinks treats a 3xx as fine.
+      const response = await page.request.get(href, { maxRedirects: 5, failOnStatusCode: false }).catch(() => null);
+      linkStatus.set(href, response ? response.status() : 0);
+    }
+    observed.push({ href, status: linkStatus.get(href)! });
   }
-  return hrefs.map((href) => ({ href, status: linkStatus.get(href) ?? 0 }));
+  return observed;
 }
 
 async function collectImages(page: Page): Promise<ImageObservation[]> {
+  // Lazy images below Chrome's load threshold are never requested, so a broken
+  // one past the fold is invisible to every image check. Scroll to the bottom
+  // and back before measuring so they enter the viewport and load.
+  await page.evaluate(async () => {
+    const step = window.innerHeight;
+    for (let y = 0; y < document.body.scrollHeight; y += step) {
+      window.scrollTo(0, y);
+      await new Promise((r) => setTimeout(r, 60));
+    }
+    window.scrollTo(0, 0);
+  });
+  await page.waitForLoadState("networkidle");
+
   return page.evaluate(() => {
     const describe = (el: Element): string => {
       const parts: string[] = [];
@@ -104,29 +181,33 @@ async function collectImages(page: Page): Promise<ImageObservation[]> {
   });
 }
 
-async function collectTinyText(page: Page): Promise<TextObservation[]> {
+/**
+ * Every element that renders its own text, with its resolved size. The floor is
+ * NOT applied here: the first version filtered to `size >= 12` in the browser,
+ * which meant widening that one comparison silenced the whole check while all
+ * the control rows on `tinyText` kept passing. The collector reports, the
+ * judgement decides.
+ */
+async function collectText(page: Page): Promise<TextObservation[]> {
   return page.evaluate(() => {
-    const out: TextObservation[] = [];
+    const out: { selector: string; fontSizePx: number; text: string }[] = [];
     for (const el of Array.from(document.querySelectorAll<HTMLElement>("body *"))) {
-      // Only elements that render their own text; a wrapper inherits a size it
-      // never shows, and reporting it buries the element that does.
       const own = Array.from(el.childNodes).some((n) => n.nodeType === Node.TEXT_NODE && (n.textContent ?? "").trim().length > 0);
       if (!own) continue;
       const style = window.getComputedStyle(el);
       if (style.display === "none" || style.visibility === "hidden") continue;
       const size = Number.parseFloat(style.fontSize);
-      if (!Number.isFinite(size) || size >= 12) continue;
-      const tag = el.tagName.toLowerCase();
+      if (!Number.isFinite(size)) continue;
       const cls = el.classList.length > 0 ? `.${Array.from(el.classList).join(".")}` : "";
-      out.push({ selector: `${tag}${cls}`, fontSizePx: size, text: (el.textContent ?? "").trim() });
+      out.push({ selector: `${el.tagName.toLowerCase()}${cls}`, fontSizePx: size, text: (el.textContent ?? "").trim() });
     }
     return out;
-  }) as Promise<TextObservation[]>;
+  });
 }
 
 async function widestOverflowingSelector(page: Page, viewportWidth: number): Promise<string> {
   return page.evaluate((width) => {
-    let worst = { selector: "(none found)", right: width };
+    let worst = { selector: "(no single element exceeds the viewport)", right: width };
     for (const el of Array.from(document.querySelectorAll<HTMLElement>("body *"))) {
       const rect = el.getBoundingClientRect();
       if (rect.width === 0 || rect.height === 0) continue;
@@ -139,78 +220,88 @@ async function widestOverflowingSelector(page: Page, viewportWidth: number): Pro
   }, viewportWidth);
 }
 
+/** Proves to the suite that the sweep executed rather than skipping. */
+let casesRun = 0;
+
 for (const route of ROUTES) {
-  for (const width of WIDTHS) {
-    test(`visual QA: ${route} at ${width}px`, async ({ page }, testInfo) => {
-      // The viewport is set here, not by the project, so each route is swept at
-      // all three widths exactly once. Without this skip the whole sweep runs
-      // again under the second project at an identical, overridden viewport.
-      test.skip(testInfo.project.name !== "desktop-chrome", "swept once, at three widths set in this spec");
-      await page.setViewportSize({ width, height: 900 });
-
-      const consoleMessages: string[] = [];
-      const failedRequests: string[] = [];
-      page.on("console", (msg) => {
-        if (msg.type() === "error") consoleMessages.push(msg.text());
+  for (const { width, dpr } of VIEWPORTS) {
+    test(`visual QA: ${route.path} at ${width}px dpr${dpr}`, async ({ browser, baseURL }) => {
+      // Its own context, so width AND devicePixelRatio are both real. A project
+      // viewport cannot set deviceScaleFactor after the fact, and keying the
+      // sweep to a project name let a rename skip all of it silently.
+      const context: BrowserContext = await browser.newContext({
+        viewport: { width, height: 900 },
+        deviceScaleFactor: dpr,
       });
-      page.on("pageerror", (err) => consoleMessages.push(`pageerror: ${err.message}`));
-      page.on("requestfailed", (req) => {
-        // Playwright reports an aborted navigation prefetch as a failure; only
-        // a resource the page asked for and did not get matters here.
-        const failure = req.failure()?.errorText ?? "unknown";
-        if (!/ERR_ABORTED/.test(failure)) failedRequests.push(`${req.url()} (${failure})`);
-      });
+      const page = await context.newPage();
+      try {
+        const problems: string[] = [];
+        page.on("console", (msg) => {
+          // Warnings count. The only one this site produced was an
+          // "Unrecognized feature: 'interest-cohort'" from a Permissions-Policy
+          // directive for an API Chrome removed, on all 27 pages measured, and
+          // that directive is gone. A warning on every page is exactly where a
+          // real one goes unread.
+          if (msg.type() === "error" || msg.type() === "warning") problems.push(`${msg.type()}: ${msg.text()}`);
+        });
+        page.on("pageerror", (err) => problems.push(`pageerror: ${err.message}`));
+        page.on("requestfailed", (req) => {
+          const failure = req.failure()?.errorText ?? "unknown";
+          if (!/ERR_ABORTED/.test(failure)) problems.push(`failed request: ${req.url()} (${failure})`);
+        });
 
-      const response = await page.goto(route);
-      expect(response, `${route} returned no response`).not.toBeNull();
-      expect(response!.status(), `${route} status`).toBe(200);
-      await page.waitForLoadState("networkidle");
+        const response = await page.goto(route.path);
+        expect(response, `${route.path} returned no response`).not.toBeNull();
+        expect(response!.status(), `${route.path} status`).toBe(200);
+        await page.waitForLoadState("networkidle");
 
-      const images = await collectImages(page);
-      const links = await collectLinkStatuses(page);
-      const h1Texts = await page.locator("h1").allTextContents();
-      const scrollWidth = await page.evaluate(() => document.documentElement.scrollWidth);
-      const text = await collectTinyText(page);
+        const origin = new URL(baseURL ?? "http://localhost:3000").origin;
+        const images = await collectImages(page);
+        const links = await collectLinkStatuses(page, origin);
+        const h1Texts = await page.locator("h1").allTextContents();
+        const scrollWidth = await page.evaluate(() => document.documentElement.scrollWidth);
+        const text = await collectText(page);
+        const measuredDpr = await page.evaluate(() => window.devicePixelRatio);
 
-      // A sweep that collected nothing reports clean. Every route in this list
-      // has navigation, so an empty link set means the collector broke, not that
-      // the page is sound.
-      expect(links.length, `collected no links on ${route}: the collector is broken, not the page`).toBeGreaterThan(0);
+        // A sweep that collected nothing reports clean. These guards are the
+        // difference between "no defects" and "no measurement".
+        expect(measuredDpr, "the context did not take the requested device pixel ratio").toBe(dpr);
+        expect(links.length, `collected no links on ${route.path}: the collector is broken, not the page`).toBeGreaterThan(0);
+        expect(text.length, `collected no text on ${route.path}`).toBeGreaterThan(5);
+        if (route.mustHaveImage) {
+          // /, /node/manchester and /node/photograph-no-1012 each render a
+          // photograph. Zero images there means the database call failed and the
+          // page fell back to an empty state, which the route swallows — not
+          // that the images are sound.
+          expect(images.length, `${route.path} rendered no images: the data layer failed, so the image checks measured nothing`).toBeGreaterThan(0);
+        }
 
-      // Only walked when the document actually overflows: the walk reads a layout
-      // box for every element in the body, which is the most expensive thing in
-      // this sweep and tells us nothing on a page that fits.
-      const widest = scrollWidth - width > 2 ? await widestOverflowingSelector(page, width) : "";
+        const widest = scrollWidth - width > 2 ? await widestOverflowingSelector(page, width) : "";
 
-      const defects: Defect[] = [
-        ...consoleDefects([...consoleMessages, ...failedRequests.map((f) => `failed request: ${f}`)], IGNORED_CONSOLE),
-        ...brokenImages(images),
-        ...missingAltText(images),
-        ...upscaledImages(images),
-        ...invisibleImages(images),
-        ...deadLinks(links),
-        ...headingDefect(route, h1Texts),
-        ...tinyText(text),
-        ...overflowDefect(scrollWidth, width, widest, 2),
-      ];
+        const defects: Defect[] = [
+          ...consoleDefects(problems, IGNORED_CONSOLE),
+          ...brokenImages(images),
+          ...missingAltText(images),
+          ...upscaledImages(images),
+          ...invisibleImages(images),
+          ...deadLinks(links),
+          ...headingDefect(route.path, h1Texts),
+          ...tinyText(text),
+          ...overflowDefect(scrollWidth, width, widest, 2),
+        ];
 
-      const report = formatDefects(route, width, defects);
-      expect(report, report).toBe("");
+        const report = formatDefects(`${route.path} (dpr ${dpr})`, width, defects);
+        expect(report, report).toBe("");
+        casesRun += 1;
+      } finally {
+        await context.close();
+      }
     });
   }
 }
 
-test("every primary navigation link resolves", async ({ page }, testInfo) => {
-  test.skip(testInfo.project.name !== "desktop-chrome", "host-level check, swept once");
-  await page.goto("/");
-  const nav = page.getByRole("navigation", { name: "Primary navigation" });
-  await expect(nav).toBeVisible();
-  const hrefs = await nav.locator("a[href]").evaluateAll((els) => els.map((e) => e.getAttribute("href") ?? ""));
-  expect(hrefs.length, "primary navigation rendered no links").toBeGreaterThan(2);
-  const observed: LinkObservation[] = [];
-  for (const href of hrefs) {
-    const response = await page.request.get(href, { maxRedirects: 0, failOnStatusCode: false });
-    observed.push({ href, status: response.status() });
-  }
-  expect(formatDefects("primary navigation", 1440, deadLinks(observed))).toBe("");
+test("the sweep actually ran", async () => {
+  // The guard against the whole file skipping and exiting green. It runs last
+  // because Playwright orders tests by declaration within a file.
+  expect(casesRun, "no visual QA case completed: the sweep was skipped or every case failed before its assertions").toBeGreaterThan(0);
 });

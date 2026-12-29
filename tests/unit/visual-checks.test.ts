@@ -10,6 +10,7 @@ import {
   overflowDefect,
   tinyText,
   upscaledImages,
+  type Defect,
   type ImageObservation,
 } from "../support/visual-checks";
 
@@ -236,5 +237,139 @@ describe("formatDefects", () => {
     expect(report).toContain("broken-image");
     expect(report).toContain("dead-link");
     expect(report).toContain("HTTP 404");
+  });
+});
+
+/**
+ * Rows added after an adversarial mutation run. The first 32 cases left 24
+ * non-equivalent rule mutations alive — a 500 link, a zero-WIDTH image, a 1.5x
+ * or 3x screen, text under 10px, a third h1, a truncated report and an empty
+ * `where` all passed. Each row below was written against a named survivor, and
+ * each pins a boundary with a literal rather than reading the constant it tests.
+ */
+describe("mutants that survived the first 32 rows", () => {
+  it("deadLinks flags a 500, a 403 and a 410, not only a 404", () => {
+    // Survivor: `>= 400` narrowed to `=== 404`, `>= 404` or `>= 308`.
+    for (const status of [400, 403, 404, 410, 418, 500, 502, 503]) {
+      expect(deadLinks([{ href: "/x", status }]), `HTTP ${status} read clean`).toHaveLength(1);
+    }
+    // And the boundary holds from below: 399 is not a failure.
+    for (const status of [200, 204, 301, 302, 307, 308, 399]) {
+      expect(deadLinks([{ href: "/x", status }]), `HTTP ${status} was called dead`).toEqual([]);
+    }
+  });
+
+  it("invisibleImages flags zero WIDTH as well as zero height", () => {
+    // Survivor: the `clientWidth === 0` arm deleted. Only zero height was tested.
+    expect(invisibleImages([img({ clientWidth: 0, clientHeight: 320 })])).toHaveLength(1);
+    expect(invisibleImages([img({ clientWidth: 480, clientHeight: 0 })])).toHaveLength(1);
+    expect(invisibleImages([img({ clientWidth: 0, clientHeight: 0 })])).toHaveLength(1);
+  });
+
+  it("invisibleImages ignores an image still loading", () => {
+    // Survivor: `i.complete &&` deleted. An image mid-flight has no layout box
+    // yet and is not a defect.
+    expect(invisibleImages([img({ complete: false, clientHeight: 0 })])).toEqual([]);
+  });
+
+  it("upscaledImages uses the real pixel ratio, not a clamped one", () => {
+    // Survivor: devicePixelRatio replaced by Math.min(dpr, 2) or a 1-or-2 step.
+    // A 1000px source in a 600px slot is sound at 1.5x and short at 3x.
+    expect(upscaledImages([img({ naturalWidth: 1000, clientWidth: 600, devicePixelRatio: 1.5 })])).toEqual([]);
+    const at3x = upscaledImages([img({ naturalWidth: 1000, clientWidth: 600, devicePixelRatio: 3 })]);
+    expect(at3x).toHaveLength(1);
+    expect(at3x[0]!.detail).toContain("dpr 3");
+    // A clamp to 2 would have called the 3x case 0.83 and passed it.
+    expect(at3x[0]!.detail).toContain("0.56x");
+  });
+
+  it("upscaledImages puts the threshold at exactly 0.8", () => {
+    // Survivors: minRatio moved to 0.76 or 0.84, and `<` relaxed to `<=`.
+    const atRatio = (ratio: number) => upscaledImages([img({ naturalWidth: Math.round(1000 * ratio), clientWidth: 1000, devicePixelRatio: 1 })]);
+    expect(atRatio(0.8), "exactly 0.8 must pass").toEqual([]);
+    expect(atRatio(0.799), "0.799 must fail").toHaveLength(1);
+    expect(atRatio(0.76), "0.76 must fail").toHaveLength(1);
+    expect(atRatio(0.84), "0.84 must pass").toEqual([]);
+  });
+
+  it("tinyText flags text well under the floor and passes it at exactly 12", () => {
+    // Survivors: floor moved to 11.9, and the `> 0` guard widened to `>= 10`,
+    // which made everything under 10px invisible to the check.
+    for (const size of [1, 8, 9, 9.9, 10, 11, 11.5, 11.9, 11.99]) {
+      expect(tinyText([{ selector: "p", fontSizePx: size, text: "x" }]), `${size}px read clean`).toHaveLength(1);
+    }
+    for (const size of [12, 12.01, 14, 16]) {
+      expect(tinyText([{ selector: "p", fontSizePx: size, text: "x" }]), `${size}px was called tiny`).toEqual([]);
+    }
+  });
+
+  it("consoleDefects matches an ignore entry anywhere in the message, as one phrase", () => {
+    // Survivors: `includes` narrowed to `startsWith`, or widened to "any word
+    // of the entry", which would make an entry containing "src" swallow a
+    // script-src CSP refusal.
+    expect(consoleDefects(["prefix then the phrase then suffix"], ["the phrase"])).toEqual([]);
+    // Not word-split: an entry of two words must not match a message carrying
+    // only one of them.
+    expect(consoleDefects(["Refused to load the script because of script-src"], ["Image with src"])).toHaveLength(1);
+    expect(consoleDefects(["Image with something else"], ["Image with src"])).toHaveLength(1);
+  });
+
+  it("headingDefect flags three h1 elements", () => {
+    // Survivor: the rule relaxed to accept 3 or more.
+    expect(headingDefect("/", ["a", "b", "c"])).toHaveLength(1);
+    expect(headingDefect("/", ["a", "b", "c", "d"])).toHaveLength(1);
+  });
+
+  it("formatDefects names all three defects, not the first two", () => {
+    // Survivor: the report truncated to two entries. The old row fed exactly two.
+    const report = formatDefects("/", 1440, [
+      { kind: "broken-image", where: "a", detail: "one" },
+      { kind: "dead-link", where: "b", detail: "two" },
+      { kind: "tiny-text", where: "c", detail: "three" },
+    ]);
+    expect(report).toContain("3 visual defect(s)");
+    for (const token of ["a", "b", "c", "one", "two", "three"]) {
+      expect(report, `${token} missing from the report`).toContain(token);
+    }
+  });
+
+  it("every defect names where it is and what is wrong", () => {
+    // Survivors: `where` emitted as "" by brokenImages, deadLinks and
+    // headingDefect, `detail` emptied by missingAltText, and `d.where` dropped
+    // from the formatter. A defect with no location is not actionable.
+    const all: Defect[] = [
+      ...brokenImages([img({ naturalWidth: 0, selector: "figure img", src: "https://x.test/a.jpg" })]),
+      ...missingAltText([img({ alt: null, selector: "ul li img" })]),
+      ...upscaledImages([img({ naturalWidth: 100, clientWidth: 1000, devicePixelRatio: 1, selector: "div img" })]),
+      ...invisibleImages([img({ clientHeight: 0, selector: "span img" })]),
+      ...deadLinks([{ href: "/explore", status: 404 }]),
+      ...headingDefect("/explore", []),
+      ...tinyText([{ selector: "p.small", fontSizePx: 10, text: "x" }]),
+      ...overflowDefect(500, 390, "table.wide"),
+    ];
+    expect(all).toHaveLength(8);
+    for (const d of all) {
+      expect(d.where, `a ${d.kind} defect has no location`).not.toBe("");
+      expect(d.detail, `a ${d.kind} defect has no detail`).not.toBe("");
+    }
+    // And the formatter carries both through.
+    const report = formatDefects("/explore", 390, all);
+    for (const d of all) {
+      expect(report).toContain(d.where);
+      expect(report).toContain(d.detail);
+    }
+  });
+
+  it("brokenImages and missingAltText do not exempt an image with no src", () => {
+    // Survivor: an early return for an empty `src`. An <img> with no src that
+    // the browser marked complete is the most broken an image gets.
+    expect(brokenImages([img({ naturalWidth: 0, src: "" })])).toHaveLength(1);
+    expect(missingAltText([img({ alt: null, src: "" })])).toHaveLength(1);
+  });
+
+  it("brokenImages does not require both dimensions to be zero", () => {
+    // Survivor: `naturalHeight === 0` added to the condition. A decode can
+    // report a width of 0 with a non-zero height.
+    expect(brokenImages([img({ naturalWidth: 0, naturalHeight: 480 })])).toHaveLength(1);
   });
 });

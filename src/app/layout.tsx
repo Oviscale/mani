@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { headers } from "next/headers";
+import { Suspense } from "react";
 import { Hanken_Grotesk, IBM_Plex_Mono, Fraunces } from "next/font/google";
 import { PUBLIC_SITE_URL, SITE_DESCRIPTION, SITE_NAME } from "@/lib/site";
 import { jsonLdScript, siteJsonLd } from "@/lib/graph/jsonld";
@@ -25,10 +26,13 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { colorScheme: "dark", themeColor: "#0b0f17" };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  // The site-wide CSP is nonce-based with 'strict-dynamic' and no 'unsafe-inline',
-  // so a <script> rendered without the per-request nonce is refused. This block
-  // shipped without one on every route: the WebSite + Organization identity that
-  // answer engines read was being dropped site-wide while the page looked fine.
+  // Carried for consistency with the other script elements, NOT because CSP
+  // requires it. Measured in real Chrome against a fixture serving
+  // script-src 'self' 'nonce-…' 'strict-dynamic': an un-nonced
+  // application/ld+json block stays in the DOM, parses, and logs nothing, while
+  // an un-nonced inline <script> beside it is refused. A data block is never
+  // executed, so script-src never applies to it. An earlier version of this
+  // comment claimed the block was being refused on every route. That was wrong.
   const nonce = (await headers()).get("x-nonce") ?? undefined;
   return (
     <html lang="en" className={`${ui.variable} ${mono.variable} ${display.variable}`}>
@@ -42,7 +46,15 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <a className="oa-skip-link" href="#main-content">Skip to content</a>
         <SiteHeader />
         <main id="main-content">{children}</main>
-        <SiteFooter />
+        {/* Suspended because the footer awaits a database count and the layout
+            renders on every route. Without this, /login and /contribute - which
+            need no data of their own - would block on that query, and on a hang
+            would wait out the client's 8s timeout before rendering anything.
+            The fallback is the same footer without the counts, which is exactly
+            what SiteFooter renders when the query returns nothing. */}
+        <Suspense fallback={<footer className="oa-foot" />}>
+          <SiteFooter />
+        </Suspense>
       </body>
     </html>
   );
