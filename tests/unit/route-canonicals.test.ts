@@ -16,15 +16,32 @@ const OWN_CANONICAL: readonly (readonly [string, string])[] = [
 
 describe("each public route names itself as canonical", () => {
   for (const [file, path] of OWN_CANONICAL) {
-    it(`${path} does not inherit the homepage canonical`, () => {
-      const source = readFileSync(file, "utf8");
-      const declared = /alternates:\s*\{\s*canonical:\s*"([^"]+)"/.exec(source)?.[1];
-      expect(declared).toBe(path);
+    // The exported object, not the text of the file. Reading the source let a
+    // mutation delete the page's own function and still pass, because the
+    // regex only ever saw a string in a file it never loaded.
+    it(`${path} does not inherit the homepage canonical`, async () => {
+      const mod = (await import(`@/${file.replace("src/", "").replace(/\.tsx$/, "")}`)) as {
+        metadata?: { title?: unknown; alternates?: { canonical?: unknown } };
+        default?: unknown;
+      };
+      expect(typeof mod.default, `${file} no longer exports a page`).toBe("function");
+      expect(mod.metadata?.alternates?.canonical).toBe(path);
     });
   }
 
-  it("/search has a title of its own", () => {
-    expect(readFileSync("src/app/search/page.tsx", "utf8")).toMatch(/title:\s*"Search"/);
+  it("each route keeps a title of its own, so none inherits the homepage's", async () => {
+    const titles: Record<string, unknown> = {};
+    for (const [file] of OWN_CANONICAL) {
+      const mod = (await import(`@/${file.replace("src/", "").replace(/\.tsx$/, "")}`)) as { metadata?: { title?: unknown } };
+      titles[file] = mod.metadata?.title;
+    }
+    expect(titles["src/app/search/page.tsx"]).toBe("Search");
+    expect(titles["src/app/login/page.tsx"]).toBe("Sign in");
+    expect(titles["src/app/profile/page.tsx"]).toBe("Profile");
+    for (const [file, title] of Object.entries(titles)) {
+      expect(typeof title, `${file} has no title of its own`).toBe("string");
+      expect(String(title).length).toBeGreaterThan(2);
+    }
   });
 
   it("CONTROL the layout is where the inherited homepage canonical comes from", () => {

@@ -92,9 +92,21 @@ describe("discovery endpoints", () => {
         const disallow = Array.isArray(rule.disallow) ? rule.disallow : [rule.disallow];
         const allow = Array.isArray(rule.allow) ? rule.allow : [rule.allow];
         const blocked = disallow.some((d) => typeof d === "string" && d !== "" && path.startsWith(d));
-        const excepted = allow.some((a) => typeof a === "string" && a !== "/" && path.startsWith(a));
+        // An empty Allow entry must not count: "".startsWith() is true for every
+        // path, so emptying the /api/graph string left this check passing while
+        // robots.txt no longer allowed anything. Found by mutation.
+        const excepted = allow.some((a) => typeof a === "string" && a !== "" && a !== "/" && path.startsWith(a));
         expect(blocked && !excepted, `llms.txt advertises ${path} but robots.txt blocks it`).toBe(false);
       }
+    }
+  });
+
+  it("names the advertised API path in Allow, not merely something that matches it", () => {
+    const rules = Array.isArray(robots().rules) ? robots().rules as Rule[] : [robots().rules as Rule];
+    for (const rule of rules) {
+      const allow = Array.isArray(rule.allow) ? rule.allow : [rule.allow];
+      expect(allow).toContain("/api/graph");
+      expect(allow.filter((a) => a === "" || a === undefined)).toEqual([]);
     }
   });
 

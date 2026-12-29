@@ -25,6 +25,15 @@ describe("site header brandmark", () => {
     expect(name.toLowerCase()).toContain("home");
   });
 
+  it("still points at the homepage", async () => {
+    // The accessible name says "home". Emptying the href leaves the name saying
+    // so while the link goes nowhere, and the name check above cannot see it.
+    const { renderToStaticMarkup } = await import("react-dom/server");
+    const { SiteHeader } = await import("@/app/_components/SiteHeader");
+    const link = /<a[^>]*class="oa-brandmark"[^>]*>/.exec(renderToStaticMarkup(SiteHeader()))?.[0] ?? "";
+    expect(/href="([^"]*)"/.exec(link)?.[1]).toBe("/");
+  });
+
   it("CONTROL the extractor rejects the label production shipped", () => {
     const shipped = '<a class="oa-brandmark" aria-label="Manchester, an open knowledge graph: home" href="/"><svg></svg><span class="oa-wm"><b>O</b>viscale</span></a>';
     const { name, visible } = brandmark(shipped);

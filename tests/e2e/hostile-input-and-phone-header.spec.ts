@@ -57,9 +57,16 @@ test("the sign-in page's way out leads somewhere that exists", async ({ page }) 
   const href = await page.getByRole("link", { name: /Continue without an account/ }).getAttribute("href");
   expect(href).not.toBeNull();
   const target = new URL(href!, page.url());
+  // An empty href resolves to /login itself and answers 200, so "the link
+  // leads somewhere that exists" passed with the way out leading nowhere.
+  // Found by mutation: it has to leave the page AND arrive at the form.
+  expect(target.pathname, "the way out does not leave /login").not.toBe("/login");
   const response = await page.goto(target.toString());
   expect(response?.status()).toBe(200);
   if (target.hash) await expect(page.locator(`[id="${target.hash.slice(1)}"]`)).toHaveCount(1);
+  // /contribute offers a button that opens the panel rather than a bare form,
+  // so the check is that the sign-in page is genuinely behind us.
+  await expect(page.locator("#login-heading")).toHaveCount(0);
 });
 
 test.describe("the fixed footer does not sit on top of the last line of a page", () => {

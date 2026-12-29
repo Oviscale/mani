@@ -1882,8 +1882,7 @@ button.gw-card:hover {
    enlarges the rectangle a pointer has to hit, which is what 2.5.8 measures. */
 .nd-crumbs a,
 .oa-content-shell > nav a,
-.oa-foot a,
-.nd-meta a {
+.oa-foot a {
   padding-block: 5px;
 }
 .nd-facts dd a {

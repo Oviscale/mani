@@ -51,6 +51,17 @@ describe("a search term cannot smuggle ILIKE wildcards into the pattern", () => 
     expect(escapes).toHaveLength(ilikes.length);
   });
 
+  it("binds the pattern as $1 and the limit as $2", async () => {
+    // Every ILIKE read $1 and the limit $2. Changing a marker to $0 is invalid
+    // Postgres and would 500 the search, and all three rows above still passed:
+    // they read the pattern and the escape clauses, never the markers. The
+    // driver is mocked here, so only an assertion can catch it.
+    const sql = await sqlFor("manchester");
+    expect(sql.match(/\$1/g) ?? []).toHaveLength(3);
+    expect(sql.match(/\$2/g) ?? []).toHaveLength(1);
+    expect(sql).not.toMatch(/\$0/);
+  });
+
   it("CONTROL leaves an ordinary term alone, so escaping has not broken search", async () => {
     expect(await patternFor("Manchester")).toBe("%Manchester%");
   });
