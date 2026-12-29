@@ -106,8 +106,10 @@ textarea:focus-visible {
   align-items: center;
   overflow: hidden;
   scroll-snap-align: start;
-  /* Extra bottom padding clears the fixed footer bar so it never slices the cards. */
-  padding: clamp(80px, 11vh, 128px) 0 clamp(72px, 9vh, 104px);
+  /* The bottom inset is the footer's height, from the one variable, not a
+     second guess at it: clamp(72px, 9vh, 104px) left the last card row up to
+     94.8px under the footer at 390 and 114.9px at 320. */
+  padding: clamp(80px, 11vh, 128px) 0 calc(var(--oa-foot-h) + 16px);
   background:
     radial-gradient(1200px 600px at 72% 18%, rgba(34, 211, 170, 0.16), transparent 60%),
     radial-gradient(900px 520px at 16% 82%, rgba(139, 124, 246, 0.14), transparent 60%),
@@ -436,7 +438,11 @@ textarea:focus-visible {
 .oa-contribute-btn {
   position: fixed;
   right: 20px;
-  bottom: 12px;
+  /* Above the footer, not across it. The footer used to reserve 180px (128px on
+     a phone) of its own width for this button on every page, including the
+     pages that never render it: at 320px that left 192px for the text and wrapped
+     it to six rows, 133px tall, nearly a quarter of the screen. */
+  bottom: calc(var(--oa-foot-h) + 12px);
   z-index: 31;
   height: 38px;
   padding: 0 16px;
@@ -747,7 +753,7 @@ textarea:focus-visible {
   flex-wrap: wrap;
   column-gap: 4px;
   row-gap: 2px;
-  padding: 0 180px 0 20px;
+  padding: 0 20px;
   background: var(--panel-ink);
   border-top: 1px solid var(--line);
   color: var(--muted);
@@ -755,7 +761,10 @@ textarea:focus-visible {
 
 .gw {
   position: absolute;
-  inset: 56px 0 60px;
+  /* 56px is the fixed header; the bottom is the footer, from the variable.
+     The literal 60px here was one pixel short even before the footer wrapped,
+     and left a list row's badge 20.7px under it at 390. */
+  inset: 56px 0 var(--oa-foot-h);
   display: flex;
   flex-direction: column;
   min-height: 0;
@@ -1079,7 +1088,11 @@ button.gw-card:hover {
 }
 .gw-graph-bar {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(200px, 280px) minmax(0, 1fr);
+  /* The presentation tabs take their own width. As minmax(0, 1fr) with
+     justify-self: end they were wider than their share at 1280 and overflowed
+     leftwards across the Ask button: a click on the centre of Ask landed on
+     Atlas (elementFromPoint, tests/e2e/target-size.spec.ts). */
+  grid-template-columns: minmax(0, 1fr) minmax(180px, 280px) max-content;
   align-items: center;
   gap: 12px;
   padding: 12px 16px 6px;
@@ -1605,10 +1618,19 @@ button.gw-card:hover {
      value set on the footer would not reach them. 112px measured at 103px plus
      one row of headroom, since the counts grow as the archive does. */
   :root {
-    --oa-foot-h: 112px;
+    /* 70px measured in real Chrome at 320, 360 and 390 with the counts grown to
+       the archive's stated 2.3 million target, plus 6px. Not a guess: the
+       footer spec fails if any content ends up underneath, and it injects
+       those grown counts as one of its cases. */
+    --oa-foot-h: 76px;
   }
   .oa-foot {
-    padding: 8px 128px 8px 12px;
+    /* A flex row puts each run of text on its own line once it stops fitting,
+       so at 320px the footer was six ragged rows 103px tall. As a block it is
+       one paragraph that wraps where the words run out. */
+    display: block;
+    line-height: 1.45;
+    padding: 8px 12px;
   }
   .gw-context {
     padding: 10px 16px;
@@ -1834,10 +1856,18 @@ button.gw-card:hover {
 .oa-brandmark:hover .oa-wm { text-decoration: underline; }
 
 /* Readable prose column for /contribute and any future text route. */
+/* .oa-screen fixes the height at 100dvh. On /contribute the prose is longer
+   than that, so it overflowed the box and the 4rem bottom padding below never
+   reached the end of the text: the closing paragraph sat up to 133.5px under
+   the footer. The page grows with its content and reserves the footer. */
+.oa-screen.oa-prose {
+  height: auto;
+  min-height: 100dvh;
+}
 .oa-prose {
   max-width: 44rem;
   margin: 0 auto;
-  padding: 2.5rem 1.25rem 4rem;
+  padding: 2.5rem 1.25rem calc(var(--oa-foot-h) + 16px);
   /* Never below 12px: 11.84px text was in use on node pages (WCAG 2.2, 1.4.4). */
   font-size: 1rem;
   line-height: 1.65;

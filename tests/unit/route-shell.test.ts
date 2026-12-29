@@ -369,3 +369,17 @@ describe("the visual QA sweep's own budget", () => {
     expect(spec).toMatch(/waitForLoadState\("networkidle", \{ timeout: [0-9_]+ \}\)\.catch/);
   });
 });
+
+describe("the deployed-site sweep covers the whole suite", () => {
+  it("sweeps the whole end-to-end suite, not one spec", () => {
+    // For three months the sweep ran `playwright test tests/e2e/visual-qa.spec.ts`,
+    // so every other spec was a local run only. A single named spec here means
+    // the rest are unguarded again.
+    const workflow = readFileSync(".github/workflows/ci.yml", "utf8");
+    const sweep = /run: npx playwright test([^\n]*)/.exec(workflow)?.[1] ?? "";
+    expect(sweep, "no sweep command found in the workflow").not.toBe("");
+    expect(sweep).not.toMatch(/tests\/e2e\/[a-z-]+\.spec\.ts/);
+    expect(sweep).toContain("--reporter");
+  });
+
+});

@@ -21,9 +21,21 @@ export function categoryFromSlug(slug: string): Category | undefined {
   return CATEGORIES.find((category) => categorySlug(category) === slug);
 }
 
+/**
+ * The highest page this archive could ever have. 2.3 million entries at
+ * CONTENT_PAGE_SIZE a page is about 95,834 pages; a million is far above that
+ * and keeps the offset inside a signed 32-bit integer.
+ *
+ * Without a ceiling, /category/books?page=99999999999999999999 returned 500:
+ * Number.isInteger(1e20) is true, so the value was accepted, and the offset it
+ * produced is past what Postgres takes for a bigint. The driver's error was
+ * rewrapped as a database-unavailable error and the page has no catch.
+ */
+export const MAX_PAGE = 1_000_000;
+
 export function pageNumber(value: string | undefined): number {
   const parsed = Number(value ?? "1");
-  return Number.isInteger(parsed) && parsed > 0 ? parsed : 1;
+  return Number.isInteger(parsed) && parsed > 0 && parsed <= MAX_PAGE ? parsed : 1;
 }
 
 export function pageOffset(page: number, pageSize = CONTENT_PAGE_SIZE): number {

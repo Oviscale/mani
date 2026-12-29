@@ -69,47 +69,7 @@ test("the sign-in page's way out leads somewhere that exists", async ({ page }) 
   await expect(page.locator("#login-heading")).toHaveCount(0);
 });
 
-test.describe("the fixed footer does not sit on top of the last line of a page", () => {
-  // The footer is position: fixed with a 60px min-height and a 1px top border,
-  // so it covers the bottom 61px of the viewport at every scroll position. The
-  // scrolling shells reserved less than that (56px at a phone width, 32px on the
-  // simple pages), so at maximum scroll the last element was underneath it.
-  // Measured at the deployed build: 1.2px to 5.2px of overlap on /search,
-  // /category, /login and /profile.
-  //
-  // The reserved padding is asserted as well as the overlap, because a page
-  // whose content is too short to scroll cannot show the overlap and would
-  // otherwise pass while still being built wrong.
-  for (const route of ["/search", "/category/books", "/login", "/profile"] as const) {
-    test(`${route} reserves the footer's height and scrolls clear of it`, async ({ page }) => {
-      await page.goto(route);
-      // The root layout renders a bare <footer class="oa-foot"> as the Suspense
-      // fallback, so the real one is the last match, not the first.
-      await expect(page.locator("footer.oa-foot").last()).toBeVisible();
-
-      const measured = await page.evaluate(() => {
-        const foot = [...document.querySelectorAll("footer.oa-foot")].at(-1);
-        const shell = document.querySelector(".oa-content-shell, .oa-simple-page");
-        if (!foot || !shell) return null;
-        const footHeight = foot.getBoundingClientRect().height;
-        const reserved = parseFloat(getComputedStyle(shell).paddingBottom);
-        const scroller = shell.scrollHeight > shell.clientHeight ? shell : document.scrollingElement!;
-        const scrollable = scroller.scrollHeight - scroller.clientHeight > 1;
-        scroller.scrollTop = scroller.scrollHeight;
-        const last = [...shell.children].at(-1)!;
-        const overlap = last.getBoundingClientRect().bottom - foot.getBoundingClientRect().top;
-        return { footHeight, reserved, scrollable, overlap };
-      });
-
-      expect(measured, "the footer or the page shell was not found").not.toBeNull();
-      expect(measured!.footHeight).toBeGreaterThan(0);
-      expect(
-        measured!.reserved,
-        `reserves ${measured!.reserved}px for a ${measured!.footHeight}px footer`,
-      ).toBeGreaterThanOrEqual(measured!.footHeight);
-      if (measured!.scrollable) {
-        expect(measured!.overlap, "the page's last element is under the fixed footer").toBeLessThanOrEqual(0);
-      }
-    });
-  }
-});
+// The footer's coverage is measured in tests/e2e/footer-does-not-cover-content.spec.ts,
+// across eight routes at six widths. The four padding rows that used to sit here
+// asked only whether a shell reserved enough space, at two widths, and passed
+// while /, /explore and /contribute all had content underneath the footer.
