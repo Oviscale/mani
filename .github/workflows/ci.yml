@@ -87,13 +87,20 @@ jobs:
           WANT: ${{ github.sha }}
         run: |
           # The sweep measures the deployed site, so it must sweep THIS commit's
-          # deployment. Run 52581809204 swept the previous one and failed
-          # reporting a defect its own commit had already fixed.
+          # deployment. Run 52581809204 measured two: the alias moved to the
+          # commit under test at 18:07:06 while the sweep was running, so the
+          # earlier cases read the previous build and the job failed reporting
+          # a defect its own commit had already fixed.
+          # This step runs under `bash -eo pipefail`, so an unguarded curl in a
+          # pipeline would kill it on the first 404, DNS blip or 5xx during the
+          # alias cutover - with a bare curl error instead of the message below.
+          # The fetch is allowed to fail; the loop retries it.
+          base="${URL%/}"
           deadline=$(( $(date +%s) + 600 ))
           seen=""
           while [ "$(date +%s)" -lt "$deadline" ]; do
-            seen=$(curl -fsS --max-time 20 "$URL/api/health" \
-              | sed -n 's/.*"commit":"\([^"]*\)".*/\1/p')
+            body=$(curl -fsSL --max-time 20 "$base/api/health" || true)
+            seen=$(printf '%s' "$body" | sed -n 's/.*"commit":"\([^"]*\)".*/\1/p')
             if [ "$seen" = "$WANT" ]; then
               echo "Deployed commit matches $WANT"
               exit 0

@@ -195,8 +195,11 @@ describe("the visual QA sweep runs in CI, or says it did not", () => {
 
   it("waits for the deployment of the commit under test before sweeping", () => {
     // Run 52581809204 on cc02c3f failed reporting exactly the defect that
-    // commit fixed: the deployment was created at 18:05:54 and the sweep ran
-    // at 18:08:42 against the PREVIOUS build's CSS. A sweep that cannot say
+    // commit fixed. An adversarial review corrected my account of HOW: the
+    // alias moved to cc02c3f at 18:07:06.347, and the failing case ran
+    // 18:06:59.8 to 18:07:18.4, straddling the cutover. Cases 1-12 measured
+    // the previous build, 14-41 the new one, and the sweep reported the old
+    // build's defect under the new commit's name. A sweep that cannot say
     // which build it measured is not a gate, so the job polls /api/health
     // until the deployed commit matches the commit under test.
     expect(job![0]).toContain("/api/health");
@@ -222,6 +225,50 @@ describe("the visual QA sweep runs in CI, or says it did not", () => {
     expect(wait![0]).toMatch(/\[ "\$seen" = "\$WANT" \]/);
     expect((wait![0].match(/exit 0/g) ?? []).length).toBe(1);
     expect(wait![0]).not.toMatch(/grep -q|\bcase \$seen\b|\*"\$WANT"\*/);
+  });
+
+  it("cannot be switched off, pointed elsewhere, or made to match anything", () => {
+    // An adversarial review killed none of these with the first version of
+    // these rows: `if: false` on the step, `WANT="$seen"` before the
+    // comparison, `WANT: ""`, `|| true` on the if, a commented-out `exit 1`,
+    // and a poll against a different host from the one the sweep loads. Each
+    // makes the step pass while measuring nothing, which is the exact failure
+    // this step exists to stop.
+    const wait = /- name: Wait for[\s\S]*?(?=\n      - name:)/.exec(job![0])![0];
+    expect(wait, "the step carries a condition that could switch it off").not.toMatch(/\n        if:/);
+    expect((wait.match(/WANT[:=]/g) ?? []).length, "WANT is set more than once").toBe(1);
+    expect(wait).toContain("WANT: ${{ github.sha }}");
+    expect(wait).not.toMatch(/\|\| true; then|\|\| true ; then/);
+    expect(wait).not.toMatch(/#\s*exit 1/);
+    expect((wait.match(/exit 1/g) ?? []).length).toBe(1);
+  });
+
+  it("polls the same URL the sweep loads", () => {
+    const wait = /- name: Wait for[\s\S]*?(?=\n      - name:)/.exec(job![0])![0];
+    const sweep = /- name: Sweep\n[\s\S]*?(?=\n      - name:)/.exec(job![0])![0];
+    // A poll against example.com and a sweep against the real site would both
+    // pass and prove nothing. Both must read the one resolved target.
+    expect(wait).toContain("steps.target.outputs.url");
+    expect(sweep).toContain("steps.target.outputs.url");
+    expect(wait).not.toMatch(/https?:\/\/(?!\$)/);
+  });
+
+  it("survives a single failed fetch instead of dying on it", () => {
+    // The step runs under bash -eo pipefail, so an unguarded curl in a
+    // pipeline kills it on the first 404, DNS blip or 5xx during the alias
+    // cutover - with a bare curl error and none of the explicit message this
+    // step promises. The fetch must be allowed to fail and be retried.
+    const wait = /- name: Wait for[\s\S]*?(?=\n      - name:)/.exec(job![0])![0];
+    expect(wait).toMatch(/curl[^\n]*\|\| true|curl[^\n]*\|\|\s*$/m);
+    expect(wait).toMatch(/curl -fsSL|curl -fsS -L|--location/);
+    expect(wait).toContain("--max-time");
+    // And it reads the commit, not some other key that would never match.
+    expect(wait).toContain('"commit":');
+  });
+
+  it("gives the deployment ten minutes, not zero", () => {
+    const wait = /- name: Wait for[\s\S]*?(?=\n      - name:)/.exec(job![0])![0];
+    expect(wait).toMatch(/\+ 600 \)\)/);
   });
 
   it("CONTROL sweeps only after the wait, not before it", () => {
