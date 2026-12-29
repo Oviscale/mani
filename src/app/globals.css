@@ -586,7 +586,7 @@ textarea:focus-visible {
 .oa-content-shell ul { padding-left: 20px; }
 .oa-content-shell li { margin: 8px 0; }
 .oa-evidence-card { padding: 18px; border: 1px solid var(--panel-bd); border-radius: 12px; background: rgba(11,15,23,.5); }
-.oa-evidence-label, .oa-related-kind { color: var(--teal); font: 500 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+.oa-evidence-label, .oa-related-kind { color: var(--teal); font: 500 12px var(--mono); letter-spacing: .08em; text-transform: uppercase; }
 .oa-evidence-card dl { display: grid; grid-template-columns: max-content 1fr; gap: 8px 18px; margin: 18px 0 0; font-size: 13px; }
 .oa-evidence-card dt { color: var(--dim); }
 .oa-evidence-card dd { margin: 0; }

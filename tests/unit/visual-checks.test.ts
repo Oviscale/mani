@@ -36,6 +36,10 @@ const SOUND: ImageObservation = {
   ariaHidden: false,
   complete: true,
   devicePixelRatio: 2,
+  // No w-descriptor srcset by default, so naturalWidth is the raw intrinsic
+  // size and the screen multiplies what the slot needs. The srcset case is
+  // covered by its own rows below.
+  hasWidthDescriptorSrcset: false,
 };
 
 const img = (over: Partial<ImageObservation>): ImageObservation => ({ ...SOUND, ...over });
@@ -371,5 +375,70 @@ describe("mutants that survived the first 32 rows", () => {
     // Survivor: `naturalHeight === 0` added to the condition. A decode can
     // report a width of 0 with a non-zero height.
     expect(brokenImages([img({ naturalWidth: 0, naturalHeight: 480 })])).toHaveLength(1);
+  });
+});
+
+describe("srcset density correction", () => {
+  /**
+   * The false positive this exists to stop. A live sweep at dpr 2 reported
+   * seven landing cards as "195px source in a 169px slot". The file actually
+   * served was 500x375 — fetched and measured from its JPEG header. naturalWidth
+   * read 195 because the browser had set a current pixel density of about 2.56
+   * from the w-descriptor srcset and divided the intrinsic size by it. The check
+   * then multiplied by devicePixelRatio as well, counting the screen twice.
+   */
+  it("does not double-count the screen for a w-descriptor srcset", () => {
+    const card = img({
+      naturalWidth: 195,
+      naturalHeight: 146,
+      clientWidth: 169,
+      clientHeight: 127,
+      devicePixelRatio: 2,
+      hasWidthDescriptorSrcset: true,
+      src: "https://upload.wikimedia.org/.../500px-Manchester_town_hall.jpg",
+    });
+    expect(upscaledImages([card]), "a correctly sized card was called upscaled").toEqual([]);
+  });
+
+  it("CONTROL: the same numbers without a srcset ARE a defect", () => {
+    // Identical observation, raw intrinsic size: 195 real pixels painted across
+    // 169 CSS px on a 2x screen needs 338, which is 0.58x. Both verdicts must
+    // not come out the same, or the branch does nothing.
+    const raw = img({
+      naturalWidth: 195,
+      clientWidth: 169,
+      devicePixelRatio: 2,
+      hasWidthDescriptorSrcset: false,
+    });
+    const defects = upscaledImages([raw]);
+    expect(defects).toHaveLength(1);
+    expect(defects[0]!.detail).toContain("0.58x");
+    expect(defects[0]!.detail).toContain("no w-descriptor srcset");
+  });
+
+  it("CONTROL: still flags the real node hero, which does have a srcset", () => {
+    // The defect this whole check was written for: a 640px-wide decode painted
+    // across a 1440px slot at dpr 1. The density correction is 1 here, so the
+    // srcset branch must still catch it — a branch that exempted every srcset
+    // image would silence the original finding.
+    const heroImg = img({
+      naturalWidth: 640,
+      naturalHeight: 480,
+      clientWidth: 1440,
+      clientHeight: 960,
+      devicePixelRatio: 1,
+      hasWidthDescriptorSrcset: true,
+    });
+    const defects = upscaledImages([heroImg]);
+    expect(defects).toHaveLength(1);
+    expect(defects[0]!.detail).toContain("0.44x");
+    expect(defects[0]!.detail).toContain("density-corrected");
+  });
+
+  it("flags a srcset image whose chosen candidate is genuinely too small", () => {
+    // Density correction is not an exemption. 300 CSS px of source under a
+    // 500px slot is 0.6x whatever the screen is.
+    expect(upscaledImages([img({ naturalWidth: 300, clientWidth: 500, devicePixelRatio: 1, hasWidthDescriptorSrcset: true })])).toHaveLength(1);
+    expect(upscaledImages([img({ naturalWidth: 300, clientWidth: 500, devicePixelRatio: 3, hasWidthDescriptorSrcset: true })])).toHaveLength(1);
   });
 });

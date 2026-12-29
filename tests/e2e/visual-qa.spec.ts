@@ -177,6 +177,10 @@ async function collectImages(page: Page): Promise<ImageObservation[]> {
       ariaHidden: i.getAttribute("aria-hidden") === "true" || i.closest("[aria-hidden='true']") !== null,
       complete: i.complete,
       devicePixelRatio: window.devicePixelRatio,
+      // Read from the attribute, because it decides how naturalWidth must be
+      // interpreted. A w descriptor makes the browser set a pixel density and
+      // report naturalWidth already divided by it.
+      hasWidthDescriptorSrcset: /\d+w(\s|,|$)/.test(i.getAttribute("srcset") ?? ""),
     }));
   });
 }

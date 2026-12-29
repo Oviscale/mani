@@ -8,9 +8,20 @@ import { SiteHeader } from "@/app/_components/SiteHeader";
 import { SiteFooter } from "@/app/_components/SiteFooter";
 import "./globals.css";
 
+// Nine font files were preloaded on every route and Chrome warned that five of
+// them went unused within its window, on all 27 pages of a live sweep. The
+// weights are not the problem: 400, 500, 600, 700 and 900 are each used in the
+// stylesheet, and the italic display face renders .lh-title em. The problem is
+// preloading all of them everywhere, including on /login and /profile, which
+// render a card of body text.
+//
+// So only the UI face is preloaded. It sets every paragraph, label and nav item
+// on every route, so it is genuinely render-blocking content. The display and
+// mono faces swap in, which is what display: "swap" already promised; the cost
+// is a reflow on the headings rather than a warning on every page.
 const ui = Hanken_Grotesk({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-ui", display: "swap" });
-const mono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-mono", display: "swap" });
-const display = Fraunces({ subsets: ["latin"], weight: ["400", "600", "900"], style: ["normal", "italic"], variable: "--font-display", display: "swap" });
+const mono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-mono", display: "swap", preload: false });
+const display = Fraunces({ subsets: ["latin"], weight: ["400", "600", "900"], style: ["normal", "italic"], variable: "--font-display", display: "swap", preload: false });
 
 export const metadata: Metadata = {
   metadataBase: new URL(PUBLIC_SITE_URL),

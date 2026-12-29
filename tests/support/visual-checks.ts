@@ -29,6 +29,17 @@ export type ImageObservation = {
   readonly complete: boolean;
   /** `window.devicePixelRatio` at the time of measurement. */
   readonly devicePixelRatio: number;
+  /**
+   * Whether the element has a srcset using `w` descriptors.
+   *
+   * This changes what naturalWidth MEANS, which is why it is recorded. When a
+   * candidate is chosen from a w-descriptor srcset the browser sets a current
+   * pixel density on the image, and naturalWidth returns the intrinsic size
+   * DIVIDED by that density: a 500x375 file chosen for a 195px slot reports
+   * naturalWidth 195, not 500. The density correction has already accounted for
+   * the screen, so multiplying by devicePixelRatio again double-counts it.
+   */
+  readonly hasWidthDescriptorSrcset: boolean;
 };
 
 export type LinkObservation = {
@@ -69,9 +80,15 @@ export function missingAltText(images: readonly ImageObservation[]): Defect[] {
 }
 
 /**
- * An image painted larger than the pixels it carries. The comparison is against
- * the DEVICE pixels the slot occupies, not the CSS pixels: a 640px source in a
- * 640px slot on a 2x screen is already upscaled 2x and looks soft.
+ * An image painted larger than the pixels it carries.
+ *
+ * An earlier version of this said the comparison is always against DEVICE
+ * pixels. That was wrong for any image with a w-descriptor srcset, which is
+ * most of them here, and a live sweep at dpr 2 reported seven correctly sized
+ * landing cards as "195px source in a 169px slot" - the file served was
+ * 500x375, measured by fetching it and reading the JPEG header. Every one of
+ * those was a false positive from double-counting the screen. The rule now
+ * depends on hasWidthDescriptorSrcset, documented on that field.
  *
  * `minRatio` is the fraction of the needed pixels that must be present. 0.8
  * allows a 20% stretch, which is below the threshold where softness is visible,
@@ -85,13 +102,20 @@ export function upscaledImages(images: readonly ImageObservation[], minRatio = 0
   const out: Defect[] = [];
   for (const i of images) {
     if (i.naturalWidth <= 0 || i.clientWidth <= 0) continue;
-    const needed = i.clientWidth * i.devicePixelRatio;
+    // With a w-descriptor srcset, naturalWidth is already in CSS pixels at the
+    // chosen density, so it is compared to clientWidth directly. Without one it
+    // is the raw intrinsic size and the screen has not been accounted for.
+    const density = i.hasWidthDescriptorSrcset ? 1 : i.devicePixelRatio;
+    const needed = i.clientWidth * density;
     const ratio = i.naturalWidth / needed;
     if (ratio < minRatio) {
+      const basis = i.hasWidthDescriptorSrcset
+        ? "naturalWidth is density-corrected by the w-descriptor srcset, so this compares CSS pixels with CSS pixels"
+        : `no w-descriptor srcset, so a ${i.devicePixelRatio}x screen needs that multiple of the CSS width`;
       out.push({
         kind: "upscaled-image",
         where: i.selector,
-        detail: `${i.naturalWidth}px source in a ${i.clientWidth}px slot at dpr ${i.devicePixelRatio} (${ratio.toFixed(2)}x of the ${Math.round(needed)}px needed): ${i.src}`,
+        detail: `${i.naturalWidth}px source in a ${i.clientWidth}px slot at dpr ${i.devicePixelRatio} (${ratio.toFixed(2)}x of the ${Math.round(needed)}px needed; ${basis}): ${i.src}`,
       });
     }
   }

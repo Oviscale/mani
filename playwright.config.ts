@@ -21,8 +21,29 @@ export default defineConfig({
   webServer: process.env.E2E_BASE_URL
     ? undefined
     : { command: "npm run build && npm run start", url: baseURL, reuseExistingServer: true, timeout: 240_000 },
+  // The visual QA sweep sets its own viewport AND device pixel ratio per case,
+  // so running it under both device projects ran all 41 cases twice at
+  // identical, overridden settings: 82 cases and 16 minutes for 41 results.
+  // It is excluded from those projects and gets one of its own.
+  //
+  // This is configuration, not a check inside the test. An earlier version
+  // skipped on testInfo.project.name, which meant --project=mobile-390, or
+  // renaming a project, skipped the whole sweep and exited green.
   projects: [
-    { name: "desktop-chrome", use: { channel: "chrome", viewport: { width: 1280, height: 800 } } },
-    { name: "mobile-390", use: { channel: "chrome", viewport: { width: 390, height: 844 } } },
+    {
+      name: "desktop-chrome",
+      testIgnore: /visual-qa\.spec\.ts/,
+      use: { channel: "chrome", viewport: { width: 1280, height: 800 } },
+    },
+    {
+      name: "mobile-390",
+      testIgnore: /visual-qa\.spec\.ts/,
+      use: { channel: "chrome", viewport: { width: 390, height: 844 } },
+    },
+    {
+      name: "visual-qa",
+      testMatch: /visual-qa\.spec\.ts/,
+      use: { channel: "chrome" },
+    },
   ],
 });
