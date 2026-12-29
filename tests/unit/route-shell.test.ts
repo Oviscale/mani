@@ -375,11 +375,16 @@ describe("the deployed-site sweep covers the whole suite", () => {
     // For three months the sweep ran `playwright test tests/e2e/visual-qa.spec.ts`,
     // so every other spec was a local run only. A single named spec here means
     // the rest are unguarded again.
+    //
+    // This row used to require `--reporter` as well. That was wrong: the flag
+    // REPLACES the config's reporter list, so requiring it here guaranteed the
+    // HTML report the same workflow uploads was never written. The reporter
+    // invariant now lives in e2e-failure-evidence.test.ts, which checks what
+    // the artifact step actually needs.
     const workflow = readFileSync(".github/workflows/ci.yml", "utf8");
-    const sweep = /run: npx playwright test([^\n]*)/.exec(workflow)?.[1] ?? "";
-    expect(sweep, "no sweep command found in the workflow").not.toBe("");
-    expect(sweep).not.toMatch(/tests\/e2e\/[a-z-]+\.spec\.ts/);
-    expect(sweep).toContain("--reporter");
+    const sweep = /run: npx playwright test([^\n]*)/.exec(workflow);
+    expect(sweep, "no sweep command found in the workflow").not.toBeNull();
+    expect(sweep?.[1] ?? "").not.toMatch(/tests\/e2e\/[a-z-]+\.spec\.ts/);
   });
 
 });

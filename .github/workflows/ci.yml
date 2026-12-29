@@ -42,7 +42,13 @@ jobs:
       - name: Machine path scan
         shell: bash
         run: |
-          if git grep -nE '([A-Za-z]:\\\\Users\\\\|/Users/|/home/|/private/var/)' -- . ':(exclude)package-lock.json' ':(exclude).github/workflows/ci.yml' ':(exclude)docs/evidence/**'; then
+          # [\\/] matches ONE separator, either kind. The pattern was
+          # '[A-Za-z]:\\\\Users\\\\', which in ERE is two literal backslashes, so it
+          # could only see C:\\\\Users\\\\ and never C:\\Users\\ — the form this
+          # machine actually writes. Control pair: a file containing
+          # C:\\Users\\eetad gives 0 matches under the old pattern and 1 under
+          # this one; a file with no machine path gives 0 under both.
+          if git grep -nE '([A-Za-z]:[\\/]Users[\\/]|/Users/|/home/|/private/var/)' -- . ':(exclude)package-lock.json' ':(exclude).github/workflows/ci.yml' ':(exclude)docs/evidence/**'; then
             echo "::error::Machine-local path found in tracked files"; exit 1
           fi
 
@@ -119,7 +125,9 @@ jobs:
         # header, the target sizes, the footer coverage, the smoke and
         # discovery paths — ran on a developer's machine or nowhere, and
         # nothing stopped them regressing.
-        run: npx playwright test --reporter=list
+        # No --reporter here: the flag REPLACES the config's list and would drop
+        # the HTML reporter this job's artifact step uploads.
+        run: npx playwright test
       - name: Keep the failure evidence
         if: failure()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2

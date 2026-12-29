@@ -7,12 +7,20 @@ export default defineConfig({
   timeout: 30_000,
   retries: 0,
   workers: 1,
-  reporter: [["list"]],
+  // "list" for the console, "html" so CI's "Keep the failure evidence" step has
+  // a playwright-report/ to upload. It named that directory while nothing wrote
+  // it, and upload-artifact does not fail on an empty path, so a red run named
+  // a failing assertion and gave no way to see it.
+  reporter: [["list"], ["html", { open: "never" }]],
   use: {
     baseURL,
     // Real installed Google Chrome, never the bundled Chromium.
     channel: "chrome",
     headless: true,
+    // Without these a failed case writes nothing into test-results/, the other
+    // directory the same step uploads.
+    trace: "retain-on-failure",
+    screenshot: "only-on-failure",
   },
   // Run against the production build, not `next dev`: the Turbopack dev server
   // mis-resolves a pages-router manifest in a linked git worktree and crashes on
