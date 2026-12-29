@@ -28,7 +28,7 @@ export const metadata: Metadata = {
 
 export default function Contribute() {
   return (
-    <main className="oa-screen oa-prose">
+    <div className="oa-screen oa-prose">
       <h1>Add an entry</h1>
       <p>
         Anyone can add something to the graph. An entry needs a name, where it is or was, roughly when,
@@ -71,6 +71,6 @@ export default function Contribute() {
       </p>
 
       <ContributePanel />
-    </main>
+    </div>
   );
 }

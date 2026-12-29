@@ -1,6 +1,7 @@
 import { headers } from "next/headers";
 import LandingHero, { type FeaturedCard } from "./_components/LandingHero";
 import { query } from "@/lib/db/client";
+import { fetchGraphTotals } from "@/lib/db/graph-totals";
 import { jsonLdScript } from "@/lib/graph/jsonld";
 
 export const dynamic = "force-dynamic";
@@ -41,20 +42,9 @@ async function fetchLanding(): Promise<{ featured: FeaturedCard[]; cited: number
 export default async function Home() {
   // Counts only. The homepage used to call fetchGraph(5000) and ship sigma to
   // every visitor so it could read two array lengths; the graph itself now
-  // lives on /explore.
-  let graph = { nodes: 0, edges: 0 };
-  try {
-    const totals = await query<{ nodes: number; edges: number }>(
-      `select (select count(*) from entities where superseded_at is null and status = 'published')::int as nodes,
-              (select count(*) from edges e
-                 join entities a on a.id = e.src and a.superseded_at is null and a.status = 'published'
-                 join entities b on b.id = e.dst and b.superseded_at is null and b.status = 'published'
-               where e.superseded_at is null)::int as edges`,
-    );
-    graph = { nodes: totals[0]?.nodes ?? 0, edges: totals[0]?.edges ?? 0 };
-  } catch {
-    graph = { nodes: 0, edges: 0 };
-  }
+  // lives on /explore. fetchGraphTotals is memoised per request and the footer
+  // in the root layout reads the same figures, so this is one query, not two.
+  const graph = await fetchGraphTotals();
   const { featured, cited, images } = await fetchLanding();
   // The strict nonce-based CSP (script-src 'nonce-…' 'strict-dynamic', no
   // 'unsafe-inline') blocks any <script> without the per-request nonce, so this

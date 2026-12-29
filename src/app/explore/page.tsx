@@ -41,13 +41,13 @@ export default async function Explore() {
   };
 
   return (
-    <main id="graph-main" className="oa-screen">
+    <div className="oa-screen">
       <script type="application/ld+json" nonce={nonce} dangerouslySetInnerHTML={{ __html: jsonLdScript(ld) }} />
       <h1 className="sr-only">Explore the Manchester knowledge graph</h1>
       <p className="sr-only">An open, public knowledge graph of Greater Manchester, an Oviscale project.</p>
       <section aria-label="Graph exploration" className="oa-graph-region">
         <NodeAscentGraph nodes={graph.nodes} edges={graph.edges} />
       </section>
-    </main>
+    </div>
   );
 }

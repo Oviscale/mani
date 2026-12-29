@@ -17,10 +17,12 @@ for (const viewport of [
 }
 
 test("supports keyboard list navigation and named landmarks", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/explore");
 
   await expect(page.getByRole("navigation", { name: "Primary navigation" })).toBeVisible();
-  await expect(page.getByRole("main")).toHaveAttribute("id", "graph-main");
+  // One main landmark, owned by the root layout, on every route. /explore used
+  // to render a second one of its own.
+  await expect(page.getByRole("main")).toHaveAttribute("id", "main-content");
   await expect(page.getByRole("group", { name: "Graph or list view" })).toBeVisible();
 
   await page.getByRole("button", { name: "List", exact: true }).click();
@@ -39,7 +41,7 @@ test("supports keyboard list navigation and named landmarks", async ({ page }) =
 
 test("reduced motion is respected and can be switched on", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/");
+  await page.goto("/explore");
 
   // The Motion toggle's aria-pressed reports whether motion is ENABLED. With the OS
   // preferring reduced motion, it must initialise OFF (pressed=false, "Motion off"),

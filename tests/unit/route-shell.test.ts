@@ -42,7 +42,53 @@ describe("the homepage ships no graph", () => {
   });
 
   it("counts entries with a query instead of fetching every row", () => {
-    expect(home).toContain("select count(*) from entities");
+    // The counts moved out of page.tsx into a request-memoised helper, because
+    // the footer in the root layout needs the same two figures on every route
+    // and a prop would have to be threaded through every page. The behaviour
+    // being pinned is "count in SQL", not "count in this file", so the
+    // assertion follows the query rather than the location.
+    const totals = readFileSync("src/lib/db/graph-totals.ts", "utf8");
+    expect(totals).toContain("select count(*) from entities");
+    expect(home).toContain("fetchGraphTotals");
+    // It must still not pull whole rows back to measure their length.
+    expect(totals).not.toContain("select *");
+  });
+
+  it("memoises the counts so the footer does not double the query", () => {
+    // Without cache() the layout's footer and the hero each run the same count
+    // on every request: one extra round trip on every page in the archive.
+    const totals = readFileSync("src/lib/db/graph-totals.ts", "utf8");
+    expect(totals).toContain('from "react"');
+    expect(totals).toContain("cache(");
+    const footer = readFileSync("src/app/_components/SiteFooter.tsx", "utf8");
+    expect(footer).toContain("fetchGraphTotals");
+  });
+
+  it("gives every route exactly one main landmark", () => {
+    // The homepage rendered no <main> at all once the graph left it, and
+    // /explore rendered a second one of its own. Both broke "skip to content".
+    const layout = readFileSync("src/app/layout.tsx", "utf8");
+    expect(layout).toContain('<main id="main-content">');
+    for (const route of [
+      "src/app/page.tsx",
+      "src/app/explore/page.tsx",
+      "src/app/contribute/page.tsx",
+      "src/app/search/page.tsx",
+      "src/app/login/page.tsx",
+      "src/app/profile/page.tsx",
+      "src/app/not-found.tsx",
+      "src/app/node/[slug]/page.tsx",
+      "src/app/category/[slug]/page.tsx",
+    ]) {
+      expect(readFileSync(route, "utf8"), route).not.toContain("<main");
+    }
+  });
+
+  it("gives the site-wide JSON-LD block the request nonce", () => {
+    // script-src is nonce-based with no 'unsafe-inline', so this block was
+    // refused on every route and the site identity never reached a crawler.
+    const layout = readFileSync("src/app/layout.tsx", "utf8");
+    expect(layout).toMatch(/type="application\/ld\+json" nonce=\{nonce\}/);
   });
 
   it("sends the primary call to action to the graph route", () => {

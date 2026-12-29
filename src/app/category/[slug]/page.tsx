@@ -23,7 +23,7 @@ export default async function CategoryPage({ params, searchParams }: Props) {
   const pageCount = Math.max(1, Math.ceil(result.total / CONTENT_PAGE_SIZE));
 
   return (
-    <main className="oa-content-shell">
+    <div className="oa-content-shell">
       <nav aria-label="Breadcrumb"><Link href="/">Manchester</Link> / {category}</nav>
       <h1>{category}</h1>
       <p>{result.total.toLocaleString("en-GB")} published entries.</p>
@@ -32,6 +32,6 @@ export default async function CategoryPage({ params, searchParams }: Props) {
         {page > 1 && <Link href={`/category/${slug}?page=${page - 1}`}>Previous</Link>}
         {page < pageCount && <Link href={`/category/${slug}?page=${page + 1}`}>Next</Link>}
       </nav>
-    </main>
+    </div>
   );
 }

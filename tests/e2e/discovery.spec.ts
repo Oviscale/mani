@@ -50,6 +50,9 @@ test.describe("public discovery", () => {
     await expect(page.getByRole("img", { name: /No reviewed image for this entry yet/i })).toBeVisible();
     await expect(page.getByText("No image yet")).toBeVisible();
     await expect(page.locator("img")).toHaveCount(0);
+    // The site header's brandmark is an inline <svg>, so this count still means
+    // "the hero rendered no photograph", not "the shell is missing".
+    await expect(page.locator("header .oa-logo")).toBeVisible();
   });
 
   test("public pages send baseline security headers", async ({ request }) => {
@@ -60,9 +63,9 @@ test.describe("public discovery", () => {
   });
 
   test("landing page exposes product, profile, and contribution journeys", async ({ page }) => {
-    await page.goto("/explore");
+    await page.goto("/");
     await expect(page.getByRole("heading", { level: 1, name: /Everything that makes Manchester, Manchester/i })).toBeVisible();
-    await expect(page.getByRole("link", { name: "Explore the graph" })).toHaveAttribute("href", "#graph-main");
+    await expect(page.getByRole("link", { name: "Explore the graph" })).toHaveAttribute("href", "/explore");
     await page.getByRole("link", { name: "Profile" }).click();
     await expect(page).toHaveURL(/\/profile$/);
     await expect(page.getByRole("heading", { name: /A place for your contributions/i })).toBeVisible();
