@@ -106,6 +106,7 @@ jobs:
       - name: Sweep
         env:
           E2E_BASE_URL: ${{ steps.target.outputs.url }}
+          E2E_EXPECT_COMMIT: ${{ github.sha }}
         run: npx playwright test tests/e2e/visual-qa.spec.ts --reporter=list
       - name: Keep the failure evidence
         if: failure()

@@ -262,6 +262,26 @@ function casesRanThisRun(): number {
   }).length;
 }
 
+// The commit this sweep is supposed to be measuring, when CI says so. Empty
+// for a local run, where there is no deployment and nothing to pin.
+const expectedCommit = process.env.E2E_EXPECT_COMMIT ?? "";
+
+async function servedCommit(baseURL: string | undefined): Promise<string> {
+  const origin = new URL(baseURL ?? "http://localhost:3000").origin;
+  const res = await fetch(`${origin}/api/health`, { cache: "no-store" });
+  const body = (await res.json()) as { commit?: unknown };
+  return typeof body.commit === "string" ? body.commit : "";
+}
+
+test("the sweep is measuring the commit under test", async ({ baseURL }) => {
+  // A pre-flight poll in CI proves only that one edge answered with the new
+  // commit before the sweep started. This asserts it from inside the sweep,
+  // against the same origin the cases load, so a sweep of the previous
+  // deployment fails as itself rather than as a page defect.
+  if (!expectedCommit) return;
+  expect(await servedCommit(baseURL), `expected the deployment of ${expectedCommit}`).toBe(expectedCommit);
+});
+
 for (const route of ROUTES) {
   for (const { width, dpr } of VIEWPORTS) {
     test(`visual QA: ${route.path} at ${width}px dpr${dpr}`, async ({ browser, baseURL }) => {
@@ -353,8 +373,12 @@ for (const route of ROUTES) {
   }
 }
 
-test("the sweep actually ran", async () => {
+test("the sweep actually ran, against the build it claimed", async ({ baseURL }) => {
   // The guard against the whole file skipping and exiting green. It runs last
-  // because Playwright orders tests by declaration within a file.
+  // because Playwright orders tests by declaration within a file. It also
+  // re-reads the served commit, so an alias that moved under the sweep is
+  // reported as that, and not as a page defect in the new commit.
   expect(casesRanThisRun(), "no visual QA case completed: the sweep was skipped or every case failed before its assertions").toBeGreaterThan(0);
+  if (!expectedCommit) return;
+  expect(await servedCommit(baseURL), `the deployment moved under the sweep: it began on ${expectedCommit}`).toBe(expectedCommit);
 });

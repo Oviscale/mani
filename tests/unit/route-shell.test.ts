@@ -232,6 +232,64 @@ describe("the visual QA sweep runs in CI, or says it did not", () => {
   });
 });
 
+describe("the sweep says which build it measured, not just which one was ready", () => {
+  // A pre-flight poll proves the alias answered with the new commit ONCE, from
+  // one edge, before the sweep began. Vercel switches an alias per deployment,
+  // but a sweep that then loads 41 pages can still be answered by the previous
+  // deployment while the switch propagates, and it would report the old
+  // build's defects under the new commit's name. So the sweep asserts the
+  // commit itself, at the start and again at the end, and the pre-flight poll
+  // is no longer the only thing standing between CI and the wrong build.
+  const spec = readFileSync("tests/e2e/visual-qa.spec.ts", "utf8");
+  const ci = readFileSync(".github/workflows/ci.yml", "utf8");
+
+  it("checks the served commit before any case runs", () => {
+    // Mutation found three ways to disable this without failing a weaker
+    // version of these rows: skipping the test, moving it after the route
+    // loop, and weakening its assertion to one that always holds. The rows
+    // below pin the test itself, its position, and the comparison.
+    expect(spec).toContain("E2E_EXPECT_COMMIT");
+    const preflight = spec.indexOf('test("the sweep is measuring the commit under test"');
+    const loop = spec.indexOf("for (const route of ROUTES)");
+    expect(preflight, "no pre-flight commit test declared").toBeGreaterThan(-1);
+    expect(preflight).toBeLessThan(loop);
+  });
+
+  it("CONTROL neither commit guard is skipped", () => {
+    expect(spec).not.toMatch(/test\.(skip|fixme)\("the sweep is measuring/);
+    expect(spec).not.toMatch(/test\.(skip|fixme)\("the sweep actually ran/);
+  });
+
+  it("CONTROL both guards compare for equality, not for anything truthy", () => {
+    // .toContain("") and .toBeDefined() both hold for every build on earth.
+    expect((spec.match(/\.toBe\(expectedCommit\)/g) ?? []).length).toBe(2);
+  });
+
+  it("checks it again after the last case", () => {
+    const at = spec.lastIndexOf('test("the sweep actually ran');
+    expect(at, "no final sweep-actually-ran test found").toBeGreaterThan(-1);
+    const tail = spec.slice(at);
+    expect(tail.length).toBeGreaterThan(200);
+    expect(tail).toContain("expectedCommit");
+  });
+
+  it("CONTROL does nothing when no commit is expected, so a local run still works", () => {
+    // Pinning a commit is a CI concern. A developer sweeping localhost has no
+    // VERCEL_GIT_COMMIT_SHA, and the sweep must not refuse to run for them.
+    // And exactly twice: once per guard. `if (true) return;` in either place
+    // disables that guard while leaving this rule's wording intact.
+    expect((spec.match(/if \(!expectedCommit\) return;/g) ?? []).length).toBe(2);
+    expect(spec).not.toMatch(/if \(true\) return;/);
+  });
+
+  it("CI tells the sweep which commit to expect", () => {
+    const job = /\n  visual-qa:\n[\s\S]*?(?=\n  [a-z-]+:\n)/.exec(ci)![0];
+    const sweep = /- name: Sweep\n[\s\S]*?(?=\n      - name:)/.exec(job)![0];
+    expect(sweep).toContain("E2E_EXPECT_COMMIT");
+    expect(sweep).toContain("github.sha");
+  });
+});
+
 describe("the visual QA sweep's own budget", () => {
   const config = readFileSync("playwright.config.ts", "utf8");
 
