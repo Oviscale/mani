@@ -12,6 +12,11 @@ export async function GET(request: Request) {
       status: "ok",
       service: "mani",
       database: process.env.DATABASE_URL ? "configured" : "not_configured",
+      // The commit this build was made from, so a check running against the
+      // deployed site can tell WHICH build it is measuring. Without it the CI
+      // sweep swept whichever deployment happened to be live and once failed
+      // reporting a defect the commit under test had already fixed.
+      commit: process.env.VERCEL_GIT_COMMIT_SHA ?? "unknown",
       agentWrite: agentWriteEnabled() ? "enabled" : "off",
       time: new Date().toISOString(),
       requestId,

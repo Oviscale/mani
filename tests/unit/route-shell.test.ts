@@ -192,6 +192,44 @@ describe("the visual QA sweep runs in CI, or says it did not", () => {
     expect(job![0]).toContain("upload-artifact");
     expect(job![0]).toContain("playwright-report/");
   });
+
+  it("waits for the deployment of the commit under test before sweeping", () => {
+    // Run 52581809204 on cc02c3f failed reporting exactly the defect that
+    // commit fixed: the deployment was created at 18:05:54 and the sweep ran
+    // at 18:08:42 against the PREVIOUS build's CSS. A sweep that cannot say
+    // which build it measured is not a gate, so the job polls /api/health
+    // until the deployed commit matches the commit under test.
+    expect(job![0]).toContain("/api/health");
+    expect(job![0]).toContain("github.sha");
+  });
+
+  it("FAILS rather than sweeping anyway when that deployment never arrives", () => {
+    // Sweeping the wrong build is the failure mode being closed. Timing out
+    // and sweeping regardless would reinstate it under a green tick.
+    const wait = /- name: Wait for[\s\S]*?(?=\n      - name:)/.exec(job![0]);
+    expect(wait, "no wait-for-deployment step in the visual-qa job").not.toBeNull();
+    expect(wait![0]).toMatch(/::error::/);
+    expect(wait![0]).toMatch(/exit 1/);
+  });
+
+  it("CONTROL passes only on an exact match with that commit", () => {
+    // A build with no VERCEL_GIT_COMMIT_SHA reports "unknown", and an
+    // unreachable site reports nothing at all. A loose comparison, or an
+    // early exit outside the comparison, would let the poll pass on the first
+    // response from any build at all. The step must succeed only where the
+    // read value equals the commit under test exactly.
+    const wait = /- name: Wait for[\s\S]*?(?=\n      - name:)/.exec(job![0]);
+    expect(wait![0]).toMatch(/\[ "\$seen" = "\$WANT" \]/);
+    expect((wait![0].match(/exit 0/g) ?? []).length).toBe(1);
+    expect(wait![0]).not.toMatch(/grep -q|\bcase \$seen\b|\*"\$WANT"\*/);
+  });
+
+  it("CONTROL sweeps only after the wait, not before it", () => {
+    const waitAt = job![0].indexOf("- name: Wait for");
+    const sweepAt = job![0].indexOf("- name: Sweep");
+    expect(waitAt).toBeGreaterThan(-1);
+    expect(sweepAt).toBeGreaterThan(waitAt);
+  });
 });
 
 describe("the visual QA sweep's own budget", () => {

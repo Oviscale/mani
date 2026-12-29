@@ -80,6 +80,29 @@ jobs:
           echo "url=$URL" >> "$GITHUB_OUTPUT"
       - name: Install real Chrome for Playwright
         run: npx playwright install --with-deps chrome
+      - name: Wait for the deployment of the commit under test
+        shell: bash
+        env:
+          URL: ${{ steps.target.outputs.url }}
+          WANT: ${{ github.sha }}
+        run: |
+          # The sweep measures the deployed site, so it must sweep THIS commit's
+          # deployment. Run 52581809204 swept the previous one and failed
+          # reporting a defect its own commit had already fixed.
+          deadline=$(( $(date +%s) + 600 ))
+          seen=""
+          while [ "$(date +%s)" -lt "$deadline" ]; do
+            seen=$(curl -fsS --max-time 20 "$URL/api/health" \
+              | sed -n 's/.*"commit":"\([^"]*\)".*/\1/p')
+            if [ "$seen" = "$WANT" ]; then
+              echo "Deployed commit matches $WANT"
+              exit 0
+            fi
+            echo "Deployed commit is \"${seen:-unreadable}\", waiting for $WANT"
+            sleep 15
+          done
+          echo "::error::The deployment of $WANT never went live within 10 minutes (last seen \"${seen:-unreadable}\"). Refusing to sweep a different build."
+          exit 1
       - name: Sweep
         env:
           E2E_BASE_URL: ${{ steps.target.outputs.url }}
