@@ -180,7 +180,12 @@ export default async function NodePage({ params }: Props) {
                 ))}
               </dl>
 
-              <h2 className="nd-eyebrow">Key facts</h2>
+              {/* Not a second "Key facts". Two identical h2 elements sat in one
+                  aside, so the rail read "KEY FACTS" twice on every node page and
+                  a screen reader was given two indistinguishable headings inside
+                  the same region. This block is the record, which is what the
+                  aside's own aria-label already calls it. */}
+              <h2 className="nd-eyebrow">Provenance</h2>
               <dl className="nd-facts">
                 <dt>Recorded</dt><dd><time dateTime={entity.recorded_at}>{ukDate(entity.recorded_at) ?? entity.recorded_at}</time></dd>
                 {hydratedOn && <dt>Last updated</dt>}
