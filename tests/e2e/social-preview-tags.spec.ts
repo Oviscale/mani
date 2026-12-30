@@ -23,10 +23,26 @@ const ROUTES: readonly (readonly [route: string, title: string])[] = [
   ["/profile", "Profile"],
   ["/category/books", "Books"],
   ["/node/manchester-ship-canal", "Manchester Ship Canal"],
+  ["/what-we-believe", "What we believe"],
+  ["/who-we-are", "Who we are"],
+  ["/governance", "Governance"],
+  ["/learn", "Learn"],
+  ["/data-and-licences", "Data & licences"],
+  ["/contact", "Contact"],
 ];
 
-const content = (html: string, attr: "property" | "name", key: string): string | null =>
-  new RegExp(`<meta ${attr}="${key}" content="([^"]*)"`).exec(html)?.[1] ?? null;
+// The attribute text is HTML, so "Data & licences" is serialised as
+// "Data &amp; licences". Comparing the raw attribute reported a correct og:title
+// as broken; what a crawler reads is the parsed value, so parse it.
+const unescape = (value: string): string =>
+  value.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"')
+    .replace(/&#(\d+);/g, (_, code: string) => String.fromCodePoint(Number(code)))
+    .replace(/&amp;/g, "&");
+
+const content = (html: string, attr: "property" | "name", key: string): string | null => {
+  const raw = new RegExp(`<meta ${attr}="${key}" content="([^"]*)"`).exec(html)?.[1];
+  return raw === undefined ? null : unescape(raw);
+};
 
 for (const [route, title] of ROUTES) {
   test(`${route} previews as itself`, async ({ page }) => {

@@ -5,6 +5,14 @@
      the footer never covers the last line. Hardcoding it in each shell is how
      /search, /category, /login and /profile each ended up a few pixels short. */
   --oa-foot-h: 61px;
+  /* The header height. It was the literal 56px in six places; the nav now carries
+     the eight items the specification fixes and wraps onto further rows, so every
+     rule that clears the header reads this instead. Set per breakpoint below: the
+     labels are known, so the number of rows at a given width is deterministic and
+     needs no JavaScript to measure. Verified against a real render at 320, 390,
+     480, 700, 768 and 1440, which is the set tests/e2e/accessibility-responsive
+     checks for WCAG 2.2 reflow. */
+  --oa-head-h: 56px;
   --bg: #0b0f17;
   --panel: #141b27;
   --panel-bd: #222c3c;
@@ -394,6 +402,13 @@ textarea:focus-visible {
 .oa-nav {
   display: flex;
   gap: 12px;
+  /* A safety net for the inline row above 1280px: without it the links are one
+     unbreakable flex item that overflows a position: fixed element, which cannot
+     be scrolled to - four were measured off-screen at 320px before the disclosure
+     below took over. row-gap 0 keeps the 44px targets touching, so a wrapped row
+     reads as one block rather than a striped list. */
+  flex-wrap: wrap;
+  row-gap: 0;
   margin-left: 12px;
   font-family: var(--mono);
   font-size: 12px;
@@ -408,6 +423,79 @@ textarea:focus-visible {
 }
 .oa-nav a:hover {
   color: var(--teal);
+}
+/* The account link sits beside the eight spec items, not among them. Below the
+   disclosure breakpoint it follows the Menu button at the right-hand end; from
+   1280px up the inline nav takes that spot and the account link is pushed to the
+   far end instead (see "the header across widths"). */
+.oa-nav--account {
+  margin-left: 8px;
+}
+
+/* ---------- the primary nav as a no-JS disclosure ----------
+   Measured, not assumed: the eight labels need 749px of their own, so the bar
+   holds them in one 56px row only from about 1260px up. Inline below that they
+   wrapped to five rows and made the fixed bar 219px tall at 320px and 173px at
+   390px; left un-wrapped they overflowed a position: fixed element, which cannot
+   be scrolled to, and four links were off-screen at 320px.
+
+   <details> is used because it opens with no JavaScript. A static route here
+   ships no inline script - a CSP nonce would block it - so a scripted menu would
+   never open at all. */
+.oa-navmenu {
+  position: relative;
+  margin-left: auto;
+}
+.oa-navmenu-toggle {
+  display: inline-flex;
+  align-items: center;
+  /* WCAG 2.2 2.5.8: the toggle is the only way to the nav below 1280px. */
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--text);
+  font: 12px var(--mono);
+  cursor: pointer;
+  /* Both are needed: list-style for the standards marker, the pseudo-element for
+     WebKit's. Without them the bar carries a stray disclosure triangle. */
+  list-style: none;
+}
+.oa-navmenu-toggle::-webkit-details-marker {
+  display: none;
+}
+.oa-navmenu-toggle:hover,
+.oa-navmenu[open] > .oa-navmenu-toggle {
+  border-color: var(--teal);
+  color: var(--teal);
+}
+/* The panel hangs below the bar rather than inside it, so opening the menu never
+   changes the header's height and --oa-head-h stays true. */
+.oa-navmenu > .oa-nav {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 1;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  min-width: 13rem;
+  margin-left: 0;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel-ink);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, .45);
+}
+.oa-navmenu > .oa-nav a {
+  padding: 0 10px;
+}
+/* Stated explicitly rather than left to the user agent. .oa-nav already declares
+   display: flex, and an author declaration beats a UA one whatever its
+   specificity, so without this the closed panel would stay visible in any browser
+   that hides details content with display rather than content-visibility. */
+.oa-navmenu:not([open]) > .oa-nav {
+  display: none;
 }
 
 .oa-foot {
@@ -570,7 +658,7 @@ textarea:focus-visible {
   /* The 56px floor is the fixed header. the clamp gave 46px at 768, and a max-width:640px rule below gave 18px at 390,
      so the breadcrumb link sat under the header and could not be clicked at
      either width on /search and /category. Measured at all three widths. */
-  padding: clamp(56px, 6vw, 72px) clamp(18px, 7vw, 120px) calc(var(--oa-foot-h) + 16px);
+  padding: clamp(var(--oa-head-h), 6vw, 72px) clamp(18px, 7vw, 120px) calc(var(--oa-foot-h) + 16px);
   background: var(--bg);
   color: var(--text);
 }
@@ -598,7 +686,7 @@ textarea:focus-visible {
      so the breadcrumb link sat at y=20 under the 56px fixed header and could not
      be clicked at any scroll position on /search and /category at 390px. The
      clamp fix alone was a no-op here. */
-  .oa-content-shell { padding: 56px 12px calc(var(--oa-foot-h) + 16px); }
+  .oa-content-shell { padding: var(--oa-head-h) 12px calc(var(--oa-foot-h) + 16px); }
   .oa-content-shell article { padding: 22px 18px; }
   .oa-content-shell > nav { margin-bottom: 18px; line-height: 1.6; }
 }
@@ -704,7 +792,13 @@ textarea:focus-visible {
 /* Top bar and footer become full-width bars that frame the workspace. */
 .oa-brand {
   right: 0;
-  height: 56px;
+  /* min-height, not height: a wrapped nav has to be able to make the bar taller.
+     A fixed element that overflows cannot be scrolled to, so links past the right
+     edge are not merely awkward - they are unreachable. */
+  min-height: var(--oa-head-h);
+  flex-wrap: wrap;
+  align-content: center;
+  row-gap: 0;
   padding: 0 20px;
   background: var(--panel-ink);
   border-bottom: 1px solid var(--line);
@@ -733,7 +827,7 @@ textarea:focus-visible {
   /* 56px is the fixed header; the bottom is the footer, from the variable.
      The literal 60px here was one pixel short even before the footer wrapped,
      and left a list row's badge 20.7px under it at 390. */
-  inset: 56px 0 var(--oa-foot-h);
+  inset: var(--oa-head-h) 0 var(--oa-foot-h);
   display: flex;
   flex-direction: column;
   min-height: 0;
@@ -1578,9 +1672,6 @@ button.gw-card:hover {
   .oa-brand {
     padding: 0 12px;
   }
-  .oa-nav {
-    margin-left: auto;
-  }
   /* The footer wraps to four rows at 390px once the fixed "Add an entry" button
      is kept clear of it, so the whole page's reserved space is redefined here
      rather than on .oa-foot alone — the shells read this variable too, and a
@@ -1680,7 +1771,7 @@ button.gw-card:hover {
 /* The node page reserves the footer's height from the same variable as every
    other shell. It held a hardcoded 64px, so when the footer wrapped to 112px
    at a phone width the "Permanent URL" link went under it. */
-.nd { background: var(--bg); color: var(--ink); min-height: 100vh; padding-top: 56px; padding-bottom: calc(var(--oa-foot-h) + 16px); }
+.nd { background: var(--bg); color: var(--ink); min-height: 100vh; padding-top: var(--oa-head-h); padding-bottom: calc(var(--oa-foot-h) + 16px); }
 .nd .nd-crumbs { max-width: 1240px; margin: 0 auto; padding: 16px; display: flex; flex-wrap: wrap; gap: 0.5em; font-size: 0.84rem; color: var(--muted); }
 .nd .nd-crumbs a { color: var(--muted); text-decoration: none; }
 .nd .nd-crumbs a:hover { color: var(--ink); text-decoration: underline; }
@@ -1828,7 +1919,11 @@ button.gw-card:hover {
 .oa-prose {
   max-width: 44rem;
   margin: 0 auto;
-  padding: 2.5rem 1.25rem calc(var(--oa-foot-h) + 16px);
+  /* The header is position: fixed, so a bare 2.5rem put the h1's top 16px under
+     it on /contribute and on all six specification pages - measured at 390, 768
+     and 1440, with the heading's own glyphs clipped by the bar in a real render.
+     Clear the bar first, then the 2.5rem the page actually wanted. */
+  padding: calc(var(--oa-head-h) + 2.5rem) 1.25rem calc(var(--oa-foot-h) + 16px);
   /* Never below 12px: 11.84px text was in use on node pages (WCAG 2.2, 1.4.4). */
   font-size: 1rem;
   line-height: 1.65;
@@ -1838,6 +1933,51 @@ button.gw-card:hover {
 .oa-prose p { margin: 0.75rem 0; }
 .oa-prose a { color: var(--accent, #22D3AA); }
 
+/* ---------- prose furniture for the governance pages ----------
+   The six specification pages are server-rendered prose with no JavaScript, so
+   everything below is plain CSS on plain elements. */
+.oa-prose h3 { font-size: 1.02rem; margin: 1.5rem 0 0.35rem; }
+.oa-prose ul, .oa-prose ol { margin: 0.75rem 0; padding-left: 1.35rem; }
+.oa-prose li { margin: 0.3rem 0; }
+.oa-prose .oa-lede { font-size: clamp(1.05rem, 2vw, 1.25rem); margin-bottom: 1.25rem; }
+/* A source note: quieter than body text, but still above the 4.5:1 floor on
+   --surface, which is why it uses --dim and not --muted. */
+.oa-note {
+  margin-top: 2.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--panel-bd);
+  color: var(--dim);
+  font-size: 0.92rem;
+}
+.oa-quote {
+  margin: 0.75rem 0;
+  padding: 0.75rem 1rem;
+  border-left: 3px solid var(--teal);
+  background: var(--panel);
+  font-family: var(--mono);
+  font-size: 0.88rem;
+  overflow-wrap: anywhere;
+}
+/* `display: block` and `overflow-x: auto` on the wrapper, so a two-column table
+   scrolls rather than forcing the page wider than the viewport. A table is the
+   one element that reliably breaks WCAG 2.2 1.4.10 at 320px. */
+.oa-table {
+  display: block;
+  overflow-x: auto;
+  width: 100%;
+  margin: 0.75rem 0;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+.oa-table th, .oa-table td {
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid var(--panel-bd);
+  text-align: left;
+  vertical-align: top;
+}
+.oa-table thead th { color: var(--teal); font-weight: 600; }
+.oa-table tbody th { font-weight: 600; white-space: nowrap; }
+
 .oa-cat-list {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
@@ -1846,19 +1986,63 @@ button.gw-card:hover {
   padding-left: 1.1rem;
 }
 
-/* ---------- header on a narrow phone ----------
-   The header needed 410px: logo and wordmark 103, four nav links 286, gaps and
-   padding. It is position: fixed, so anything past the right edge cannot be
-   scrolled to and the document reports no horizontal overflow for it. At 390px
-   "Profile" lost 20px; at 360px it lost 50 of its 62; at 320px it was gone.
-   Below 420px the wordmark gives way to the logo alone (the link keeps its
-   accessible name) and the nav tightens. Targets stay 44px tall. */
+/* ---------- the header across widths ----------
+   --oa-head-h is one constant 56px at every width, and that is the point of the
+   disclosure above. The bar is position: fixed and every shell clears it by that
+   number, so a bar taller than the variable puts content under the header and a
+   variable taller than the bar leaves a band of dead space. An inline eight-item
+   nav made the number width-dependent and it was measured wrong at six of nine
+   widths: declared 100px while rendering 116px at 640, 700 and 768, and declared
+   56px while rendering 71px at 1180.
+
+   1280px is where the inline row is restored. Measured in real Chrome: the eight
+   links need 749px, and with the brandmark, strapline and account link the bar
+   first holds them all in one 56px row at about 1260px. The extra 20px is
+   headroom for a longer label, not a rounding guess.
+
+   tests/e2e/header-height.spec.ts holds the rendered bar against the variable at
+   every width tests/e2e/accessibility-responsive.spec.ts checks, so this cannot
+   drift again. */
+@media (max-width: 759.98px) {
+  /* The strapline is decorative and the brandmark already carries the accessible
+     name, so it goes before any link does. */
+  .oa-sub { display: none; }
+}
+@media (max-width: 639.98px) {
+  .oa-brand { gap: 6px; padding: 0 12px; }
+}
 @media (max-width: 419.98px) {
-  .oa-brand { gap: 6px; padding: 0 8px; }
   .oa-brandmark { min-width: 28px; }
   .oa-brandmark .oa-wm { display: none; }
-  .oa-nav { gap: 2px; margin-left: auto; }
-  .oa-nav a { padding: 0 4px; }
+}
+@media (min-width: 1280px) {
+  /* The eight fit one row here, so the disclosure becomes the row: the toggle
+     goes, the panel flattens, and the account link takes the far end. */
+  .oa-navmenu-toggle { display: none; }
+  /* Chrome 131 and later hide closed details content with content-visibility on
+     ::details-content, which no display rule can override; browsers without the
+     pseudo-element ignore this line and are covered by the display rule below. */
+  .oa-navmenu::details-content { content-visibility: visible; }
+  .oa-navmenu {
+    position: static;
+    margin-left: 12px;
+  }
+  .oa-navmenu > .oa-nav,
+  .oa-navmenu:not([open]) > .oa-nav {
+    display: flex;
+    position: static;
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+  .oa-navmenu > .oa-nav a { padding: 0 6px; }
+  .oa-nav--account { margin-left: auto; }
 }
 
 /* WCAG 2.2 AA, 2.5.8 Target Size (Minimum). Measured in a real browser at

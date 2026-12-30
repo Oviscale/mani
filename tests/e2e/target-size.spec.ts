@@ -22,6 +22,10 @@ const ROUTES = [
   "/category/books",
   "/node/alan-turing",
   "/login",
+  // .oa-table renders a link grid inside a horizontally scrollable block and
+  // .oa-quote an attribution form; both are new link contexts.
+  "/who-we-are",
+  "/data-and-licences",
 ] as const;
 
 const SELECTOR = 'a[href], button, [role="button"], input, select, textarea, summary';

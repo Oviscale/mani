@@ -20,6 +20,15 @@ const ROUTES = [
   "/node/manchester-ship-canal",
   "/contribute",
   "/login",
+  // The six routes the specification's eight-item nav fixes. They render through
+  // .oa-content-shell with .oa-prose furniture - tables, blockquotes and long
+  // headings - none of which existed on a measured route before 30 December 2026.
+  "/what-we-believe",
+  "/who-we-are",
+  "/governance",
+  "/learn",
+  "/data-and-licences",
+  "/contact",
 ] as const;
 
 for (const width of REFLOW_WIDTHS) {
@@ -97,7 +106,17 @@ for (const viewport of [
 test("supports keyboard list navigation and named landmarks", async ({ page }) => {
   await page.goto("/explore");
 
+  // Below 1280px the primary nav is a <details> disclosure, so it is hidden until
+  // the Menu button opens it. The landmark still has to exist and be reachable at
+  // both widths this suite runs - desktop-chrome and mobile-390 - so the toggle's
+  // own visibility decides which, rather than hard-coding one of them.
+  const toggle = page.locator(".oa-navmenu-toggle");
+  if (await toggle.isVisible()) await toggle.click();
   await expect(page.getByRole("navigation", { name: "Primary navigation" })).toBeVisible();
+  // Then closed again: the open panel overlays the view controls below it, so
+  // leaving it open timed the next click out on actionability rather than failing
+  // on anything to do with landmarks.
+  if (await toggle.isVisible()) await toggle.click();
   // One main landmark, owned by the root layout, on every route. /explore used
   // to render a second one of its own.
   await expect(page.getByRole("main")).toHaveAttribute("id", "main-content");

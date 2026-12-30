@@ -1,10 +1,26 @@
 import Link from "next/link";
-import { PRIMARY_NAV } from "@/lib/site-nav";
+import { ACCOUNT_NAV, PRIMARY_NAV } from "@/lib/site-nav";
 
 /**
  * The site header, rendered from the root layout so it appears on every public
  * route. It was previously inline in src/app/page.tsx, which meant node pages,
  * search and category pages carried no navigation at all.
+ *
+ * The nav carries the eight items the specification fixes, and below 1280px it is
+ * a <details> disclosure rather than an inline row. The reason is measured, not
+ * assumed: the eight labels need 749px of their own, so the bar holds them in one
+ * 56px row only from about 1260px up. Left inline they wrapped to five rows and
+ * made the fixed bar 219px tall at 320px and 173px at 390px - a fifth to a
+ * quarter of a phone screen, permanently, on every route. Letting them overflow
+ * instead is worse: a position: fixed element cannot be scrolled to, so four
+ * links were measured off-screen at 320px and gone, not merely awkward (WCAG 2.2
+ * 1.4.10 at the 320px floor).
+ *
+ * <details> is used because it discloses with no JavaScript. The site ships no
+ * inline script on a static route - a CSP nonce would kill it - so a scripted
+ * menu would simply not open. globals.css hides the summary and lays the panel
+ * out as an inline row from 1280px up, which keeps --oa-head-h at one constant
+ * 56px at every width; every rule that used to hard-code 56px reads the variable.
  */
 export function SiteHeader() {
   return (
@@ -22,8 +38,16 @@ export function SiteHeader() {
         <span className="oa-wm"><b>O</b>viscale</span>
       </Link>
       <span className="oa-sub">Manchester · an open knowledge graph</span>
-      <nav className="oa-nav" aria-label="Primary navigation">
-        {PRIMARY_NAV.map((item) => (
+      <details className="oa-navmenu">
+        <summary className="oa-navmenu-toggle">Menu</summary>
+        <nav className="oa-nav" aria-label="Primary navigation">
+          {PRIMARY_NAV.map((item) => (
+            <Link key={item.href} href={item.href}>{item.label}</Link>
+          ))}
+        </nav>
+      </details>
+      <nav className="oa-nav oa-nav--account" aria-label="Account">
+        {ACCOUNT_NAV.map((item) => (
           <Link key={item.href} href={item.href}>{item.label}</Link>
         ))}
       </nav>
