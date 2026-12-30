@@ -13,6 +13,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { directPool } from "../src/lib/db/client.ts";
 import { validateManifest } from "../src/lib/content/media-manifest.ts";
+import { imageWriteVerdict } from "../src/lib/content/hydrate-overwrite.ts";
 
 type ImageEntry = {
   slug: string;
@@ -49,6 +50,10 @@ function load(): ImageEntry[] {
 
 async function main() {
   const apply = process.argv.includes("--apply");
+  // A node that already carries an approved image is enriched by nothing this
+  // script can offer, so by default it is left alone. Replacing one is a separate
+  // decision and has to be asked for; it is recorded in the ledger when it happens.
+  const replace = process.argv.includes("--replace");
   const entries = load();
 
   // Validate every image through the shared validator before any write.
@@ -70,10 +75,27 @@ async function main() {
 
   const pool = directPool();
   const client = await pool.connect();
-  const summary = { updated: 0, notFound: [] as string[], skipped: reviewed.filter((r) => !r.ok).map((r) => r.e.slug) };
+  const summary = { updated: 0, notFound: [] as string[], leftAlone: [] as string[], skipped: reviewed.filter((r) => !r.ok).map((r) => r.e.slug) };
   try {
     for (const r of good) {
       const a = r.ok!;
+      // Read the row before writing it. Without this the update below replaced
+      // whatever was there: measured against production on 30 December 2026, that
+      // was 179 approved images and 54 galleries.
+      const heldRes = await client.query(
+        "select media_url, media_state, gallery from entities where slug = $1 and superseded_at is null and status = 'published'",
+        [r.e.slug],
+      );
+      const held = heldRes.rows[0] as { media_url: string | null; media_state: string | null; gallery: unknown } | undefined;
+      if (held) {
+        const verdict = imageWriteVerdict(held, { url: a.record.image_url });
+        if (!verdict.write && !replace) {
+          log({ level: "warn", msg: "left alone", slug: r.e.slug, reason: verdict.reason });
+          summary.leftAlone.push(r.e.slug);
+          continue;
+        }
+        if (!verdict.write) log({ level: "warn", msg: "replacing on --replace", slug: r.e.slug, reason: verdict.reason });
+      }
       const gallery = [{
         url: a.record.image_url, source_url: a.record.source_url,
         alt: a.record.alt ?? a.record.caption, caption: a.record.caption,
@@ -94,7 +116,7 @@ async function main() {
         const idRes = await client.query("select id from entities where slug = $1 and superseded_at is null", [r.e.slug]);
         await client.query(
           "insert into decision_ledger (entity_id, action, reason, actor) values ($1, 'hydrated', $2, 'mani:hydrate')",
-          [idRes.rows[0]?.id, `image added: ${a.licence_label}`],
+          [idRes.rows[0]?.id, `image ${replace ? "replaced" : "added"}: ${a.licence_label}, source ${a.record.source_url}`],
         );
         await client.query("COMMIT");
         summary.updated += 1;

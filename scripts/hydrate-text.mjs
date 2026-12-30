@@ -13,6 +13,7 @@ import { fileURLToPath } from "node:url";
 import { Pool } from "@neondatabase/serverless";
 import { referenceProblem } from "../src/lib/content/reference-quality.ts";
 import { selectWritable } from "../src/lib/content/hydrate-gate.ts";
+import { textWriteVerdict } from "../src/lib/content/hydrate-overwrite.ts";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 // The batch number is the first POSITIONAL argument, not argv[2]. Reading argv[2]
@@ -32,6 +33,10 @@ const positional = (() => {
 const n = (positional ?? "22").replace(/[^0-9]/g, "").padStart(2, "0");
 if (!/^[0-9]{2,}$/.test(n)) throw new Error(`batch number must be digits, got "${positional}"`);
 const apply = process.argv.includes("--apply");
+// A row holding a longer summary or a longer reference list is not improved by this
+// pass, so by default it is left alone. Shortening one is a separate decision and
+// has to be asked for; the ledger records that it was asked for.
+const replace = process.argv.includes("--replace");
 // `--manifest-dir <path>` reads the batch file from somewhere else, so the real
 // entry point can be exercised against a fixture. Refused together with --apply,
 // exactly as scripts/hydrate.ts refuses it: only data/manifests is ever written
@@ -92,9 +97,29 @@ const url = process.env.DATABASE_URL_UNPOOLED;
 if (!url) throw new Error("DATABASE_URL_UNPOOLED is not set");
 const pool = new Pool({ connectionString: url, max: 1, connectionTimeoutMillis: 10_000 });
 const client = await pool.connect();
-const summary = { updated: 0, notFound: [], skipped: blocked.map((b) => b.slug) };
+const summary = { updated: 0, notFound: [], leftAlone: [], skipped: blocked.map((b) => b.slug) };
 try {
   for (const p of writable) {
+    // Read the row before writing it. Without this the update below replaced
+    // whatever was there: measured against production on 30 December 2026, that
+    // was 60 summaries over 600 characters and 51 reference lists of more than one.
+    const heldRes = await client.query(
+      "select summary, references_json from entities where slug = $1 and superseded_at is null and status = 'published'",
+      [p.slug],
+    );
+    const held = heldRes.rows[0];
+    if (held) {
+      const verdict = textWriteVerdict(
+        { summary: held.summary, references: held.references_json },
+        { summary: p.summary, references: p.refs },
+      );
+      if (!verdict.write && !replace) {
+        log({ level: "warn", msg: "left alone", slug: p.slug, reason: verdict.reason });
+        summary.leftAlone.push(p.slug);
+        continue;
+      }
+      if (!verdict.write) log({ level: "warn", msg: "replacing on --replace", slug: p.slug, reason: verdict.reason });
+    }
     await client.query("BEGIN");
     try {
       const res = await client.query(
