@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
 /**
@@ -76,7 +76,24 @@ describe("a failed sweep leaves evidence the workflow can upload", () => {
     expect(config).toMatch(/reporter:\s*\[/);
   });
 
-  it("CONTROL playwright-report/ is ignored, so the report is never committed", () => {
+  // This asserts a property of the REPOSITORY, and the production build has no
+  // repository: Vercel's source upload carries neither .git nor .gitignore, so the
+  // control threw ENOENT and the build gate blocked every production deploy from
+  // 863f427 onwards. The skip is conditioned on .git rather than on .gitignore,
+  // which is the whole point - in a checkout .git exists, so DELETING .gitignore
+  // still turns this red instead of quietly skipping it. The mutation below proves
+  // that, and a blanket `if (!existsSync(".gitignore")) return` would not.
+  const inCheckout = existsSync(".git");
+  it.skipIf(!inCheckout)("CONTROL playwright-report/ is ignored, so the report is never committed", () => {
     expect(readFileSync(".gitignore", "utf8")).toMatch(/^playwright-report\/$/m);
+  });
+
+  it("CONTROL the skip above is scoped to a checkout, not to the file it reads", () => {
+    // If this ever reads existsSync(".gitignore"), the control disappears the
+    // moment the thing it guards goes missing.
+    const src = readFileSync("tests/unit/e2e-failure-evidence.test.ts", "utf8");
+    expect(src).toContain('const inCheckout = existsSync(".git");');
+    expect(src).toMatch(/it\.skipIf\(!inCheckout\)/);
+    expect(src).not.toMatch(/skipIf\([^)]*gitignore/);
   });
 });
