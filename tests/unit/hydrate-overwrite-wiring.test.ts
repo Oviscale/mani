@@ -1,89 +1,70 @@
-// That the two apply loops actually consult the overwrite guard.
+// That neither script can write to entities except through the guarded path.
 //
-// Neither loop can be unit-tested: both open a database connection on the line
-// above. So the pin is on the source text, and it is ONE match per script that
-// binds the read, the verdict and the skip together — three separate substring
-// assertions would each survive the others being deleted, which is how a green
-// suite came to sit over a guard that was not wired to anything.
-//
-// The comment beside each guard is not the control. This file is.
+// The previous version of this file pinned the read, the verdict and the `continue`
+// of each apply loop as strings in order. Seventeen mutations removed or loosened
+// the guard with the whole suite green, because a string pin cannot see whether a
+// block is reachable or what is passed into it. The behaviour is now pinned by a
+// fake client in hydrate-write.test.ts; what remains here is the one thing a
+// behaviour test cannot check - that no OTHER route to the table was left behind.
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 
 const read = (p: string) => readFileSync(path.resolve(process.cwd(), p), "utf8").replace(/\r\n/g, "\n");
-// Comments are stripped before matching, so the explanation of a guard can never
-// be what satisfies the assertion that the guard exists.
+// Comments are stripped before matching, so an explanation of a guard can never be
+// what satisfies an assertion that the guard exists.
 const stripComments = (src: string) => src.replace(/^\s*\/\/.*$/gm, "").replace(/\/\*[\s\S]*?\*\//g, "");
 
-describe("scripts/hydrate-text.mjs", () => {
-  const src = stripComments(read("scripts/hydrate-text.mjs"));
+const SCRIPTS = [
+  { file: "scripts/hydrate-text.mjs", fn: "writeTextRow" },
+  { file: "scripts/hydrate-image.ts", fn: "writeImageRow" },
+];
 
-  it("reads the held row, takes a verdict and skips, in one unbroken block", () => {
-    expect(src).toMatch(
-      /select summary, references_json from entities where slug = \$1[\s\S]{0,400}?textWriteVerdict\([\s\S]{0,300}?if \(!verdict\.write && !replace\)[\s\S]{0,200}?continue;/,
-    );
+describe.each(SCRIPTS)("$file", ({ file, fn }) => {
+  const src = stripComments(read(file));
+
+  it("contains no update statement against entities of its own", () => {
+    // This is the assertion that matters. Every mutation that re-enabled an
+    // unguarded write had to put one of these back, and this sees all of them.
+    expect(src).not.toMatch(/update\s+entities\s+set/i);
   });
 
-  it("passes the held values to the verdict, not the candidate's own", () => {
-    expect(src).toMatch(/\{ summary: held\.summary, references: held\.references_json \}/);
+  it("contains no insert into the decision ledger of its own", () => {
+    expect(src).not.toMatch(/insert\s+into\s+decision_ledger/i);
   });
 
-  it("reads the row before opening the transaction, so a skip needs no rollback", () => {
-    const readAt = src.indexOf("select summary, references_json");
-    const beginAt = src.indexOf('await client.query("BEGIN")');
-    expect(readAt).toBeGreaterThan(-1);
-    expect(beginAt).toBeGreaterThan(readAt);
+  it(`routes every write through ${fn}`, () => {
+    expect(src).toContain(`await ${fn}(client, {`);
+    expect(src).toContain(`import { ${fn} } from "../src/lib/content/hydrate-write.ts";`);
   });
 
-  it("gates the override on an explicit flag", () => {
+  it("passes the --replace flag through rather than hard-coding it", () => {
     expect(src).toContain('const replace = process.argv.includes("--replace");');
+    expect(src).toMatch(/\{ replace \}\)/);
+  });
+
+  it("counts a left-alone row separately from an updated one", () => {
+    expect(src).toContain('outcome === "updated"');
+    expect(src).toContain("leftAlone.push");
   });
 });
 
-describe("scripts/hydrate-image.ts", () => {
-  const src = stripComments(read("scripts/hydrate-image.ts"));
+describe("control: these pins fail on the edits they exist to catch", () => {
+  const text = stripComments(read("scripts/hydrate-text.mjs"));
+  const image = stripComments(read("scripts/hydrate-image.ts"));
 
-  it("reads the held row, takes a verdict and skips, in one unbroken block", () => {
-    expect(src).toMatch(
-      /select media_url, media_state, gallery from entities where slug = \$1[\s\S]{0,500}?imageWriteVerdict\([\s\S]{0,200}?if \(!verdict\.write && !replace\)[\s\S]{0,250}?continue;/,
-    );
+  it("a script that writes its own update is caught", () => {
+    const mutated = `${text}\nawait client.query("update entities set summary = $2 where slug = $1", [s, b]);`;
+    expect(/update\s+entities\s+set/i.test(mutated)).toBe(true);
+    expect(/update\s+entities\s+set/i.test(text)).toBe(false);
   });
 
-  it("gates the override on an explicit flag", () => {
-    expect(src).toContain('const replace = process.argv.includes("--replace");');
+  it("a script that stops calling the guarded write is caught", () => {
+    expect(image.replace("await writeImageRow(client, {", "await rawWrite(client, {")).not.toContain("await writeImageRow(client, {");
   });
 
-  it("records in the ledger which source page the image came from", () => {
-    expect(src).toMatch(/source \$\{a\.record\.source_url\}/);
-  });
-});
-
-describe("control: the pins fail when the guard is removed", () => {
-  // Removing the guard from either script leaves the rest of the file intact, so
-  // this is exactly the edit a reviewer would make to test the suite. If these
-  // mutated sources still matched, the patterns above would be decorative.
-  const textSrc = stripComments(read("scripts/hydrate-text.mjs"));
-  const imageSrc = stripComments(read("scripts/hydrate-image.ts"));
-  const PATTERN_TEXT = /select summary, references_json from entities where slug = \$1[\s\S]{0,400}?textWriteVerdict\([\s\S]{0,300}?if \(!verdict\.write && !replace\)[\s\S]{0,200}?continue;/;
-  const PATTERN_IMAGE = /select media_url, media_state, gallery from entities where slug = \$1[\s\S]{0,500}?imageWriteVerdict\([\s\S]{0,200}?if \(!verdict\.write && !replace\)[\s\S]{0,250}?continue;/;
-
-  it("a text loop that drops the continue no longer matches", () => {
-    // replaceAll, not replace: the script has three earlier `continue;` statements
-    // in its argument parser and its reference loop, so replacing only the first
-    // left the guard's own untouched and this control passed while proving nothing.
-    expect(PATTERN_TEXT.test(textSrc.replaceAll("continue;", "/* removed */"))).toBe(false);
-  });
-
-  it("a text loop that drops the verdict call no longer matches", () => {
-    expect(PATTERN_TEXT.test(textSrc.replace("textWriteVerdict(", "noop("))).toBe(false);
-  });
-
-  it("an image loop that drops the verdict call no longer matches", () => {
-    expect(PATTERN_IMAGE.test(imageSrc.replace("imageWriteVerdict(", "noop("))).toBe(false);
-  });
-
-  it("an image loop that writes unconditionally no longer matches", () => {
-    expect(PATTERN_IMAGE.test(imageSrc.replace("if (!verdict.write && !replace)", "if (false)"))).toBe(false);
+  it("a script that hard-codes replace is caught", () => {
+    const mutated = text.replace('const replace = process.argv.includes("--replace");', "const replace = true;");
+    expect(mutated).not.toContain('const replace = process.argv.includes("--replace");');
   });
 });

@@ -13,7 +13,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { directPool } from "../src/lib/db/client.ts";
 import { validateManifest } from "../src/lib/content/media-manifest.ts";
-import { imageWriteVerdict } from "../src/lib/content/hydrate-overwrite.ts";
+import { writeImageRow } from "../src/lib/content/hydrate-write.ts";
 
 type ImageEntry = {
   slug: string;
@@ -79,48 +79,21 @@ async function main() {
   try {
     for (const r of good) {
       const a = r.ok!;
-      // Read the row before writing it. Without this the update below replaced
-      // whatever was there: measured against production on 30 December 2026, that
-      // was 179 approved images and 54 galleries.
-      const heldRes = await client.query(
-        "select media_url, media_state, gallery from entities where slug = $1 and superseded_at is null and status = 'published'",
-        [r.e.slug],
-      );
-      const held = heldRes.rows[0] as { media_url: string | null; media_state: string | null; gallery: unknown } | undefined;
-      if (held) {
-        const verdict = imageWriteVerdict(held, { url: a.record.image_url });
-        if (!verdict.write && !replace) {
-          log({ level: "warn", msg: "left alone", slug: r.e.slug, reason: verdict.reason });
-          summary.leftAlone.push(r.e.slug);
-          continue;
-        }
-        if (!verdict.write) log({ level: "warn", msg: "replacing on --replace", slug: r.e.slug, reason: verdict.reason });
-      }
       const gallery = [{
         url: a.record.image_url, source_url: a.record.source_url,
         alt: a.record.alt ?? a.record.caption, caption: a.record.caption,
         license: a.licence_label, attribution: a.attribution_line, sha1: a.record.checksum?.value ?? null,
       }];
-      await client.query("BEGIN");
-      try {
-        const res = await client.query(
-          `update entities set
-             media_url = $2, media_caption = $3, media_alt = $4, media_attribution = $5,
-             media_license = $6, media_rights = $7, media_state = 'approved',
-             gallery = $8::jsonb
-           where slug = $1 and superseded_at is null and status = 'published'`,
-          [r.e.slug, a.record.image_url, a.record.caption, a.record.alt ?? a.record.caption,
-           a.attribution_line, a.licence_label, a.licence_label, JSON.stringify(gallery)],
-        );
-        if (res.rowCount === 0) { await client.query("ROLLBACK"); summary.notFound.push(r.e.slug); continue; }
-        const idRes = await client.query("select id from entities where slug = $1 and superseded_at is null", [r.e.slug]);
-        await client.query(
-          "insert into decision_ledger (entity_id, action, reason, actor) values ($1, 'hydrated', $2, 'mani:hydrate')",
-          [idRes.rows[0]?.id, `image ${replace ? "replaced" : "added"}: ${a.licence_label}, source ${a.record.source_url}`],
-        );
-        await client.query("COMMIT");
-        summary.updated += 1;
-      } catch (err) { await client.query("ROLLBACK"); throw err; }
+      // The guard performs the write. There is no unguarded path to delete: see
+      // src/lib/content/hydrate-write.ts for why it is shaped that way.
+      const { outcome, reason } = await writeImageRow(client, {
+        slug: r.e.slug, url: a.record.image_url, caption: a.record.caption,
+        alt: a.record.alt ?? a.record.caption, attribution: a.attribution_line,
+        licence: a.licence_label, gallery,
+      }, { replace });
+      if (outcome === "updated") summary.updated += 1;
+      else if (outcome === "not-found") summary.notFound.push(r.e.slug);
+      else { log({ level: "warn", msg: "left alone", slug: r.e.slug, reason }); summary.leftAlone.push(r.e.slug); }
     }
   } finally { client.release(); await pool.end(); }
   log({ level: "info", msg: "image hydration applied", ...summary });

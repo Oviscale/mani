@@ -13,7 +13,7 @@ import { fileURLToPath } from "node:url";
 import { Pool } from "@neondatabase/serverless";
 import { referenceProblem } from "../src/lib/content/reference-quality.ts";
 import { selectWritable } from "../src/lib/content/hydrate-gate.ts";
-import { textWriteVerdict } from "../src/lib/content/hydrate-overwrite.ts";
+import { writeTextRow } from "../src/lib/content/hydrate-write.ts";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 // The batch number is the first POSITIONAL argument, not argv[2]. Reading argv[2]
@@ -100,42 +100,12 @@ const client = await pool.connect();
 const summary = { updated: 0, notFound: [], leftAlone: [], skipped: blocked.map((b) => b.slug) };
 try {
   for (const p of writable) {
-    // Read the row before writing it. Without this the update below replaced
-    // whatever was there: measured against production on 30 December 2026, that
-    // was 60 summaries over 600 characters and 51 reference lists of more than one.
-    const heldRes = await client.query(
-      "select summary, references_json from entities where slug = $1 and superseded_at is null and status = 'published'",
-      [p.slug],
-    );
-    const held = heldRes.rows[0];
-    if (held) {
-      const verdict = textWriteVerdict(
-        { summary: held.summary, references: held.references_json },
-        { summary: p.summary, references: p.refs },
-      );
-      if (!verdict.write && !replace) {
-        log({ level: "warn", msg: "left alone", slug: p.slug, reason: verdict.reason });
-        summary.leftAlone.push(p.slug);
-        continue;
-      }
-      if (!verdict.write) log({ level: "warn", msg: "replacing on --replace", slug: p.slug, reason: verdict.reason });
-    }
-    await client.query("BEGIN");
-    try {
-      const res = await client.query(
-        `update entities set summary = $2, references_json = $3::jsonb, hydrated_at = now()
-           where slug = $1 and superseded_at is null and status = 'published'`,
-        [p.slug, p.summary, JSON.stringify(p.refs)],
-      );
-      if (res.rowCount === 0) { await client.query("ROLLBACK"); summary.notFound.push(p.slug); continue; }
-      const idRes = await client.query("select id from entities where slug = $1 and superseded_at is null", [p.slug]);
-      await client.query(
-        "insert into decision_ledger (entity_id, action, reason, actor) values ($1, 'hydrated', $2, 'mani:hydrate')",
-        [idRes.rows[0]?.id, `text hydrated: ${p.sumlen}c summary, ${p.refs.length} ref(s)`],
-      );
-      await client.query("COMMIT");
-      summary.updated += 1;
-    } catch (err) { await client.query("ROLLBACK"); throw err; }
+    // The guard performs the write. There is no unguarded path to delete: see
+    // src/lib/content/hydrate-write.ts for why it is shaped that way.
+    const { outcome, reason } = await writeTextRow(client, { slug: p.slug, summary: p.summary, refs: p.refs }, { replace });
+    if (outcome === "updated") summary.updated += 1;
+    else if (outcome === "not-found") summary.notFound.push(p.slug);
+    else { log({ level: "warn", msg: "left alone", slug: p.slug, reason }); summary.leftAlone.push(p.slug); }
   }
 } finally { client.release(); await pool.end(); }
 log({ level: "info", msg: "text hydration applied", ...summary });

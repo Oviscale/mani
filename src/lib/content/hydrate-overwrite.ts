@@ -31,12 +31,53 @@ export type ExistingMedia = {
   gallery: unknown;
 };
 
-export type Verdict = { write: boolean; reason: string | null };
+/**
+ * A discriminated union, not `{ write: boolean; reason: string | null }`. A refusal
+ * ALWAYS carries its reason and a permission never does, and saying so in the type
+ * means a caller that logs the reason needs no fallback string - which is where a
+ * silent "refused" with no explanation would otherwise creep into the ledger.
+ */
+export type Verdict = { write: true; reason: null } | { write: false; reason: string };
 
 const WRITE: Verdict = { write: true, reason: null };
 const refuse = (reason: string): Verdict => ({ write: false, reason });
 
-const countOf = (value: unknown): number => (Array.isArray(value) ? value.length : 0);
+/**
+ * Postgres jsonb comes back parsed, but a column written as text, or a row read
+ * through a driver configured differently, arrives as a STRING. Counting that as
+ * zero told the guard the row held nothing and let the write through, so a string
+ * is parsed before it is counted rather than treated as absent.
+ */
+const asArray = (value: unknown): readonly unknown[] => {
+  if (Array.isArray(value)) return value;
+  if (typeof value === "string") {
+    try {
+      const parsed: unknown = JSON.parse(value);
+      return Array.isArray(parsed) ? parsed : [];
+    } catch { return []; }
+  }
+  return [];
+};
+
+const countOf = (value: unknown): number => asArray(value).length;
+
+/**
+ * How many DIFFERENT sources a reference list cites.
+ *
+ * Length alone said three references beat three, so a list of one URL repeated
+ * three times passed a curated list of three distinct ones. A reference without a
+ * url still counts once, because an offline book is a real source.
+ */
+const distinctSources = (value: unknown): number => {
+  const seen = new Set<string>();
+  let unkeyed = 0;
+  for (const item of asArray(value)) {
+    const url = (item as { url?: unknown } | null)?.url;
+    if (typeof url === "string" && url.trim()) seen.add(url.trim().toLowerCase().replace(/\/+$/, ""));
+    else unkeyed += 1;
+  }
+  return seen.size + unkeyed;
+};
 
 /**
  * A text write is refused when it would shorten the summary or shrink the
@@ -55,9 +96,10 @@ export function textWriteVerdict(existing: ExistingText, candidate: { summary: s
   const had = (existing.summary ?? "").trim().length;
   const now = candidate.summary.trim().length;
   if (had > now) return refuse(`existing summary is longer (${had}c held, ${now}c offered)`);
-  const hadRefs = countOf(existing.references);
-  if (hadRefs > candidate.references.length) {
-    return refuse(`existing reference list is longer (${hadRefs} held, ${candidate.references.length} offered)`);
+  const hadRefs = distinctSources(existing.references);
+  const nowRefs = distinctSources(candidate.references);
+  if (hadRefs > nowRefs) {
+    return refuse(`existing reference list cites more sources (${hadRefs} held, ${nowRefs} offered)`);
   }
   return WRITE;
 }
@@ -71,10 +113,21 @@ export function textWriteVerdict(existing: ExistingText, candidate: { summary: s
  * wholesale. Writing the same URL again is allowed, so re-running a batch is safe.
  */
 export function imageWriteVerdict(existing: ExistingMedia, candidate: { url: string }): Verdict {
+  // The gallery is checked FIRST, and it is checked even when the lead image is
+  // identical, because hydrate-image.ts does not add to the gallery - it REPLACES
+  // it with a one-item array built from the image it just wrote. So a row holding
+  // five pictures loses four of them to a write that changes nothing else. The
+  // empty-URL shortcut used to come first, which meant a gallery attached to a row
+  // with no lead image was not protected at all.
+  const gallery = countOf(existing.gallery);
+  if (gallery > 1) return refuse(`already holds a gallery of ${gallery}; a write would reduce it to one`);
+
   const held = (existing.media_url ?? "").trim();
-  if (!held) return WRITE;
+  if (!held) return gallery > 0 ? refuse(`already holds a gallery of ${gallery}`) : WRITE;
   if (held === candidate.url.trim()) return WRITE;
-  if (existing.media_state === "approved") return refuse(`already holds an approved image (${held})`);
-  if (countOf(existing.gallery) > 0) return refuse(`already holds a gallery of ${countOf(existing.gallery)}`);
+  // Compared in lower case: the column holds "approved" today, but a guard that
+  // turns off when a value is capitalised is not a guard.
+  if ((existing.media_state ?? "").trim().toLowerCase() === "approved") return refuse(`already holds an approved image (${held})`);
+  if (gallery > 0) return refuse(`already holds a gallery of ${gallery}`);
   return WRITE;
 }

@@ -27,6 +27,25 @@ describe("textWriteVerdict", () => {
     )).toEqual({ write: true, reason: null });
   });
 
+  it("refuses a summary ONE character shorter, with no slack", () => {
+    // The boundary, not a comfortable gap. Two mutations - a 100-character
+    // allowance and a 20 per cent allowance - both survived the whole suite
+    // because every other case here differs by hundreds of characters.
+    const v = textWriteVerdict(
+      { summary: "x".repeat(901), references: [] },
+      { summary: "y".repeat(900), references: [] },
+    );
+    expect(v.write).toBe(false);
+    expect(v.reason).toBe("existing summary is longer (901c held, 900c offered)");
+  });
+
+  it("refuses a reference list ONE source shorter, with no slack", () => {
+    expect(textWriteVerdict(
+      { summary: "same", references: [{ url: "https://a/1" }, { url: "https://a/2" }] },
+      { summary: "same", references: [{ url: "https://a/1" }] },
+    ).write).toBe(false);
+  });
+
   it("allows an identical rewrite, so a re-run is not blocked", () => {
     const same = "y".repeat(900);
     expect(textWriteVerdict({ summary: same, references: [1] }, { summary: same, references: [1] }).write).toBe(true);
@@ -40,13 +59,22 @@ describe("textWriteVerdict", () => {
     expect(v.write).toBe(true);
   });
 
+  it("counts DISTINCT sources, so one URL repeated three times is one reference", () => {
+    const v = textWriteVerdict(
+      { summary: "short", references: [{ url: "a" }, { url: "b" }, { url: "c" }] },
+      { summary: "a much longer summary than before", references: [{ url: "a" }, { url: "a" }, { url: "a" }] },
+    );
+    expect(v.write).toBe(false);
+    expect(v.reason).toBe("existing reference list cites more sources (3 held, 1 offered)");
+  });
+
   it("refuses a shorter reference list even when the summary grows", () => {
     const v = textWriteVerdict(
       { summary: "short", references: [{ url: "a" }, { url: "b" }, { url: "c" }] },
       { summary: "a much longer summary than before", references: [{ url: "a" }] },
     );
     expect(v.write).toBe(false);
-    expect(v.reason).toBe("existing reference list is longer (3 held, 1 offered)");
+    expect(v.reason).toBe("existing reference list cites more sources (3 held, 1 offered)");
   });
 
   it("treats a null summary and a null reference list as nothing held", () => {
@@ -84,7 +112,26 @@ describe("imageWriteVerdict", () => {
       { url: "https://upload.wikimedia.org/offered.jpg" },
     );
     expect(v.write).toBe(false);
-    expect(v.reason).toBe("already holds a gallery of 2");
+    expect(v.reason).toBe("already holds a gallery of 2; a write would reduce it to one");
+  });
+
+  it("refuses the SAME image when the row holds a gallery of more than one", () => {
+    // hydrate-image.ts replaces the gallery with a one-item array, so an identical
+    // lead image still costs the row every other picture in it.
+    const url = "https://upload.wikimedia.org/held.jpg";
+    expect(imageWriteVerdict({ media_url: url, media_state: "approved", gallery: [1, 2, 3, 4, 5] }, { url }).write).toBe(false);
+  });
+
+  it("protects a gallery on a row whose lead image is empty", () => {
+    expect(imageWriteVerdict({ media_url: "", media_state: null, gallery: [{ url: "a" }, { url: "b" }] }, { url: "https://x/c.jpg" }).write).toBe(false);
+  });
+
+  it("is not switched off by a capitalised media_state", () => {
+    expect(imageWriteVerdict({ media_url: "https://x/held.jpg", media_state: "Approved", gallery: [] }, { url: "https://x/new.jpg" }).write).toBe(false);
+  });
+
+  it("counts a gallery that arrives as a JSON string rather than an array", () => {
+    expect(imageWriteVerdict({ media_url: "https://x/held.jpg", media_state: "pending", gallery: "[1,2,3]" }, { url: "https://x/new.jpg" }).write).toBe(false);
   });
 
   it("allows a replacement when the held image is neither approved nor in a gallery", () => {
@@ -92,6 +139,15 @@ describe("imageWriteVerdict", () => {
       { media_url: "https://upload.wikimedia.org/held.jpg", media_state: "rejected", gallery: [] },
       { url: "https://upload.wikimedia.org/offered.jpg" },
     ).write).toBe(true);
+  });
+
+  it("compares the WHOLE url, not just the file name", () => {
+    // Two different files can share a name. Comparing only the last path segment
+    // let a different picture through as "the same image" and survived the suite.
+    expect(imageWriteVerdict(
+      { media_url: "https://upload.wikimedia.org/wikipedia/commons/a/a1/View.jpg", media_state: "approved", gallery: [] },
+      { url: "https://upload.wikimedia.org/wikipedia/commons/9/9z/View.jpg" },
+    ).write).toBe(false);
   });
 
   it("ignores surrounding whitespace when comparing URLs", () => {
