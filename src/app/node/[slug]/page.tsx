@@ -9,6 +9,7 @@ import { parseNodeBody, citationStats, type BodyParagraph } from "@/lib/content/
 import { parseFacts } from "@/lib/content/node-facts";
 import { countDistinctSources, firstLinkableReference } from "@/lib/content/reference-quality";
 import { CommonsImage } from "@/app/_components/CommonsImage";
+import { GeneratedCard } from "@/app/_components/GeneratedCard";
 import { publicUrl, routeMetadata, SITE_NAME } from "@/lib/site";
 import type { EntityRow, GalleryImage, WikiReference } from "@/lib/graph/shape";
 
@@ -141,11 +142,7 @@ export default async function NodePage({ params }: Props) {
               )}
             </figure>
           ) : (
-            <div className="nd-hero nd-hero--empty" role="img" aria-label="No reviewed image for this entry yet">
-              <span className="nd-glyph" aria-hidden="true">◇</span>
-              <strong>No image yet</strong>
-              <span>An image is added when this entry is hydrated and its rights, attribution and alt text have been reviewed.</span>
-            </div>
+            <GeneratedCard slug={entity.slug} label={entity.label} category={entity.category} />
           )}
           <div className="nd-title-over">
             <div className="nd-kick">

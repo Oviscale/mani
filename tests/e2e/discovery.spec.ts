@@ -47,7 +47,9 @@ test.describe("public discovery", () => {
     // image, so the hero shows the explicit "No image yet" state and renders no <img>.
     await page.goto("/node/1981-moss-side-riot");
     await expect(page.getByRole("heading", { name: "Provenance" })).toBeVisible();
-    await expect(page.getByRole("img", { name: /No reviewed image for this entry yet/i })).toBeVisible();
+    // The generated card is decoration: visible, but never announced as an image.
+    await expect(page.locator(".nd-hero .nd-art")).toHaveAttribute("aria-hidden", "true");
+    await expect(page.getByText("Generated graphic, not a photograph")).toBeVisible();
     await expect(page.getByText("No image yet")).toBeVisible();
     await expect(page.locator("img")).toHaveCount(0);
     // The site header's brandmark is an inline <svg>, so this count still means
