@@ -1,0 +1,6 @@
+1: YES
+2: YES
+3: YES
+4: NO - *originally awarded only to European players*
+5: NO - *did not win FA Cup or FA Charity Shields with Manchester United*
+6: NO - *did not win Scottish Premier League or Scottish League Cup twice with Rangers*

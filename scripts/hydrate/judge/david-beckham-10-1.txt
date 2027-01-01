@@ -1,0 +1,44 @@
+For each numbered claim, decide whether the source text it names states that claim.
+
+Answer with one line per number and nothing else:
+  <number>: YES
+  <number>: NO - <the part the source does not state, in under 12 words>
+
+Say NO if the source does not mention it, if the source says something different,
+or if the claim joins two things the source does not join. Do not use any knowledge
+of your own. Judge each claim only against the source it names.
+
+=== SOURCE A ===
+Sir Alexander Chapman Ferguson (born 31 December 1941), also known as Sir Alex or by the nickname Fergie,  is a Scottish former professional football manager and player, best known for managing Manchester United from 1986 to 2013. Widely regarded as one of the greatest managers of all time, Ferguson has won more trophies than any other manager in the history of football. He is often credited for valuing youth during his time at Manchester United, particularly in the 1990s with the "Class of '92", who contributed to making the club one of the most successful in the world.
+Ferguson played as a forward for several Scottish clubs, including Dunfermline Athletic and Rangers, and was a Scottish international, earning four caps. While playing for Dunfermline, he was the top goalscorer in the Scottish league during the 1965–66 season. Towards the end of his playing career, he also worked as a coach, then started his managerial career with East Stirlingshire and St Mirren. Ferguson then enjoyed a highly successful period as manager of Aberdeen, winning three Scottish league championships, four Scottish Cups and both the UEFA Cup Winners' Cup and the UEFA Super Cup in 1983. He briefly managed Scotland following the death of Jock Stein, taking the team to the 1986 World Cup.
+Ferguson was appointed manager of Manchester United in November 1986. During his 26 years with Manchester United, he won 38 trophies, including 13 Premier League titles, five FA Cups, and two UEFA Champions League titles, in 1999, which completed the first continental treble by an English club, and in 2008. He was knighted in the 1999 Queen's Birthday Honours list for his services to the game. He was among the inaugural inductees into the English Football Hall of Fame in 2002, and the Scottish Football Hall of Fame in 2004. He is the longest-serving manager of Manchester United, having overtaken Sir Matt Busby's record on 19 December 2010. He retired from management at the end of the 2012–13 season, having won the Premier League in his final season.
+
+
+
+=== SOURCE B ===
+100 Greatest is a long-running television strand on Channel 4 in the United Kingdom that was originally broadcast from 11 September 1999 to 10 October 2015. The lists presented are generally the result of public polls, and reflect the votes of visitors to the Channel 4 website. However, the results of some are determined by experts. The programmes are usually broadcast in the weekend schedule, in three- or four-hour blocks, throughout the year. Although the strand has never been officially retired, there have been no new editions since 2015.
+
+
+
+=== SOURCE C ===
+Anfield is a football stadium in the area of Anfield, Liverpool, England, which has been the home of Liverpool Football Club since their formation in 1892. The stadium has a seating capacity of 61,276, making it the fifth-largest football stadium in England. It was originally the home of Everton from 1884 to 1891 before they moved to Goodison Park after a dispute with Anfield owner and club president John Houlding, leading Houlding to form Liverpool F.C.
+The stadium has four stands: the Spion Kop, the Main Stand, the Sir Kenny Dalglish Stand, and the Anfield Road End. The record attendance of 61,905 was set at a match between Liverpool and Wolverhampton Wanderers in 1952. The ground converted to an all-seater stadium in 1994 as a result of the Taylor Report, which reduced its capacity. Two gates at the stadium are named after former Liverpool managers: Bill Shankly and Bob Paisley. Both managers have been honoured with statues outside the stadium: Shankly's unveiled in 1997 by the Kop Stand and Paisley's in 2020 by the Main Stand. The ground is 2 miles (3 km) from Liverpool Lime Street railway station.
+The club proposed relocating to a new stadium in the adjacent Stanley Park in 2002; after Fenway Sports Group acquired Liverpool in 2010, the decision was taken to expand Anfield instead. This extension opened to the public on 9 September 2016, increasing the stadium capacity to 54,074. Redevelopments were made to the Anfield Road Stand in 2024, which increased the stadium capacity to over 61,000.
+
+--- 1 (source A) ---
+CLAIM: Sir Alexander Chapman Ferguson is a Scottish former professional football manager and player best known for managing Manchester United from 1986 to 2013 .
+
+--- 2 (source A) ---
+CLAIM: Widely regarded as one of the greatest managers of all time, Ferguson won more trophies than any other manager in the history of football and is often credited for valuing youth during his time at Manchester United, particularly in the 1990s with the "Class of '92" .
+
+--- 3 (source B) ---
+CLAIM: 100 Greatest is a long-running television strand on Channel 4 in the United Kingdom originally broadcast from 11 September 1999 to 10 October 2015 .
+
+--- 4 (source B) ---
+CLAIM: The lists presented are generally the result of public polls reflecting votes of visitors to the Channel 4 website, though some results are determined by experts .
+
+--- 5 (source C) ---
+CLAIM: Anfield is a football stadium in the area of Anfield, Liverpool, England, which has been the home of Liverpool Football Club since their formation in 1892 .
+
+--- 6 (source C) ---
+CLAIM: The stadium has a seating capacity of 61,276, making it the fifth-largest football stadium in England, and was originally the home of Everton from 1884 to 1891 before they moved to Goodison Park .

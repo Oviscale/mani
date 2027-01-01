@@ -18,8 +18,6 @@
 //   3. every live edge touching the old version is re-pointed at the new one -
 //      new rows inserted, old rows closed, because edges are versioned too.
 
-import type { PoolClient } from "@neondatabase/serverless";
-
 import { directPool } from "./client.ts";
 
 /**
@@ -173,6 +171,25 @@ export const STATEMENTS = { FIND_CURRENT, CLOSE_PREV, REPOINT_EDGES, CLOSE_OLD_E
 export type CorrectionResult = { previousId: number; newId: number; edgesRepointed: number };
 
 /**
+ * Only what this module uses, so a test can supply it without a database.
+ * Narrower than Pick<PoolClient, "query"> on purpose: pg's `query` is a set of
+ * overloads that also accept a QueryConfig and a Submittable, and a recording fake
+ * satisfies none of them - which is how the write path stayed untestable.
+ */
+export type CorrectionClient = {
+  query: <R extends Record<string, unknown> = Record<string, unknown>>(
+    text: string,
+    values?: unknown[],
+  ) => Promise<{ rows: R[]; rowCount: number | null }>;
+  release?: () => void;
+};
+
+export type CorrectionPool = {
+  connect: () => Promise<CorrectionClient>;
+  end: () => Promise<void>;
+};
+
+/**
  * Closes the current version of `slug` and inserts its replacement, carrying the
  * content and the relations across. Runs on a caller-supplied client, inside a
  * transaction the caller owns, so the orchestration itself can be executed by a test
@@ -181,7 +198,7 @@ export type CorrectionResult = { previousId: number; newId: number; edgesRepoint
  * and the rowCount check in turn, and every one of 1256 tests still passed.
  */
 export async function applyCorrectionWithClient(
-  client: Pick<PoolClient, "query">,
+  client: CorrectionClient,
   correction: Correction,
 ): Promise<CorrectionResult> {
   if (!correction.reason?.trim()) throw new CorrectionError("a correction must record a reason");
@@ -189,8 +206,13 @@ export async function applyCorrectionWithClient(
 
   const found = await client.query<Record<string, unknown>>(FIND_CURRENT, [correction.slug]);
   const current = found.rows[0];
+  // `> 0`, not merely a safe integer: Number(null) is 0 and Number.isSafeInteger(0)
+  // is true, so a row whose id came back null passed this guard, and the correction
+  // then ran CLOSE_PREV against id 0 and reported "entry 0 was closed by someone
+  // else" - a misleading message for a row that was never identified. No entity has
+  // id 0.
   const previousId = Number(current?.id);
-  if (!Number.isSafeInteger(previousId)) {
+  if (!Number.isSafeInteger(previousId) || previousId <= 0) {
     throw new CorrectionError(`no current published entry for slug ${correction.slug}`);
   }
 
@@ -210,8 +232,12 @@ export async function applyCorrectionWithClient(
 
   const insert = buildCorrectionInsert(correction, previousId);
   const inserted = await client.query<{ id: string }>(insert.text, insert.values);
+  // Same trap, and worse here: with id null this read 0, the guard passed, and the
+  // ledger was written against version 0 while the function returned success.
   const newId = Number(inserted.rows[0]?.id);
-  if (!Number.isSafeInteger(newId)) throw new CorrectionError("the replacement version was not inserted");
+  if (!Number.isSafeInteger(newId) || newId <= 0) {
+    throw new CorrectionError("the replacement version was not inserted");
+  }
 
   const repointed = await client.query(REPOINT_EDGES, [previousId, newId]);
   await client.query(CLOSE_OLD_EDGES, [previousId]);
@@ -232,9 +258,15 @@ export async function applyCorrectionWithClient(
  * is half-written. There is no retry here - a correction is a deliberate act and a
  * caller should see the failure rather than have it replayed.
  */
-export async function applyCorrection(correction: Correction): Promise<CorrectionResult> {
-  const pool = directPool();
-  let client: PoolClient | undefined;
+export async function applyCorrection(
+  correction: Correction,
+  // Injectable for the same reason the client is: an adversarial review deleted
+  // the rollback below and all 1256 tests passed, because nothing could reach this
+  // function without a live database. A test supplies a recording pool instead.
+  makePool: () => CorrectionPool = directPool,
+): Promise<CorrectionResult> {
+  const pool = makePool();
+  let client: CorrectionClient | undefined;
   try {
     client = await pool.connect();
     await client.query("begin");
@@ -245,7 +277,7 @@ export async function applyCorrection(correction: Correction): Promise<Correctio
     await client?.query("rollback").catch(() => undefined);
     throw error;
   } finally {
-    client?.release();
+    client?.release?.();
     // Guarded: an unguarded end() after a successful COMMIT surfaces as a failure of
     // a correction that in fact landed, and a retry then mints a second version.
     await pool.end().catch(() => undefined);

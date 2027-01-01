@@ -1,0 +1,6 @@
+1: YES
+2: YES
+3: YES
+4: NO - Source does not mention alphanumeric characters mapping to five-bit values
+5: YES
+6: YES

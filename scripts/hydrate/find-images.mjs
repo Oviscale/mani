@@ -259,7 +259,18 @@ const expanded = JSON.parse(readFileSync(EXPANDED, "utf8"));
 const nodes = expanded.nodes ?? {};
 const props = expanded.properties ?? {};
 
-const targets = JSON.parse(readFileSync(flag("--targets") ?? `${here}/imageless.json`, "utf8"))
+// The target list is an argument. The default is a sibling file that only exists
+// where the list happens to have been written, so without --targets this raised
+// ENOENT on a path the caller never chose - which reads as a broken script rather
+// than a missing argument.
+const TARGETS = flag("--targets") ?? `${here}/imageless.json`;
+if (!existsSync(TARGETS)) {
+  console.error(`no target list at ${TARGETS}`);
+  console.error("  node find-images.mjs <expanded.json> <out.json> --targets <imageless.json>");
+  console.error("  each row: { slug, label, category, content_location }");
+  process.exit(1);
+}
+const targets = JSON.parse(readFileSync(TARGETS, "utf8"))
   .filter((t) => ONLY.length === 0 || ONLY.includes(t.slug))
   .slice(0, LIMIT);
 

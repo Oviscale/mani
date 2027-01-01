@@ -1,0 +1,55 @@
+For each numbered claim, decide whether the source text it names states that claim.
+
+Answer with one line per number and nothing else:
+  <number>: YES
+  <number>: NO - <the part the source does not state, in under 12 words>
+
+Say NO if the source does not mention it, if the source says something different,
+or if the claim joins two things the source does not join. Do not use any knowledge
+of your own. Judge each claim only against the source it names.
+
+=== SOURCE A ===
+Beijing, previously romanized as Peking, is the capital city of China. With more than 21.8 million residents, it is the world's most populous national capital city, as well as China's second-largest city by urban area, after Shanghai. It is located in Northern China and is governed as a provincial-level direct-administered municipality with 16 municipal districts. Beijing is mostly surrounded by Hebei Province and neighbors Tianjin Municipality to the southeast; together, the three divisions form the Jing-Jin-Ji cluster.
+Beijing is a global city and one of the world's leading centers for culture, diplomacy, politics, finance, business and economics, education, research, language, tourism, media, sports, science and technology, transportation, and art. Beijing joined the UNESCO Global Network of Learning Cities in 2015. It is home to the headquarters of most of China's largest state-owned companies and houses the largest number of Fortune Global 500 companies in the world, as well as the world's four biggest financial institutions by total assets. It is also a major hub for the national highway, expressway, railway, and high-speed rail networks. For a decade before the COVID-19 pand
+[…]
+re, diplomacy, politics, finance, business and economics, education, research, language, tourism, media, sports, science and technology, transportation, and art. Beijing joined the UNESCO Global Network of Learning Cities in 2015. It is home to the headquarters of most of China's largest state-owned companies and houses the largest number of Fortune Global 500 companies in the world, as well as the world's four biggest financial institutions by total assets. It is also a major hub for the national highway, expressway, railway, and high-speed rail networks. For a decade before the COVID-19 pandemic, Beijing Capital International Airport was Asia's busiest airport (2009–2019) and the second-busiest airport in the world (2010–2019). In 2020, the Beijing Subway was the fourth-busiest and second-longest in the world. Beijing Daxing International Airport, Beijing's second international airport, is the largest single-structure airport terminal in the world. The city has hosted numerous international and national sporting events, the most notable being the 2008 Summer Olympic and 2008 Summer Paralympic Games. In 2022, Beijing became the first city to host both the Summer and Winter Olympic
+[…]
+s, and also the Summer and Winter Paralympics.
+The architecture of Beijing contains elements of both traditional Chinese architecture and modern styles, with one half of the city being modernized and renovated, and the other half still offering traditional hutong districts. Beijing is one of the oldest cities in the world, with recorded history spanning over three millennia. As the last remaining one of the Four Great Ancient Capitals of China, Beijing has been the political center of the country for most of the past eight centuries and was the largest city in the world by population for much of the second millennium AD. With mountains surrounding the city on three sides and ancient city fortifications, Beijing's strategic location allowed it to be developed into the residence of the emperor. The city is renowned for its opulent palaces, temples, parks, gardens, tombs, walls and gates. Beijing is considered one of the most well-known tourist destinations in the world. In 2018, Beijing was the second highest earning tourist city in the world after Shanghai. Beijing is home to many national monuments and museums and has eight UNESCO World Heritage Sites—the Forbidden City, Temple of 
+
+=== SOURCE B ===
+Beijing, previously romanized as Peking, is the capital city of China. With more than 21.8 million residents, it is the world's most populous national capital city, as well as China's second-largest city by urban area, after Shanghai. It is located in Northern China and is governed as a provincial-level direct-administered municipality with 16 municipal districts. Beijing is mostly surrounded by Hebei Province and neighbors Tianjin Municipality to the southeast; together, the three divisions form the Jing-Jin-Ji cluster.
+Beijing is a global city and one of the world's leading centers for culture, diplomacy, politics, finance, business and economics, education, research, language, tourism, media, sports, science and technology, transportation, and art. Beijing joined the UNESCO Global Network of Learning Cities in 2015. It is home to the headquarters of most of China's largest state-owned companies and houses the largest number of Fortune Global 500 companies in the world, as well as the world's four biggest financial institutions by total assets. It is also a major hub for the national highway, expressway, railway, and high-speed rail networks. For a decade before the COVID-19 pand
+[…]
+emic, Beijing Capital International Airport was Asia's busiest airport (2009–2019) and the second-busiest airport in the world (2010–2019). In 2020, the Beijing Subway was the fourth-busiest and second-longest in the world. Beijing Daxing International Airport, Beijing's second international airport, is the largest single-structure airport terminal in the world. The city has hosted numerous international and national sporting events, the most notable being the 2008 Summer Olympic and 2008 Summer Paralympic Games. In 2022, Beijing became the first city to host both the Summer and Winter Olympics, and also the Summer and Winter Paralympics.
+The architecture of Beijing contains elements of both traditional Chinese architecture and modern styles, with one half of the city being modernized and renovated, and the other half still offering traditional hutong districts. Beijing is one of the oldest cities in the world, with recorded history spanning over three millennia. As the last remaining one of the Four Great Ancient Capitals of China, Beijing has been the political center of the country for most of the past eight centuries and was the largest city in the world by population for much 
+[…]
+s, and also the Summer and Winter Paralympics.
+The architecture of Beijing contains elements of both traditional Chinese architecture and modern styles, with one half of the city being modernized and renovated, and the other half still offering traditional hutong districts. Beijing is one of the oldest cities in the world, with recorded history spanning over three millennia. As the last remaining one of the Four Great Ancient Capitals of China, Beijing has been the political center of the country for most of the past eight centuries and was the largest city in the world by population for much of the second millennium AD. With mountains surrounding the city on three sides and ancient city fortifications, Beijing's strategic location allowed it to be developed into the residence of the emperor. The city is renowned for its opulent palaces, temples, parks, gardens, tombs, walls and gates. Beijing is considered one of the most well-known tourist destinations in the world. In 2018, Beijing was the second highest earning tourist city in the world after Shanghai. Beijing is home to many national monuments and museums and has eight UNESCO World Heritage Sites—the Forbidden City, Temple of 
+
+=== SOURCE C ===
+19 Entertainment is a British television production company with a focus on music, owned by Sony Pictures Television and run through its Nonfiction division. Founded by Simon Fuller in London in 1985, the company co-produced Pop Idol in the United Kingdom with Thames Television in 2001. The Idol series has since become one of the most successful entertainment formats, sold to more than seventy countries around the world, including American Idol in the United States. 19 Entertainment is also responsible for the production of So You Think You Can Dance.
+
+
+
+=== SOURCE D ===
+Benjamin David Thatcher (born 30 November 1975) is a former professional footballer who played as a left-back. 
+He played for a number of English clubs, and has featured in more than 300 English league games, all of which were in the top two leagues in the country, notably spending time in the Premier League with Wimbledon, Tottenham Hotspur, Leicester City and Manchester City. He also played for Millwall, Charlton Athletic and Ipswich Town. He represented England's under-21 national team on four occasions, but chose to represent the senior Wales national team, for whom he earned seven caps.
+
+--- 1 (source A) ---
+CLAIM: Beijing is the capital city of China with more than 21.8 million residents, making it the world's most populous national capital city and China's second-largest city by urban area after Shanghai .
+
+--- 2 (source B) ---
+CLAIM: It is located in Northern China and governed as a provincial-level direct-administered municipality with 16 municipal districts .
+
+--- 3 (source C) ---
+CLAIM: 19 Entertainment is a British television production company with a focus on music, owned by Sony Pictures Television and run through its Nonfiction division .
+
+--- 4 (source C) ---
+CLAIM: Founded by Simon Fuller in London in 1985, the company co-produced Pop Idol in the United Kingdom with Thames Television in 2001 and is responsible for the production of So You Think You Can Dance .
+
+--- 5 (source D) ---
+CLAIM: Benjamin David Thatcher is a former professional footballer who played as a left-back and featured in more than 300 English league games, all in the top two leagues, notably spending time in the Premier League with Wimbledon, Tottenham Hotspur, Leicester City and Manchester City .
+
+--- 6 (source D) ---
+CLAIM: He represented England's under-21 national team on four occasions but chose to represent the senior Wales national team, for whom he earned seven caps .

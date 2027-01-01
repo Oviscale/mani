@@ -1,0 +1,6 @@
+1: YES
+2: YES
+3: YES
+4: NO - claims "world's largest" for sports teams
+5: YES
+6: NO - does not mention "affluent suburb" in census context

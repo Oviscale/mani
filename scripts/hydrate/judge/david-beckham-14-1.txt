@@ -1,0 +1,41 @@
+For each numbered claim, decide whether the source text it names states that claim.
+
+Answer with one line per number and nothing else:
+  <number>: YES
+  <number>: NO - <the part the source does not state, in under 12 words>
+
+Say NO if the source does not mention it, if the source says something different,
+or if the claim joins two things the source does not join. Do not use any knowledge
+of your own. Judge each claim only against the source it names.
+
+=== SOURCE A ===
+The 2007 MLS SuperDraft was held in Indianapolis, Indiana on January 12, 2007.  It was the eighth annual Major League Soccer SuperDraft. The first selection belonged to expansion team Toronto FC.
+The SuperDraft was followed by the 2007 MLS Supplemental Draft.
+
+=== SOURCE B ===
+Anschutz Entertainment Group, Inc. (AEG), also known as AEG Worldwide, is an American global sporting and music entertainment presenter and a subsidiary of the Anschutz Corporation. It is the world's largest owner of sports teams and sports events. Under the AEG Presents brand, it is the world's second-largest presenter of live music and entertainment events, after Live Nation. AEG Presents was founded in 2002 as AEG Live.
+
+
+
+=== SOURCE C ===
+Beverly Hills is a city in Los Angeles County, California, United States. It is located southwest of the Hollywood Hills, approximately 12.2 miles (19.6 km) northwest of downtown Los Angeles. The city's land area totals 5.71 square miles (14.8 km2) and (together with the neighboring smaller city of West Hollywood to the east) is entirely surrounded by the city of Los Angeles. According to the 2020 census, the city has a population of 32,701, marking a decrease of 1,408 from the 2010 census count of 34,109.
+In American popular culture, Beverly Hills has been known as an affluent suburb within Greater Los Angeles, which corresponds to higher property values and taxes in the area. The city is well known for its Rodeo Drive shopping district that includes many designer brands. Throughout its history, the city has been home to many celebrities. It is noted for numerous hotels and resorts, including the Beverly Hilton and the Beverly Hills Hotel. The city has been featured in many movies, television series, music, and media, in the United States and internationally.
+After its initial settlement in 1828, Beverly Hills was originally a primarily agricultural community centered around Rancho Rodeo de las Aguas, a Mexican-era rancho grant. Beverly Hills was first incorporated as a city in September 1914 by a group of investors who had failed to find oil but found water instead, and eventually decided to develop it into a town.
+
+--- 1 (source A) ---
+CLAIM: The 2007 MLS SuperDraft was held in Indianapolis, Indiana on January 12, 2007 and was the eighth annual Major League Soccer SuperDraft .
+
+--- 2 (source A) ---
+CLAIM: The first selection belonged to expansion team Toronto FC and the SuperDraft was followed by the 2007 MLS Supplemental Draft .
+
+--- 3 (source B) ---
+CLAIM: Anschutz Entertainment Group, Inc. (AEG) is an American global sporting and music entertainment presenter and a subsidiary of the Anschutz Corporation .
+
+--- 4 (source B) ---
+CLAIM: It is the world's largest owner of sports teams and sports events and under the AEG Presents brand is the world's second-largest presenter of live music and entertainment events after Live Nation .
+
+--- 5 (source C) ---
+CLAIM: Beverly Hills is a city in Los Angeles County, California, United States, located southwest of the Hollywood Hills approximately 12.2 miles northwest of downtown Los Angeles .
+
+--- 6 (source C) ---
+CLAIM: The city's land area totals 5.71 square miles and according to the 2020 census has a population of 32,701, and is known in American popular culture as an affluent suburb within Greater Los Angeles .
