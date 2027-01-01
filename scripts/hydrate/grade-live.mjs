@@ -46,5 +46,15 @@ console.log(`  distinct sources ${median(grades.map((g) => g.distinctSources))} 
 console.log(`  images           ${median(grades.map((g) => g.images))}  (1 / 3)`);
 console.log(`  facts            ${median(grades.map((g) => g.facts))}  (0 / 4)`);
 
-writeFileSync(process.argv[2], JSON.stringify(grades, null, 1));
-console.log(`\nwrote ${process.argv[2]}`);
+// The readout above is the point of this script, so a missing output path does
+// not waste the query. Run without one it printed the whole measurement and then
+// died on ERR_INVALID_ARG_TYPE from writeFileSync(undefined), which reads as a
+// failed measurement rather than a missing argument.
+const OUT = process.argv[2];
+if (!OUT) {
+  console.log("\nno output path given, so nothing was written."
+    + "\n  node grade-live.mjs <out.json>   writes the per-entry grades too");
+} else {
+  writeFileSync(OUT, JSON.stringify(grades, null, 1));
+  console.log(`\nwrote ${OUT}`);
+}
