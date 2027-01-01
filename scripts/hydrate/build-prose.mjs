@@ -30,7 +30,16 @@ const ONLY = (flag("--only") ?? "").split(",").filter(Boolean);
 // Measured on a real prompt, 30 December 2026: groq answered in 4.7s, mistral in
 // 6.1s, openrouter in 12.2s. Cerebras returns HTTP 402 and gemini truncates even
 // with the budget raised, so neither is in the rotation.
-const PROVIDERS = (flag("--providers") ?? "groq,mistral,openrouter").split(",").filter(Boolean);
+//
+// Mistral was dropped from the default on 1 January 2027, on the judge's own
+// numbers over 51 bodies checked sentence by sentence against their cited
+// sources: mistral 25 bodies, mean 57.1% of sentences refused, 24 of 25 over the
+// one-third guard; openrouter 13 bodies, mean 0.6% refused, none over the guard;
+// groq 1 body, 7.1%. The prompt was identical for all three, so the instruction
+// is not the cause - one mistral body said "his father sent him to Brussels in
+// 1842" where the cited source says Manchester. It stays available to
+// --providers for a run that wants it.
+const PROVIDERS = (flag("--providers") ?? "groq,openrouter").split(",").filter(Boolean);
 const cooldown = new Map();
 
 const CALL = "C:/Users/eetad/Apps 2/Operations/harness/sandbox-llm-gate/scripts/call.mjs";
