@@ -11,7 +11,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import {
   LICENCE, normalise, creditOf, englishPart, decodeEntities,
-  isCatalogueRecord, NON_LATIN, BOILERPLATE, trimTo, cleanUrl,
+  isCatalogueRecord, NON_LATIN, BOILERPLATE, trimTo, cleanUrl, isMarkupNotProse, stripWikitext,
 } from "./image-gates.mjs";
 
 const argv = process.argv.slice(2);
@@ -69,7 +69,11 @@ for (const r of rows) {
   // attribution line satisfies the field and not the licence, so the image waits
   // for a real credit instead.
   if (/^(unknown|unknown author|anonymous|no author)$/i.test(credit)) { held.set(r.slug, `credit is "${credit}", which names nobody`); continue; }
-  const description = decodeEntities(englishPart(decodeEntities((r.description ?? "").replace(/\s+/g, " ").trim())).trim());
+  let description = decodeEntities(englishPart(decodeEntities((r.description ?? "").replace(/\s+/g, " ").trim())).trim());
+  // Markup is checked first, and salvaged first: see image-gates.mjs. Three
+  // images shipped with a stylesheet as their alt text on 1 January 2027.
+  description = stripWikitext(description);
+  if (isMarkupNotProse(description)) { held.set(r.slug, "the description is markup, not a caption"); continue; }
   if (isCatalogueRecord(description)) { held.set(r.slug, "the description is an archive catalogue record, not a caption"); continue; }
   if (NON_LATIN.test(description)) { held.set(r.slug, "the description is not in a script this page reads"); continue; }
   if (BOILERPLATE.test(description)) { held.set(r.slug, "the description is upload boilerplate, not a caption"); continue; }

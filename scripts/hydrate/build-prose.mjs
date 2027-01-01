@@ -55,32 +55,13 @@ function clip(text, limit) {
 }
 
 import { subjectMatches, duplicateArticles } from "./subject-match.mjs";
-
-function buildSources(node, state) {
-  const entry = state.nodes[node.slug];
-  const list = [{
-    kind: "web",
-    title: `${node.resolvedTitle} - Wikipedia`,
-    url: node.articleUrl,
-    publisher: "Wikipedia",
-    accessed: today,
-    text: node.extract,
-  }];
-  for (const linkTitle of entry?.linked ?? []) {
-    const page = state.pages[linkTitle];
-    if (!page?.extract || page.extract.length < 200) continue;
-    list.push({
-      kind: "web",
-      title: `${page.title} - Wikipedia`,
-      url: page.url,
-      publisher: "Wikipedia",
-      accessed: today,
-      text: page.extract,
-    });
-    if (list.length >= 22) break;
-  }
-  return list;
-}
+// A skip is a record of one attempt, not a verdict. See resume-set.mjs: the old
+// resume set held every slug in the output file, so a row skipped under an older
+// guard or an older source fetch was never looked at again.
+import { writtenSlugs, upsertResult } from "./resume-set.mjs";
+// Sourcing widened beyond Wikipedia on 1 January 2027, so the publisher is no
+// longer a constant. See prose-sources.mjs.
+import { buildSources } from "./prose-sources.mjs";
 
 const PROMPT = (node, refs) => `You are writing an encyclopaedia entry for a Manchester knowledge graph.
 
@@ -173,7 +154,7 @@ async function callModel(promptText, slug) {
 }
 
 const results = existsSync(OUT) ? JSON.parse(readFileSync(OUT, "utf8")) : [];
-const have = new Set(results.map((r) => r.slug));
+const have = writtenSlugs(results);
 
 // A "Picture Archive" node is a photograph OF a place, labelled with the place's
 // name, so the subject gate passes it and hydrating it would publish the building's
@@ -198,19 +179,19 @@ console.log(`${candidates.length} nodes to write (${results.length} already writ
 let rejected = 0;
 for (const [index, node] of candidates.entries()) {
   if (!subjectMatches(node.label, node.resolvedTitle, node)) {
-    results.push({ slug: node.slug, skipped: "the fetched article is about a different subject", resolvedTitle: node.resolvedTitle });
+    upsertResult(results, { slug: node.slug, skipped: "the fetched article is about a different subject", resolvedTitle: node.resolvedTitle });
     rejected += 1;
     continue;
   }
-  const refs = buildSources(node, expanded);
+  const refs = buildSources(node, expanded, today);
   if (refs.length < 6) {
-    results.push({ slug: node.slug, skipped: `only ${refs.length} readable sources`, resolvedTitle: node.resolvedTitle });
+    upsertResult(results, { slug: node.slug, skipped: `only ${refs.length} readable sources`, resolvedTitle: node.resolvedTitle });
     rejected += 1;
     continue;
   }
   try {
     const { text: body, provider } = await callModel(PROMPT(node, refs), node.slug);
-    results.push({
+    upsertResult(results, {
       slug: node.slug,
       label: node.label,
       resolvedTitle: node.resolvedTitle,
@@ -224,7 +205,7 @@ for (const [index, node] of candidates.entries()) {
       sourceText: refs.map((r) => r.text ?? ""),
     });
   } catch (error) {
-    results.push({ slug: node.slug, skipped: `model call failed: ${String(error.message).slice(0, 120)}` });
+    upsertResult(results, { slug: node.slug, skipped: `model call failed: ${String(error.message).slice(0, 120)}` });
     rejected += 1;
   }
   writeFileSync(OUT, JSON.stringify(results));

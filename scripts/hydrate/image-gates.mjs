@@ -87,4 +87,60 @@ function trimTo(text, limit) {
   return `${window.slice(0, space > 0 ? space : limit).trim()}\u2026`;
 }
 
+
+// Markup that was never prose. The fourth wrong SHAPE this module recognises,
+// after upload boilerplate, archive field dumps and the wrong script.
+//
+// Found on 1 January 2027 by opening the live page in real Chrome. Three images
+// on manchester-town-hall had shipped with this as their alt text:
+//   "TOWN HALL .mw-parser-output .messagebox{margin:4px 0;width:auto;..."
+// A fetch-and-parse sweep of the same pages had called every gallery clean,
+// because it counted images and never looked at what the alt said. A screen
+// reader reads a stylesheet aloud.
+//
+// Braces are the reliable signal: a CSS rule, a wiki template and an inline
+// style all carry them, and no description in this corpus does. The class-name
+// test catches the case where the braces were already stripped elsewhere and
+// only the selector survives.
+const MARKUP = /[{}<>]|mw-parser-output|messagebox|\[\[|\]\]/;
+
+/** A description that is markup, not a sentence. Empty is also not a sentence. */
+function isMarkupNotProse(text) {
+  if (typeof text !== "string") return true;
+  const trimmed = text.trim();
+  if (trimmed === "") return true;
+  return MARKUP.test(trimmed);
+}
+
+/**
+ * Salvage the prose in front of, or between, the markup.
+ *
+ * Most of these descriptions do hold a usable sentence; the live defect keeps
+ * "TOWN HALL". Whether what survives is good enough is the caller's decision -
+ * a two-word shout is not a caption - so this strips and does not judge.
+ */
+function stripWikitext(text) {
+  if (typeof text !== "string") return "";
+  return text
+    // Template calls FIRST. Stripping single braces first left "{ }" behind from
+    // "{{Information|x}}", and the unterminated-brace rule below then ate the
+    // whole rest of the string - which turned a salvageable description into "".
+    .replace(/\{\{[\s\S]*?\}\}/g, " ")
+    // A CSS rule or an inline style, braces and all.
+    .replace(/\{[^{}]*\}/g, " ")
+    // A brace that never closes: only when no closing brace follows it.
+    .replace(/\{[^}]*$/g, " ")
+    // HTML tags.
+    .replace(/<[^>]*>/g, " ")
+    // Wiki links, keeping the label.
+    .replace(/\[\[(?:[^\]|]*\|)?([^\]]*)\]\]/g, "$1")
+    // Selectors whose braces have already gone. ".messagebox" survived the rule
+    // above because its declaration block was stripped first, leaving the
+    // selector as a bare word in the alt text.
+    .replace(/(^|\s)\.[a-zA-Z][\w-]*/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
 export { LICENCE, normalise, creditOf, englishPart, decodeEntities, isCatalogueRecord, NON_LATIN, BOILERPLATE, trimTo, cleanUrl };
+export { isMarkupNotProse, stripWikitext };
