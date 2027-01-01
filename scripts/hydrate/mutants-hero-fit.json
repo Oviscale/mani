@@ -1,0 +1,50 @@
+[
+ {
+  "by": "groq",
+  "why": "Use Math.min instead of Math.max, reversing scaling logic",
+  "find": "Math.max(HERO_BOX.width / width, HERO_BOX.height / height)",
+  "replace": "Math.min(HERO_BOX.width / width, HERO_BOX.height / height)"
+ },
+ {
+  "by": "groq",
+  "why": "Change guard to require both dimensions invalid before returning null",
+  "find": "if (!usable(width) || !usable(height)) return null;",
+  "replace": "if (!usable(width) && !usable(height)) return null;"
+ },
+ {
+  "by": "groq",
+  "why": "Increase allowed upscale limit from 2× to 3×",
+  "find": "export const HERO_MAX_UPSCALE = 2;",
+  "replace": "export const HERO_MAX_UPSCALE = 3;"
+ },
+ {
+  "by": "groq",
+  "why": "Treat unknown dimensions as \"contain\" instead of \"cover\"",
+  "find": "if (scale === null) return \"cover\";",
+  "replace": "if (scale === null) return \"contain\";"
+ },
+ {
+  "by": "groq",
+  "why": "Invert ternary so high upscale still returns \"cover\"",
+  "find": "return scale > HERO_MAX_UPSCALE ? \"contain\" : \"cover\";",
+  "replace": "return scale > HERO_MAX_UPSCALE ? \"cover\" : \"contain\";"
+ },
+ {
+  "by": "groq",
+  "why": "Allow zero as a usable dimension, potentially causing division by zero",
+  "find": "return typeof n === \"number\" && Number.isFinite(n) && n > 0;",
+  "replace": "return typeof n === \"number\" && Number.isFinite(n) && n >= 0;"
+ },
+ {
+  "by": "groq",
+  "why": "Swap numerator and denominator for width scaling",
+  "find": "HERO_BOX.width / width",
+  "replace": "width / HERO_BOX.width"
+ },
+ {
+  "by": "groq",
+  "why": "Return undefined instead of null, breaking null‑check logic",
+  "find": "return null;",
+  "replace": "return undefined;"
+ }
+]

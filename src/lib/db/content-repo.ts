@@ -3,7 +3,7 @@ import { containsPattern } from "./like.ts";
 import type { EntityRow } from "@/lib/graph/shape";
 
 const BASE_ENTITY_COLS =
-  "id::int as id, slug, label, type, category, community, content_location, temporal_from, temporal_to, source, contributor_id, recorded_at, superseded_at, supersedes::int as supersedes, origin_tag, status, media_url, media_caption, media_alt, media_description, media_tags, media_rights, media_license, media_attribution, media_state, summary, references_json, gallery, hydrated_at";
+  "id::int as id, slug, label, type, category, community, content_location, temporal_from, temporal_to, source, contributor_id, recorded_at, superseded_at, supersedes::int as supersedes, origin_tag, status, media_url, media_caption, media_alt, media_description, media_tags, media_rights, media_license, media_attribution, media_state, media_width::int as media_width, media_height::int as media_height, summary, references_json, gallery, hydrated_at";
 
 /**
  * Whether migration 007 (entities.facts) has been applied to the database this

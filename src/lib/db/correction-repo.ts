@@ -55,6 +55,8 @@ export const CARRIED_COLUMNS = [
   "media_license",
   "media_attribution",
   "media_state",
+  "media_width",
+  "media_height",
   "summary",
   "references_json",
   "gallery",

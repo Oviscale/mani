@@ -119,3 +119,51 @@ describe("buildHydrateStatement", () => {
     expect(cols.media_attribution).toBeNull();
   });
 });
+
+describe("the lead image's intrinsic size reaches the database", () => {
+  // Without this, an image published from now on stores no size, heroFit sees null
+  // and falls back to cropping, and the upscaling defect returns for new content
+  // while the 203 backfilled rows stay correct. The backfill is not the fix; this
+  // is. Measured 1 January 2027: 59 of 203 approved images are scaled more than 2x
+  // by the hero.
+  it("writes media_width and media_height when the lead carries them", () => {
+    const { sql, params } = buildHydrateStatement(write({
+      lead: { ...LEAD, width: 1280, height: 960 },
+    }));
+    const cols = columnParams(sql, params);
+    expect(cols.media_width).toBe(1280);
+    expect(cols.media_height).toBe(960);
+  });
+
+  it("omits both columns when the lead has no size, rather than writing null over a known one", () => {
+    const { sql } = buildHydrateStatement(write({ lead: LEAD }));
+    // A backfilled row already holds a correct size. An UPDATE naming the column
+    // with null would erase it, so the column must not appear at all.
+    expect(sql).not.toMatch(/media_width/);
+    expect(sql).not.toMatch(/media_height/);
+  });
+
+  it("omits both columns when there is no lead image at all", () => {
+    const { sql } = buildHydrateStatement(write({ lead: null }));
+    expect(sql).not.toMatch(/media_width/);
+    expect(sql).not.toMatch(/media_height/);
+  });
+
+  it("writes neither column when only one dimension is known", () => {
+    // A width with no height cannot produce an upscale factor, so storing half a
+    // pair buys nothing and a partial row reads as if the size were resolved.
+    const onlyWidth = buildHydrateStatement(write({ lead: { ...LEAD, width: 1280 } }));
+    expect(onlyWidth.sql).not.toMatch(/media_width/);
+    const onlyHeight = buildHydrateStatement(write({ lead: { ...LEAD, height: 960 } }));
+    expect(onlyHeight.sql).not.toMatch(/media_height/);
+  });
+
+  it("refuses a zero or negative dimension rather than storing it", () => {
+    // entities_media_dims_chk (migration 009) rejects these at the database, which
+    // would fail the whole hydrate transaction. Drop them here instead.
+    const zero = buildHydrateStatement(write({ lead: { ...LEAD, width: 0, height: 960 } }));
+    expect(zero.sql).not.toMatch(/media_width/);
+    const negative = buildHydrateStatement(write({ lead: { ...LEAD, width: 1280, height: -5 } }));
+    expect(negative.sql).not.toMatch(/media_height/);
+  });
+});

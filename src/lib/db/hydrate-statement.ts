@@ -21,7 +21,7 @@ export type HydrateWrite = {
   /** The approved gallery, lead image included. */
   gallery: readonly unknown[];
   /** The approved lead image, or null when no image passed review. */
-  lead: Pick<GalleryImage, "url" | "alt" | "caption" | "license" | "attribution"> | null | undefined;
+  lead: Pick<GalleryImage, "url" | "alt" | "caption" | "license" | "attribution" | "width" | "height"> | null | undefined;
   facts: readonly HydrateFact[];
   /** Whether migration 007 (entities.facts) is applied. False keeps the column unnamed. */
   factsColumnAvailable: boolean;
@@ -48,6 +48,19 @@ export function buildHydrateStatement(write: HydrateWrite): HydrateStatement {
       { column: "media_license", value: lead.license },
       { column: "media_rights", value: lead.license },
     );
+    // The intrinsic size decides whether the hero crops the image or shows it
+    // whole (src/lib/media/hero-fit.ts). Both columns are written or neither is:
+    // a width with no height cannot produce an upscale factor, and naming a column
+    // with null would erase a size a backfill had already resolved. Non-positive
+    // values are dropped because entities_media_dims_chk would reject the whole
+    // transaction.
+    const usableDim = (n: unknown): n is number => typeof n === "number" && Number.isFinite(n) && n > 0;
+    if (usableDim(lead.width) && usableDim(lead.height)) {
+      assignments.push(
+        { column: "media_width", value: lead.width },
+        { column: "media_height", value: lead.height },
+      );
+    }
   }
 
   // The infobox column only exists once migration 007 has run; naming it before

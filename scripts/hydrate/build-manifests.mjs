@@ -105,6 +105,8 @@ for (const node of eligible) {
     caption: trimTo(description, 280),
     license: licence,
     sha1: info.sha1,
+    width: info.width ?? null,
+    height: info.height ?? null,
     attribution: trimTo(decodeEntities(credit), 200),
     retrieval_date: today,
   });

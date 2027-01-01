@@ -20,6 +20,15 @@ describe("ENTITY_COLS", () => {
     }
   });
 
+  it("selects the lead image's intrinsic size, which decides how the hero fits it", () => {
+    // heroFit reads entity.media_width and entity.media_height. Drop either from
+    // the select and they arrive undefined, heroFit answers "cover" for every
+    // image, and the 59 oversized heroes come back with no test failing and no
+    // error anywhere - the exact silent regression this row exists to catch.
+    expect(ENTITY_COLS).toContain("media_width");
+    expect(ENTITY_COLS).toContain("media_height");
+  });
+
   it("selects facts only when migration 007 is recorded as applied", () => {
     // Selecting a column the database does not have rejects the whole query, so
     // the infobox column must not be read until 007 has run.

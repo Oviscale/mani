@@ -130,6 +130,12 @@ function reviewGallery(e: NodeEntry): { approved: GalleryImage[]; notes: string[
     attribution: g.attribution ?? undefined,
     caption: g.caption || g.alt || e.slug,
     alt: g.alt,
+    // The intrinsic size from Commons. MediaRecord has always declared these as
+    // optional positive integers; nothing carried them, so every image reached the
+    // database with no size and the hero could not tell a 4000px photograph from a
+    // 149px one. undefined, not null: the schema's .optional() rejects null.
+    width: g.width ?? undefined,
+    height: g.height ?? undefined,
     retrieval_date: g.retrieval_date, // required in the batch file; a missing one is quarantined, never fabricated
   }));
   const result = validateManifest(raw);
@@ -143,6 +149,8 @@ function reviewGallery(e: NodeEntry): { approved: GalleryImage[]; notes: string[
     license: a.licence_label,
     attribution: a.attribution_line,
     sha1: a.record.checksum?.value ?? null,
+    width: a.record.width ?? null,
+    height: a.record.height ?? null,
   }));
   return { approved, notes };
 }

@@ -9,6 +9,7 @@ import { parseNodeBody, citationStats, type BodyParagraph } from "@/lib/content/
 import { parseFacts } from "@/lib/content/node-facts";
 import { countDistinctSources, firstLinkableReference } from "@/lib/content/reference-quality";
 import { CommonsImage } from "@/app/_components/CommonsImage";
+import { heroFit } from "@/lib/media/hero-fit";
 import { GeneratedCard } from "@/app/_components/GeneratedCard";
 import { publicUrl, routeMetadata, SITE_NAME } from "@/lib/site";
 import type { EntityRow, GalleryImage, WikiReference } from "@/lib/graph/shape";
@@ -132,7 +133,7 @@ export default async function NodePage({ params }: Props) {
       <article>
         <header className="nd-stage">
           {hasImage ? (
-            <figure className="nd-hero">
+            <figure className={`nd-hero ${heroFit(entity.media_width, entity.media_height) === "contain" ? "nd-hero--contain" : ""}`.trimEnd()}>
               <CommonsImage original={entity.media_url ?? null} width={900} alt={entity.media_alt || entity.media_caption || entity.label} eager sizes="100vw" />
               {entity.media_caption && (
                 <figcaption>

@@ -29,6 +29,9 @@ export type GalleryImage = {
   license: string;
   attribution?: string | null;
   sha1?: string | null;
+  /** Intrinsic pixel size as Commons reports it. Optional: older manifests carry none. */
+  width?: number | null;
+  height?: number | null;
 };
 
 export type EntityRow = {
@@ -57,6 +60,9 @@ export type EntityRow = {
   media_license?: string | null;
   media_attribution?: string | null;
   media_state?: "unavailable" | "quarantined" | "approved" | null;
+  /** Intrinsic pixel size of the lead image, used by heroFit to decide cropping. */
+  media_width?: number | null;
+  media_height?: number | null;
   summary?: string | null;
   references_json?: WikiReference[] | null;
   gallery?: GalleryImage[] | null;

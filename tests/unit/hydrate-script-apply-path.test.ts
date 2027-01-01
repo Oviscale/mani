@@ -131,3 +131,52 @@ describe("buildWriteFor", () => {
     );
   });
 });
+
+describe("a lead image's intrinsic size survives the gallery review", () => {
+  // reviewGallery dropped width and height TWICE: once building the MediaRecord it
+  // validates, and again mapping the approved record back to a GalleryImage. The
+  // manifest files carried the numbers, MediaRecord had always declared them, and
+  // the database column existed - and every image still reached the row with no
+  // size, so the hero treated a 149px portrait exactly like a 4000px photograph.
+  // This drives the REAL reviewGallery, so a regression at either end fails here.
+  const image = {
+    url: "https://upload.wikimedia.org/wikipedia/commons/1/12/Hero_Fixture.jpg",
+    source_url: "https://commons.wikimedia.org/wiki/File:Hero_Fixture.jpg",
+    alt: "A described photograph of the fixture subject standing outdoors.",
+    caption: "A described photograph of the fixture subject standing outdoors.",
+    license: "cc-by-4.0",
+    attribution: "A Named Photographer",
+    sha1: "a".repeat(40),
+    retrieval_date: "2026-12-01",
+  };
+
+  const withGallery = (gallery: unknown[]) => checked("sized", [], {
+    entry: {
+      slug: "sized",
+      summary: "A summary comfortably past the forty character minimum.",
+      references: [ref()],
+      gallery,
+    },
+  } as Partial<Checked>);
+
+  it("carries width and height from the manifest into the UPDATE", () => {
+    const built = buildWriteFor(withGallery([{ ...image, width: 1280, height: 960 }]));
+    expect(built.hasImage).toBe(true);
+    const pairs: Record<string, unknown> = {};
+    for (const m of built.statement.sql.matchAll(/(\w+)\s*=\s*\$(\d+)/g)) {
+      pairs[m[1]!] = built.statement.params[Number(m[2]) - 1];
+    }
+    expect(pairs.media_width).toBe(1280);
+    expect(pairs.media_height).toBe(960);
+  });
+
+  it("CONTROL a gallery with no size still publishes, naming neither column", () => {
+    // The control that matters: the size is an addition, not a new requirement.
+    // If this row ever fails, the change has started rejecting good images.
+    const built = buildWriteFor(withGallery([image]));
+    expect(built.hasImage).toBe(true);
+    expect(built.statement.sql).toContain("media_url");
+    expect(built.statement.sql).not.toMatch(/media_width/);
+    expect(built.statement.sql).not.toMatch(/media_height/);
+  });
+});

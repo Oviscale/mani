@@ -68,10 +68,11 @@ function addColumnStatementCount(): number {
 describe("the correction write path carries every entity column", () => {
   it("finds the whole table in the migrations, not a fragment", () => {
     const columns = entityColumnsFromMigrations();
-    // 34 measured against the live database on 29 Dec 2026. A parser that silently
+    // 36 measured against the live database on 1 Jan 2027 (34 on 29 Dec 2026, plus
+    // media_width and media_height from migration 009). A parser that silently
     // matched nothing would pass every set comparison below, so pin the count.
-    expect(columns.length).toBe(34);
-    expect(new Set(columns).size).toBe(34);
+    expect(columns.length).toBe(36);
+    expect(new Set(columns).size).toBe(36);
     for (const identity of VERSION_IDENTITY) expect(columns).toContain(identity);
   });
 
@@ -81,10 +82,10 @@ describe("the correction write path carries every entity column", () => {
       readFileSync(join(MIGRATIONS, "001_init.sql"), "utf8"),
     );
     expect(declared).toBe(true);
-    // 18 columns are added by 003, 004, 005 and 007; the other 16 are in 001's
+    // 20 columns are added by 003, 004, 005, 007 and 009; the other 16 are in 001's
     // CREATE TABLE. A statement the parser cannot see is a column silently dropped.
-    expect(addColumnStatementCount()).toBe(18);
-    expect(parsed.length - 18).toBe(16);
+    expect(addColumnStatementCount()).toBe(20);
+    expect(parsed.length - 20).toBe(16);
   });
 
   it("carries every column that is not part of the version's identity", () => {
