@@ -1,0 +1,38 @@
+For each numbered claim, decide whether the source text it names states that claim.
+
+Answer with one line per number and nothing else:
+  <number>: YES
+  <number>: NO - <the part the source does not state, in under 12 words>
+
+Say NO if the source does not mention it, if the source says something different,
+or if the claim joins two things the source does not join. Do not use any knowledge
+of your own. Judge each claim only against the source it names.
+
+=== SOURCE A ===
+Gothic Revival (also referred to as Victorian Gothic or Neo-Gothic) is an architectural movement that after a gradual build-up beginning in the second half of the 17th century became a widespread movement in the first half of the 19th century, mostly in England. Increasingly serious and learned admirers sought to revive medieval Gothic architecture, intending to complement or even supersede the neoclassical styles prevalent at the time. Gothic Revival draws upon features of medieval examples, including decorative patterns, finials, lancet windows, and hood moulds. By the middle of the 19th century, Gothic Revival had become the pre-eminent architectural style in the Western world, only to begin to fall out of fashion in the 1880s and early 1890s.
+For some in England, the Gothic Revival movement had roots that were intertwined with philosophical movements associated with Catholicism and a re-awakening of high church or Anglo-Catholic belief concerned by the growth of religious nonconformism. The "Anglo-Catholic" tradition of religious belief and style became known for its intrinsic appeal in the third quarter of the 19th century. Gothic Revival architecture varied considerably in its faithfulness to both the ornamental styles and construction principles of its medieval ideal, sometimes amounting to little more than pointed window frames and touches of neo-Gothic decoration on buildings otherwise created on wholly 19th-century plans, using contemporary materials and construction methods; most notably, this involved the use of iron and, after the 1880s, steel in ways never seen in medieval exemplars.
+In parallel with the ascendancy of neo-Gothic styles in 19th century England, interest spread to the rest of Europe, Australia, Asia and the Americas; the 19th and early 20th centuries saw the construction of very large numbers of Gothic Revival structures worldwide. The influence of Revivalism had nevertheless peaked by the 1870s. New architectural movements, sometimes related, as in the Arts and Crafts movement, and sometimes in outright opposition, such as Modernism, gained ground, and by the 1930s the architecture of the Victorian era was generally condemned or ignored. The later 20th century saw a revival of interest, manifested in the United Kingdom by the establishment of the Victorian Society in 1958.
+
+=== SOURCE B ===
+The John Rylands Library is a late-Victorian neo-Gothic building on Deansgate in Manchester, England. It is part of the University of Manchester. The library, which opened to the public in 1900, was founded by Enriqueta Augustina Rylands in memory of her husband, John Rylands. It became part of the university in 1972, and now houses the majority of the Special Collections of The University of Manchester Library, the third largest academic library in the United Kingdom.
+Special collections built up by both libraries were progressively concentrated in the Deansgate building. The special collections, believed to be among the largest in the United Kingdom, include medieval illuminated manuscripts and examples of early European printing, including a Gutenberg Bible and a Mainz Psalter, the second largest collection of printing by William Caxton, and the most extensive collection of the editions of the Aldine Press of Venice. The Rylands Library Papyrus P52 has a claim to be the earliest extant New Testament text. The library holds personal papers and letters of notable figures, among them the novelist Elizabeth Gaskell and the scientist John Dalton.
+The architectural style is primarily neo-Gothic with elements of the Arts and Crafts movement in the ornate and imposing gatehouse, facing Deansgate, which dominates the streetscape. The library, granted Grade I listed status in 1994, is maintained by the University of Manchester and open for library readers and visitors.
+The library is one of the museum, library and archive collections of national and international importance under the Designation Scheme for England. As of 2020, 152 collections are officially designated.
+
+--- 1 (source A) ---
+CLAIM: Increasingly serious and learned admirers sought to revive medieval Gothic architecture, intending to complement or even supersede the neoclassical styles prevalent at the time.
+
+--- 2 (source A) ---
+CLAIM: Gothic Revival draws upon features of medieval examples, including decorative patterns, finials, lancet windows, and hood moulds.
+
+--- 3 (source A) ---
+CLAIM: By the middle of the 19th century, Gothic Revival had become the pre-eminent architectural style in the Western world, only to be
+
+--- 4 (source B) ---
+CLAIM: The John Rylands Library is a late-Victorian neo-Gothic building on Deansgate in Manchester, England .
+
+--- 5 (source B) ---
+CLAIM: It is part of the University of Manchester.
+
+--- 6 (source B) ---
+CLAIM: The library, which opened to the public in 1900, was founded by Enriqueta Augustina Rylands in memory of her husband, John Rylands.

@@ -1,0 +1,6 @@
+1: YES
+2: NO - one of a set of six named series
+3: YES
+4: YES
+5: NO - German logician, mathematician and philosopher of mathematics
+6: YES

@@ -1,0 +1,42 @@
+For each numbered claim, decide whether the source text it names states that claim.
+
+Answer with one line per number and nothing else:
+  <number>: YES
+  <number>: NO - <the part the source does not state, in under 12 words>
+
+Say NO if the source does not mention it, if the source says something different,
+or if the claim joins two things the source does not join. Do not use any knowledge
+of your own. Judge each claim only against the source it names.
+
+=== SOURCE A ===
+AFC Wimbledon is an English professional association football club based in Wimbledon, London Borough of Merton, London. The team competes in EFL League One, the third tier of the English football league system.
+The club was founded in 2002 by former supporters of Wimbledon F.C. after the Football Association allowed that club to relocate to Milton Keynes in Buckinghamshire, about 60 miles (97 km) north of Wimbledon. Most of the Wimbledon supporters were very strongly opposed to moving the club so far away from Wimbledon, feeling that a club transplanted to a distant location would no longer represent Wimbledon or the club's historic legacy and tradition. Wimbledon moved in 2003 and formally changed the name of the club to Milton Keynes Dons in 2004.
+When AFC Wimbledon was formed, it affiliated to both the London and Surrey Football Associations, and entered the Premier Division of the Combined Counties League, the ninth tier of English football. The club was promoted six times in 13 seasons, going from the ninth tier (Combined Counties Premier) in the 2002–03 season to the third (League One), promoted in the 2015–16 season.
+AFC Wimbledon currently hold the record for the longest unbeaten run of league matches in English senior football, having played 78 consecutive league games without a defeat between February 2003 and December 2004. They are the first club formed in the 21st century to make it into the Football League.
+The club was initially based at Kingsmeadow, a ground bought from and then shared with Isthmian League club Kingstonian until 2017, and with Chelsea Women from 2017. In November 2020, the club moved to Plough Lane, a new stadium on the site of the defunct Wimbledon Greyhound Stadium, only 250 yards away from the original Plough Lane, Wimbledon F.C.'s home until 1991. The new stadium has an initial capacity of 9,215.
+
+
+
+=== SOURCE B ===
+Brendan Rodgers (born 26 January 1973) is a Northern Irish professional football manager and former player who is the head coach of Saudi Pro League side Al Qadsiah.
+Rodgers began his career as a defender at Ballymena United, where he stayed until he was signed by Reading at the age of 18, although a genetic knee condition forced him to retire at age 20. He remained at Reading as a coach and then academy director, and continued to play non-league football at Newport IOW, Witney Town and Newbury Town for several years. After a period travelling around Spain to study coaching methods, he was invited by José Mourinho to join Chelsea as youth manager in 2004, later being promoted to reserve manager in 2006.
+In 2008, he was appointed manager of Watford, where he remained until he accepted an offer to become manager of his former club Reading in 2009. He left the club by mutual consent after some disappointing results six months later. He returned to management with Swansea City in 2010, leading the club to promotion to the Premier League, the first Welsh team to do so, before guiding them to finish 11th the following season. On 1 June 2012, Rodgers became the new manager of Liverpool, whom he led to runners-up position in the league in the 2013–14 season before his dismissal in October 2015.
+Rodgers became manager of Celtic in May 2016 and led them to an undefeated domestic season in his first year, and trebles in both of his first two seasons. He left Celtic for Leicester City in February 2019, winning the 2021 FA Cup in his second full season, before he left by mutual consent in April 2023. He returned to Celtic in June 2023 and won two further Scottish league titles in his first two seasons back at the club, before resigning in October 2025.
+
+--- 1 (source A) ---
+CLAIM: AFC Wimbledon is an English professional association football club based in Wimbledon, London Borough of Merton, London .
+
+--- 2 (source A) ---
+CLAIM: The team competes in EFL League One, the third tier of the English football league system.
+
+--- 3 (source A) ---
+CLAIM: The club was founded in 2002 by former supporters of Wimbledon F.C. after the Football Association allowed that club to relocate to Milton Keynes in Buckinghamshire, about 60 miles (97 km) north of Wimbledon.
+
+--- 4 (source A) ---
+CLAIM: Most of the Wimbledon supporters were very strongly opposed to moving the club so far away from Wimbledon, feeling that a club transplanted to a distant location would no longer represent Wimbledon or the club's historic legacy and tradition.
+
+--- 5 (source A) ---
+CLAIM: Wimbledon moved in 2003 and formally
+
+--- 6 (source B) ---
+CLAIM: Brendan Rodgers (born 26 January 1973) is a Northern Irish professional football manager and former player who is the head coach of Saudi Pro League side Al Qadsiah .

@@ -1,0 +1,47 @@
+For each numbered claim, decide whether the source text it names states that claim.
+
+Answer with one line per number and nothing else:
+  <number>: YES
+  <number>: NO - <the part the source does not state, in under 12 words>
+
+Say NO if the source does not mention it, if the source says something different,
+or if the claim joins two things the source does not join. Do not use any knowledge
+of your own. Judge each claim only against the source it names.
+
+=== SOURCE A ===
+Cobra is a British political thriller television series created and written by Ben Richards that stars Robert Carlyle and Victoria Hamilton in lead roles. The first series premiered on 17 January 2020 on Sky One. In February 2020, it was renewed for a second series, subtitled Cyberwar, which premiered on 15 October 2021 on Sky Max, following the shutdown of Sky One. In May 2022, it was renewed for a third series, subtitled Rebellion, which premiered on 12 October 2023.
+The title of the series refers to the Cabinet Office Briefing Rooms (COBR), which is often misspelt with a superfluous 'a' in the media, and is a location in Whitehall where British Prime Ministers often hold important emergency meetings.
+
+
+
+=== SOURCE B ===
+ITV1 (formerly known as ITV) is a British free-to-air public broadcast television channel owned and operated by ITV plc. It provides the Channel 3 public broadcast service across all of the United Kingdom, except for central and northern Scotland, where STV provides the service.
+ITV1 as a consistent national channel (with dedicated slots for regional news and other regional programmes) evolved out of the old ITV network, a federation of separately owned regional companies which had significantly different local schedules and branding. During the 1990s, the differences between the schedules in each region gradually reduced, partly through the consolidation of ownership and partly through the standardisation in the volume and scheduling of regional programmes.
+In 2002, a major change of appearance occurred when all ITV regions in England and Wales adopted national continuity. Regional logos vanished and regional names were mentioned only before regional programmes. Effectively, this left ITV1 in England and Wales looking like a national channel with slots for regional opt-outs – similar to channels like BBC One and France's France 3 – rather than a group of independent regional broadcasters sharing programmes.
+The unification was consolidated in 2004 when Granada plc acquired Carlton Communications to form ITV plc. By then, the two companies had acquired all the regional Channel 3 companies in England and Wales. ITV plc later acquired Channel Television in the Channel Islands and UTV in Northern Ireland.
+ITV1 is today the biggest and most popular commercial television channel in the United Kingdom. ITV1, and its predecessor regional channels, have competed with BBC One for the status of the UK's most watched television channel since the 1950s. However, in line with the other former analogue channels, ITV1's audience share in the UK has fallen, as a result of the availability of multi-channel television, and more recently, streaming services.
+
+=== SOURCE C ===
+ITV is a British free-to-air public broadcast television network. It is branded as ITV1 in most of the UK except for central and northern Scotland, where it is branded as STV. It was launched in 1955 as Independent Television to provide competition to BBC Television (established in 1936). ITV is the oldest commercial network in the UK. Since the passing of the Broadcasting Act 1990, it has been legally known as Channel 3 to distinguish it from the other analogue channels at the time: BBC One, BBC Two and Channel 4.
+ITV was, for decades, a network of separate companies that provided regional television services and also shared programmes among themselves to be shown on the entire network. Each franchise was originally owned by a different company. After several mergers, the fifteen regional franchises are now held by two companies: ITV plc, which runs the ITV1 channel, and STV Group, which runs the STV channel.
+The ITV network is a separate entity from ITV plc, the company that resulted from the merger of Granada plc and Carlton Communications in 2004. ITV plc holds the Channel 3 broadcasting licences for every region except for central and northern Scotland, which are held by STV Group.
+Today, ITV plc simply commissions the network schedule centrally; programmes are made by its own subsidiary ITV Studios and independent production companies. Regional programming remains in news and some current affairs series.
+Although the ITV network's history goes back to 1955, many regional franchisees changed over the years. Some of the most important names in the network's past—notably Thames, ABC and ATV—have no connection with the modern network.
+
+--- 1 (source A) ---
+CLAIM: The title of the series refers to the Cabinet Office Briefing Rooms (COBR), which is often misspelt with a superfluous 'a' in the media, and is a location in Whitehall where British Prime Ministers often hold important emergen .
+
+--- 2 (source B) ---
+CLAIM: ITV1 (formerly known as ITV) is a British free-to-air public broadcast television channel owned and operated by ITV plc .
+
+--- 3 (source B) ---
+CLAIM: It provides the Channel 3 public broadcast service across all of the United Kingdom, except for central and northern Scotland, where STV provides the service .
+
+--- 4 (source B) ---
+CLAIM: ITV1 as a consistent national channel (with dedicated slots for regional news and other regional programmes) evolved out of the old ITV network, a federation of separately owned regional companies which had significantly different local schedules and branding .
+
+--- 5 (source B) ---
+CLAIM: During the 1990s, the differences between the schedules in each region gradually reduced, partly through the consolidation of ownership and partly through the .
+
+--- 6 (source C) ---
+CLAIM: ITV is a British free-to-air public broadcast television network .

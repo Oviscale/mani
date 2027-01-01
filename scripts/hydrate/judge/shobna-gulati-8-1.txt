@@ -1,0 +1,86 @@
+For each numbered claim, decide whether the source text it names states that claim.
+
+Answer with one line per number and nothing else:
+  <number>: YES
+  <number>: NO - <the part the source does not state, in under 12 words>
+
+Say NO if the source does not mention it, if the source says something different,
+or if the claim joins two things the source does not join. Do not use any knowledge
+of your own. Judge each claim only against the source it names.
+
+=== SOURCE A ===
+Shobna Gulati (born 7 August 1966) is an English actor and presenter. Gulati is known for playing Anita in dinnerladies and Sunita Alahan in the soap opera Coronation Street from 2001 to 2013. They also played Mari Hoff in the 2006 UK Tour of The Rise and Fall of Little Voice. From 2013 to 2014, Gulati appeared as a panellist on the lunchtime talk show Loose Women. They took over the role of Ray in the West End production of Everybody's Talking About Jamie in 2019 and also reprised the role for the film adaptation. Most recently, they played the role of Nima in Hullraisers and reprised the role of Ray in Everybody's Talking About Jamie for its 2023–2024 UK and Ireland Tour and as Miss Prism in the West End transfer of Oscar Wilde's The Importance of Being Earnest.
+Gulati was appointed Member of the Order of the British Empire (MBE) in the 2024 Birthday Honours for services to the cultural industries.
+
+
+== Early life ==
+
+Gulati was born in Oldham to Punjabi Hindu parents. Gulati was raised a Hindu, and married in a Hindu ceremony.
+Gulati grew up in Openshaw, Manchester, and became friends with actress Sarah Lancashire. Gulati has a degree in Arabic and Middle Eastern politics from t
+[…]
+ Talking About Jamie. In 2025, they joined the cast of the National Theatre's West End transfer of The Importance of Being Earnest in the West End (Noël Coward Theatre) as Miss Prism.
+Gulati wrote a memoir titled Remember Me? on losing a parent to dementia based on her experiences caring for their mother, who died in 2019. During publicity interviews for the book, Gulati revealed that they had contracted Coronavirus earlier in 2020.
+In May 2021, Gulati starred as Vicky in the three-part comedy drama murder mystery series, Murder, They Hope.
+In December 2022, Gulati appeared as Posy in the Christmas special of BBC dark comedy Inside No. 9, "The Bones of St Nicholas". In September 2025, Gulati was announced to appear in the seventh series of RuPaul's Drag Race UK as a special celebrity guest during a makeover challenge (episode "The Hun Makeover").
+
+
+== Personal life ==
+Gulati is the child of K. A. Gulati who arrived in Oldham from Bombay, India, in 1960. They have a younger brother, Rajesh, and two older sisters, Sushma and Hema.
+Gulati married the architect Anshu Srivastava in a Hindu ceremony on 10 November 1990; the couple divorced in May 1994. Gulati lived separately from their 
+[…]
+stmas special of BBC dark comedy Inside No. 9, "The Bones of St Nicholas". In September 2025, Gulati was announced to appear in the seventh series of RuPaul's Drag Race UK as a special celebrity guest during a makeover challenge (episode "The Hun Makeover").
+
+
+== Personal life ==
+Gulati is the child of K. A. Gulati who arrived in Oldham from Bombay, India, in 1960. They have a younger brother, Rajesh, and two older sisters, Sushma and Hema.
+Gulati married the architect Anshu Srivastava in a Hindu ceremony on 10 November 1990; the couple divorced in May 1994. Gulati lived separately from their husband and became pregnant. From 1999 to 2003, they were in a relationship with the ex-Emmerdale actor Gary Turner.
+Gulati has a working knowledge of six languages and is a vocal supporter of Asian women's rights and various anti-racism campaigns. Gulati works on female body image issues, despite not identifying as a woman themselves. Shobna is a supporter and a season ticket holder of Manchester United.
+In 2015, Gulati was appointed as a deputy lieutenant of Greater Manchester. This gives them the right to use the Post Nominal Letters "DL" for life.
+In March 2025, during an interview on Kaye
+
+=== SOURCE B ===
+Shobna Gulati (born 7 August 1966) is an English actor and presenter. Gulati is known for playing Anita in dinnerladies and Sunita Alahan in the soap opera Coronation Street from 2001 to 2013. They also played Mari Hoff in the 2006 UK Tour of The Rise and Fall of Little Voice. From 2013 to 2014, Gulati appeared as a panellist on the lunchtime talk show Loose Women. They took over the role of Ray in the West End production of Everybody's Talking About Jamie in 2019 and also reprised the role for the film adaptation. Most recently, they played the role of Nima in Hullraisers and reprised the role of Ray in Everybody's Talking About Jamie for its 2023–2024 UK and Ireland Tour and as Miss Prism in the West End transfer of Oscar Wilde's The Importance of Being Earnest.
+Gulati was appointed Member of the Order of the British Empire (MBE) in the 2024 Birthday Honours for services to the cultural industries.
+
+
+== Early life ==
+
+Gulati was born in Oldham to Punjabi Hindu parents. Gulati was raised a Hindu, and married in a Hindu ceremony.
+Gulati grew up in Openshaw, Manchester, and became friends with actress Sarah Lancashire. Gulati has a degree in Arabic and Middle Eastern politics from t
+[…]
+stmas special of BBC dark comedy Inside No. 9, "The Bones of St Nicholas". In September 2025, Gulati was announced to appear in the seventh series of RuPaul's Drag Race UK as a special celebrity guest during a makeover challenge (episode "The Hun Makeover").
+
+
+== Personal life ==
+Gulati is the child of K. A. Gulati who arrived in Oldham from Bombay, India, in 1960. They have a younger brother, Rajesh, and two older sisters, Sushma and Hema.
+Gulati married the architect Anshu Srivastava in a Hindu ceremony on 10 November 1990; the couple divorced in May 1994. Gulati lived separately from their husband and became pregnant. From 1999 to 2003, they were in a relationship with the ex-Emmerdale actor Gary Turner.
+Gulati has a working knowledge of six languages and is a vocal supporter of Asian women's rights and various anti-racism campaigns. Gulati works on female body image issues, despite not identifying as a woman themselves. Shobna is a supporter and a season ticket holder of Manchester United.
+In 2015, Gulati was appointed as a deputy lieutenant of Greater Manchester. This gives them the right to use the Post Nominal Letters "DL" for life.
+In March 2025, during an interview on Kaye
+[…]
+husband and became pregnant. From 1999 to 2003, they were in a relationship with the ex-Emmerdale actor Gary Turner.
+Gulati has a working knowledge of six languages and is a vocal supporter of Asian women's rights and various anti-racism campaigns. Gulati works on female body image issues, despite not identifying as a woman themselves. Shobna is a supporter and a season ticket holder of Manchester United.
+In 2015, Gulati was appointed as a deputy lieutenant of Greater Manchester. This gives them the right to use the Post Nominal Letters "DL" for life.
+In March 2025, during an interview on Kaye Adams' How to Be 60 podcast, Gulati came out as non-binary, and revealed they were in a relationship, as well as confirming their use of they/them pronouns.
+
+
+=== Shafilea Ahmed ===
+Gulati was asked to help a murder hunt in December 2004 following the murder of Shafilea Ahmed. At a press conference appealing for more information, Gulati read out some of the poems found in her bedroom during their investigations which "were a testimony to her sadness at being caught in a culture clash with other members of her family". After the reading, Gulati said that they believed they showed that Shafilea
+
+--- 1 (source A) ---
+CLAIM: In September 2025, Gulati was announced to appear in the seventh series of RuPaul's Drag Race UK as a special celebrity guest during a makeover challenge (episode "The Hun Makeover") .
+
+--- 2 (source A) ---
+CLAIM: Gulati is the child of K. A. Gulati who arrived in Oldham from Bombay, India, in 1960 .
+
+--- 3 (source A) ---
+CLAIM: They have a younger brother, Rajesh, and two older sisters, Sushma and Hema .
+
+--- 4 (source B) ---
+CLAIM: Gulati lived separately from their husband and became pregnant .
+
+--- 5 (source B) ---
+CLAIM: From 1999 to 2003, they were in a relationship with the ex-Emmerdale actor Gary Turner .
+
+--- 6 (source B) ---
+CLAIM: Gulati has a working knowledge of six languages and is a vocal supporter of Asian women's rights and various anti-racism campaigns .

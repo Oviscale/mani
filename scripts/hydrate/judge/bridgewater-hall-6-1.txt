@@ -1,0 +1,82 @@
+For each numbered claim, decide whether the source text it names states that claim.
+
+Answer with one line per number and nothing else:
+  <number>: YES
+  <number>: NO - <the part the source does not state, in under 12 words>
+
+Say NO if the source does not mention it, if the source says something different,
+or if the claim joins two things the source does not join. Do not use any knowledge
+of your own. Judge each claim only against the source it names.
+
+=== SOURCE A ===
+The Bridgewater Hall is a concert venue in Manchester city centre, England. It cost around £42 million to build in the 1990s, and hosts over 250 performances a year. It is home to the 165-year-old Hallé Orchestra as well as to the Hallé Choir and Hallé Youth Orchestra and it serves as the main concert venue for the BBC Philharmonic. 
+The building sits on a bed of 280 springs intended to insulate it from external sound. The hall is named after the Third Duke of Bridgewater who commissioned the eponymous Bridgewater Canal that crosses Manchester, although the hall and waterside frontage is situated on a specially constructed arm of the Rochdale Canal.
+
+
+== History ==
+Proposals to replace Manchester's historic concert venue, the Free Trade Hall, were made after it was damaged in the Second World War, but the hall, which was home to The Hallé orchestra was repaired and renovated in the 1950s. Despite being a popular venue, the Free Trade Hall, built in the 1850s, had poor acoustics and outdated audience facilities. Throughout the 1970s and 1980s, several schemes to replace it were considered but the project became more likely in 1988 after the creation of the Central Manchester Develop
+[…]
+or a century.
+
+
+=== Barbirolli Square ===
+The plaza outside the hall is named for renowned conductor Sir John Barbirolli, conductor of great renown. 
+In the square is the "Ishinki Touchstone", a sculpture by Kan Yasuda made of polished Italian Carrara marble, a white stone with bluish-grey seams. The piece weighs 18 tonnes and was installed in August 1996. Its £200,000 cost was financed by the Arts Council, Lottery Fund, Manchester Airport, and Manchester City Council.
+Beside the main entrance is a sculpture of Sir John Barbirolli by Byron Howard (2000).
+
+
+== Usage ==
+Since its opening on 11 September 1996, it has been the home of the Hallé Orchestra, the Hallé Choir and the Manchester Boys Choir, and is a regular venue for concerts by the BBC Philharmonic and Manchester Camerata. From September 2002, it has been home to the Hallé Youth Orchestra and Youth Choir, founded for musicians under the age of nineteen who are not in full-time musical education.
+As well as concerts, the Bridgewater Hall hosts conferences and events for external organisations, such as award presentation evenings or annual ceremonies. Manchester Metropolitan University has held its graduation ceremony in the 
+[…]
+eptember 1996, it has been the home of the Hallé Orchestra, the Hallé Choir and the Manchester Boys Choir, and is a regular venue for concerts by the BBC Philharmonic and Manchester Camerata. From September 2002, it has been home to the Hallé Youth Orchestra and Youth Choir, founded for musicians under the age of nineteen who are not in full-time musical education.
+As well as concerts, the Bridgewater Hall hosts conferences and events for external organisations, such as award presentation evenings or annual ceremonies. Manchester Metropolitan University has held its graduation ceremony in the hall in July each year since the early 2000s. The Open University also holds one of its Graduate Ceremonies at the hall each year.
+
+
+== References ==
+
+
+== Sources ==
+Ritchie, Berry (1997). The Good Builder: The John Laing Story. James & James.
+
+
+== External links ==
+
+Bridgewater Hall, Manchester
+[…]
+hall in July each year since the early 2000s. The Open University also holds one of its Graduate Ceremonies at the hall each year.
+
+
+== References ==
+
+
+== Sources ==
+Ritchie, Berry (1997). The Good Builder: The John Laing Story. James & James.
+
+
+== External links ==
+
+Bridgewater Hall, Manchester
+
+=== SOURCE B ===
+Manchester is a city and metropolitan borough in North West England, at the centre of the eponymous county of Greater Manchester. It had a population of over 589,000 in 2024. It borders the Cheshire Plain to the south, the Pennines to the north and east, and the city of Salford to the west. The two cities and the surrounding towns form one of the United Kingdom's most populous conurbations, the Greater Manchester Built-up Area, which has a population of 2.87 million.
+The history of Manchester began with the civilian settlement associated with the Roman fort of Mamucium or Mancunium, established around AD 79 on a sandstone bluff near the confluence of the rivers Medlock and Irwell. Historically part of Lancashire, areas of Cheshire south of the River Mersey were incorporated into Manchester in the 20th century. Throughout the Middle Ages Manchester remained a manorial township, but began to expand significantly with a boom in textile manufacture during the Industrial Revolution, which resulted in it becoming the world's first industrialised city. Manchester attained city status in 1853. The Manchester Ship Canal opened in 1894, creating the Port of Manchester and linking the city to the Irish Sea, 36 miles (58 km) to the west. Its fortune declined after the Second World War, owing to deindustrialisation, and the 1996 Manchester bombing led to extensive investment and regeneration.
+Following considerable redevelopment, Manchester was the host city for the 2002 Commonwealth Games. The city is notable for its architecture, musical exports, links to media, links to science and engineering, sports clubs and its transport connections.
+
+--- 1 (source A) ---
+CLAIM: Manchester Metropolitan University has held its graduation ceremony in the hall in July each year since the early 2000s .
+
+--- 2 (source A) ---
+CLAIM: The Open University also holds one of its Graduate Ceremonies at the hall each year .
+
+--- 3 (source B) ---
+CLAIM: Manchester is a city and metropolitan borough in North West England, at the centre of the eponymous county of Greater Manchester .
+
+--- 4 (source B) ---
+CLAIM: It had a population of over 589,000 in 2024 .
+
+--- 5 (source B) ---
+CLAIM: It borders the Cheshire Plain to the south, the Pennines to the north and east, and the city of Salford to the west .
+
+--- 6 (source B) ---
+CLAIM: The two cities and the surrounding towns form one of the United Kingdom's most populous conurbations, the Greater Manchester Built-up Area, which has a population of 2.87 million .

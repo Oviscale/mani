@@ -1,0 +1,71 @@
+For each numbered claim, decide whether the source text it names states that claim.
+
+Answer with one line per number and nothing else:
+  <number>: YES
+  <number>: NO - <the part the source does not state, in under 12 words>
+
+Say NO if the source does not mention it, if the source says something different,
+or if the claim joins two things the source does not join. Do not use any knowledge
+of your own. Judge each claim only against the source it names.
+
+=== SOURCE A ===
+Manchester Museum is a museum displaying works of archaeology, anthropology and natural history and is owned by the University of Manchester, in England. Sited on Oxford Road (A34) at the heart of the university's group of neo-Gothic buildings, it provides access to about 4.5 million items from every continent. It is the UK’s largest university museum and serves both as a major visitor attraction and as a resource for academic research and teaching. It has around 650,000 visitors each year.
+
+
+== History ==
+
+The museum's first collections were assembled by the Manchester Society of Natural History formed in 1821 with the purchase of the collection of John Leigh Philips. The society established a museum in Peter Street, Manchester, on a site later occupied by the Young Men's Christian Association, in 1835. In 1850 the collections of the Manchester Geological Society (founded 1838) were added. By the 1860s both societies encountered financial difficulties and, on the advice of the evolutionary biologist Thomas Huxley, Owens College (now the University of Manchester) accepted responsibility for the collections in 1867. The museum in Peter Street was sold in 1875 after Owens College mov
+[…]
+is State Museum to Australia. This was the first phase of the project coinciding with the 250th anniversary of Captain James Cook's first voyage to Australia in 2020, working to repatriate a large number of artefacts from foreign museums. The next phase of the project is to bring back 40 culturally significant objects from the Manchester Museum, including "body ornaments made from feathers, teeth and wood, hair bundles and belts". These would be returned to the Aranda, Yukulta / Ganggalidda, Garawa, Nyamal and Yawuru peoples. In November 2019 the Museum returned 43 secret sacred and ceremonial items from Aboriginal and Torres Strait Islanders communities back to Australia.
+In September 2023, Manchester Museum returned 174 artefacts to Indigenous Australian people, encouraging cultural institutions to "recognize harm but also encourage healing". The director for culture and emergencies at UNESCO, Krista Pikkat, said "May this occasion be a source of inspiration, encouraging others to embark on similar journeys." The Anindilyakwa women attending the ceremony at the Museum received objects from the collection including carvings, baskets, decorations and a major collection of shell dol
+[…]
+ items from Aboriginal and Torres Strait Islanders communities back to Australia.
+In September 2023, Manchester Museum returned 174 artefacts to Indigenous Australian people, encouraging cultural institutions to "recognize harm but also encourage healing". The director for culture and emergencies at UNESCO, Krista Pikkat, said "May this occasion be a source of inspiration, encouraging others to embark on similar journeys." The Anindilyakwa women attending the ceremony at the Museum received objects from the collection including carvings, baskets, decorations and a major collection of shell dolls.
+
+
+== Notable members of staff ==
+Tristram Besterman, director
+Harry Ferris Brazenor (1863–1948), taxidermist.
+Harry Britten, assistant keeper of Entomology, 1918–38
+Rosalie David, Egyptologist
+William Boyd Dawkins, geologist and archaeologist
+Michael Eagar, geologist, deputy director 1977–87
+William Evans Hoyle, Director 1889–1909
+J. Wilfrid Jackson, conchologist, archaeologist and geologist.
+Nick Merriman, director
+David Elystan Owen, Director; author of books about canals
+Barbara Pyrah, assistant keeper of geology 1965–1968
+Christina Riggs, curator of Egyptology 2004–2006
+Walter Medley T
+
+=== SOURCE B ===
+Aboriginal Australians are the various indigenous peoples of the Australian mainland and many of its islands, excluding the ethnically distinct people of the Torres Strait Islands.
+Humans first migrated to Australia 50,000 to 65,000 years ago, and over time formed as many as 500 linguistic and territorial groups. Aboriginal people once lived across large areas of the continental shelf that were later inundated by postglacial sea-level rise at the start of the Holocene inter-glacial period, reshaping coastal landscapes and separating Tasmania from the mainland. Aboriginal people maintained extensive networks within the continent and certain groups maintained relationships with Torres Strait Islanders and the Makassar people of modern-day Indonesia.
+Over the millennia, Aboriginal people developed complex trade networks, inter-cultural relationships, law and religions, which make up some of the oldest continuous cultures in the world. At the time of European colonisation of Australia, the Aboriginal people spoke more than 250 different languages, possessed varying degrees of technology, and lived in various types of settlements. Languages (or dialects) and language-associated groups of people are connected with stretches of territory known as "Country", with which they have a profound spiritual connection.
+Contemporary Aboriginal beliefs are shaped by traditional beliefs, the disruption of colonisation, religions brought to the continent by later migrants, and contemporary issues. Just over half hold secular or other spiritual beliefs or no religious affiliation; about 40% are Christian; and about 1% adhere to a traditional Aboriginal religion. Traditional cultural beliefs are passed down and shared through dancing, stories, songlines, and art that collectively weave an ontology of modern daily life and ancient creation known as the Dreaming.
+Studies of Aboriginal groups' genetic makeup are ongoing, but evidence suggests that they have genetic inheritance from ancient Asian peoples. Aboriginal Australians and Papuans shared the same paleocontinent Sahul, although they became genetically distinct about 37,000 years ago. Aboriginal Australians have a broadly shared, complex genetic history, but only in the last 200 years have they been defined by others as, and started to self-identify as, a single group. Aboriginal identity has changed over time and place, with family lineage, self-identification, and community acceptance all of varying importance.
+The 2021 census shows that there were 944,171 Aboriginal people, comprising 3.7% of Australia's population. Over 80% of Aboriginal people today speak English at home, and about 77,000 speak an Indigenous language at home. Aboriginal people, along with Torres Strait Islander people, suffer a number of severe health and economic deprivations in comparison with the wider Australian community.
+
+=== SOURCE C ===
+Australia, officially the Commonwealth of Australia, is a country comprising the mainland of the Australian continent, the island of Tasmania and numerous smaller islands. It has a land area of 7,688,287 km2 (2,968,464 sq mi), making it the sixth-largest country in the world. The Australian mainland is the world's flattest and driest inhabited continent. It is a megadiverse country, and its size gives it a wide variety of landscapes and climates, including large deserts in the interior and tropical rainforests along the coast. 
+The ancestors of Aboriginal Australians began arriving from Southeast Asia 50,000 to 65,000 years ago, during the Last Glacial Period. By the time of British settlement, Aboriginal Australians spoke more than 250 distinct languages and had one of the oldest living cultures in the world. Australia's written history commenced with Dutch exploration of most of the coastline in the 17th century. British colonisation began in 1788 with the establishment of the penal colony of New South Wales. By the mid-19th century, most of the continent had been explored by European settlers and five additional British colonies had been established, each gaining responsible government by 1890. The colonies federated in 1901, forming the Commonwealth of Australia. This continued a process of increasing autonomy from the United Kingdom, highlighted by the Statute of Westminster Adoption Act 1942 and culminating in the Australia Act 1986.
+Australia is a parliamentary democracy with a constitutional monarchy, and a federation comprising six states and ten territories. Its population of about 29 million is highly urbanised and heavily concentrated on the eastern seaboard. Canberra is the nation's capital, while its most populous cities are Sydney and Melbourne, each with a population of more than five million. Australia's culture is diverse, and the country has one of the highest proportions of foreign-born residents in the world. It has a highly developed economy and one of the highest per capita incomes globally. Its natural resources and international trade relations are important to the country's economy. It ranks highly for quality of life, health, education, economic freedom, civil liberties and political rights.
+Australia is a middle power with the world's fourteenth-highest military expenditure. It is a member of international groups including the United Nations, the G20, the OECD, the World Trade Organization, Asia-Pacific Economic Cooperation, the Pacific Islands Forum, the Pacific Community and the Commonwealth of Nations. Australia also participates in the defence, intelligence and security alliances ANZUS, AUKUS and Five Eyes. It is a major non-NATO ally of the United States.
+
+--- 1 (source A) ---
+CLAIM: Aboriginal Australians are the various indigenous peoples of the Australian mainland and many of its islands, excluding the ethnically distinct people of the Torres Strait Islands .
+
+--- 2 (source B) ---
+CLAIM: Humans first migrated to Australia 50,000 to 65,000 years ago, and over time formed as many as 500 linguistic and territorial groups.
+
+--- 3 (source B) ---
+CLAIM: Aboriginal people once lived across large areas of the continental shelf that were later inundated by postglacial sea-level rise at the start of the Holocene inter-glacial period, reshaping coastal landscapes and separating Tasmania from the mainland.
+
+--- 4 (source B) ---
+CLAIM: Aboriginal people maintained extensive networks within the continent and certain groups maintained relationships with Torres Strait I
+
+--- 5 (source C) ---
+CLAIM: Australia, officially the Commonwealth of Australia, is a country comprising the mainland of the Australian continent, the island of Tasmania and numerous smaller islands .
+
+--- 6 (source C) ---
+CLAIM: It has a land area of 7,688,287 km2 (2,968,464 sq mi), making it the sixth-largest country in the world.

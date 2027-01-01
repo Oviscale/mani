@@ -1,0 +1,39 @@
+For each numbered claim, decide whether the source text it names states that claim.
+
+Answer with one line per number and nothing else:
+  <number>: YES
+  <number>: NO - <the part the source does not state, in under 12 words>
+
+Say NO if the source does not mention it, if the source says something different,
+or if the claim joins two things the source does not join. Do not use any knowledge
+of your own. Judge each claim only against the source it names.
+
+=== SOURCE A ===
+ITV is a British free-to-air public broadcast television network. It is branded as ITV1 in most of the UK except for central and northern Scotland, where it is branded as STV. It was launched in 1955 as Independent Television to provide competition to BBC Television (established in 1936). ITV is the oldest commercial network in the UK. Since the passing of the Broadcasting Act 1990, it has been legally known as Channel 3 to distinguish it from the other analogue channels at the time: BBC One, BBC Two and Channel 4.
+ITV was, for decades, a network of separate companies that provided regional television services and also shared programmes among themselves to be shown on the entire network. Each franchise was originally owned by a different company. After several mergers, the fifteen regional franchises are now held by two companies: ITV plc, which runs the ITV1 channel, and STV Group, which runs the STV channel.
+The ITV network is a separate entity from ITV plc, the company that resulted from the merger of Granada plc and Carlton Communications in 2004. ITV plc holds the Channel 3 broadcasting licences for every region except for central and northern Scotland, which are held by STV Group.
+Today, ITV plc simply commissions the network schedule centrally; programmes are made by its own subsidiary ITV Studios and independent production companies. Regional programming remains in news and some current affairs series.
+Although the ITV network's history goes back to 1955, many regional franchisees changed over the years. Some of the most important names in the network's past—notably Thames, ABC and ATV—have no connection with the modern network.
+
+=== SOURCE B ===
+The Bay is a British crime drama and police procedural television series produced by Tall Story Pictures and distributed worldwide by ITV Studios Global Entertainment that first aired in March 2019 on ITV. The first two series starred Morven Christie as Lisa Armstrong, a Family Liaison Officer (FLO). Marsha Thomason took over the leading role from series three as DS Jenn Townsend. The first series centred around an investigation into teenage missing twins from a family living in Morecambe. The name of the series is derived from Morecambe Bay, an economically deprived area of north-west coastal England. The characters and cultural references are accurately linked to the difficulties of living in such a community, which in reality has suffered greatly under British governmental austerity programs implemented after the 2008 economic crisis.
+The first series received an average of 7.2 million views across the six episodes. A second series of six episodes was confirmed on 4 May 2019 and it was originally planned for it to be broadcast in mid-2020. However, due to the COVID-19 pandemic, it was pushed back to early 2021; in January of that year, all six episodes were immediately made available on the ITV Hub, receiving an average of 7.9 million views.
+A third series was filmed in the summer 2021. Christie decided to leave the show following production on the second series and Marsha Thomason was cast as the new lead, DS Jenn Townsend. After the last episode of series 3 was broadcast a fourth series was announced, and filming completed June 2022. It was renewed for a fifth series and filming began in July 2023. The fifth series aired in 2025.
+
+--- 1 (source A) ---
+CLAIM: It is branded as ITV1 in most of the UK except for central and northern Scotland, where it is branded as STV .
+
+--- 2 (source A) ---
+CLAIM: It was launched in 1955 as Independent Television to provide competition to BBC Television (established in 1936) .
+
+--- 3 (source A) ---
+CLAIM: ITV is the oldest commercial network in the UK .
+
+--- 4 (source A) ---
+CLAIM: Since the passing of the Broadcasting Act 1990, it has been legally known as Channel 3 to distinguish it from the other analogue channels at the time: BBC One, BBC Two and Channel 4 .
+
+--- 5 (source A) ---
+CLAIM: ITV was, for decades, a network of separate companies that provided regional television services and also shared programmes among themselves to be shown on the entire network .
+
+--- 6 (source B) ---
+CLAIM: The Bay is a British crime drama and police procedural television series produced by Tall Story Pictures and distributed worldwide by ITV Studios Global Entertainment that first aired in March 2019 on ITV .

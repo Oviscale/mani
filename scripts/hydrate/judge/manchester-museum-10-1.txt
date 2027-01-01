@@ -1,0 +1,45 @@
+For each numbered claim, decide whether the source text it names states that claim.
+
+Answer with one line per number and nothing else:
+  <number>: YES
+  <number>: NO - <the part the source does not state, in under 12 words>
+
+Say NO if the source does not mention it, if the source says something different,
+or if the claim joins two things the source does not join. Do not use any knowledge
+of your own. Judge each claim only against the source it names.
+
+=== SOURCE A ===
+The Beyer Building is part of the Old Quadrangle, of the University of Manchester, on Oxford Road, Manchester. The quadrangle comprises the oldest buildings of the University and was completed in 1904, prior to the Owens College becoming the Victoria University of Manchester. The original college building on Oxford Road (now called the John Owens Building) was built in 1873. The Beyer Building was the second side to be completed in 1887. It was funded entirely by Charles Beyer through his will of 1876. Beyer was a well known philanthropist and co-founder of Beyer, Peacock & Company, one of the world's most famous locomotive manufacturers. He was a life governor of Owens College, actively involved in the Owens College Extension Movement, and the single biggest donor to the Extension fund, which in total raised over £100,000 (£10 million today) to construct the original building at Oxford Road.
+The architect was Alfred Waterhouse. The building was designed to accommodate the natural science (Biology, Geology) departments, which it continued to do until the 1970s. It also featured state of the art laboratories and lecture theatres.
+It connects to the Manchester Museum (the third side of the Quadrangle), which was also built in 1887, and also by Waterhouse. This allowed students to access the many specimens from the museum.
+
+Near the front of the building is a glacial erratic andesite boulder found nearby in the 1880s.
+
+
+
+=== SOURCE B ===
+Jesse Haworth (1835–1921) was a British cotton magnate who provided financial support for the archaeological work of W.M. Flinders Petrie.
+His interest in Egyptology probably began in 1877, when the novelist Amelia B. Edwards published her best seller, A Thousand Miles Up the Nile. Edwards was a long-time supporter of Petrie. Haworth and his wife read her book and they were soon following her journey up the Nile.
+Haworth was a partner in the Manchester firm of James Dilworth and Sons. As well as sponsoring Egyptology, he also collected paintings and Wedgwood ceramics.
+Petrie recalls in his autobiography "While in England, I heard that the offer of help in excavating came from Jesse Haworth of Manchester, though the kind intervention of Miss Edwards. Just at the same time, I had an offer of assistance from Martyn Kennard who had a family interest in Egypt. Nevertheless, I did not wish to pledge my time to be entirely at the service of anyone. The plan, which worked very smoothly, was that I drew on my two friends for all the costs of workmen and transport, while I paid all my expenses. In return, we equally divided all that came to England. Thus it was in my interest to fund as much as I could."
+In 1890 Haworth and Kennard presented their collection of objects from Kahun, and another Fayoum town site Gurob, to The Manchester Museum. In 1912 with the collection rapidly expanding, Haworth made a substantial contribution to the building fund to primarily house the Egyptian collections. In recognition of his generosity, and of his position as one of the first patrons of scientific excavation in Egypt, The University of Manchester conferred upon Jesse Haworth the honorary Degree of Doctor of Laws.
+In 1919, Jesse Haworth donated a further £10,000 to the museum, and under the terms of his Will, in 1921, he bequeathed a further £30,000 along with his private collection of Egyptian Antiquities.
+In 1920, Haworth approved plans for a third stage of the Museum building which would provide a further display area as well as much-needed workrooms and a storage space for the collection. His widow opened this extension in November 1927.
+
+--- 1 (source A) ---
+CLAIM: The Beyer Building was the second side to be completed in 1887.
+
+--- 2 (source A) ---
+CLAIM: It was funded entirely by Charles Beyer through his will of 1876.
+
+--- 3 (source A) ---
+CLAIM: Beyer was a well known philanthropist and co-founder of Beyer, Peacock & Company, one of the world's most famous locomotive manufacturers.
+
+--- 4 (source A) ---
+CLAIM: He was a life governor of Owens College, actively inv
+
+--- 5 (source B) ---
+CLAIM: Jesse Haworth (1835–1921) was a British cotton magnate who provided financial support for the archaeological work of W.M. Flinders Petrie .
+
+--- 6 (source B) ---
+CLAIM: His interest in Egyptology probably began in 1877, when the novelist Amelia B. Edwards published her best seller, A Thousand Miles Up the Nile.

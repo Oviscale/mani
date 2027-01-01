@@ -1,0 +1,151 @@
+For each numbered claim, decide whether the source text it names states that claim.
+
+Answer with one line per number and nothing else:
+  <number>: YES
+  <number>: NO - <the part the source does not state, in under 12 words>
+
+Say NO if the source does not mention it, if the source says something different,
+or if the claim joins two things the source does not join. Do not use any knowledge
+of your own. Judge each claim only against the source it names.
+
+=== SOURCE A ===
+Chila Kumari Singh Burman  is a British artist, celebrated for her radical feminist practice, which examines representation, gender and cultural identity. She works across a wide range of mediums including printmaking, drawing, painting, installation and film.
+A significant figure in the Black British Art movement of the 1980s, Burman remains one of the first British Asian female artists to have a monograph written about her work; Lynda Nead's Chila Kumari Burman: Beyond Two Cultures (1995).
+In 2018, she received an honorary doctorate from University of the Arts London for her impact and legacy as an international artist. In 2020, she was invited into the Art Workers' Guild as a Brother  and in 2022, Burman was appointed a Member of the Order of the British Empire (MBE) in the Queen's Birthday Honours for services to visual art.
+
+
+== Early life ==
+Born in Bootle, near Liverpool, England, to Indian Hindu Punjabi parents, Burman attended the Southport College of Art, Leeds Polytechnic and the Slade School of Fine Art, UCL where she graduated in 1982.
+
+
+== Career ==
+For more than four decades, Burman's practice has been at the intersection of feminism, race and representation. A key f
+[…]
+y and Bindis," KT press, London, 2012
+2012: Kahu Kochar, "Challenging stereotypes", interview with C. K. Burman, Platform magazine review, 27 February 2012
+Leslie Goodwin, "Brilliant portrait of artist", Leicester Mercury, 8 March 2012, p. 11
+Drawing paper number #6 (Tate Liverpool) in conjunction with the Liverpool biennale 2012, co-curated by Mike Carney, Jon Barraclough, Gavin Delahunty
+2011: Cheah Ui–Hoon, "Piecing together the Fragments", Singapore Business Times, 29 August 2011
+Ryan, "In the Mix", Indian Express, 20 March 2011
+"Exotic Edge", Blindspot exhibition, Home (Hong Kong), December, p. 47
+Review of Blindspot exhibition, Ming Pao Weekly (Hong Kong), 3 December 2011, p. 119
+2010: Richard Appignanesi (ed.), Beyond Cultural Diversity: The Case for Creativity (Third Text)
+Guardian online, Feminist postcard art auction at the Aubin Gallery, London, October
+Coline Milliard, "A Missing History: The Other Story revisited", Art Monthly, no. 339, pp. 30–31
+2009: Katy Deepwell, "Feminist art practice rewind, remix, and pump up volume", Axis: Curated Collections, 29 July 2009
+"Interview with Chila Burman", Space Studios online, 1 November
+2007: "Close-up: Interview with Imogen Fox
+[…]
+er, p. 47
+Review of Blindspot exhibition, Ming Pao Weekly (Hong Kong), 3 December 2011, p. 119
+2010: Richard Appignanesi (ed.), Beyond Cultural Diversity: The Case for Creativity (Third Text)
+Guardian online, Feminist postcard art auction at the Aubin Gallery, London, October
+Coline Milliard, "A Missing History: The Other Story revisited", Art Monthly, no. 339, pp. 30–31
+2009: Katy Deepwell, "Feminist art practice rewind, remix, and pump up volume", Axis: Curated Collections, 29 July 2009
+"Interview with Chila Burman", Space Studios online, 1 November
+2007: "Close-up: Interview with Imogen Fox", The Guardian, 9 June 2007
+Barbara Chandler, "Indian summer in the city", Evening Standard (London), 8 August 2007, p. 1
+Hannah Pool, "Change your mind: When it comes to creativity there really are no limits: The artist: Chila Kumari Burman", The Guardian (London), 2 June 2007, p. 7
+BBC Radio 4 Midweek, interview with Libby Purvis
+BBC Asian Network, radio Interview with Nikki Bedi
+2006: Review of Candy Pop and Juicy Lucy in Time Out
+Stephen Pettifor, "The layering of self", Asian Art News, vol. 16, no. 6, pp. 78–81
+Richard Noyce, Printmaking at the Edge (London: A and C Black)
+2005: BBC2, De
+
+=== SOURCE B ===
+Chila Kumari Singh Burman  is a British artist, celebrated for her radical feminist practice, which examines representation, gender and cultural identity. She works across a wide range of mediums including printmaking, drawing, painting, installation and film.
+A significant figure in the Black British Art movement of the 1980s, Burman remains one of the first British Asian female artists to have a monograph written about her work; Lynda Nead's Chila Kumari Burman: Beyond Two Cultures (1995).
+In 2018, she received an honorary doctorate from University of the Arts London for her impact and legacy as an international artist. In 2020, she was invited into the Art Workers' Guild as a Brother  and in 2022, Burman was appointed a Member of the Order of the British Empire (MBE) in the Queen's Birthday Honours for services to visual art.
+
+
+== Early life ==
+Born in Bootle, near Liverpool, England, to Indian Hindu Punjabi parents, Burman attended the Southport College of Art, Leeds Polytechnic and the Slade School of Fine Art, UCL where she graduated in 1982.
+
+
+== Career ==
+For more than four decades, Burman's practice has been at the intersection of feminism, race and representation. A key f
+[…]
+ and colonial legacy. The show included many iconic pieces alongside newer works. The show was reviewed as one that showed "how the race, gender and class barriers the Burman family encountered formed the political dynamism of her work".
+In 2020, Burman was selected as the fourth artist to complete the Tate Britain Winter Commission. The resulting installation Remembering A Brave New World, addressed the colonial history of Tate Britain and its Eurocentric position. Adorning the gallery façade with references to Indian mythology, popular culture, female empowerment, political activism and colonial legacy. It tried to show a need for better informed conversations, and more effective strategies for tackling racism in the art world and wider society. Burman has since gone on to complete light installation projects Do you see words in rainbows for Covent Garden's historic market stall building, Liverpool Love of My Life for the Liverpool Town Hall, and Blackpool Light of My Life for Blackpool's Grade II listed Grundy Art Gallery. Burman has also featured in Sky Arts documentary special Statues Redressed and BBC2 documentary Art That Made Us, and has completed a number of commission pie
+[…]
+nial legacy. It tried to show a need for better informed conversations, and more effective strategies for tackling racism in the art world and wider society. Burman has since gone on to complete light installation projects Do you see words in rainbows for Covent Garden's historic market stall building, Liverpool Love of My Life for the Liverpool Town Hall, and Blackpool Light of My Life for Blackpool's Grade II listed Grundy Art Gallery. Burman has also featured in Sky Arts documentary special Statues Redressed and BBC2 documentary Art That Made Us, and has completed a number of commission pieces for brands including Netflix's White Tiger campaign and Byredo's new fragrance Mumbai Noise.
+In 2023, Burman was part of the jury for the John Moores Painting Prize, along with Alexis Harding, The White Pube, Marlene Smith and Yu Hong.
+
+
+== Writing and publications ==
+Alongside visual arts, Burman has written extensively on feminism, race, art and activism. In 1987, she wrote "There have always been Great Blackwomen Artists", exploring the situation of black women artists in relation to Linda Nochlin's 1971 essay "Why have there been no Great Women Artists?" (first published in Women Artis
+
+=== SOURCE C ===
+Chila Kumari Singh Burman  is a British artist, celebrated for her radical feminist practice, which examines representation, gender and cultural identity. She works across a wide range of mediums including printmaking, drawing, painting, installation and film.
+A significant figure in the Black British Art movement of the 1980s, Burman remains one of the first British Asian female artists to have a monograph written about her work; Lynda Nead's Chila Kumari Burman: Beyond Two Cultures (1995).
+In 2018, she received an honorary doctorate from University of the Arts London for her impact and legacy as an international artist. In 2020, she was invited into the Art Workers' Guild as a Brother  and in 2022, Burman was appointed a Member of the Order of the British Empire (MBE) in the Queen's Birthday Honours for services to visual art.
+
+
+== Early life ==
+Born in Bootle, near Liverpool, England, to Indian Hindu Punjabi parents, Burman attended the Southport College of Art, Leeds Polytechnic and the Slade School of Fine Art, UCL where she graduated in 1982.
+
+
+== Career ==
+For more than four decades, Burman's practice has been at the intersection of feminism, race and representation. A key f
+[…]
+y as an international artist. In 2020, she was invited into the Art Workers' Guild as a Brother  and in 2022, Burman was appointed a Member of the Order of the British Empire (MBE) in the Queen's Birthday Honours for services to visual art.
+
+
+== Early life ==
+Born in Bootle, near Liverpool, England, to Indian Hindu Punjabi parents, Burman attended the Southport College of Art, Leeds Polytechnic and the Slade School of Fine Art, UCL where she graduated in 1982.
+
+
+== Career ==
+For more than four decades, Burman's practice has been at the intersection of feminism, race and representation. A key figure in the British Black Arts movement in the 1980s, Burman has remained rooted in her understanding of the diverse nature of culture. Continually seeking to break stereotypes and emancipate the image of women, she often uses self-portraiture as a tool of empowerment and self-determination.
+In the 1980s, her work was shown in a number of seminal group shows including Four Indian Women Artists (UK Artists Gallery, 1982); Black Women Time Now (Battersea Arts Centre, London, 1983); The Thin Black Line (ICA, London, 1985); Black Art: New Directions (Stoke-on-Trent Museum and Art Gallery, 1989) a
+[…]
+igure in the British Black Arts movement in the 1980s, Burman has remained rooted in her understanding of the diverse nature of culture. Continually seeking to break stereotypes and emancipate the image of women, she often uses self-portraiture as a tool of empowerment and self-determination.
+In the 1980s, her work was shown in a number of seminal group shows including Four Indian Women Artists (UK Artists Gallery, 1982); Black Women Time Now (Battersea Arts Centre, London, 1983); The Thin Black Line (ICA, London, 1985); Black Art: New Directions (Stoke-on-Trent Museum and Art Gallery, 1989) and the feminist exhibition Along the Lines of Resistance (Rochdale Art Gallery and touring, 1989).
+In the 1990s and 2000s, Burman's works more explicitly explored her family history, specifically her father's work as an ice-cream van man in Bootle (in her exhibitions Candy-Pop & Juicy Lucy, Stephen Lawrence Gallery, University of Greenwich, London, 2006; Ice Cream and Magic, The Pump House, People's History Museum, Manchester, 1997). In the 1990s, her work was featured in the Fifth Havana Biennale (1994); Transforming the Crown (Studio Museum in Harlem, and Bronx Museum, New York, 1997); Gende
+
+=== SOURCE D ===
+Chila Kumari Singh Burman  is a British artist, celebrated for her radical feminist practice, which examines representation, gender and cultural identity. She works across a wide range of mediums including printmaking, drawing, painting, installation and film.
+A significant figure in the Black British Art movement of the 1980s, Burman remains one of the first British Asian female artists to have a monograph written about her work; Lynda Nead's Chila Kumari Burman: Beyond Two Cultures (1995).
+In 2018, she received an honorary doctorate from University of the Arts London for her impact and legacy as an international artist. In 2020, she was invited into the Art Workers' Guild as a Brother  and in 2022, Burman was appointed a Member of the Order of the British Empire (MBE) in the Queen's Birthday Honours for services to visual art.
+
+
+== Early life ==
+Born in Bootle, near Liverpool, England, to Indian Hindu Punjabi parents, Burman attended the Southport College of Art, Leeds Polytechnic and the Slade School of Fine Art, UCL where she graduated in 1982.
+
+
+== Career ==
+For more than four decades, Burman's practice has been at the intersection of feminism, race and representation. A key f
+[…]
+y as an international artist. In 2020, she was invited into the Art Workers' Guild as a Brother  and in 2022, Burman was appointed a Member of the Order of the British Empire (MBE) in the Queen's Birthday Honours for services to visual art.
+
+
+== Early life ==
+Born in Bootle, near Liverpool, England, to Indian Hindu Punjabi parents, Burman attended the Southport College of Art, Leeds Polytechnic and the Slade School of Fine Art, UCL where she graduated in 1982.
+
+
+== Career ==
+For more than four decades, Burman's practice has been at the intersection of feminism, race and representation. A key figure in the British Black Arts movement in the 1980s, Burman has remained rooted in her understanding of the diverse nature of culture. Continually seeking to break stereotypes and emancipate the image of women, she often uses self-portraiture as a tool of empowerment and self-determination.
+In the 1980s, her work was shown in a number of seminal group shows including Four Indian Women Artists (UK Artists Gallery, 1982); Black Women Time Now (Battersea Arts Centre, London, 1983); The Thin Black Line (ICA, London, 1985); Black Art: New Directions (Stoke-on-Trent Museum and Art Gallery, 1989) a
+[…]
+niversity, Singapore, 2000) toured to Ivan Dougherty Gallery, Sydney, Australia, in 2000 and Ostiasiataka Museet (Museum of Far Eastern Antiquities) Stockholm, in 2001, Sternersenmuseet, Oslo, Norway, and Taipei Fine Arts Museum, Taiwan; X-ray Art Centre (Rui Wen Hua Yi Shu Zhong Xin), Beijing, China, in 2002 (exhibition catalogue).
+In 2018, Burman's survey show Tales of Valiant Queens was displayed at Middlesbrough Institute of Modern Art. Bringing together works made between the 1970s up to 2018. The show focused on themes of female empowerment, social and political activism, folk traditions and colonial legacy. The show included many iconic pieces alongside newer works. The show was reviewed as one that showed "how the race, gender and class barriers the Burman family encountered formed the political dynamism of her work".
+In 2020, Burman was selected as the fourth artist to complete the Tate Britain Winter Commission. The resulting installation Remembering A Brave New World, addressed the colonial history of Tate Britain and its Eurocentric position. Adorning the gallery façade with references to Indian mythology, popular culture, female empowerment, political activism and colo
+
+--- 1 (source A) ---
+CLAIM: Chila Kumari Singh Burman is a British artist celebrated for her radical feminist practice examining representation, gender and cultural identity .
+
+--- 2 (source B) ---
+CLAIM: She works across a wide range of mediums including printmaking, drawing, painting, installation and film .
+
+--- 3 (source C) ---
+CLAIM: A significant figure in the Black British Art movement of the 1980s, she remains one of the first British Asian female artists to have a monograph written about her work .
+
+--- 4 (source C) ---
+CLAIM: Born in Bootle, near Liverpool, England, to Indian Hindu Punjabi parents, Burman attended the Southport College of Art, Leeds Polytechnic and the Slade School of Fine Art, UCL where she graduated in 1982 .
+
+--- 5 (source D) ---
+CLAIM: For more than four decades, Burman's practice has been at the intersection of feminism, race and representation .
+
+--- 6 (source C) ---
+CLAIM: A key figure in the British Black Arts movement in the 1980s, Burman has remained rooted in her understanding of the diverse nature of culture .

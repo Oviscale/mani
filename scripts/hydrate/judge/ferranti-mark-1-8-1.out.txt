@@ -1,6 +1,6 @@
-1: YES
+1: NO - produced the Ferranti Mark 1
 2: YES
-3: NO - *claims program examined moves but does not state it was mate-in-two only
-4: YES
+3: YES
+4: NO - consumer pro.
 5: YES
 6: YES

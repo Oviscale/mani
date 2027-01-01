@@ -1,0 +1,6 @@
+1: YES
+2: YES
+3: NO - the art movement (the source specifies Unit One)
+4: YES
+5: YES
+6: YES

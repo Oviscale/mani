@@ -1,0 +1,78 @@
+For each numbered claim, decide whether the source text it names states that claim.
+
+Answer with one line per number and nothing else:
+  <number>: YES
+  <number>: NO - <the part the source does not state, in under 12 words>
+
+Say NO if the source does not mention it, if the source says something different,
+or if the claim joins two things the source does not join. Do not use any knowledge
+of your own. Judge each claim only against the source it names.
+
+=== SOURCE A ===
+The Bridgewater Hall is a concert venue in Manchester city centre, England. It cost around £42 million to build in the 1990s, and hosts over 250 performances a year. It is home to the 165-year-old Hallé Orchestra as well as to the Hallé Choir and Hallé Youth Orchestra and it serves as the main concert venue for the BBC Philharmonic. 
+The building sits on a bed of 280 springs intended to insulate it from external sound. The hall is named after the Third Duke of Bridgewater who commissioned the eponymous Bridgewater Canal that crosses Manchester, although the hall and waterside frontage is situated on a specially constructed arm of the Rochdale Canal.
+
+
+== History ==
+Proposals to replace Manchester's historic concert venue, the Free Trade Hall, were made after it was damaged in the Second World War, but the hall, which was home to The Hallé orchestra was repaired and renovated in the 1950s. Despite being a popular venue, the Free Trade Hall, built in the 1850s, had poor acoustics and outdated audience facilities. Throughout the 1970s and 1980s, several schemes to replace it were considered but the project became more likely in 1988 after the creation of the Central Manchester Develop
+[…]
+hester and Salford Junction Canal, providing a waterfront setting for the hall.
+The Bridgewater Hall held its first concert on 11 September 1996 and was officially opened on 4 December by Queen Elizabeth II and the Duke of Edinburgh. The concert hall was one of a number of structures built in the 1990s that symbolised the transition to a new and modern Manchester following de-industrialisation and the 1996 bombing.
+The Bridgewater was well received and won a number of awards. In November 1996, only months after opening, the concert hall won the RIBA North West award. In 1998 the hall won the Civic Trust Special Award, which is given to a building which enhanced the appearance of a city centre.
+
+
+== Structure ==
+
+Construction of the hall was a joint venture between Manchester City Council and the Central Manchester Development Corporation; the project received significant funding from the European Regional Development Fund. The architects were RHWL and the builders were John Laing. The acoustics were designed by Rob Harris of Arup Acoustics in close consultation with the hall's intended musician residents. Arup were the building engineers. The Bridgewater Hall can seat 2,341 people 
+[…]
+ivic Trust Special Award, which is given to a building which enhanced the appearance of a city centre.
+
+
+== Structure ==
+
+Construction of the hall was a joint venture between Manchester City Council and the Central Manchester Development Corporation; the project received significant funding from the European Regional Development Fund. The architects were RHWL and the builders were John Laing. The acoustics were designed by Rob Harris of Arup Acoustics in close consultation with the hall's intended musician residents. Arup were the building engineers. The Bridgewater Hall can seat 2,341 people over four tiers in the auditorium: the stalls, choir circle, circle, and gallery.
+The main auditorium sits on a foundation of earthquake-proof isolation bearings that insulate it from noise and vibration from the adjacent road and Metrolink line. The hall's 26,500 tonne superstructure rests on 280 GERB isolation bearings consisting of rows of steel springs between concrete piers. The Bridgewater Hall is the first concert hall built with this technology.
+The structure is mostly formed from solid, reinforced concrete, "moulded and cast like a vast sculpture" — even the ceiling is concrete. The a
+
+=== SOURCE B ===
+The Bridgewater Hall is a concert venue in Manchester city centre, England. It cost around £42 million to build in the 1990s, and hosts over 250 performances a year. It is home to the 165-year-old Hallé Orchestra as well as to the Hallé Choir and Hallé Youth Orchestra and it serves as the main concert venue for the BBC Philharmonic. 
+The building sits on a bed of 280 springs intended to insulate it from external sound. The hall is named after the Third Duke of Bridgewater who commissioned the eponymous Bridgewater Canal that crosses Manchester, although the hall and waterside frontage is situated on a specially constructed arm of the Rochdale Canal.
+
+
+== History ==
+Proposals to replace Manchester's historic concert venue, the Free Trade Hall, were made after it was damaged in the Second World War, but the hall, which was home to The Hallé orchestra was repaired and renovated in the 1950s. Despite being a popular venue, the Free Trade Hall, built in the 1850s, had poor acoustics and outdated audience facilities. Throughout the 1970s and 1980s, several schemes to replace it were considered but the project became more likely in 1988 after the creation of the Central Manchester Develop
+[…]
+ivic Trust Special Award, which is given to a building which enhanced the appearance of a city centre.
+
+
+== Structure ==
+
+Construction of the hall was a joint venture between Manchester City Council and the Central Manchester Development Corporation; the project received significant funding from the European Regional Development Fund. The architects were RHWL and the builders were John Laing. The acoustics were designed by Rob Harris of Arup Acoustics in close consultation with the hall's intended musician residents. Arup were the building engineers. The Bridgewater Hall can seat 2,341 people over four tiers in the auditorium: the stalls, choir circle, circle, and gallery.
+The main auditorium sits on a foundation of earthquake-proof isolation bearings that insulate it from noise and vibration from the adjacent road and Metrolink line. The hall's 26,500 tonne superstructure rests on 280 GERB isolation bearings consisting of rows of steel springs between concrete piers. The Bridgewater Hall is the first concert hall built with this technology.
+The structure is mostly formed from solid, reinforced concrete, "moulded and cast like a vast sculpture" — even the ceiling is concrete. The a
+[…]
+over four tiers in the auditorium: the stalls, choir circle, circle, and gallery.
+The main auditorium sits on a foundation of earthquake-proof isolation bearings that insulate it from noise and vibration from the adjacent road and Metrolink line. The hall's 26,500 tonne superstructure rests on 280 GERB isolation bearings consisting of rows of steel springs between concrete piers. The Bridgewater Hall is the first concert hall built with this technology.
+The structure is mostly formed from solid, reinforced concrete, "moulded and cast like a vast sculpture" — even the ceiling is concrete. The auditorium has a double-skinned roof with a stainless steel outer shell. The lower part of the hall is built of deep red sandstone from Corsehill Quarry in Annan, Scotland; its upper walls are clad in aluminium and glass. The interior features significant use of Jura Mountains limestone.
+
+
+=== Organ ===
+Inside the hall, the focal point is an enormous, £1.2 million pipe organ, consisting of 5,500 pipes and four manuals, built by Marcussen & Son, which dominates the rear wall of the main auditorium. At the time of construction, the organ was the largest such instrument to be installed in the UK f
+
+--- 1 (source A) ---
+CLAIM: Arup were the building engineers .
+
+--- 2 (source B) ---
+CLAIM: The Bridgewater Hall can seat 2,341 people over four tiers in the auditorium: the stalls, choir circle, circle, and gallery .
+
+--- 3 (source B) ---
+CLAIM: The main auditorium sits on a foundation of earthquake-proof isolation bearings that insulate it from noise and vibration from the adjacent road and Metrolink line .
+
+--- 4 (source B) ---
+CLAIM: The hall's 26,500 tonne superstructure rests on 280 GERB isolation bearings consisting of rows of steel springs between concrete piers .
+
+--- 5 (source B) ---
+CLAIM: The Bridgewater Hall is the first concert hall built with this technology .
+
+--- 6 (source B) ---
+CLAIM: The structure is mostly formed from solid, reinforced concrete, "moulded and cast like a vast sculpture" — even the ceiling is concrete .

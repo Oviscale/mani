@@ -3,4 +3,4 @@
 3: YES
 4: YES
 5: YES
-6: NO - Source B does not quote Bez or Radio X
+6: YES

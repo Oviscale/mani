@@ -1,0 +1,73 @@
+For each numbered claim, decide whether the source text it names states that claim.
+
+Answer with one line per number and nothing else:
+  <number>: YES
+  <number>: NO - <the part the source does not state, in under 12 words>
+
+Say NO if the source does not mention it, if the source says something different,
+or if the claim joins two things the source does not join. Do not use any knowledge
+of your own. Judge each claim only against the source it names.
+
+=== SOURCE A ===
+Niels Henrik David Bohr (; Danish: [ˈne̝ls ˈpoɐ̯ˀ]; 7 October 1885 – 18 November 1962) was a Danish theoretical physicist who made foundational contributions to understanding atomic structure and quantum theory, for which he received the Nobel Prize in Physics in 1922. He was also a philosopher and a promoter of scientific research.
+Bohr developed the Bohr model of the atom, in which he proposed that energy levels of electrons are discrete and that the electrons revolve in stable orbits around the atomic nucleus but can jump from one energy level (or orbit) to another. Although the Bohr model has been supplanted by other models, its underlying principles remain valid. He conceived the principle of complementarity: that items could be separately analysed in terms of contradictory properties, like behaving as a wave or a stream of particles. The notion of complementarity dominated Bohr's thinking in both science and philosophy.
+Bohr founded the Institute of Theoretical Physics at the University of Copenhagen, now known as the Niels Bohr Institute, which opened in 1920. Bohr mentored and collaborated with physicists including Hans Kramers, Oskar Klein, George de Hevesy, and Werner Hei
+[…]
+ons in a metal are considered to behave like a gas. Bohr extended Lorentz's model, but was still unable to account for phenomena like the Hall effect, and concluded that electron theory could not fully explain the magnetic properties of metals. The thesis was accepted in April 1911, and Bohr conducted his formal defence on 13 May. Harald had received his doctorate the previous year. Bohr's thesis was groundbreaking, but attracted little interest outside Scandinavia because it was written in Danish, a Copenhagen University requirement at the time. In 1921, the Dutch physicist Hendrika Johanna van Leeuwen would independently derive a theorem in Bohr's thesis that is today known as the Bohr–Van Leeuwen theorem.
+
+
+== Physics ==
+
+
+=== Bohr model ===
+
+In September 1911, Bohr, supported by a fellowship from the Carlsberg Foundation, travelled to England, where most of the theoretical work on the structure of atoms and molecules was being done. He went to the University of Cambridge, where he met J. J. Thomson, Director of the Cavendish Laboratory, and attended lectures on electromagnetism given by James Jeans and Joseph Larmor. He did some research on cathode rays, but failed to impress T
+[…]
+an Leeuwen would independently derive a theorem in Bohr's thesis that is today known as the Bohr–Van Leeuwen theorem.
+
+
+== Physics ==
+
+
+=== Bohr model ===
+
+In September 1911, Bohr, supported by a fellowship from the Carlsberg Foundation, travelled to England, where most of the theoretical work on the structure of atoms and molecules was being done. He went to the University of Cambridge, where he met J. J. Thomson, Director of the Cavendish Laboratory, and attended lectures on electromagnetism given by James Jeans and Joseph Larmor. He did some research on cathode rays, but failed to impress Thomson. He had more success with younger physicists like the Australian William Lawrence Bragg, and New Zealand's Ernest Rutherford, whose 1911 small central nucleus Rutherford model of the atom had challenged Thomson's 1904 plum pudding model. Bohr received an invitation from Rutherford to conduct post-doctoral work at the Victoria University of Manchester, where Bohr met George de Hevesy and Charles Galton Darwin (whom Bohr referred to as "the grandson of the real Darwin").
+Bohr returned to Denmark in July 1912 for his wedding, and travelled around England and Scotland on his honeymoon. On h
+
+=== SOURCE B ===
+Niels Henrik David Bohr (; Danish: [ˈne̝ls ˈpoɐ̯ˀ]; 7 October 1885 – 18 November 1962) was a Danish theoretical physicist who made foundational contributions to understanding atomic structure and quantum theory, for which he received the Nobel Prize in Physics in 1922. He was also a philosopher and a promoter of scientific research.
+Bohr developed the Bohr model of the atom, in which he proposed that energy levels of electrons are discrete and that the electrons revolve in stable orbits around the atomic nucleus but can jump from one energy level (or orbit) to another. Although the Bohr model has been supplanted by other models, its underlying principles remain valid. He conceived the principle of complementarity: that items could be separately analysed in terms of contradictory properties, like behaving as a wave or a stream of particles. The notion of complementarity dominated Bohr's thinking in both science and philosophy.
+Bohr founded the Institute of Theoretical Physics at the University of Copenhagen, now known as the Niels Bohr Institute, which opened in 1920. Bohr mentored and collaborated with physicists including Hans Kramers, Oskar Klein, George de Hevesy, and Werner Hei
+[…]
+an Leeuwen would independently derive a theorem in Bohr's thesis that is today known as the Bohr–Van Leeuwen theorem.
+
+
+== Physics ==
+
+
+=== Bohr model ===
+
+In September 1911, Bohr, supported by a fellowship from the Carlsberg Foundation, travelled to England, where most of the theoretical work on the structure of atoms and molecules was being done. He went to the University of Cambridge, where he met J. J. Thomson, Director of the Cavendish Laboratory, and attended lectures on electromagnetism given by James Jeans and Joseph Larmor. He did some research on cathode rays, but failed to impress Thomson. He had more success with younger physicists like the Australian William Lawrence Bragg, and New Zealand's Ernest Rutherford, whose 1911 small central nucleus Rutherford model of the atom had challenged Thomson's 1904 plum pudding model. Bohr received an invitation from Rutherford to conduct post-doctoral work at the Victoria University of Manchester, where Bohr met George de Hevesy and Charles Galton Darwin (whom Bohr referred to as "the grandson of the real Darwin").
+Bohr returned to Denmark in July 1912 for his wedding, and travelled around England and Scotland on his honeymoon. On h
+[…]
+homson. He had more success with younger physicists like the Australian William Lawrence Bragg, and New Zealand's Ernest Rutherford, whose 1911 small central nucleus Rutherford model of the atom had challenged Thomson's 1904 plum pudding model. Bohr received an invitation from Rutherford to conduct post-doctoral work at the Victoria University of Manchester, where Bohr met George de Hevesy and Charles Galton Darwin (whom Bohr referred to as "the grandson of the real Darwin").
+Bohr returned to Denmark in July 1912 for his wedding, and travelled around England and Scotland on his honeymoon. On his return, he became a Privatdocent at the University of Copenhagen, giving lectures on thermodynamics. Martin Knudsen put Bohr's name forward for a docent, which was approved in July 1913, and Bohr then began teaching medical students. His three papers, which later became famous as "the trilogy", were published in Philosophical Magazine in July, September and November of that year. He adapted Rutherford's nuclear structure to Max Planck's quantum theory and so created his Bohr model of the atom.
+Planetary models of atoms were not new, but Bohr's treatment was. Taking the 1912 paper by Darwin 
+
+--- 1 (source A) ---
+CLAIM: In 1921, the Dutch physicist Hendrika Johanna van Leeuwen would independently derive a theorem in Bohr's thesis that is today known as the Bohr–Van Leeuwen theorem.
+
+--- 2 (source A) ---
+CLAIM: He went to the University of Cambridge, where he met J. J. Thomson, Director of the Cavendish Laboratory, and attended lectures on electromagnetism given by James Jeans and Joseph Larmor.
+
+--- 3 (source A) ---
+CLAIM: He did some research on cathode rays, but failed to impress Thomson.
+
+--- 4 (source B) ---
+CLAIM: He had more success with younger physicists like the Australian William Lawrence Bragg, and New Zealand's Ernest Rutherford, whose 1911 small central nucleus Rutherford model of the atom had challenged Thomson's 1904 plum pudding model.
+
+--- 5 (source B) ---
+CLAIM: Bohr received an invitation from Rutherford to conduct post-doctoral work at the Victoria University of Manchester, where Bohr met George de Hevesy and Charles Galton Darwin.
+
+--- 6 (source B) ---
+CLAIM: Bohr returned to Denmark in July 1912 for his wedding, and travelled around England and Scotland on his honeymoon.

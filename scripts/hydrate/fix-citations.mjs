@@ -35,6 +35,9 @@ const REPORT = flag("--report");
 const here = fileURLToPath(new URL(".", import.meta.url)).replace(/[\\/]$/, "");
 const V = await import(pathToFileURL(`${here}/validate-prose.mjs`).href);
 const { sentencesOf, groundSentence, markersIn, MARKER } = V;
+const { rejoinTrailingMarkers } = await import(
+  pathToFileURL(`${here}/marker-position.mjs`).href,
+);
 
 const prose = JSON.parse(readFileSync(IN, "utf8"));
 
@@ -74,9 +77,19 @@ function supportingSet(sentence, own, count, sourceTexts) {
 const log = [];
 let changed = 0;
 let unfixable = 0;
+let moved = 0;
 
 for (const entry of prose) {
   if (!entry.body) continue;
+  // A marker written on the far side of the full stop belongs to the sentence
+  // BEFORE it. Move it back before anything reads a sentence, or every check
+  // below runs against a sentence whose own marker has been split off.
+  const rejoined = rejoinTrailingMarkers(entry.body);
+  if (rejoined.moved > 0) {
+    entry.body = rejoined.body;
+    moved += rejoined.moved;
+    log.push({ slug: entry.slug, verdict: "marker moved back before the stop", count: rejoined.moved });
+  }
   const texts = entry.sourceText ?? [];
   const count = texts.length;
   const lines = entry.body.split("\n");
@@ -113,5 +126,5 @@ for (const entry of prose) {
 
 writeFileSync(OUT, JSON.stringify(prose));
 if (REPORT) writeFileSync(REPORT, JSON.stringify(log, null, 2));
-console.log(`${changed} marker(s) corrected, ${unfixable} sentence(s) no fetched page supports`);
+console.log(`${moved} marker(s) moved back before the stop, ${changed} marker(s) corrected, ${unfixable} sentence(s) no fetched page supports`);
 console.log(`wrote ${OUT}${REPORT ? ` and ${REPORT}` : ""}`);

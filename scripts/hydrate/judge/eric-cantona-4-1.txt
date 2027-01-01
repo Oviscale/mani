@@ -1,0 +1,74 @@
+For each numbered claim, decide whether the source text it names states that claim.
+
+Answer with one line per number and nothing else:
+  <number>: YES
+  <number>: NO - <the part the source does not state, in under 12 words>
+
+Say NO if the source does not mention it, if the source says something different,
+or if the claim joins two things the source does not join. Do not use any knowledge
+of your own. Judge each claim only against the source it names.
+
+=== SOURCE A ===
+Eric Daniel Pierre Cantona (French: Éric; (French: [eʁik danjɛl pjɛʁ kɑ̃tɔna]; born 24 May 1966) is a French actor and former professional footballer. In his football career, Cantona was a physically strong and technically skilful player with both creative and goalscoring ability. Mostly utilised as a deep-lying forward, he was also capable of playing as a centre-forward, a dedicated striker, an attacking midfielder, or a central midfielder. Regarded as one of the greatest players of his generation, he was named by Pelé in the FIFA 100 list of the world's greatest living players in 2004.
+Cantona played for Auxerre, Martigues, Marseille, Bordeaux, Montpellier, Nîmes and Leeds United, before ending his career at Manchester United, with whom he won four Premier League titles in five years, including two League and FA Cup Doubles. He wore the iconic number 7 shirt at Manchester United and was known for turning up his collar. He is affectionately nicknamed "King Eric" by Manchester United fans. Cantona won league championships in England and France in seven of his last eight full seasons as a professional, and at least one trophy in eight of his last nine. At international level, he pla
+[…]
+ kicked the ball at the crowd, then ripped off and threw away his shirt after being substituted. His club responded by banning him for a month. Just a few months earlier, he had been banned from international matches for one year after insulting the national coach Henri Michel on TV.
+
+
+==== Loans to Bordeaux and Montpellier ====
+
+Having struggled to settle at Marseille, Cantona moved to Bordeaux on a six-month loan and then to Montpellier on a year-long loan. At Montpellier, he was involved in a fight with team-mate Jean-Claude Lemoult and threw his boots in Lemoult's face. The incident led to six players demanding that Cantona be sacked, but with the support of team-mates such as Laurent Blanc and Carlos Valderrama, the club retained his services, although they banned him from the ground for ten days. Cantona was instrumental as the team went on to win the French Cup and his form persuaded Marseille to take him back.
+
+
+==== Return to Marseille, transfer to Nîmes ====
+Back at Marseille, Cantona initially played well under coach Gerard Gili and his successor Franz Beckenbauer. However, the Marseille chairman Bernard Tapie was not satisfied with the results and replaced Beckenbauer w
+[…]
+ six players demanding that Cantona be sacked, but with the support of team-mates such as Laurent Blanc and Carlos Valderrama, the club retained his services, although they banned him from the ground for ten days. Cantona was instrumental as the team went on to win the French Cup and his form persuaded Marseille to take him back.
+
+
+==== Return to Marseille, transfer to Nîmes ====
+Back at Marseille, Cantona initially played well under coach Gerard Gili and his successor Franz Beckenbauer. However, the Marseille chairman Bernard Tapie was not satisfied with the results and replaced Beckenbauer with Raymond Goethals; Cantona was continually at odds with Goethals and Tapie and, despite helping the team win the French Division 1 title, he was transferred to Nîmes the following season, for a fee of ten million francs, signing a three-year contract.
+In December 1991, during a match for Nîmes, he threw the ball at the referee, having been angered by one of his decisions. He was summoned to a disciplinary hearing by the French Football Federation and was banned for one month. Cantona responded by walking up to members of the hearing committee in turn and calling each of them an "idiot". His
+
+=== SOURCE B ===
+Eric Daniel Pierre Cantona (French: Éric; (French: [eʁik danjɛl pjɛʁ kɑ̃tɔna]; born 24 May 1966) is a French actor and former professional footballer. In his football career, Cantona was a physically strong and technically skilful player with both creative and goalscoring ability. Mostly utilised as a deep-lying forward, he was also capable of playing as a centre-forward, a dedicated striker, an attacking midfielder, or a central midfielder. Regarded as one of the greatest players of his generation, he was named by Pelé in the FIFA 100 list of the world's greatest living players in 2004.
+Cantona played for Auxerre, Martigues, Marseille, Bordeaux, Montpellier, Nîmes and Leeds United, before ending his career at Manchester United, with whom he won four Premier League titles in five years, including two League and FA Cup Doubles. He wore the iconic number 7 shirt at Manchester United and was known for turning up his collar. He is affectionately nicknamed "King Eric" by Manchester United fans. Cantona won league championships in England and France in seven of his last eight full seasons as a professional, and at least one trophy in eight of his last nine. At international level, he pla
+[…]
+ six players demanding that Cantona be sacked, but with the support of team-mates such as Laurent Blanc and Carlos Valderrama, the club retained his services, although they banned him from the ground for ten days. Cantona was instrumental as the team went on to win the French Cup and his form persuaded Marseille to take him back.
+
+
+==== Return to Marseille, transfer to Nîmes ====
+Back at Marseille, Cantona initially played well under coach Gerard Gili and his successor Franz Beckenbauer. However, the Marseille chairman Bernard Tapie was not satisfied with the results and replaced Beckenbauer with Raymond Goethals; Cantona was continually at odds with Goethals and Tapie and, despite helping the team win the French Division 1 title, he was transferred to Nîmes the following season, for a fee of ten million francs, signing a three-year contract.
+In December 1991, during a match for Nîmes, he threw the ball at the referee, having been angered by one of his decisions. He was summoned to a disciplinary hearing by the French Football Federation and was banned for one month. Cantona responded by walking up to members of the hearing committee in turn and calling each of them an "idiot". His
+[…]
+ith Raymond Goethals; Cantona was continually at odds with Goethals and Tapie and, despite helping the team win the French Division 1 title, he was transferred to Nîmes the following season, for a fee of ten million francs, signing a three-year contract.
+In December 1991, during a match for Nîmes, he threw the ball at the referee, having been angered by one of his decisions. He was summoned to a disciplinary hearing by the French Football Federation and was banned for one month. Cantona responded by walking up to members of the hearing committee in turn and calling each of them an "idiot". His ban was increased to two months and Cantona subsequently announced his retirement from football on 16 December 1991. The France national team coach, Michel Platini, was a fan of Cantona and persuaded him to make a comeback. On the advice of Gérard Houllier, as well as his psychoanalyst, he moved to England to restart his career: "He [my psychoanalyst] advised me not to sign for Marseille and recommended that I should go to England."
+
+
+==== Departure and move to England ====
+On 6 November 1991, after Liverpool's 3–0 victory over Auxerre in a UEFA Cup second round, second leg tie at Anfield, Li
+
+=== SOURCE C ===
+The 1992 FA Charity Shield (also known as the Tennent's FA Charity Shield for sponsorship reasons) was the 70th Charity Shield, a football match contested by the winners of the previous season's Football League and FA Cup competitions. The match was played on 8 August 1992 between 1991–92 Football League champions Leeds United and 1991–92 FA Cup winners Liverpool.
+Leeds won a dramatic match 4–3 with a hat-trick from Eric Cantona. As of 2025, this was Leeds' most recent Shield appearance.
+The match saw Liverpool player Paul Stewart make his debut for the club. It was also the first competitive game that goalkeeper David James, an unused substitute, was involved in for Liverpool.
+
+
+
+--- 1 (source A) ---
+CLAIM: The incident led to six players demanding that Cantona be sacked, but with the support of team-mates such as Laurent Blanc and Carlos Valderrama, the club retained his services, although they banned him from the ground for ten days .
+
+--- 2 (source A) ---
+CLAIM: Cantona was instrumental as the team went on to win the French Cup and his form persuaded Marseille to take him back .
+
+--- 3 (source A) ---
+CLAIM: Back at Marseille, Cantona initially played well under coach Gerard Gili and his successor Franz Beckenbauer .
+
+--- 4 (source B) ---
+CLAIM: In December 1991, during a match for Nîmes, he threw the ball at the referee, having been angered by one of his decisions .
+
+--- 5 (source B) ---
+CLAIM: He was summoned to a disciplinary hearing .
+
+--- 6 (source C) ---
+CLAIM: He scored a hat-trick in the 1992 FA Charity Shield as Leeds United defeated Liverpool 4–3 .

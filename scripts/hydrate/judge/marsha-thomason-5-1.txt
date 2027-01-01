@@ -1,0 +1,39 @@
+For each numbered claim, decide whether the source text it names states that claim.
+
+Answer with one line per number and nothing else:
+  <number>: YES
+  <number>: NO - <the part the source does not state, in under 12 words>
+
+Say NO if the source does not mention it, if the source says something different,
+or if the claim joins two things the source does not join. Do not use any knowledge
+of your own. Judge each claim only against the source it names.
+
+=== SOURCE A ===
+The Haunted Mansion is a 2003 American supernatural horror comedy film directed by Rob Minkoff and written by David Berenbaum. Loosely based on the Disneyland attraction of the same name, the film stars Eddie Murphy as a realtor who, along with his family, becomes trapped in the titular building. Terence Stamp, Wallace Shawn, Marsha Thomason and Jennifer Tilly appear in supporting roles.
+The film was released in the United States on November 26, 2003, by Buena Vista Pictures Distribution. The film received negative reviews from critics but performed well at the box office, grossing $182.3 million worldwide against a $90 million budget. Despite its initial reviews, the film has developed a cult following over the years. Another film adaptation directed by Justin Simien was released in 2023, 20 years after the film came out.
+
+=== SOURCE B ===
+The National Broadcasting Company (NBC) is an American commercial broadcast television network, serving as the flagship property of NBC Entertainment, a division of NBCUniversal, which is a subsidiary of Comcast. It is one of NBCUniversal's two flagship namesake properties, alongside Universal Studios. It is the first and oldest major broadcast network in the United States.
+NBC's headquarters are located in New York City at Rockefeller Center's Comcast Building, the network's longtime home. The network's predecessor parent companies were integral to the center's construction. NBC also notably has offices at the NBC Tower in Chicago, Illinois, and at 10 Universal City Plaza in Los Angeles, California.
+Founded in 1926 by the Radio Corporation of America through its newly created "National Broadcasting Company, Inc." division, then shortly thereafter co-owned by General Electric (GE), Westinghouse, and AT&T Corporation, NBC is the oldest of the traditional "Big Three" American television networks in the 21st century (along with ABC and CBS) and is sometimes referred to as the "Peacock Network" in reference to its stylized peacock logo, which was introduced in 1956 to promote the company's innovations in early color broadcasting.
+NBC has 12 owned-and-operated stations and has affiliates in almost every TV market in the United States. Some of the stations are also available in Mexico, the Caribbean, and Canada, via pay-television providers or in border areas over the air.
+
+
+
+--- 1 (source A) ---
+CLAIM: Terence Stamp, Wallace Shawn, Marsha Thomason and Jennifer Tilly appear in supporting roles .
+
+--- 2 (source A) ---
+CLAIM: The film was released in the United States on November 26, 2003, by Buena Vista Pictures Distribution .
+
+--- 3 (source A) ---
+CLAIM: The film received negative reviews from critics but performed well at the box office, grossing $182.3 million worldwide against a $90 million budget .
+
+--- 4 (source B) ---
+CLAIM: The National Broadcasting Company (NBC) is an American commercial broadcast television network, serving as the flagship property of NBC Entertainment, a division of NBCUniversal, which is a subsidiary of Comcast .
+
+--- 5 (source B) ---
+CLAIM: It is one of NBCUniversal's two flagship namesake properties, alongside Universal Studios .
+
+--- 6 (source B) ---
+CLAIM: It is the first and oldest major broadcast network in the United States .

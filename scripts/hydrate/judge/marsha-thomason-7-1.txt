@@ -1,0 +1,37 @@
+For each numbered claim, decide whether the source text it names states that claim.
+
+Answer with one line per number and nothing else:
+  <number>: YES
+  <number>: NO - <the part the source does not state, in under 12 words>
+
+Say NO if the source does not mention it, if the source says something different,
+or if the claim joins two things the source does not join. Do not use any knowledge
+of your own. Judge each claim only against the source it names.
+
+=== SOURCE A ===
+Las Vegas is an American comedy-drama television series created by Gary Scott Thompson. It was broadcast by NBC from September 22, 2003, through February 15, 2008, airing for five seasons. It focuses on a team of people working at the Montecito, a fictional hotel and casino on the Las Vegas Strip. The employees deal with various issues that arise within the working environment, ranging from casino security to restaurant management and valet parking. Las Vegas starred James Caan, Josh Duhamel, Nikki Cox, James Lesure, Vanessa Marcil, Molly Sims, Marsha Thomason, and eventually Tom Selleck. The series originally centered on Ed Deline (Caan), a strict ex-CIA officer who serves as the president of operations for the Montecito. Former Marine Counterintelligence/HUMINT (CI/HUMINT) officer, Danny McCoy (Duhamel), who is Ed's protégé, later becomes the Montecito's new president.
+The pilot episode began filming in March 2003, and was produced for $5 million, making it the most expensive pilot in NBC history. Production for a full season began later that year. Much of the series filming occurred at Culver Studios in California, where a set was constructed to represent the Montecito. Some filming also occasionally took place in Las Vegas. The Mandalay Bay and Green Valley Ranch, two hotel-casinos in the Las Vegas Valley, were sometimes used to portray the Montecito.
+Las Vegas marked Caan's first starring role in a television series. Thomason left the series after the second season to pursue other projects, and Caan and Cox departed in 2007, after completing season four. Caan wanted to resume his film career, and Cox was let go due to budget cuts, which were needed in order to greenlight a fifth season. After Caan's departure, Selleck was added to the cast as a new character. The series originally aired on Monday nights, before being moved to Friday nights in 2006. Ratings declined following the move, and Las Vegas was eventually canceled on February 20, 2008, ending the series with several cliffhangers.
+
+=== SOURCE B ===
+Lost is an American television series created by Jeffrey Lieber, J. J. Abrams, and Damon Lindelof. Its 121 episodes aired on ABC over six seasons between 2004 and 2010. It follows the survivors of an airline crash who are stranded on a mysterious island in the South Pacific Ocean. Episodes typically feature a primary storyline set on the island, with flashback or flashforward sequences which provide additional insight into the involved characters. The series features an ensemble cast, including Naveen Andrews, Emilie de Ravin, Matthew Fox, Jorge Garcia, Josh Holloway, Daniel Dae Kim, Yunjin Kim, Evangeline Lilly, Dominic Monaghan, Terry O'Quinn, Harold Perrineau, Henry Ian Cusick, Michael Emerson, and Elizabeth Mitchell.
+Lindelof and Carlton Cuse served as showrunners and were executive producers along with Abrams and Bryan Burk. Inspired by the 2000 film Cast Away, the show is told in a heavily serialized manner. Due to its large ensemble cast and the cost of filming primarily on location in Oahu, Hawaii, the series was one of the most expensive on television, with the pilot alone costing over $14 million. The fictional universe and mythology of Lost were expanded upon by a number of related media—most importantly a series of mini-episodes, called Missing Pieces, and a 12-minute epilogue called "The New Man in Charge".
+Lost has been ranked by multiple publications as one of the greatest television series of all time. The first season had an estimated average of 16 million viewers per episode, while the sixth and final season averaged over 11 million U.S. viewers per episode. The series finale received a polarized reaction from both fans and television critics. Lost was the recipient of hundreds of industry award nominations throughout its run and won many of these awards, including the Primetime Emmy Award for Outstanding Drama Series (2005), Best American Import at the British Academy Television Awards (2005), the Golden Globe Award for Best Television Series – Drama (2006) and the Screen Actors Guild Award for Outstanding Performance by an Ensemble in a Drama Series.
+
+--- 1 (source A) ---
+CLAIM: The employees deal with various issues that arise within the working environment, ranging from casino security to restaurant management and valet parking .
+
+--- 2 (source A) ---
+CLAIM: Las Vegas starred James Caan, Josh Duhamel, Nikki Cox, James Lesure, Vanessa Marcil, Molly Sims, Marsha Thomason, and eventually Tom Selleck .
+
+--- 3 (source B) ---
+CLAIM: Lost is an American television series created by Jeffrey Lieber, J. J. Abrams, and Damon Lindelof .
+
+--- 4 (source B) ---
+CLAIM: Its 121 episodes aired on ABC over six seasons between 2004 and 2010 .
+
+--- 5 (source B) ---
+CLAIM: It follows the survivors of an airline crash who are stranded on a mysterious island in the South Pacific Ocean .
+
+--- 6 (source B) ---
+CLAIM: Episodes typically feature a primary storyline set on the island, with flashback or flashforward sequences which provide additional insight into the involved characters .

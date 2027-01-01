@@ -1,6 +1,6 @@
 1: YES
 2: YES
-3: NO - *Canada-based Ferranti Electric*
-4: NO - *Launched the Ferranti Mark 1 in 1951*
-5: NO
+3: NO - electr.
+4: NO - was based
+5: NO - usually referred to as simply the University of Manchester
 6: YES

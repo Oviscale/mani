@@ -1,0 +1,40 @@
+For each numbered claim, decide whether the source text it names states that claim.
+
+Answer with one line per number and nothing else:
+  <number>: YES
+  <number>: NO - <the part the source does not state, in under 12 words>
+
+Say NO if the source does not mention it, if the source says something different,
+or if the claim joins two things the source does not join. Do not use any knowledge
+of your own. Judge each claim only against the source it names.
+
+=== SOURCE A ===
+Carlsberg Foundation (Danish: Carlsbergfondet) is a Danish enterprise foundation established in 1876 by brewer J. C. Jacobsen. It is the world's oldest enterprise foundation responsible for an industrial company and is the controlling shareholder of the Carlsberg Group. The foundation supports independent basic research in the natural sciences, humanities and social sciences, funds the Carlsberg Laboratory, and maintains the Museum of National History at Frederiksborg Castle. It also supports philanthropic activities through the New Carlsberg Foundation and the Tuborg Foundation. Its board of directors is elected by and from among the members of the Royal Danish Academy of Sciences and Letters.
+
+
+
+=== SOURCE B ===
+The Cavendish Laboratory is the Department of Physics at the University of Cambridge, and is part of the School of Physical Sciences. The laboratory was opened in 1874 on the New Museums Site as a laboratory for experimental physics and is named after the British chemist and physicist Henry Cavendish. The laboratory has had a huge influence on research in the disciplines of physics and biology.
+The laboratory moved to a new site in West Cambridge in 1974.  In 2025 it moved again to the Ray Dolby Centre, still in West Cambridge.
+As of 2019, 30 Cavendish researchers have won Nobel Prizes. Notable discoveries to have occurred at the Cavendish Laboratory include the discovery of the electron, neutron, and structure of DNA.
+
+=== SOURCE C ===
+Sir Charles Galton Darwin  (19 December 1887 – 31 December 1962) was an English physicist who served as director of the National Physical Laboratory (NPL) during the Second World War. He was a son of the mathematician Sir George Darwin and a grandson of Charles Darwin.
+
+--- 1 (source A) ---
+CLAIM: Its board of directors is elected by and from among the members of the Royal Danish Academy of Sciences and Letters.
+
+--- 2 (source B) ---
+CLAIM: The Cavendish Laboratory is the Department of Physics at the University of Cambridge, and is part of the School of Physical Sciences .
+
+--- 3 (source B) ---
+CLAIM: The laboratory was opened in 1874 on the New Museums Site as a laboratory for experimental physics and is named after the British chemist and physicist Henry Cavendish.
+
+--- 4 (source B) ---
+CLAIM: The laboratory has had a huge influence on research in the disciplines of physics and biology.
+
+--- 5 (source B) ---
+CLAIM: As of 2019, 30 Cavendish researchers have won Nobel Prizes.
+
+--- 6 (source C) ---
+CLAIM: Sir Charles Galton Darwin was an English physicist who served as director of the National Physical Laboratory during the Second World War .

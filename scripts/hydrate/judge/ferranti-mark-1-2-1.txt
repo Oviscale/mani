@@ -45,19 +45,19 @@ The original Mark 1 had to be programmed by entering alphanumeric characters rep
 The first machine was delivered to the University of Manchester. Ferranti had high hopes for further sales, and were encouraged by an order place
 
 --- 1 (source A) ---
-CLAIM: Secondary storage was provided in the form of a 512-page magnetic drum, storing two pages per track, with about 30 milliseconds revolution time.
-
---- 2 (source A) ---
-CLAIM: The drum provided eight times the storage of the original designed at Manchester.
-
---- 3 (source A) ---
 CLAIM: The instructions, like the Manchester machine, used a single-address format in which operands were modified and left in the accumulator.
 
---- 4 (source A) ---
+--- 2 (source A) ---
 CLAIM: There were about fifty instructions in total.
 
---- 5 (source B) ---
+--- 3 (source B) ---
 CLAIM: The basic cycle time was 1.2 milliseconds, and a multiplication could be completed in the new parallel unit in about 2.16 milliseconds (about 5 times faster than the original).
 
---- 6 (source B) ---
+--- 4 (source B) ---
 CLAIM: The multiplier used almost a quarter of the machine's 4,050 vacuum tubes.
+
+--- 5 (source B) ---
+CLAIM: Several instructions were included to copy a word of memory from one of the Williams tubes to a paper tape machine, or read them back in.
+
+--- 6 (source B) ---
+CLAIM: Several new instructions were added to the original Manchester design, including a random number instruction and several new instructions using the B-lines.

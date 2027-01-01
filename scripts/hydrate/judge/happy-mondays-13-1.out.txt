@@ -1,6 +1,6 @@
 1: YES
 2: YES
-3: NO - *origin traced to script meeting, not Tony Wilson alone*
-4: NO - *source B says Happy Mondays *assumed* the name but didn’t pioneer it*
+3: YES
+4: YES
 5: YES
-6: NO - *source C says they *discovered* house music but *did not* mention ecstasy*
+6: YES

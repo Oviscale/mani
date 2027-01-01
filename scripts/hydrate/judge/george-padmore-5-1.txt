@@ -1,0 +1,65 @@
+For each numbered claim, decide whether the source text it names states that claim.
+
+Answer with one line per number and nothing else:
+  <number>: YES
+  <number>: NO - <the part the source does not state, in under 12 words>
+
+Say NO if the source does not mention it, if the source says something different,
+or if the claim joins two things the source does not join. Do not use any knowledge
+of your own. Judge each claim only against the source it names.
+
+=== SOURCE A ===
+George Padmore (28 June 1903 – 23 September 1959), born Malcolm Ivan Meredith Nurse, was a leading Pan-Africanist, journalist, and author. He left his native Trinidad in 1924 to study medicine in the United States, where he also joined the Communist Party.
+From there, he moved to the Soviet Union, where he was active in the party, and working on African independence movements. He also worked for the party in Germany but left after the rise of Nazism in the 1930s. In 1935, the official foreign policy of the USSR shifted, Britain and France, colonial powers with colonies in Africa, were now referred "democratic-imperialisms", a lower priority than the category of "fascist-imperialist" powers, Germany and Japan. This shift fell into direct contradiction with Padmore's prioritization of African independence, as Germany and Japan had no colonies in Africa.  Padmore broke instantly with the Kremlin, but continued to support socialism ideologically. In 1939, the official view shifted again, as it did after 1941, and afterwards.
+Padmore lived for a time in France, before settling in London, England, in 1934. Toward the end of his life he moved to Accra, Ghana, where he helped shape the pol
+[…]
+tions called the International Trade Union Committee of Negro Workers (ITUCNW). Padmore lived in Vienna, Austria, during this time, where he edited the monthly publication of the new group, The Negro Worker.
+In 1931, Padmore moved to Hamburg and accelerated his writing output, continuing to produce the ITUCNW magazine and writing more than 20 pamphlets in a single year. This German interlude came to an abrupt close by the middle of 1933, however, as the offices of the Negro Worker were ransacked by ultra-nationalist gangs following the Nazi seizure of power. Padmore was deported to England by the German government, while the Comintern placed the ITUCNW and its Negro Worker on hiatus in August 1933.
+Disillusioned by what he perceived as the Comintern's flagging support for the cause of the independence of colonial peoples in favour of the Soviet Union's pursuit of diplomatic alliances with the colonial powers, Padmore abruptly severed his connection with the ITUCNW late in the summer of 1933. The Comintern's disciplinary body, the International Control Commission (ICC), asked him to explain his unauthorized action. When he refused to do so, the ICC expelled him from the Communist mo
+[…]
+the German government, while the Comintern placed the ITUCNW and its Negro Worker on hiatus in August 1933.
+Disillusioned by what he perceived as the Comintern's flagging support for the cause of the independence of colonial peoples in favour of the Soviet Union's pursuit of diplomatic alliances with the colonial powers, Padmore abruptly severed his connection with the ITUCNW late in the summer of 1933. The Comintern's disciplinary body, the International Control Commission (ICC), asked him to explain his unauthorized action. When he refused to do so, the ICC expelled him from the Communist movement on 23 February 1934. A phase of Padmore's political journey was at an end.
+As a result of his membership in the Communist Party and working for it in the Soviet Union and Germany, Padmore was barred from re-entry into the United States. He was a non-citizen and the government did not want to admit known communists.
+
+
+=== Pan-Africanist ===
+Although alienated from Stalinism, Padmore remained a socialist. He sought new ways to work for African independence from imperial rule. Relocating to France, where Garan Kouyaté was an ally from his Comintern days, Padmore began to write a book: How 
+
+=== SOURCE B ===
+George Padmore (28 June 1903 – 23 September 1959), born Malcolm Ivan Meredith Nurse, was a leading Pan-Africanist, journalist, and author. He left his native Trinidad in 1924 to study medicine in the United States, where he also joined the Communist Party.
+From there, he moved to the Soviet Union, where he was active in the party, and working on African independence movements. He also worked for the party in Germany but left after the rise of Nazism in the 1930s. In 1935, the official foreign policy of the USSR shifted, Britain and France, colonial powers with colonies in Africa, were now referred "democratic-imperialisms", a lower priority than the category of "fascist-imperialist" powers, Germany and Japan. This shift fell into direct contradiction with Padmore's prioritization of African independence, as Germany and Japan had no colonies in Africa.  Padmore broke instantly with the Kremlin, but continued to support socialism ideologically. In 1939, the official view shifted again, as it did after 1941, and afterwards.
+Padmore lived for a time in France, before settling in London, England, in 1934. Toward the end of his life he moved to Accra, Ghana, where he helped shape the pol
+[…]
+the German government, while the Comintern placed the ITUCNW and its Negro Worker on hiatus in August 1933.
+Disillusioned by what he perceived as the Comintern's flagging support for the cause of the independence of colonial peoples in favour of the Soviet Union's pursuit of diplomatic alliances with the colonial powers, Padmore abruptly severed his connection with the ITUCNW late in the summer of 1933. The Comintern's disciplinary body, the International Control Commission (ICC), asked him to explain his unauthorized action. When he refused to do so, the ICC expelled him from the Communist movement on 23 February 1934. A phase of Padmore's political journey was at an end.
+As a result of his membership in the Communist Party and working for it in the Soviet Union and Germany, Padmore was barred from re-entry into the United States. He was a non-citizen and the government did not want to admit known communists.
+
+
+=== Pan-Africanist ===
+Although alienated from Stalinism, Padmore remained a socialist. He sought new ways to work for African independence from imperial rule. Relocating to France, where Garan Kouyaté was an ally from his Comintern days, Padmore began to write a book: How 
+[…]
+vement on 23 February 1934. A phase of Padmore's political journey was at an end.
+As a result of his membership in the Communist Party and working for it in the Soviet Union and Germany, Padmore was barred from re-entry into the United States. He was a non-citizen and the government did not want to admit known communists.
+
+
+=== Pan-Africanist ===
+Although alienated from Stalinism, Padmore remained a socialist. He sought new ways to work for African independence from imperial rule. Relocating to France, where Garan Kouyaté was an ally from his Comintern days, Padmore began to write a book: How Britain Rules Africa. With the help of former American heiress Nancy Cunard, he found a London agent and, eventually, a publisher (Wishart). It published the book in 1936, the year the publisher became Lawrence and Wishart, publishing house of the Communist Party of Great Britain. Publication of books by black men at that time was rare in the United Kingdom. A Swiss publisher distributed a German translation in Germany.
+In 1934, Padmore moved to London, where he became the centre of a community of writers dedicated to pan-Africanism and African independence. His boyhood friend C. L. R. James, 
+
+--- 1 (source A) ---
+CLAIM: Disillusioned by what he perceived as the Comintern's flagging support for the cause of the independence of colonial peoples in favour of the Soviet Union's pursuit of diplomatic alliances with the colonial powers, Padmore abruptly severed his connection with the ITUCNW late in the summer of 1933 .
+
+--- 2 (source A) ---
+CLAIM: The Comintern's disciplinary body, the International Control Commission (ICC), asked him to explain his unauthorized action .
+
+--- 3 (source A) ---
+CLAIM: When he refused to do so, the ICC expelled him from the Communist movement on 23 February 1934 .
+
+--- 4 (source B) ---
+CLAIM: A phase of Padmore's political journey was at an end .
+
+--- 5 (source B) ---
+CLAIM: As a result of his membership in the Communist Party and working for it in the Soviet Union and Germany, Padmore was barred from re-entry into the United States .
+
+--- 6 (source B) ---
+CLAIM: He was a non-citizen and the government did not want to admit known communists .

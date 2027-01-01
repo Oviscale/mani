@@ -9,33 +9,52 @@ or if the claim joins two things the source does not join. Do not use any knowle
 of your own. Judge each claim only against the source it names.
 
 === SOURCE A ===
-John Davies Cale (born 9 March 1942) is a Welsh singer, musician, composer, record producer and arranger. He was a founding member of the American rock band the Velvet Underground, with whom he recorded two studio albums. Over his six-decade career, Cale has worked in various styles of rock, pop, and avant-garde music.
-John Cale studied music at Goldsmiths, University of London, before moving to New York City in 1963, where he performed as part of the drone collective the Theatre of Eternal Music and formed the Velvet Underground with Lou Reed. Since leaving the band in 1968, Cale has released seventeen solo studio albums, including Paris 1919 (1973), which is retrospectively considered to be his masterpiece; Fear (1974); Slow Dazzle (1975); and Music for a New Society (1982). In 1990, he collaborated with Reed on Songs for Drella, a tribute to the Velvet Underground's mentor and one-time manager Andy Warhol. 
-Cale has worked as a record producer with artists including Nico, the Stooges, the Modern Lovers, Patti Smith, Squeeze, Happy Mondays and Siouxsie and the Banshees. Cale was inducted into the Rock and Roll Hall of Fame as a member of the Velvet Underground in 1996.
-
-=== SOURCE B ===
 James Martin Hannett (also known as 'Martin Zero') (31 May 1948 – 18 April 1991), was an English record producer, musician, and an original partner and director at Tony Wilson's Factory Records. He was also a co-founder of the musicians' collective Music Force, and the record label Rabid in the late 1970s.
 He became especially associated with Joy Division and also produced music by artists including the Durutti Column, A Certain Ratio, Magazine, John Cooper Clarke, New Order, Orchestral Manoeuvres in the Dark, Basement 5, and Happy Mondays. His distinctive production style embraced atmospheric sounds and electronics.
 
 
 
+=== SOURCE B ===
+Paul Mark Oakenfold (; born 30 August 1963), formerly known mononymously as Oakenfold, is an English record producer, remixer, and electronic music DJ. He has created over 100 remixes for over 100 artists including U2, Moby, Madonna, Britney Spears, Massive Attack, The Cure, New Order, The Rolling Stones, The Stone Roses and Michael Jackson. Oakenfold was voted the No. 1 DJ in the World twice in 1998 and 1999 by DJ Magazine.
+
 === SOURCE C ===
+Happy Mondays are an English alternative dance band formed in Salford in 1980 by brothers Shaun Ryder (vocals) and Paul Ryder (bass), with Gaz Whelan (drums), Paul Davis (keyboard), and Mark Day (guitar). Mark "Bez" Berry later joined the band onstage as a dancer and maracas player. Rowetta joined the band as a vocalist in 1990, initially credited as a guest vocalist, and performed with them until 1993 and again from 2012 until December 2024. They were originally signed to Tony Wilson's Factory Records label.
+The group's work bridged the Manchester alternative dance music of the 1980s and the emerging UK rave scene, drawing influence from funk, house, and psychedelia to pioneer the Madchester sound. They experienced their commercial peak with the releases Bummed (1988), Madchester Rave On (1989), and Pills 'n' Thrills and Bellyaches (1990), with the latter going platinum in the UK. Happy Mondays disbanded in 1993. They reformed several times and released the reunion album Uncle Dysfunktional (2007).
+
+
+== History ==
+
+
+=== First incarnation ===
+The band were signed to Factory Records after passing a demo tape to Phil Saxe, a trader at Manchester Arndale who was on friendly terms with
+[…]
+emerging UK rave scene, drawing influence from funk, house, and psychedelia to pioneer the Madchester sound. They experienced their commercial peak with the releases Bummed (1988), Madchester Rave On (1989), and Pills 'n' Thrills and Bellyaches (1990), with the latter going platinum in the UK. Happy Mondays disbanded in 1993. They reformed several times and released the reunion album Uncle Dysfunktional (2007).
+
+
+== History ==
+
+
+=== First incarnation ===
+The band were signed to Factory Records after passing a demo tape to Phil Saxe, a trader at Manchester Arndale who was on friendly terms with Mike Pickering, a DJ at the Haçienda nightclub. Saxe became the band's manager.
+Their first release was the "Forty Five EP", often called the "Delightful EP" after its first track. It was released on Factory Records in September 1985. Their first album, Squirrel and G-Man Twenty Four Hour Party People Plastic Face Carnt Smile (White Out), was released in 1987 and was produced by John Cale. This was followed by two further albums: Bummed, in 1988, produced by Martin Hannett, and Pills 'n' Thrills and Bellyaches, in 1990, produced by Paul Oakenfold and Steve Osborne. The latter, recorded at Cap
+[…]
+ Mike Pickering, a DJ at the Haçienda nightclub. Saxe became the band's manager.
+Their first release was the "Forty Five EP", often called the "Delightful EP" after its first track. It was released on Factory Records in September 1985. Their first album, Squirrel and G-Man Twenty Four Hour Party People Plastic Face Carnt Smile (White Out), was released in 1987 and was produced by John Cale. This was followed by two further albums: Bummed, in 1988, produced by Martin Hannett, and Pills 'n' Thrills and Bellyaches, in 1990, produced by Paul Oakenfold and Steve Osborne. The latter, recorded at Capitol Studios in Los Angeles, went platinum in the UK, selling more than 350,000 copies. Singles "Step On" and "Kinky Afro" from the album both reached number 5 on the UK singles chart.
+By the late 1980s, Happy Mondays were an important part of the Manchester music scene and personified rave culture. The line-up of the band during this first and most important ten-year phase never changed, and the six original members Shaun Ryder, Paul Ryder, Gaz Whelan, Paul Davis, Mark Day, and Bez remained a tight unit until the first incarnation came to an end in 1993. Rowetta sang on "Step On" and on Pills
+---
 Paul Mark Oakenfold (; born 30 August 1963), formerly known mononymously as Oakenfold, is an English record producer, remixer, and electronic music DJ. He has created over 100 remixes for over 100 artists including U2, Moby, Madonna, Britney Spears, Massive Attack, The Cure, New Order, The Rolling Stones, The Stone Roses and Michael Jackson. Oakenfold was voted the No. 1 DJ in the World twice in 1998 and 1999 by DJ Magazine.
 
 --- 1 (source A) ---
-CLAIM: He was a founding member of the American rock band the Velvet Underground .
-
---- 2 (source A) ---
-CLAIM: Happy Mondays' first album was produced by John Cale .
-
---- 3 (source B) ---
-CLAIM: James Martin Hannett (also known as 'Martin Zero') (31 May 1948 – 18 April 1991) was an English record producer, musician, and an original partner and director at Tony Wilson's Factory Records .
-
---- 4 (source B) ---
 CLAIM: He became especially associated with Joy Division and also produced music by artists including the Durutti Column, A Certain Ratio, Magazine, John Cooper Clarke, New Order, Orchestral Manoeuvres in the Dark, Basement 5, and Happy Mondays .
 
---- 5 (source B) ---
+--- 2 (source A) ---
 CLAIM: His distinctive production style embraced atmospheric sounds and electronics .
 
---- 6 (source C) ---
+--- 3 (source B) ---
 CLAIM: Paul Mark Oakenfold (born 30 August 1963), formerly known mononymously as Oakenfold, is an English record producer, remixer, and electronic music DJ .
+
+--- 4 (source B) ---
+CLAIM: He has created over 100 remixes for over 100 artists including U2, Moby, Madonna, Britney Spears, Massive Attack, The Cure, New Order, The Stone Roses and Michael Jackson .
+
+--- 5 (source C) ---
+CLAIM: Paul Oakenfold and Steve Osborne produced Happy Mondays' album Pills 'n' Thrills and Bellyaches .

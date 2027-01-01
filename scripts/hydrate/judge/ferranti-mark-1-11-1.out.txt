@@ -1,6 +1,6 @@
 1: YES
-2: NO - claims ubiquity in consumer products without mentioning industrial control systems
-3: NO - source B states it was the first commercially available *general-purpose* stored-program digital computer, not *electronic*
-4: NO - source A does not state this claim
+2: YES
+3: YES
+4: YES
 5: YES
-6: NO - source C does not claim EMCC was the *first* computer company in the U.S.
+6: YES

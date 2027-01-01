@@ -49,19 +49,19 @@ The instructions, like the Manchester machine, used a single-address format in w
 The original Mark 1 had to be programmed by entering alphanumeric cha
 
 --- 1 (source A) ---
-CLAIM: The Mark 1 used a 20-bit word stored as a single line of dots of electric charges settled on the surface of a Williams tube display, each cathodic tube storing 64 lines of dots.
-
---- 2 (source A) ---
-CLAIM: Instructions were stored in a single word, while numbers were stored in two words.
-
---- 3 (source A) ---
 CLAIM: The main memory consisted of eight tubes, each storing one such page of 64 words.
 
---- 4 (source A) ---
+--- 2 (source A) ---
 CLAIM: Other tubes stored the single 80-bit accumulator (A), the 40-bit "multiplicand/quotient register" (MQ) and eight "B-lines", or index registers, which was one of the unique features of the Mark 1 design.
 
---- 5 (source B) ---
+--- 3 (source B) ---
 CLAIM: The accumulator could also be addressed as two 40-bit words.
 
---- 6 (source B) ---
+--- 4 (source B) ---
 CLAIM: An extra 20-bit word per tube stored an offset value into the secondary storage.
+
+--- 5 (source B) ---
+CLAIM: Secondary storage was provided in the form of a 512-page magnetic drum, storing two pages per track, with about 30 milliseconds revolution time.
+
+--- 6 (source B) ---
+CLAIM: The drum provided eight times the storage of the original designed at Manchester.

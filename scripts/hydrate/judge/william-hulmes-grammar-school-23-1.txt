@@ -1,0 +1,20 @@
+For each numbered claim, decide whether the source text it names states that claim.
+
+Answer with one line per number and nothing else:
+  <number>: YES
+  <number>: NO - <the part the source does not state, in under 12 words>
+
+Say NO if the source does not mention it, if the source says something different,
+or if the claim joins two things the source does not join. Do not use any knowledge
+of your own. Judge each claim only against the source it names.
+
+=== SOURCE A ===
+In the United Kingdom, the Chairman of Ways and Means is a senior member of the House of Commons who acts as one of the Speaker's three deputies. The current holder is Nusrat Ghani, following her election to the position on 23 July 2024.
+
+
+
+--- 1 (source A) ---
+CLAIM: In the United Kingdom, the Chairman of Ways and Means is a senior member of the House of Commons who acts as one of the Speaker's three deputies .
+
+--- 2 (source A) ---
+CLAIM: The current holder is Nusrat Ghani, following her election to the position on 23 July 2024 .

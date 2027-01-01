@@ -17,42 +17,6 @@ The Ferranti Mark 1 was "the tidied up and commercialised version of the Manches
 == History and specifications ==
 
 Based on the Manchester Mark 1, which was designed at the University of Manchester by Freddie Williams and Tom Kilburn, the machine was built by Ferranti of the United Kingdom. The main improvements over it were in the size of the primary and secondary storage, a faster multiplier, and additional ins
-
-=== SOURCE B ===
-The Ferranti Mark 1, also known as the Manchester Electronic Computer in its sales literature, and thus sometimes called the Manchester Ferranti, was produced by British electrical engineering firm Ferranti Ltd.  It was the world's first commercially available electronic general-purpose stored-program digital computer.
-Although preceded as a commercial digital computer by the BINAC and the Z4, the Z4 was electromechanical and lacked software programmability, while BINAC never operated successfully after delivery.
-The Ferranti Mark 1 was "the tidied up and commercialised version of the Manchester Mark I". The first machine was delivered to the Victoria University of Manchester in February 1951 (publicly demonstrated in July) ahead of the UNIVAC I which was delivered to the United States Census Bureau on 14 June 1951, having been sold on 31 March 1951.
-
-
-== History and specifications ==
-
-Based on the Manchester Mark 1, which was designed at the University of Manchester by Freddie Williams and Tom Kilburn, the machine was built by Ferranti of the United Kingdom. The main improvements over it were in the size of the primary and secondary storage, a faster multiplier, and additional ins
-[…]
-mming the newer machines.
-The Mark 1/1* weighed 10,000 pounds (5.0 short tons; 4.5 t).
-At least seven of the Mark 1* machines were delivered between 1953 and 1957, one of them to Shell labs in Amsterdam. Another was installed at Avro, the aircraft manufacturers, at their Chadderton factory in Manchester. This was used for work on the Vulcan among other projects.
-Conway Berners-Lee and Mary Lee Woods, the parents of Tim Berners-Lee, inventor of the World Wide Web, both worked on the Ferranti Mark 1 and Mark 1*.
-
-
-== Computer music ==
-Included in the Ferranti Mark 1's instruction set was a hoot command, which enabled the machine to give auditory feedback to its operators. The sound generated could be altered in pitch, a feature which was exploited when the Mark 1 made the earliest known recording of computer-generated music, playing a medley which included "God Save the King", "Baa Baa Black Sheep", and "In the Mood". The recording was made by the BBC towards the end of 1951, with the programming being done by Christopher Strachey, a mathematics teacher at Harrow and a friend of Alan Turing. It was not, however, the first computer to have played music; CSIRAC, Australia's first digit
-[…]
-command, which enabled the machine to give auditory feedback to its operators. The sound generated could be altered in pitch, a feature which was exploited when the Mark 1 made the earliest known recording of computer-generated music, playing a medley which included "God Save the King", "Baa Baa Black Sheep", and "In the Mood". The recording was made by the BBC towards the end of 1951, with the programming being done by Christopher Strachey, a mathematics teacher at Harrow and a friend of Alan Turing. It was not, however, the first computer to have played music; CSIRAC, Australia's first digital computer, achieved that with a rendition of "Colonel Bogey".
-
-
-== Computer games ==
-
-In November 1951, Dietrich Prinz wrote one of the earliest computer games, a chess-playing program for the Manchester Ferranti Mark 1 computer.  The limitation of the Mark 1 computer did not allow for a whole game of chess to be programmed.  Prinz could only program mate-in-two chess problems.  The program examined every possible move for White and Black (thousands of possible moves) until a solution was found, which took 15–20 minutes for easy problems but several hours in general.  The program's restricti
-
-=== SOURCE C ===
-The Ferranti Mark 1, also known as the Manchester Electronic Computer in its sales literature, and thus sometimes called the Manchester Ferranti, was produced by British electrical engineering firm Ferranti Ltd.  It was the world's first commercially available electronic general-purpose stored-program digital computer.
-Although preceded as a commercial digital computer by the BINAC and the Z4, the Z4 was electromechanical and lacked software programmability, while BINAC never operated successfully after delivery.
-The Ferranti Mark 1 was "the tidied up and commercialised version of the Manchester Mark I". The first machine was delivered to the Victoria University of Manchester in February 1951 (publicly demonstrated in July) ahead of the UNIVAC I which was delivered to the United States Census Bureau on 14 June 1951, having been sold on 31 March 1951.
-
-
-== History and specifications ==
-
-Based on the Manchester Mark 1, which was designed at the University of Manchester by Freddie Williams and Tom Kilburn, the machine was built by Ferranti of the United Kingdom. The main improvements over it were in the size of the primary and secondary storage, a faster multiplier, and additional ins
 […]
 command, which enabled the machine to give auditory feedback to its operators. The sound generated could be altered in pitch, a feature which was exploited when the Mark 1 made the earliest known recording of computer-generated music, playing a medley which included "God Save the King", "Baa Baa Black Sheep", and "In the Mood". The recording was made by the BBC towards the end of 1951, with the programming being done by Christopher Strachey, a mathematics teacher at Harrow and a friend of Alan Turing. It was not, however, the first computer to have played music; CSIRAC, Australia's first digital computer, achieved that with a rendition of "Colonel Bogey".
 
@@ -92,20 +56,25 @@ Dietrich Prinz's Chess Program
 Lavington, Simon (1980), "7", Early British Computers, Manchester University Press, ISBN 0-7190-0803-4
 Williams, Michael (1997), "8.3.2", A History of Computing Technology, IEEE Computer Society Press, ISBN 978-0-818
 
---- 1 (source A) ---
-CLAIM: 
+=== SOURCE B ===
+Ferranti International PLC or simply Ferranti was a UK-based electrical engineering and equipment firm that operated for over a century, from 1885 until its bankruptcy in 1993. At its peak, Ferranti was a significant player in power grid systems, defence electronics, and computing, and was once a constituent of the FTSE 100 Index.
+It was founded by the pioneering electrical engineer Sebastian Ziani de Ferranti during 1885, and soon became a key supplier of electricity meters to numerous electric utility firms and power distribution companies. The firm branched into other electrical apparatus, such as transformers, while also establishing overseas subsidiaries, such as the Canada-based Ferranti Electric in 1912, to access further opportunities. Starting in the 1910s, Ferranti entered the defence sector, producing shells and fuses during the First World War. In the Second World War, it played a key role in the development of both radar and the Identification Friend or Foe (IFF) system. During the Cold War, the company produced an extensive range of defense products, including advanced cockpit displays, radar transmitters, inertial navigation systems, and avionics for military aircraft, including the Tornado fighter jet. It was a pioneer in computer technology, launching the Ferranti Mark 1 in 1951, one of the world's first commercially available computers. Ferranti's global footprint extended beyond the UK, with factories and branch plants in Australia, Canada, Singapore, Germany, and the United States. The company had a strong presence in Edinburgh, including numerous branch-plants as well as an aviation facility.
+During the mid 1970s, Ferranti received a bailout from the British government, and was partly-owned by the state until the early 1980s. In 1987, the company purchased the American defence contractor International Signal and Control (ISC); two years later, Ferranti announced that it had discovered irregularities in ISC, which turned out to have been allegedly heavily involved in illegal arms sales directed by US clandestine organizations. While ISG's CEO was jailed, the debt burden from the ill-advised ISG investment compelled Ferranti to divest divisions and declare bankruptcy in late 1993. Despite its eventual collapse, some parts of Ferranti's legacy continue today. The Belgian subsidiary survives as Ferranti Computer Systems, now part of Nijkerk Holding since 1994. Other divisions were acquired by major corporations, including BAE Systems, Leonardo (formerly Finmeccanica), Ultra Electronics, Thales, and Elbit Systems, with some still operating under different names. Even outside of business, Ferranti left a cultural mark. The Ferranti Edinburgh Recreation Club, the Ferranti Mountaineering Club, and the Ferranti Ten-Pin Bowling League continue to exist. Additionally, Ferranti Thistle F.C., originally founded in 1943, evolved into Livingston F.C., a team competing in the Scottish Professional Football League.
 
---- 2 (source B) ---
-CLAIM: Included in the Ferranti Mark 1's instruction set was a hoot command, which enabled the machine to give auditory feedback to its operators .
+--- 1 (source A) ---
+CLAIM: Prinz could only program mate-in-two chess problems.
+
+--- 2 (source A) ---
+CLAIM: The program exam
 
 --- 3 (source B) ---
-CLAIM: The sound generated could be altered in pitch, a feature which was exploited when the Mark 1 made the earliest known recording of computer-generated music, playing a medley which included "God Save the King", "Baa Baa Black Sheep", and "In the Mood".
+CLAIM: Ferranti International PLC or simply Ferranti was a UK-based electrical engineering and equipment firm that operated for over a century, from 1885 until its bankruptcy in 1993 .
 
 --- 4 (source B) ---
-CLAIM: The recording was made by the BBC towards the end of 1951, with the programming being done by Christopher Strachey, a mathematics teacher at Harrow and a friend of Alan Turing.
+CLAIM: At its peak, Ferranti was a significant player in power grid systems, defence electronics, and computing, and was once a constituent of the FTSE 100 Index.
 
---- 5 (source A) ---
-CLAIM: 
+--- 5 (source B) ---
+CLAIM: It was founded by the pioneering electrical engineer Sebastian Ziani de Ferranti during 1885, and soon became a key supplier of electricity meters to numerous electric utility firms and power distribution companies.
 
---- 6 (source C) ---
-CLAIM: In November 1951, Dietrich Prinz wrote one of the earliest computer games, a chess-playing program for the Manchester Ferranti Mark 1 computer .
+--- 6 (source B) ---
+CLAIM: The firm branched into other electrical apparatus, such as transformers, while also establishing overseas subsidiaries, such as the Canada-based Ferran.

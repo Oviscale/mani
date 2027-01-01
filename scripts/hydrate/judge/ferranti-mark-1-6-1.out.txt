@@ -3,4 +3,4 @@
 3: YES
 4: YES
 5: YES
-6: NO - Source does not mention their names working on the Ferranti Mark 1
+6: YES

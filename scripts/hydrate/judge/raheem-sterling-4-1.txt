@@ -1,0 +1,60 @@
+For each numbered claim, decide whether the source text it names states that claim.
+
+Answer with one line per number and nothing else:
+  <number>: YES
+  <number>: NO - <the part the source does not state, in under 12 words>
+
+Say NO if the source does not mention it, if the source says something different,
+or if the claim joins two things the source does not join. Do not use any knowledge
+of your own. Judge each claim only against the source it names.
+
+=== SOURCE A ===
+Raheem Shaquille Sterling (born 8 December 1994) is a professional footballer who plays as a winger. Born in Jamaica, he has played for the England national team.
+Sterling began his career at Queens Park Rangers, before signing for Liverpool in 2010. He was awarded the Golden Boy award in 2014. In July 2015, following a lengthy dispute over a new contract, he was signed by Manchester City in a transfer worth £49 million with add-ons, the highest transfer fee paid for an English player at the time. He went on to help City win consecutive Premier League titles in the 2017–18 and 2018–19 seasons. In the 2018–19 season, he was included in the PFA Premier League Team of the Year and won the PFA Young Player of the Year and FWA Footballer of the Year. He won two further Premier League titles with the club in 2020–21 and 2021–22, before signing for Chelsea in July 2022. Sterling is currently the all-time English top assist provider in the UEFA Champions League, with 23. He joined Arsenal on loan for the 2024–25 season before returning to Chelsea. After leaving Chelsea, he joined Dutch Eredivisie club Feyenoord as a free agent in February 2026. At the end of the 2025–26 season, Sterling le
+[…]
+ the first team.
+He initially played in the club's youth team, making his debut in an under-18s derby match against Everton. Sterling scored his first goal for Liverpool in a friendly match against Hibernian, which ended in a 2–2 draw. His first Premier Academy League match was a 2–2 draw against Aston Villa, with his first win coming at home to Bristol City a week later. On 15 December, he scored in the FA Youth Cup in a 4–0 win over Notts County. On 14 February 2011, Sterling scored five goals in a 9–0 win over Southend United.
+On 24 March 2012, Sterling made his senior Liverpool debut as a substitute in a league match against Wigan Athletic, aged 17 years and 107 days, becoming the third-youngest player to play for the club. He made two more appearances over the remainder of the campaign, again as a substitute.
+
+
+==== 2012–2014: Development and breakthrough ====
+In August 2012, he made his European debut for the club, coming on as a substitute in a UEFA Europa League qualifying match against Gomel, replacing Joe Cole in a 1–0 away win. The following week, Sterling scored his first goal for the senior team with a first-half strike in a friendly against Bayer Leverkusen. On 23 Aug
+[…]
+substitute in a league match against Wigan Athletic, aged 17 years and 107 days, becoming the third-youngest player to play for the club. He made two more appearances over the remainder of the campaign, again as a substitute.
+
+
+==== 2012–2014: Development and breakthrough ====
+In August 2012, he made his European debut for the club, coming on as a substitute in a UEFA Europa League qualifying match against Gomel, replacing Joe Cole in a 1–0 away win. The following week, Sterling scored his first goal for the senior team with a first-half strike in a friendly against Bayer Leverkusen. On 23 August 2012, he started his first match for Liverpool in a Europa League qualifying match away to Heart of Midlothian in a 1–0 win. He was given his first start in the league three days later in a 2–2 draw at Anfield to Manchester City. He played the full 90 minutes in the loss to Arsenal on 2 September, and the draw with Sunderland on 15 September, where he registered one assist and was named man of the match. On 19 September, Sterling was one of the group of teenagers that travelled to Switzerland to play Young Boys in a UEFA Europa League group match. He replaced Stewart Downing in the second 
+
+=== SOURCE B ===
+Raheem Shaquille Sterling (born 8 December 1994) is a professional footballer who plays as a winger. Born in Jamaica, he has played for the England national team.
+Sterling began his career at Queens Park Rangers, before signing for Liverpool in 2010. He was awarded the Golden Boy award in 2014. In July 2015, following a lengthy dispute over a new contract, he was signed by Manchester City in a transfer worth £49 million with add-ons, the highest transfer fee paid for an English player at the time. He went on to help City win consecutive Premier League titles in the 2017–18 and 2018–19 seasons. In the 2018–19 season, he was included in the PFA Premier League Team of the Year and won the PFA Young Player of the Year and FWA Footballer of the Year. He won two further Premier League titles with the club in 2020–21 and 2021–22, before signing for Chelsea in July 2022. Sterling is currently the all-time English top assist provider in the UEFA Champions League, with 23. He joined Arsenal on loan for the 2024–25 season before returning to Chelsea. After leaving Chelsea, he joined Dutch Eredivisie club Feyenoord as a free agent in February 2026. At the end of the 2025–26 season, Sterling le
+[…]
+substitute in a league match against Wigan Athletic, aged 17 years and 107 days, becoming the third-youngest player to play for the club. He made two more appearances over the remainder of the campaign, again as a substitute.
+
+
+==== 2012–2014: Development and breakthrough ====
+In August 2012, he made his European debut for the club, coming on as a substitute in a UEFA Europa League qualifying match against Gomel, replacing Joe Cole in a 1–0 away win. The following week, Sterling scored his first goal for the senior team with a first-half strike in a friendly against Bayer Leverkusen. On 23 August 2012, he started his first match for Liverpool in a Europa League qualifying match away to Heart of Midlothian in a 1–0 win. He was given his first start in the league three days later in a 2–2 draw at Anfield to Manchester City. He played the full 90 minutes in the loss to Arsenal on 2 September, and the draw with Sunderland on 15 September, where he registered one assist and was named man of the match. On 19 September, Sterling was one of the group of teenagers that travelled to Switzerland to play Young Boys in a UEFA Europa League group match. He replaced Stewart Downing in the second 
+[…]
+ust 2012, he started his first match for Liverpool in a Europa League qualifying match away to Heart of Midlothian in a 1–0 win. He was given his first start in the league three days later in a 2–2 draw at Anfield to Manchester City. He played the full 90 minutes in the loss to Arsenal on 2 September, and the draw with Sunderland on 15 September, where he registered one assist and was named man of the match. On 19 September, Sterling was one of the group of teenagers that travelled to Switzerland to play Young Boys in a UEFA Europa League group match. He replaced Stewart Downing in the second half as Liverpool won 5–3. On 20 October, Sterling scored his first senior competitive goal for Liverpool in the 29th minute of a 1–0 league win against Reading with a strike from the edge of the box. As a result, he became the second-youngest player to score in a competitive fixture for Liverpool, behind only Michael Owen.
+On 21 December 2012, Sterling signed a contract extension, committing his future to Liverpool. He scored his second league goal for the club on 2 January 2013, opening the scoring in a 3–0 win against Sunderland with a lob over goalkeeper Simon Mignolet.
+
+On 27 August 2013,
+
+--- 1 (source A) ---
+CLAIM: He made two more appearances over the remainder of the campaign, again as a substitute.
+
+--- 2 (source A) ---
+CLAIM: In August 2012, he made his European debut for the club, coming on as a substitute in a UEFA Europa League qualifying match against Gomel, replacing Joe Cole in a 1–0 away win.
+
+--- 3 (source A) ---
+CLAIM: The following week, Sterling scored his first goal for the senior team with a first-half strike in a friendly against Bayer Leverkusen.
+
+--- 4 (source B) ---
+CLAIM: On 23 August 2012, he started his first match for Liverpool in a Europa League qualifying match away to Heart of Midlothian in a 1–0 win.
+
+--- 5 (source B) ---
+CLAIM: He was given his first start in the league three days later in a 2–2 draw at Anfield to Manchester City.
+
+--- 6 (source B) ---
+CLAIM: He played the full 90 minutes in the loss to Arsenal on 2 September, and the draw with Sunderland on 15 September, where he registered one assist and was named man of the match.

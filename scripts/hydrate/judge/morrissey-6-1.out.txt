@@ -2,5 +2,5 @@
 2: YES
 3: YES
 4: YES
-5: NO - *Source B does not mention far-right activism*
-6: NO - *Source A lists 2026 instead of 2015*
+5: YES
+6: NO - that Morrissey published his autobiography and novel

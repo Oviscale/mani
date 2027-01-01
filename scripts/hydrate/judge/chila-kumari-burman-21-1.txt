@@ -1,0 +1,41 @@
+For each numbered claim, decide whether the source text it names states that claim.
+
+Answer with one line per number and nothing else:
+  <number>: YES
+  <number>: NO - <the part the source does not state, in under 12 words>
+
+Say NO if the source does not mention it, if the source says something different,
+or if the claim joins two things the source does not join. Do not use any knowledge
+of your own. Judge each claim only against the source it names.
+
+=== SOURCE A ===
+Transforming the Crown was an exhibition of artwork created by African, Asian and Caribbean Artists in Britain during the years from 1966 to 1996, which was shown across three venues in New York City, United States, between October 1997 and March 1998. The venues hosting the exhibition were The Studio Museum in Harlem (October 14, 1997–March 15 1998), The Bronx Museum of the Arts (October 15, 1997–March 15, 1998), and The Caribbean Cultural Center, New York (October 16, 1997–March 15, 1998), where a component of the show titled Picturing England: The Photographic Narratives of Vanley Burke was shown. The exhibition was curated by Mora Beauchamp-Byrd, who at the time was Curator and Director of Special Projects at the Caribbean Cultural Center.
+
+=== SOURCE B ===
+The Studio Museum in Harlem is an African-American art museum at 144 West 125th Street in the Harlem neighborhood of Manhattan, New York City, United States. Founded in 1968, the museum collects, preserves and interprets art created by African Americans, members of the African diaspora, and artists from the African continent. Its scope includes exhibitions, artists-in-residence programs, educational and public programming, and a permanent collection. The museum building was demolished and replaced in the 2020s; a new building on the site opened in November 2025.
+Since opening in a rented loft at Fifth Avenue and 125th Street, the Studio Museum promoted the works of artists of African descent. The museum's Artist-in-Residence program has supported over one hundred graduates. A variety of educational and public programs include lectures, dialogues, panel discussions and performances, as well as interpretive programs, both on- and off-site, for students and teachers. The exhibitions program has also expanded the scope of art historical literature through the production of scholarly catalogues, brochures, and pamphlets.
+
+=== SOURCE C ===
+Shirin Neshat (Persian: شیرین نشاط; born March 26, 1957) is an Iranian photographer and visual artist who lives in New York City, known primarily for her work in film, video and photography. Her artwork centers on the contrasts between Islam and the West, femininity and masculinity, public life and private life, antiquity and modernity, and bridging the spaces between these subjects.
+Since the Islamic Revolution, she has said that she has "gravitated toward making art that is concerned with tyranny, dictatorship, oppression and political injustice. Although I don’t consider myself an activist, I believe my art – regardless of its nature – is an expression of protest, a cry for humanity.”
+Neshat has been recognized for winning the International Award of the XLVIII Venice Biennale in 1999, and the Silver Lion as the best director at the 66th Venice Film Festival in 2009, to being named Artist of the Decade by HuffPost critic G. Roger Denson. Neshat was a visiting critic in the photography department at the Yale School of Art in 2020.
+
+
+
+--- 1 (source A) ---
+CLAIM: The exhibition was curated by Mora Beauchamp-Byrd, who at the time was Curator and Director .
+
+--- 2 (source B) ---
+CLAIM: The Studio Museum in Harlem is an African-American art museum at 144 West 125th Street in the Harlem neighborhood of Manhattan, New York City, United States .
+
+--- 3 (source B) ---
+CLAIM: Founded in 1968, the museum collects, preserves and interprets art created by African Americans, members of the African diaspora, and artists from the African continent .
+
+--- 4 (source B) ---
+CLAIM: Its scope includes exhibitions, artists-in-residence programs, educational and public programming, and a permanent collection .
+
+--- 5 (source B) ---
+CLAIM: Since opening in a rented loft at Fifth Avenue and 125th Street, the Studio Museum promoted the works of artists of African descent .
+
+--- 6 (source C) ---
+CLAIM: Her artwork centers on the contrasts between Islam and the West, femininity and masculinity, public life and private life, antiquity and modernity, and bridging the spaces between these subjects .

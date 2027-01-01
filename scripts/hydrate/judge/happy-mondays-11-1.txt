@@ -9,32 +9,34 @@ or if the claim joins two things the source does not join. Do not use any knowle
 of your own. Judge each claim only against the source it names.
 
 === SOURCE A ===
-Happy Mondays are an English alternative dance band formed in Salford in 1980 by brothers Shaun Ryder (vocals) and Paul Ryder (bass), with Gaz Whelan (drums), Paul Davis (keyboard), and Mark Day (guitar). Mark "Bez" Berry later joined the band onstage as a dancer and maracas player. Rowetta joined the band as a vocalist in 1990, initially credited as a guest vocalist, and performed with them until 1993 and again from 2012 until December 2024. They were originally signed to Tony Wilson's Factory Records label.
-The group's work bridged the Manchester alternative dance music of the 1980s and the emerging UK rave scene, drawing influence from funk, house, and psychedelia to pioneer the Madchester sound. They experienced their commercial peak with the releases Bummed (1988), Madchester Rave On (1989), and Pills 'n' Thrills and Bellyaches (1990), with the latter going platinum in the UK. Happy Mondays disbanded in 1993. They reformed several times and released the reunion album Uncle Dysfunktional (2007).
-
-=== SOURCE B ===
-Rowetta Idah (born 5 January 1966), also known as Rowetta or Rowetta Satchell, is an English singer. She worked with Happy Mondays, recording and touring with the band from 1990. Her 1989 track "Reach Out" with Sweet Mercy has been sampled by Steve Angello, Laidback Luke, Todd Terry, and the Black Eyed Peas.
-She was also the last woman standing and was the sixth contestant eliminated in the first series of The X Factor in 2004.
-
-=== SOURCE C ===
 Anthony Howard Wilson (20 February 1950 – 10 August 2007) was a British record label owner, radio and television presenter, nightclub manager and impresario, and a journalist for Granada Television, the BBC and Channel 4.
 As a co-founder of the independent label Factory Records and founder-manager of the Haçienda nightclub, Wilson was behind some of Manchester's most successful bands, including Joy Division, New Order, and Happy Mondays. Wilson was known as "Mr Manchester", dubbed as such for his work in promoting the culture of Manchester throughout his career.
 Wilson was portrayed by Steve Coogan in Michael Winterbottom's film 24 Hour Party People (2002), and by Craig Parkinson in Anton Corbijn's film Control (2007).
 
---- 1 (source A) ---
-CLAIM: Rowetta joined the band as a vocalist in 1990, initially credited as a guest vocalist, and performed with them until 1993 and again from 2012 until December 2024 .
+=== SOURCE B ===
+Factory Records was a Manchester-based British independent record label founded in 1978 by Tony Wilson and Alan Erasmus.
+The label featured several important acts on its roster, including Joy Division, New Order, A Certain Ratio, the Durutti Column, Happy Mondays, Northside, and (briefly) Orchestral Manoeuvres in the Dark (OMD) and James. Factory also ran The Haçienda nightclub, in partnership with New Order.
+Factory Records used a creative team (most notably record producer Martin Hannett and graphic designer Peter Saville) which gave the label and the artists recording for it a particular sound and image. The label employed a unique cataloguing system that gave a number not just to its musical releases, but also to various other related miscellany, including artwork, films, living beings, and even Wilson's own coffin.
 
---- 2 (source A) ---
-CLAIM: They were originally signed to Tony Wilson's Factory Records label .
+=== SOURCE C ===
+Manchester is a city and metropolitan borough in North West England, at the centre of the eponymous county of Greater Manchester. It had a population of over 589,000 in 2024. It borders the Cheshire Plain to the south, the Pennines to the north and east, and the city of Salford to the west. The two cities and the surrounding towns form one of the United Kingdom's most populous conurbations, the Greater Manchester Built-up Area, which has a population of 2.87 million.
+The history of Manchester began with the civilian settlement associated with the Roman fort of Mamucium or Mancunium, established around AD 79 on a sandstone bluff near the confluence of the rivers Medlock and Irwell. Historically part of Lancashire, areas of Cheshire south of the River Mersey were incorporated into Manchester in the 20th century. Throughout the Middle Ages Manchester remained a manorial township, but began to expand significantly with a boom in textile manufacture during the Industrial Revolution, which resulted in it becoming the world's first industrialised city. Manchester attained city status in 1853. The Manchester Ship Canal opened in 1894, creating the Port of Manchester and linking the city to the Irish Sea, 36 miles (58 km) to the west. Its fortune declined after the Second World War, owing to deindustrialisation, and the 1996 Manchester bombing led to extensive investment and regeneration.
+Following considerable redevelopment, Manchester was the host city for the 2002 Commonwealth Games. The city is notable for its architecture, musical exports, links to media, links to science and engineering, sports clubs and its transport connections.
+
+--- 1 (source A) ---
+CLAIM: As a co-founder of the independent label Factory Records and founder-manager of the Haçienda nightclub, Wilson was behind some of Manchester's most successful bands, including Joy Division, New Order, and Happy Mondays .
+
+--- 2 (source B) ---
+CLAIM: Factory Records was a Manchester-based British independent record label founded in 1978 by Tony Wilson and Alan Erasmus .
 
 --- 3 (source B) ---
-CLAIM: Rowetta Idah (born 5 January 1966), also known as Rowetta or Rowetta Satchell, is an English singer .
+CLAIM: The label featured several important acts on its roster, including Joy Division, New Order, A Certain Ratio, the Durutti Column, Happy Mondays, Northside, and (briefly) Orchestral Manoeuvres in the Dark (OMD) and James .
 
---- 4 (source B) ---
-CLAIM: She worked with Happy Mondays, recording and touring with the band from 1990 .
+--- 4 (source C) ---
+CLAIM: Manchester is a city and metropolitan borough in North West England, at the centre of the eponymous county of Greater Manchester .
 
---- 5 (source B) ---
-CLAIM: Her 1989 track "Reach Out" with Sweet Mercy has been sampled by Steve Angello, Laidback Luke, Todd Terry, and the Black Eyed Peas .
+--- 5 (source C) ---
+CLAIM: It had a population of over 589,000 in 2024 .
 
 --- 6 (source C) ---
-CLAIM: Anthony Howard Wilson (20 February 1950 – 10 August 2007) was a British record label owner, radio and television presenter, nightclub manager and impresario, and a journalist for Granada Television, the BBC and Channel 4 .
+CLAIM: It borders the Cheshire Plain to the south, the Pennines to the north and east, and the city of Salford to the west .

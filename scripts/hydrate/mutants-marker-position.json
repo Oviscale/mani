@@ -1,0 +1,63 @@
+[
+ {
+  "by": "gemini",
+  "why": "Inverts the abbreviation check, rejoining markers after abbreviations while skipping normal words.",
+  "find": "if (ABBREV.has(word)) return whole;",
+  "replace": "if (!ABBREV.has(word)) return whole;"
+ },
+ {
+  "by": "gemini",
+  "why": "Incorrectly increments the moved counter by 2 instead of 1 for each moved marker.",
+  "find": "moved += 1;",
+  "replace": "moved += 2;"
+ },
+ {
+  "by": "gemini",
+  "why": "Converts null or undefined body inputs into literal strings 'null' or 'undefined' rather than empty strings.",
+  "find": "const text = String(body ?? \"\");",
+  "replace": "const text = String(body);"
+ },
+ {
+  "by": "gemini",
+  "why": "Removes space between consecutive bracketed markers when tidying them.",
+  "find": ".replace(/\\]\\s*\\[/g, \"] [\")",
+  "replace": ".replace(/\\]\\s*\\[/g, \"][\")"
+ },
+ {
+  "by": "gemini",
+  "why": "Strips out multi-space runs entirely within marker tags instead of normalizing them to a single space.",
+  "find": ".replace(/\\s{2,}/g, \" \")",
+  "replace": ".replace(/\\s{2,}/g, \"\")"
+ },
+ {
+  "by": "gemini",
+  "why": "Omits the space separating the preceding word from the trailing markers in the rejoined result.",
+  "find": "return `${word ? `${word} ` : \"\"}${tidy}${stop}`;",
+  "replace": "return `${word}${tidy}${stop}`;"
+ },
+ {
+  "by": "gemini",
+  "why": "Excludes question marks from being matched as valid sentence-ending punctuation before markers.",
+  "find": "([.!?])",
+  "replace": "([.!])"
+ },
+ {
+  "by": "gemini",
+  "why": "Changes the expected marker number list separator from commas to semicolons.",
+  "find": "const RUN = \"\\\\[\\\\d+(?:\\\\s*,\\\\s*\\\\d+)*\\\\](?:[^\\\\S\\\\r\\\\n]*\\\\[\\\\d+(?:\\\\s*,\\\\s*\\\\d+)*\\\\])*\";",
+  "replace": "const RUN = \"\\\\[\\\\d+(?:\\\\s*;\\\\s*\\\\d+)*\\\\](?:[^\\\\S\\\\r\\\\n]*\\\\[\\\\d+(?:\\\\s*;\\\\s*\\\\d+)*\\\\])*\";"
+ },
+ {
+  "by": "gemini",
+  "why": "Empties the abbreviations set so that words followed by period (e.g. 'Dr.') are treated as normal words.",
+  "find": "const ABBREV = new Set(ABBREVIATIONS);",
+  "replace": "const ABBREV = new Set();"
+ },
+ {
+  "by": "gemini",
+  "why": "Allows punctuation chars inside the captured preceding word group, altering abbreviation lookup.",
+  "find": "([^\\\\s.!?]*)",
+  "replace": "([^\\\\s]*)",
+  "justification": "SURVIVES, justified: the capture only differs where a RUN of terminators precedes a marker (\"closed... [1]\"), and the corpus has none - measured 1 January 2027 across all 208 bodies in b2-pruned-or22.json, /[.!?]{2,}[^\\S\\r\\n]*\\[\\d/ matches 0 times. The mutant's own reason, that it changes the abbreviation lookup, is false: for \"Ltd. [1]\" the greedy capture backtracks to \"Ltd\" either way, so the guard still fires. Not fixed by loosening the pin, which would assert an output nothing produces."
+ }
+]

@@ -1,0 +1,42 @@
+For each numbered claim, decide whether the source text it names states that claim.
+
+Answer with one line per number and nothing else:
+  <number>: YES
+  <number>: NO - <the part the source does not state, in under 12 words>
+
+Say NO if the source does not mention it, if the source says something different,
+or if the claim joins two things the source does not join. Do not use any knowledge
+of your own. Judge each claim only against the source it names.
+
+=== SOURCE A ===
+Herman's Hermits are an English pop rock group formed in 1963 in Manchester and fronted by singer Peter Noone. Known for their jaunty beat sound and Noone's often tongue-in-cheek vocal style, the Hermits charted with numerous transatlantic hits in the UK and in America, where they ranked as one of the most successful acts in the Beatles-led British Invasion. Between March and August 1965 in the United States, the group logged twenty-four consecutive weeks in the Top Ten of Billboard's Hot 100 with five singles, including the two number ones "Mrs. Brown, You've Got a Lovely Daughter" and "I'm Henry VIII, I Am".
+Their other international hits in the 1960s include "I'm into Something Good" (their sole UK number one), "Can't You Hear My Heartbeat", the two covers "Silhouettes" and "Wonderful World", "A Must to Avoid", "Listen People", "No Milk Today", "There's a Kind of Hush", "I Can Take or Leave Your Loving", "Something's Happening" and "My Sentimental Friend", all of which were produced by Mickie Most. The band had at least ten Top-10 singles both in Britain and the US. Herman's Hermits also appeared in four films, two of which were vehicles for the band.
+
+=== SOURCE B ===
+John Robert Louis Lee, Baron Lee of Trafford, DL (born 21 June 1942) is a British Liberal Democrat politician, who has sat as a life peer since 2006.
+He was previously a Conservative Member of Parliament (MP) from 1979 to 1992.
+
+
+
+=== SOURCE C ===
+Ivan Lewis (born 4 March 1967) is a British politician who served as Member of Parliament (MP) for Bury South from 1997 to 2019, initially as a member of the Labour Party then as an independent from 2017.
+After serving in various ministerial positions, including Foreign Affairs, International Development, Education and Health under Prime Ministers Tony Blair and Gordon Brown from 2001 to 2010, Lewis was Shadow Secretary of State for Culture, Media and Sport until October 2011, when he was appointed Shadow Secretary of State for International Development. In the October 2013 Shadow Cabinet reshuffle, he became Shadow Secretary of State for Northern Ireland. Following Jeremy Corbyn's election as Labour leader in September 2015, Lewis was dismissed from the shadow cabinet.
+Lewis was suspended from the Labour Party in November 2017 after sexual misconduct allegations. He resigned from the Labour Party in December 2018, citing his concerns about antisemitism in the party and the leadership of Jeremy Corbyn. Lewis sat as an independent MP until the 2019 General Election, when he stood as an independent candidate in Bury South. During the campaign Lewis urged voters to support the Conservatives rather than himself when it became clear his candidature could allow Labour to win and inadvertently boost Corbyn's chances of becoming prime minister.
+
+--- 1 (source A) ---
+CLAIM: Known for their jaunty beat sound and Noone's often tongue-in-cheek vocal style, the Hermits charted with numerous transatlantic hits in the UK and in America, where they ranked as one of the most successful acts in the Beatles-led British Invasion .
+
+--- 2 (source A) ---
+CLAIM: Between March and August 1965 in the United States, the group logged twenty-four consecutive weeks in the Top Ten of Billboard's Hot 100 with five singles, including the two number ones "Mrs. Brown, You've Got a Lovely Daughter" and "I'm Henry VIII, I Am" .
+
+--- 3 (source A) ---
+CLAIM: Their other international hits in the 1960s include "I'm into Something Good" (the .
+
+--- 4 (source B) ---
+CLAIM: John Robert Louis Lee, Baron Lee of Trafford, DL (born 21 June 1942) is a British Liberal Democrat politician, who has sat as a life peer since 2006 .
+
+--- 5 (source B) ---
+CLAIM: He was previously a Conservative Member of Parliament (MP) from 1979 to 1992 .
+
+--- 6 (source C) ---
+CLAIM: Ivan Lewis (born 4 March 1967) is a British politician who served as Member of Parliament (MP) for Bury South from 1997 to 2019, initially as a member of the Labour Party then as an independent from 2017 .

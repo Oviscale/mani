@@ -1,6 +1,6 @@
 1: YES
 2: YES
 3: YES
-4: NO - *Does not mention experts' role in determining some results*
+4: YES
 5: YES
 6: YES

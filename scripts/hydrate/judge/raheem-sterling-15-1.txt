@@ -1,0 +1,48 @@
+For each numbered claim, decide whether the source text it names states that claim.
+
+Answer with one line per number and nothing else:
+  <number>: YES
+  <number>: NO - <the part the source does not state, in under 12 words>
+
+Say NO if the source does not mention it, if the source says something different,
+or if the claim joins two things the source does not join. Do not use any knowledge
+of your own. Judge each claim only against the source it names.
+
+=== SOURCE A ===
+The Football Association Youth Challenge Cup is an annual knockout football competition in domestic English football run by The Football Association for under-18 sides. Only those players between the age of 15 and 18 on 31 August of the current season are eligible to take part. It is dominated by the youth sides of professional teams, mostly from the Premier League, but attracts over 400 entrants from throughout the country.
+At the end of the Second World War the FA organised a Youth Championship for County Associations considering it the best way to stimulate the game among those youngsters not yet old enough to play senior football. The matches did not attract large crowds but outstanding players were selected for Youth Internationals and thousands were given the chance to play in a national contest for the first time. In 1951 it was realised that a competition for clubs would probably have a wider appeal. The FA Youth Challenge Cup (1952–53 season) was restricted to the youth teams of clubs, both professional and amateur, who were members of the FA.
+The notion of a youth cup was thought of by Sir Joe Richards, the late President of the Football League. He initially put forward the idea to the league clubs but they were not enthused; Richards then took the idea to the Football Association, who liked the idea and created the competition in the same year. The Youth Cup trophy itself was purchased by the Football League during World War II. However, they never found a use for it. Football League secretary Fred Howarth found the trophy in a cupboard at the Starkie Street office and handed it over to the Football Association.
+Manchester United are the competition's most successful club, winning it eleven times. The current holders are Manchester City, who defeated Manchester United 2–1 in the 2026 final.
+The tournament has served as a springboard into the professional game for many top British players. The likes of George Best, John Barnes, Ryan Giggs, David Beckham, Gary Neville, Frank Lampard, Michael Owen, Steven Gerrard, Jamie Carragher, Joe Cole, Wayne Rooney, Theo Walcott, Daniel Sturridge, Jack Wilshere, and Gareth Bale had all won the tournament or played in the final. The 1991–92 FA Youth Cup famously spawned the rise of Fergie's Fledglings.
+
+=== SOURCE B ===
+Anfield is a football stadium in the area of Anfield, Liverpool, England, which has been the home of Liverpool Football Club since their formation in 1892. The stadium has a seating capacity of 61,276, making it the fifth-largest football stadium in England. It was originally the home of Everton from 1884 to 1891 before they moved to Goodison Park after a dispute with Anfield owner and club president John Houlding, leading Houlding to form Liverpool F.C.
+The stadium has four stands: the Spion Kop, the Main Stand, the Sir Kenny Dalglish Stand, and the Anfield Road End. The record attendance of 61,905 was set at a match between Liverpool and Wolverhampton Wanderers in 1952. The ground converted to an all-seater stadium in 1994 as a result of the Taylor Report, which reduced its capacity. Two gates at the stadium are named after former Liverpool managers: Bill Shankly and Bob Paisley. Both managers have been honoured with statues outside the stadium: Shankly's unveiled in 1997 by the Kop Stand and Paisley's in 2020 by the Main Stand. The ground is 2 miles (3 km) from Liverpool Lime Street railway station.
+The club proposed relocating to a new stadium in the adjacent Stanley Park in 2002; after Fenway Sports Group acquired Liverpool in 2010, the decision was taken to expand Anfield instead. This extension opened to the public on 9 September 2016, increasing the stadium capacity to 54,074. Redevelopments were made to the Anfield Road Stand in 2024, which increased the stadium capacity to over 61,000.
+
+=== SOURCE C ===
+Anfield is a football stadium in the area of Anfield, Liverpool, England, which has been the home of Liverpool Football Club since their formation in 1892. The stadium has a seating capacity of 61,276, making it the fifth-largest football stadium in England. It was originally the home of Everton from 1884 to 1891 before they moved to Goodison Park after a dispute with Anfield owner and club president John Houlding, leading Houlding to form Liverpool F.C.
+The stadium has four stands: the Spion Kop, the Main Stand, the Sir Kenny Dalglish Stand, and the Anfield Road End. The record attendance of 61,905 was set at a match between Liverpool and Wolverhampton Wanderers in 1952. The ground converted to an all-seater stadium in 1994 as a result of the Taylor Report, which reduced its capacity. Two gates at the stadium are named after former Liverpool managers: Bill Shankly and Bob Paisley. Both managers have been honoured with statues outside the stadium: Shankly's unveiled in 1997 by the Kop Stand and Paisley's in 2020 by the Main Stand. The ground is 2 miles (3 km) from Liverpool Lime Street railway station.
+The club proposed relocating to a new stadium in the adjacent Stanley Park in 2002; after Fenway Sports Group acquired Liverpool in 2010, the decision was taken to expand Anfield instead. This extension opened to the public on 9 September 2016, increasing the stadium capacity to 54,074. Redevelopments were made to the Anfield Road Stand in 2024, which increased the stadium capacity to over 61,000.
+---
+Anfield is a football stadium in the area of Anfield, Liverpool, England, which has been the home of Liverpool Football Club since their formation in 1892. The stadium has a seating capacity of 61,276, making it the fifth-largest football stadium in England. It was originally the home of Everton from 1884 to 1891 before they moved to Goodison Park after a dispute with Anfield owner and club president John Houlding, leading Houlding to form Liverpool F.C.
+The stadium has four stands: the Spion Kop, the Main Stand, the Sir Kenny Dalglish Stand, and the Anfield Road End. The record attendance of 61,905 was set at a match between Liverpool and Wolverhampton Wanderers in 1952. The ground converted to an all-seater stadium in 1994 as a result of the Taylor Report, which reduced its capacity. Two gates at the stadium are named after former Liverpool managers: Bill Shankly and Bob Paisley. Both managers have been honoured with statues outside the stadium: Shankly's unveiled in 1997 by the Kop Stand and Paisley's in 2020 by the Main Stand. The ground is 2 miles (3 km) from Liverpool Lime Street railway station.
+The club proposed relocating to a new stadium in the adjacent Stanley Park in 2002; after Fenway Sports Group acquired Liverpool in 2010, the decision was taken to expand Anfield instead. This extension opened to the public on 9 September 2016, increasing the stadium capacity to 54,074. Redevelopments were made to the Anfield Road Stand in 2024, which increased the stadium capacity to over 61,000.
+
+--- 1 (source A) ---
+CLAIM: It is dominated by the youth sides of professional teams, mostly from the Premier League, but attracts over 400 entrants from throughout the country.
+
+--- 2 (source A) ---
+CLAIM: At the end of the Second World War the FA organised a Youth Championship for County Associations considering it the best way to stimulate the game among those youngsters not yet old enough to play senior football.
+
+--- 3 (source A) ---
+CLAIM: The matches did not attract large crowds but outstanding
+
+--- 4 (source B) ---
+CLAIM: Anfield is a football stadium in the area of Anfield, Liverpool, England, which has been the home of Liverpool Football Club since their formation in 1892 .
+
+--- 5 (source B) ---
+CLAIM: The stadium has a seating capacity of 61,276, making it the fifth-largest football stadium in England.
+
+--- 6 (source C) ---
+CLAIM: It was originally the home of Everton from 1884 to 1891 before they moved to Goodison Park after a dispute with Anfield owner and club president John Houlding, leading Houlding to form Liverpool F.C. The stadium has four stands: the Spion Kop, the Main Stand, the Sir Kenny Dalglish Stand, and the Anfield Road End.

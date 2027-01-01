@@ -1,0 +1,64 @@
+For each numbered claim, decide whether the source text it names states that claim.
+
+Answer with one line per number and nothing else:
+  <number>: YES
+  <number>: NO - <the part the source does not state, in under 12 words>
+
+Say NO if the source does not mention it, if the source says something different,
+or if the claim joins two things the source does not join. Do not use any knowledge
+of your own. Judge each claim only against the source it names.
+
+=== SOURCE A ===
+Carrow Road is a football stadium in Norwich, Norfolk, England, and is the home of EFL Championship club Norwich City. The stadium is east of the city, near Norwich railway station and the River Wensum.
+Norwich City originally played at Newmarket Road before moving to The Nest. When The Nest was deemed inadequate for the size of crowds it was attracting, the Carrow Road ground, named after the road on which it is located, was purpose-built by Norwich City in just 82 days and opened on 31 August 1935.
+The stadium has been altered and upgraded several times during its history, notably following a fire that destroyed the old City Stand in 1984. Having once accommodated standing supporters, the ground was all-seater from 1992 to 2024. Since the start of the 2024/25 season, safe standing has been introduced in both the Lower Barclay and the Snakepit. The ground's current capacity is 27,359. The stadium's record attendance since becoming an all-seater ground is 27,137, set during a Premier League match versus Newcastle United on 2 April 2016. In the days when fans could stand on terraces, Carrow Road saw a crowd of 43,984 when hosting Leicester City for an FA Cup match in 1963.
+Carrow Road has also hosted under-21 international football and a number of concerts, including performances by Elton John and George Michael. The Carrow Road site includes catering facilities and a Holiday Inn hotel offering rooms with views of the pitch.
+
+=== SOURCE B ===
+Dean Court, currently known as Vitality Stadium for sponsorship purposes, is a football stadium in Boscombe, a suburb of Bournemouth, Dorset, England, and is the home ground of AFC Bournemouth. The stadium has a capacity of 12,357.
+
+
+
+=== SOURCE C ===
+Raheem Shaquille Sterling (born 8 December 1994) is a professional footballer who plays as a winger. Born in Jamaica, he has played for the England national team.
+Sterling began his career at Queens Park Rangers, before signing for Liverpool in 2010. He was awarded the Golden Boy award in 2014. In July 2015, following a lengthy dispute over a new contract, he was signed by Manchester City in a transfer worth £49 million with add-ons, the highest transfer fee paid for an English player at the time. He went on to help City win consecutive Premier League titles in the 2017–18 and 2018–19 seasons. In the 2018–19 season, he was included in the PFA Premier League Team of the Year and won the PFA Young Player of the Year and FWA Footballer of the Year. He won two further Premier League titles with the club in 2020–21 and 2021–22, before signing for Chelsea in July 2022. Sterling is currently the all-time English top assist provider in the UEFA Champions League, with 23. He joined Arsenal on loan for the 2024–25 season before returning to Chelsea. After leaving Chelsea, he joined Dutch Eredivisie club Feyenoord as a free agent in February 2026. At the end of the 2025–26 season, Sterling le
+[…]
+0 victory at Swansea City on 22 April 2018, his most ever at this point in his career.
+
+
+==== 2018–2019: Domestic treble with City ====
+Following England's World Cup campaign, Sterling made an immediate return to the Manchester City starting line-up. On 12 August 2018, less than a month after starting in England's 2–0 loss against Belgium in the third place play-off, Sterling scored the opening goal in Manchester City's 2–0 away win against Arsenal. The strike was Sterling's 50th Premier League goal. On 4 November 2018, Sterling scored twice and made two assists in a 6–1 win against Southampton at home, scoring his 50th goal for Manchester City in all competitions in the process. In November 2018, he signed a three-year extension to keep him at City until 2023.
+In December 2018, Sterling alleged that sections of the media served to "fuel racism" with their portrayal of young black footballers. The comments emerged after Sterling was subjected to alleged racist abuse during City's 2–0 defeat at Chelsea.
+He began 2019 with a 2–1 win against Liverpool, where he assisted Leroy Sané's winning goal. On 6 January 2019, he scored a goal and assisted one in a 7–0 win against Rotherham, whic
+[…]
+e of 13 minutes – the fastest hat-trick of the season – to secure a 3–1 victory over Watford. He scored again in the return leg of Man City's Champions League clash with Schalke to help the club record a 7–0 (10–2) victory and equal the record for the largest winning margin in the knockout-phase of the competition. On 17 April 2019, Sterling scored two in Manchester City's 4–3 win over Tottenham Hotspur in their UEFA Champions League quarter-final second-leg; however, they were knocked out on away goals after losing 1–0 in the first leg. On 18 May 2019, Sterling scored twice as Manchester City defeated Watford 6–0 in the 2019 FA Cup final to clinch a domestic treble.
+In the 2018–19 season, he was included in the PFA Premier League Team of the Year and won the PFA Young Player of the Year and FWA Footballer of the Year.
+
+
+==== 2019–2020: Thirty-goal season ====
+
+In the 2019 FA Community Shield against Liverpool on 4 August, Sterling scored the opening goal of the match in an eventual 1–1 draw; Manchester City ultimately won the title 5–4 on penalties. In Manchester City's opening game of the 2019–20 Premier League, Sterling scored a second-half hat-trick – his third of the calendar 
+
+=== SOURCE D ===
+The Football Association Challenge Cup, more commonly known as the FA Cup, is an annual knockout football competition in domestic English football. First played during the 1871–72 season, it is the oldest national football competition in the world. It is organised by and named after the Football Association (the FA). A concurrent Women's FA Cup has been held since 1970.
+The competition is open to all eligible clubs down to level 9 of the English football league system, with level 10 clubs acting as stand-ins in the event of non-entries from above. A record 763 clubs competed in 2011–12. The tournament consists of 12 randomly drawn rounds followed by the semi-finals and the final. Entrants are not seeded, although a system of byes based on league level ensures higher ranked teams enter in later rounds – the minimum number of games needed to win, depending on which round a team enters the competition, ranges from six to fourteen.
+The first six rounds are the Qualifying Competition, and are contested by clubs in the National League System, levels 5 to 10 of the English football system, more commonly called non-League. 32 of these teams progress to the first round of the Competition Proper, meeting the first of the 48 professional teams from Leagues One and Two. The last entrants are the 20 Premier League and 24 Championship clubs, into the draw for the third round proper. In the modern era, only one non-League team has ever reached the quarter-finals, and teams below Level 2 have never reached the final. As a result, significant focus is given to the smaller teams who progress furthest, especially if they achieve an unlikely "giant-killing" victory.
+Winners receive the FA Cup trophy, of which there have been two designs and five actual cups; the latest is a 2014 replica of the second design, introduced in 1911. Winners also qualify for the UEFA Europa League (formerly for the UEFA Cup Winners' Cup until 1998–99 season) and a place in the upcoming FA Community Shield. Arsenal are the most successful club with fourteen titles, most recently in 2020. Additionally, their former manager Arsène Wenger holds the record for most tournament wins, having secured seven titles. Manchester City are the current holders, having defeated Chelsea 1–0 in the 2026 final.
+
+--- 1 (source A) ---
+CLAIM: The stadium has been altered and upgraded several times during its history, notably following a fire that destroyed the old City Stand in 1984.
+
+--- 2 (source A) ---
+CLAIM: Having once accommodated standing supporters, the
+
+--- 3 (source B) ---
+CLAIM: Dean Court, currently known as Vitality Stadium for sponsorship purposes, is a football stadium in Boscombe, a suburb of Bournemouth, Dorset, England, and is the home ground of AFC Bournemouth .
+
+--- 4 (source B) ---
+CLAIM: The stadium has a capacity of 12,357.
+
+--- 5 (source C) ---
+CLAIM: The Football Association Challenge Cup, more commonly known as the FA Cup, is an annual knockout football competition in domestic English football .
+
+--- 6 (source D) ---
+CLAIM: First played during the 1871–72 season, it is the oldest national football competition in the world.

@@ -1,6 +1,6 @@
-1: YES
+1: NO - inside (source states inside the vacuum tube)
 2: YES
-3: YES
+3: NO - Source C does not mention this
 4: YES
 5: YES
-6: NO - The source does not state the UNIVAC I was delivered to the Census Bureau on June 14, 1951; it only mentions the acceptance date (March 31, 1951) and dedication (June 14, 1951).
+6: YES

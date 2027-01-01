@@ -1,0 +1,50 @@
+For each numbered claim, decide whether the source text it names states that claim.
+
+Answer with one line per number and nothing else:
+  <number>: YES
+  <number>: NO - <the part the source does not state, in under 12 words>
+
+Say NO if the source does not mention it, if the source says something different,
+or if the claim joins two things the source does not join. Do not use any knowledge
+of your own. Judge each claim only against the source it names.
+
+=== SOURCE A ===
+Raheem Shaquille Sterling (born 8 December 1994) is a professional footballer who plays as a winger. Born in Jamaica, he has played for the England national team.
+Sterling began his career at Queens Park Rangers, before signing for Liverpool in 2010. He was awarded the Golden Boy award in 2014. In July 2015, following a lengthy dispute over a new contract, he was signed by Manchester City in a transfer worth £49 million with add-ons, the highest transfer fee paid for an English player at the time. He went on to help City win consecutive Premier League titles in the 2017–18 and 2018–19 seasons. In the 2018–19 season, he was included in the PFA Premier League Team of the Year and won the PFA Young Player of the Year and FWA Footballer of the Year. He won two further Premier League titles with the club in 2020–21 and 2021–22, before signing for Chelsea in July 2022. Sterling is currently the all-time English top assist provider in the UEFA Champions League, with 23. He joined Arsenal on loan for the 2024–25 season before returning to Chelsea. After leaving Chelsea, he joined Dutch Eredivisie club Feyenoord as a free agent in February 2026. At the end of the 2025–26 season, Sterling le
+[…]
+e of 13 minutes – the fastest hat-trick of the season – to secure a 3–1 victory over Watford. He scored again in the return leg of Man City's Champions League clash with Schalke to help the club record a 7–0 (10–2) victory and equal the record for the largest winning margin in the knockout-phase of the competition. On 17 April 2019, Sterling scored two in Manchester City's 4–3 win over Tottenham Hotspur in their UEFA Champions League quarter-final second-leg; however, they were knocked out on away goals after losing 1–0 in the first leg. On 18 May 2019, Sterling scored twice as Manchester City defeated Watford 6–0 in the 2019 FA Cup final to clinch a domestic treble.
+In the 2018–19 season, he was included in the PFA Premier League Team of the Year and won the PFA Young Player of the Year and FWA Footballer of the Year.
+
+
+==== 2019–2020: Thirty-goal season ====
+
+In the 2019 FA Community Shield against Liverpool on 4 August, Sterling scored the opening goal of the match in an eventual 1–1 draw; Manchester City ultimately won the title 5–4 on penalties. In Manchester City's opening game of the 2019–20 Premier League, Sterling scored a second-half hat-trick – his third of the calendar 
+[…]
+ defeated Watford 6–0 in the 2019 FA Cup final to clinch a domestic treble.
+In the 2018–19 season, he was included in the PFA Premier League Team of the Year and won the PFA Young Player of the Year and FWA Footballer of the Year.
+
+
+==== 2019–2020: Thirty-goal season ====
+
+In the 2019 FA Community Shield against Liverpool on 4 August, Sterling scored the opening goal of the match in an eventual 1–1 draw; Manchester City ultimately won the title 5–4 on penalties. In Manchester City's opening game of the 2019–20 Premier League, Sterling scored a second-half hat-trick – his third of the calendar year – in a 5–0 away win over West Ham, which put them top of the table on goal difference after one game. On 22 October 2019, Sterling scored his first UEFA Champions League hat-trick in a 5–1 win over Atalanta in the group stages of the 2019–20 season. CIES ranked Sterling as the second most valuable player in the world after Kylian Mbappe, with a value of £173.6 million. Former Barcelona player Xavi suggested that Sterling was among four players who could succeed Lionel Messi as "the best player in the world". The Guardian ranked Sterling as 8th best player in the world for their 2019 list.
+---
+The 2019 EFL Cup final was an association football match that took place on 24 February 2019 at Wembley Stadium in London, England, to determine the winners of the 2018–19 EFL Cup. It was contested by Chelsea and holders Manchester City, who retained their title with a 4–3 victory on penalties following a 0–0 draw after extra time; it was the first time Manchester City had successfully defended a title. As winners, they would have entered the second qualifying round of the 2019–20 UEFA Europa League, but instead qualified directly for the 2019–20 UEFA Champions League by finishing first in the 2018–19 Premier League. The final was also a rematch of that season's FA Community Shield which Manchester City won 2–0.
+
+=== SOURCE B ===
+The English Football League Cup, often referred to as the League Cup and officially known as the Carabao Cup as a result of a sponsorship deal with Carabao,  is an annual knockout competition in men's domestic football in England.
+Organised by the English Football League (EFL), it is open to any club within the top four levels of the English football league system (92 clubs in total) comprising the top-level Premier League, and the three divisions of the English Football League's own league competition (Championship, League One and League Two).
+First held in 1960–61 as the Football League Cup, it is one of two major domestic knockout trophies in English football, alongside the FA Cup, and one of the three top-tier domestic football competitions in England, alongside the Premier League and FA Cup. It concludes in late February, long before the other two major competitions, both of which end in May. It was introduced by the league as a response to the increasing popularity of European football, and also as a means of challenging the Football Association's position of power by giving the League an additional asset in negotiations. It also took advantage of the roll-out of floodlights, allowing fixtures to be played as midweek evening games. With the renaming of the Football League as the English Football League in 2016, the tournament was rebranded as the EFL Cup from the 2016–17 season onwards.
+The tournament is played over seven rounds, with single-leg ties throughout, except for the semi-finals, which have home and away legs. The final is held at Wembley Stadium, the only leg in the competition played at a neutral venue and on a weekend (Sunday). The first two rounds are split into North and South sections, and a system of byes based on league level ensures higher-ranked teams enter in later rounds and defers the entry of teams still involved in Europe.
+Winners not only receive the EFL Cup (of which there have been three designs, the current one also being the original), but also qualify for European football. From 1966–67 until 1971–72 the winners received a place in the Inter-Cities Fairs Cup, from 1972–73 until the 2019–20 season in the UEFA Europa League (formerly the UEFA Cup) and since the 2020–21 season in the UEFA Conference League. Should the winner also qualify for Europe through other means at the end of the season, this place is transferred to the highest-placed Premier League team that has not already qualified for European competition. The most successful club in the competition is Liverpool, with 10 titles. The current champions are Manchester City, who defeated Arsenal in the 2026 final to claim their ninth title. Swansea City are the only Welsh team to win the title, doing so in the 2012–13 season.
+
+--- 1 (source A) ---
+CLAIM: The final was also a rematch of that season's FA Community Shield which Man .
+
+--- 2 (source B) ---
+CLAIM: The English Football League Cup, often referred to as the League Cup and officially known as the Carabao Cup as a result of a sponsorship deal with Carabao, is an annual knockout competition in men's domestic football in England .
+
+--- 3 (source B) ---
+CLAIM: Organised by the English Football League (EFL), it is open to any club within the top four levels of the English football league system (92 clubs in total) comprising the top-level Premier League, and the three divisions of the English Football League's own league competition (Championship, League One and League Two).
+
+--- 4 (source B) ---
+CLAIM: First held in 1960–61 as the Football League Cup, it is one of two major domestic knockout trophies in English football, alongside the FA Cup, and on

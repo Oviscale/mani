@@ -1,0 +1,6 @@
+1: YES
+2: YES
+3: YES
+4: YES
+5: NO - the rest of the sentence after formally
+6: YES

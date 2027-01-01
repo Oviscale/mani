@@ -1,0 +1,43 @@
+For each numbered claim, decide whether the source text it names states that claim.
+
+Answer with one line per number and nothing else:
+  <number>: YES
+  <number>: NO - <the part the source does not state, in under 12 words>
+
+Say NO if the source does not mention it, if the source says something different,
+or if the claim joins two things the source does not join. Do not use any knowledge
+of your own. Judge each claim only against the source it names.
+
+=== SOURCE A ===
+Kwame Nkrumah ( KWAH-may ən-KROO-mə; born Francis Nwia Kofi Nkrumah; 21 September 1909 – 27 April 1972) was a Ghanaian politician, political theorist and revolutionary. He served as Prime Minister of the Gold Coast from 1952 until 1957, when it gained independence from the United Kingdom under the present name. He was then the first prime minister of independent Ghana (1957–1960), and subsequently president of Ghana from 1957 until he was deposed in the coup d'état in 1966. An influential advocate of Pan-Africanism, Nkrumah was a founding member of the Organisation of African Unity (OAU) and winner of the Lenin Peace Prize from the Soviet Union in 1962.
+After twelve early years abroad pursuing higher education, developing his political philosophy, and organising with other diasporic pan-Africanists, Nkrumah returned to the Gold Coast to begin his political career as an advocate of national independence. He formed the Convention People's Party, which achieved rapid success through its unprecedented appeal to the common voter. He became prime minister in 1952 and retained the position when he led Ghana to independence from the United Kingdom in 1957, a first in sub-Saharan Africa at the time. In 1960, Ghanaians approved a new constitution and elected Nkrumah as president.
+His administration was primarily socialist as well as nationalist. It funded national industrial and energy projects, developed a strong national education system and promoted a pan-Africanist culture. Nkrumah had a vision to consolidate African countries under a single continental leadership (that was socialist in nature) with himself as president of this bloc. Under Nkrumah, Ghana played a leading role in African international relations and the Pan-Africanist movement during Africa's decolonisation period, supporting numerous liberation struggles. The anti-socialist Western nations saw the Kwame Nkrumah Ideological Institute (KNII) as a sympathetic base for military support to African nationalists and hence as a problematic threat.
+After an alleged assassination plot against him, coupled with increasingly difficult local economic conditions, Nkrumah's government became increasingly authoritarian in the 1960s, as he repressed political opposition and conducted elections that were neither free nor fair. In 1964, a constitutional amendment made Ghana a one-party state, with Nkrumah as president for life of both the nation and its party. He fostered a personality cult, forming ideological institutes and adopting the title of "Osagyefo." The KNII served the purpose of spreading propaganda and the ideology of Nkrumah's own version of scientific socialism known as Nkrumaism. 
+On 24 February 1966, while Nkrumah was away on a state visit to Beijing, the military, with the support of the USA, seized power in Ghana in a coup d'état by the National Liberation Council. Complicity on the part of the United States' Central Intelligence Agency has been claimed, including by former agents, but never fully verified. Nkrumah lived the rest of his life in Guinea, where he was named honorary co-president. In 1999, he was voted BBC African of the millennium.
+
+=== SOURCE B ===
+The Convention People's Party (CPP) is a socialist political party in Ghana based on the ideas of the first President of Ghana, Kwame Nkrumah. The CPP was formed in June 1949 after Nkrumah broke away from the United Gold Coast Convention (UGCC).
+
+=== SOURCE C ===
+The British West Indies (BWI) were the territories in the West Indies under British rule, including Anguilla, the Cayman Islands, the Turks and Caicos Islands, Montserrat, the British Virgin Islands, Bermuda, Antigua and Barbuda, the Bahamas, Barbados, Dominica, Grenada, Jamaica, Saint Kitts and Nevis, Saint Lucia, Saint Vincent and the Grenadines, British Honduras, British Guiana and Trinidad and Tobago. 
+The Kingdom of England first established colonies in the region during the 17th century. Financed by valuable extractive commodities such as sugar production, the colonies were also at the centre of the Atlantic slave trade, with around 2.3 million slaves being brought to the British West Indies. The colonies also served as bases to project the power of the British Empire through the Royal Navy and Britain's Merchant Marine, and to expand and protect British overseas trade. Before the decolonization of the Americas in the later 1950s and 1960s, the term "British West Indies" was regularly used to include all British colonies in the region as part of the British Empire. Following the independence of most of the territories from the United Kingdom, the term Commonwealth Caribbean is now used.
+In 1912, the British government divided their territories into different colonies: The Bahamas, Barbados, British Guiana, British Honduras, Jamaica (with its dependencies the Turks and Caicos Islands and the Cayman Islands), Trinidad and Tobago, the Windward Islands, and the Leeward Islands. Between 1958 and 1962, all of the island territories except the British Virgin Islands, the Bahamas and Bermuda were organised into the West Indies Federation. It was hoped that the Federation would become independent as a single nation, but it had limited powers and faced many practical problems. Consequently, the West Indies Federation was dissolved in 1962.
+The territories are now fully independent sovereign states, except for five – Anguilla, the British Virgin Islands, the Cayman Islands, Montserrat, and the Turks and Caicos Islands – which remain British Overseas Territories, as does Bermuda. All remain within the Commonwealth of Nations. They also established the Caribbean Community, and many of the nations have joined various international bodies, such as the Organization of American States, the Association of Caribbean States, the World Trade Organization, the United Nations, and the Caribbean Development Bank among others.
+
+--- 1 (source A) ---
+CLAIM: He served as Prime Minister of the Gold Coast from 1952 until 1957, when it gained independence from the United Kingdom under the present name .
+
+--- 2 (source A) ---
+CLAIM: He was then the first prime minister of independent Ghana (1957–1960), and subsequently president of Ghana from 1957 until he was deposed in the coup d'état in 1966 .
+
+--- 3 (source A) ---
+CLAIM: An influential advocate of Pan-Africanism, Nkrumah was a founding member of the Organisation of African Unity (OAU) and winner of the Lenin Peace Prize from the Soviet Union in 1962 .
+
+--- 4 (source B) ---
+CLAIM: The Convention People's Party (CPP) is a socialist political party in Ghana based on the ideas of the first President of Ghana, Kwame Nkrumah .
+
+--- 5 (source B) ---
+CLAIM: The CPP was formed in June 1949 after Nkrumah broke away from the United Gold Coast Convention (UGCC) .
+
+--- 6 (source C) ---
+CLAIM: The British West Indies (BWI) were the territories in the West Indies under British rule, including Anguilla, the Cayman Islands, the Turks and Caicos Islands, Montserrat, the British Virgin Islands, Bermuda, Antigua and Barbuda, the Bahamas, Barbados, Dominica, Grenada, Jamaica, Saint Kitts and Nevis, Saint Lucia, Saint Vincent and the Grenadines, British Honduras, British Guiana and Trinidad and Tobago .

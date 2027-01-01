@@ -1,0 +1,40 @@
+For each numbered claim, decide whether the source text it names states that claim.
+
+Answer with one line per number and nothing else:
+  <number>: YES
+  <number>: NO - <the part the source does not state, in under 12 words>
+
+Say NO if the source does not mention it, if the source says something different,
+or if the claim joins two things the source does not join. Do not use any knowledge
+of your own. Judge each claim only against the source it names.
+
+=== SOURCE A ===
+Andrew Francis Bennett (9 March 1939 – 15 December 2024) was a British Labour Party politician. He was the Member of Parliament (MP) for Stockport North from 1974 to 1983, and then for Denton and Reddish from 1983 to 2005.
+
+
+
+=== SOURCE B ===
+Claude Blair,  (30 November 1922 – 21 February 2010) was a British museum curator and scholar, who specialised in European arms and armour. He is particularly known for his book European Armour: circa 1066 to circa 1700 (1958). He worked in the Royal Armouries at the Tower of London from 1951 to 1956, before moving to the Department of Metalwork at the Victoria and Albert Museum, where he remained until his retirement as Keeper of Metalwork in 1982. He was active in church conservation, and served as a Vice-President of the Society of Antiquaries of London from 1990 to 1993.
+
+=== SOURCE C ===
+Kim Dion Booth (born 1951) is a former Australian politician. He was the leader of the Tasmanian Greens from April 2014 to May 2015, and represented the Division of Bass in the Tasmanian House of Assembly.
+
+
+
+--- 1 (source A) ---
+CLAIM: He was the Member of Parliament (MP) for Stockport North from 1974 to 1983, and then for Denton and Reddish from 1983 to 2005 .
+
+--- 2 (source B) ---
+CLAIM: Claude Blair, (30 November 1922 – 21 February 2010) was a British museum curator and scholar, who specialised in European arms and armour .
+
+--- 3 (source B) ---
+CLAIM: He is particularly known for his book European Armour: circa 1066 to circa 1700 (1958) .
+
+--- 4 (source B) ---
+CLAIM: He worked in the Royal Armouries at the Tower of London from 1951 to 1956, before moving to the Department of Metalwork at the Victoria and Albert Museum, where he remained until his retirement as Keeper of Metalwork in 1982 .
+
+--- 5 (source B) ---
+CLAIM: He was active in church conservation, and served as a Vice-President of the Society of Antiquaries of London from 1990 to 1993 .
+
+--- 6 (source C) ---
+CLAIM: Kim Dion Booth (born 1951) is a former Australian politician .

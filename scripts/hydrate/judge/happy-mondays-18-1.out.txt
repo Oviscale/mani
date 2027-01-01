@@ -1,6 +1,5 @@
 1: YES
-2: NO - *He did not produce Happy Mondays' first album*
+2: YES
 3: YES
-4: NO - *Source B omits Happy Mondays*
+4: NO - the list of artists omitting The Rolling Stones
 5: YES
-6: YES

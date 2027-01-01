@@ -1,0 +1,42 @@
+For each numbered claim, decide whether the source text it names states that claim.
+
+Answer with one line per number and nothing else:
+  <number>: YES
+  <number>: NO - <the part the source does not state, in under 12 words>
+
+Say NO if the source does not mention it, if the source says something different,
+or if the claim joins two things the source does not join. Do not use any knowledge
+of your own. Judge each claim only against the source it names.
+
+=== SOURCE A ===
+The Most Excellent Order of the British Empire is a British order of chivalry, rewarding valuable service in a wide range of useful activities. It comprises six classes of appointments across both civil and military divisions, the most senior two of which make the recipient either a knight if male or a dame if female. 
+The order was established on 4 June 1917 by King George V, who created the order to recognise "such persons, male or female, as may have rendered or shall hereafter render important services to Our Empire". Equal recognition was to be given for services rendered in the UK and overseas. The order was retained after the decline of the British Empire in the second half of the 20th century. The majority of recipients are UK citizens, though a number of Commonwealth realms outside the UK continue to make appointments to the order. Honorary appointments may be made to citizens of other nations of which the order's sovereign is not the head of state.
+Appointments are announced in The Gazette.
+
+=== SOURCE B ===
+The 2024 King's Birthday Honours are appointments by some of the 15 Commonwealth realms of King Charles III to various orders and honours to reward and highlight good works by citizens of those countries. The Birthday Honours are awarded as part of the King's Official Birthday celebrations during the month of June.
+The King appoints members to the orders upon the advice of his ministers. However, the Order of the Garter, the Order of the Thistle, the Order of Merit and the Royal Victorian Order are bestowed solely by the Sovereign.
+
+=== SOURCE C ===
+Oldham () is a town in Greater Manchester, England. It lies amongst the Pennines on elevated ground between the rivers Irk and Medlock, 5 miles (8 km) southeast of Rochdale, and 7 miles (11 km) northeast of Manchester City Centre. It is the administrative centre of the Metropolitan Borough of Oldham, which had a population of 242,003 in 2021.
+Within the boundaries of the historic county of Lancashire, and with little early history to speak of, Oldham rose to prominence in the 19th century as an international centre of textile manufacture. It was a boomtown of the Industrial Revolution, and among the first ever industrialised towns, rapidly becoming "one of the most important centres of cotton and textile industries in England." At its zenith, it was the most productive cotton spinning mill town in the world, producing more cotton than France and Germany combined. Oldham's textile industry fell into decline in the mid-20th century; the town's last mill closed in 1998.
+The demise of textile processing in Oldham depressed and heavily affected the local economy. The town centre is the focus of a project that aims to transform Oldham into a centre for further education and the performing arts. It is, however, still distinguished architecturally by the surviving cotton mills and other buildings associated with that industry.
+In the 2021 United Kingdom census Oldham built-up area subdivision, as defined by the Office for National Statistics, had a population of 110,718 and an area of 1,639 hectares (6.33 sq mi), giving a population density of 67.57 inhabitants per hectare (17,500/sq mi), while the Borough of Oldham had a population of 242,003, an area of 1,424 hectares (5.50 sq mi), and a population density of 17.29 inhabitants per hectare (4,480/sq mi).
+
+--- 1 (source A) ---
+CLAIM: Equal recognition was to be given for services rendered in the UK and overseas .
+
+--- 2 (source B) ---
+CLAIM: The 2024 King's Birthday Honours are appointments by some of the 15 Commonwealth realms of King Charles III to various orders and honours to reward and highlight good works by citizens of those countries .
+
+--- 3 (source B) ---
+CLAIM: The Birthday Honours are awarded as part of the King's Official Birthday celebrations during the month of June .
+
+--- 4 (source B) ---
+CLAIM: The King appoints members to the orders upon the advice of his ministers .
+
+--- 5 (source B) ---
+CLAIM: However, the Order of the Garter, the Order of the Thistle, the Order of Merit and the Royal Victorian Order are bestowed solely by the Sovereign .
+
+--- 6 (source C) ---
+CLAIM: Oldham is a town in Greater Manchester, England .

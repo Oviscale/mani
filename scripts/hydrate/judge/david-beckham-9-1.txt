@@ -28,20 +28,27 @@ Kanchelskis began his career with his hometown team Zirka Kirovohrad in 1986, be
 After his playing career had finished, Kanchelskis became the general director of Nosta Novotroitsk in 2008, before moving into club management in 2010, managing Torpedo-ZIL Moscow and Ufa in Russia, and then Latvian team Jūrmala in 2014 for three months. In 2016, Kanchelskis returned to management with Solyaris Moscow, and between 2018 and 2020, he had two spells in charge of Navbahor Namangan in Uzbekistan.
 Internationally, Kanchelskis represented three different teams. He first played for the Soviet Union in 1989, and scored the nations' last ever goal before the dissolution of the Soviet Union in 1991. During 1992, he played for the CIS, a brief association of former Soviet republics, who he represented at UEFA Euro 1992. Following the tournament, he elected to represent Russia rather than Ukraine, the country of his birth. After boycotting the team for the 1994 FIFA World Cup, he returned and played for Russia during Euro 1996, and won his last cap in 1998. Overall, Kanchelskis was capped 59 times, scoring seven goals. In his youth career for the Soviet Union U21 team, he won the European U21 Championship in 1990.
 
---- 1 (source A) ---
-CLAIM: Associazione Calcio Milan is an Italian professional football club based in Milan, Lombardy, founded in 1899 and competing in Serie A .
+=== SOURCE D ===
+Sir Alexander Chapman Ferguson (born 31 December 1941), also known as Sir Alex or by the nickname Fergie,  is a Scottish former professional football manager and player, best known for managing Manchester United from 1986 to 2013. Widely regarded as one of the greatest managers of all time, Ferguson has won more trophies than any other manager in the history of football. He is often credited for valuing youth during his time at Manchester United, particularly in the 1990s with the "Class of '92", who contributed to making the club one of the most successful in the world.
+Ferguson played as a forward for several Scottish clubs, including Dunfermline Athletic and Rangers, and was a Scottish international, earning four caps. While playing for Dunfermline, he was the top goalscorer in the Scottish league during the 1965–66 season. Towards the end of his playing career, he also worked as a coach, then started his managerial career with East Stirlingshire and St Mirren. Ferguson then enjoyed a highly successful period as manager of Aberdeen, winning three Scottish league championships, four Scottish Cups and both the UEFA Cup Winners' Cup and the UEFA Super Cup in 1983. He briefly managed Scotland following the death of Jock Stein, taking the team to the 1986 World Cup.
+Ferguson was appointed manager of Manchester United in November 1986. During his 26 years with Manchester United, he won 38 trophies, including 13 Premier League titles, five FA Cups, and two UEFA Champions League titles, in 1999, which completed the first continental treble by an English club, and in 2008. He was knighted in the 1999 Queen's Birthday Honours list for his services to the game. He was among the inaugural inductees into the English Football Hall of Fame in 2002, and the Scottish Football Hall of Fame in 2004. He is the longest-serving manager of Manchester United, having overtaken Sir Matt Busby's record on 19 December 2010. He retired from management at the end of the 2012–13 season, having won the Premier League in his final season.
 
---- 2 (source A) ---
+
+
+--- 1 (source A) ---
 CLAIM: The club's home stadium is the San Siro, built by Milan's second chairman Piero Pirelli, which has been shared with Inter Milan since 1947 and has a capacity of 75,817 .
 
---- 3 (source B) ---
+--- 2 (source B) ---
 CLAIM: The Ballon d'Or is an annual association football award presented by French magazine France Football since 1956 to honour the player judged to have performed the best over the previous season .
 
---- 4 (source B) ---
+--- 3 (source B) ---
 CLAIM: Conceived by sports writers Gabriel Hanot and Jacques Ferran, the award was based exclusively on voting by football journalists up until 2006 and originally awarded only to players from Europe .
 
---- 5 (source C) ---
+--- 4 (source C) ---
 CLAIM: Andrei Antanasovich Kanchelskis is a Russian professional football coach and former player who won two Premier League titles, the FA Cup, the Football League Cup, two FA Charity Shields and the European Super Cup with Manchester United .
 
---- 6 (source C) ---
-CLAIM: He began his career with Zirka Kirovohrad in 1986 before transferring to Dynamo Kyiv and later to Rangers where he won the Scottish Premier League, Scottish Cup and Scottish League Cup twice each .
+--- 5 (source D) ---
+CLAIM: Sir Alexander Chapman Ferguson is a Scottish former professional football manager and player best known for managing Manchester United from 1986 to 2013 .
+
+--- 6 (source D) ---
+CLAIM: Widely regarded as one of the greatest managers of all time, Ferguson won more trophies than any other manager in the history of football and is often credited for valuing youth during his time at Manchester United, particularly in the 1990s with the "Class of '92" .

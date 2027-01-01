@@ -1,0 +1,59 @@
+For each numbered claim, decide whether the source text it names states that claim.
+
+Answer with one line per number and nothing else:
+  <number>: YES
+  <number>: NO - <the part the source does not state, in under 12 words>
+
+Say NO if the source does not mention it, if the source says something different,
+or if the claim joins two things the source does not join. Do not use any knowledge
+of your own. Judge each claim only against the source it names.
+
+=== SOURCE A ===
+Christian Christiansen (9 October 1843– 28 November 1917) was a Danish physicist.
+Christiansen first taught at the local polytechnical school. In 1886, he was appointed to a chair for physics at the University of Copenhagen.
+He mainly studied radiant heat and optical dispersion, discovering the Christiansen effect  and the Christiansen filter. Around 1917, he discovered the anomalous dispersion of numerous dyes, including aniline red (fuchsine), by recording absorption spectra.
+In 1884, he confirmed the Stefan–Boltzmann law.
+Christiansen was elected a member of the Royal Swedish Academy of Sciences in 1902.
+He was doctoral advisor to Niels Bohr. In 1912, he retired and Martin Knudsen became professor.
+
+=== SOURCE B ===
+Niels Henrik David Bohr (; Danish: [ˈne̝ls ˈpoɐ̯ˀ]; 7 October 1885 – 18 November 1962) was a Danish theoretical physicist who made foundational contributions to understanding atomic structure and quantum theory, for which he received the Nobel Prize in Physics in 1922. He was also a philosopher and a promoter of scientific research.
+Bohr developed the Bohr model of the atom, in which he proposed that energy levels of electrons are discrete and that the electrons revolve in stable orbits around the atomic nucleus but can jump from one energy level (or orbit) to another. Although the Bohr model has been supplanted by other models, its underlying principles remain valid. He conceived the principle of complementarity: that items could be separately analysed in terms of contradictory properties, like behaving as a wave or a stream of particles. The notion of complementarity dominated Bohr's thinking in both science and philosophy.
+Bohr founded the Institute of Theoretical Physics at the University of Copenhagen, now known as the Niels Bohr Institute, which opened in 1920. Bohr mentored and collaborated with physicists including Hans Kramers, Oskar Klein, George de Hevesy, and Werner Hei
+[…]
+was a series of seven lectures given by Bohr from 12 to 22 June 1922 at the Institute of Theoretical Physics in Göttingen. These were the Wolfskehl Lectures, funded by the Wolfskehl Foundation. Taking place in the fortnight leading up to the Göttingen International Handel Festival, it became known as the Bohr Festival. In 1991, Friedrich Hund suggested that James Franck was responsible for the comparison. In the lectures, Bohr outlined the current development of the Bohr-Sommerfeld theory, remarking "how incomplete and uncertain everything still is".
+In 1922, Bohr was awarded the Nobel Prize in Physics "for his services in the investigation of the structure of atoms and of the radiation emanating from them". The award thus recognised both the trilogy and his early leading work in the emerging field of quantum mechanics. For his Nobel lecture, Bohr gave his audience a comprehensive survey of what was then known about the structure of the atom, including the correspondence principle, which he had formulated. This states that the behaviour of systems described by quantum theory reproduces classical physics in the limit of large quantum numbers.
+The discovery of Compton scattering by A
+[…]
+n Physics "for his services in the investigation of the structure of atoms and of the radiation emanating from them". The award thus recognised both the trilogy and his early leading work in the emerging field of quantum mechanics. For his Nobel lecture, Bohr gave his audience a comprehensive survey of what was then known about the structure of the atom, including the correspondence principle, which he had formulated. This states that the behaviour of systems described by quantum theory reproduces classical physics in the limit of large quantum numbers.
+The discovery of Compton scattering by Arthur Holly Compton in 1923 convinced most physicists that light was composed of photons and that energy and momentum were conserved in collisions between electrons and photons. In 1924, Bohr, Kramers, and John C. Slater, an American physicist working at the Institute in Copenhagen, proposed the Bohr–Kramers–Slater theory (BKS). It was more of a program than a full physical theory, as the ideas it developed were not worked out quantitatively. The BKS theory became the final attempt at understanding the interaction of matter and electromagnetic radiation on the basis of the old quantum theory, 
+
+=== SOURCE C ===
+The Bohr–Van Leeuwen theorem states that when statistical mechanics and classical mechanics are applied consistently, the thermal average of the magnetization is always zero. This makes magnetism in solids solely a quantum mechanical effect and means that classical physics cannot account for paramagnetism, diamagnetism and ferromagnetism. The inability of classical physics to explain triboelectricity also stems from the Bohr–Van Leeuwen theorem.
+
+
+
+=== SOURCE D ===
+Carlsberg (IPA: [ˈkʰɑˀlsˌpɛɐ̯ˀ]; Danish: Carlsberg Byen, lit. 'The Carlsberg Town') is an area located straddling the border of Valby and Vesterbro districts in central Copenhagen, Denmark approximately 2.4 km from the City Hall Square. The area emerged when J.C. Jacobsen founded his original brewery in the district in 1847. The first brewing took place on 11 November 1847 and production continued until 30 October 2008, when production was moved to Fredericia in Jutland. The Jacobsen House Brewery is however still located in the district and produces specialty beers. The entire brewery grounds spread over more than 30 hectares and is currently being transformed into a new city district in Copenhagen.
+The area is dominated by numerous historic and restored 19th- and early 20th-century buildings, many of which have lavish ornamentations, as well as two historic gardens. The buildings have served a wide array of original functions, some of which are not immediately associated with the production of beer. These include a lighthouse, stables, Italianate villas and a museum.
+After the decision was made to close the brewery, plans were launched to redevelop the area into a new district. A master plan for the area draws on inspiration from classical, dense city centers with short, winding streets, passageways and small squares. It will also feature ten slim towers. The planned district will aim at sustainability and an active urban life. The plan won the master planning category at the 2009 World Architecture Festival.
+
+
+
+--- 1 (source A) ---
+CLAIM: He was doctoral advisor to Niels Bohr.
+
+--- 2 (source A) ---
+CLAIM: In 1912, he retired and Martin Knudsen became his successor.
+
+--- 3 (source B) ---
+CLAIM: The Bohr–Van Leeuwen theorem states that when statistical mechanics and classical mechanics are applied consistently, the thermal average of the magnetization is always zero .
+
+--- 4 (source C) ---
+CLAIM: This makes magnetism in solids solely a quantum mechanical effect and means that classical physics cannot account for paramagnetism, diamagnetism and ferromagnetism.
+
+--- 5 (source C) ---
+CLAIM: The inability of classical physics to explain triboelectricity also stems from the Bohr–Van Leeuwen theorem.
+
+--- 6 (source D) ---
+CLAIM: Carlsberg is an area located straddling the border of Valby and Vesterbro districts in central Copenhagen, Denmark approximately 2.4 km from the City Hall Square .

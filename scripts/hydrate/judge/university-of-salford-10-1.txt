@@ -1,0 +1,107 @@
+For each numbered claim, decide whether the source text it names states that claim.
+
+Answer with one line per number and nothing else:
+  <number>: YES
+  <number>: NO - <the part the source does not state, in under 12 words>
+
+Say NO if the source does not mention it, if the source says something different,
+or if the claim joins two things the source does not join. Do not use any knowledge
+of your own. Judge each claim only against the source it names.
+
+=== SOURCE A ===
+John Cooper Clarke (born 25 January 1949), also known as JCC and "The Bard of Salford", is an English performance poet and comedian who was often referred to as a "punk poet" in the late 1970s. In the late 1970s and early 1980s, he released several albums and performed on stage with punk and post-punk bands and has continued to write and perform since. The title of his first poetry anthology, Ten Years in an Open Necked Shirt, published in 1982, was also used for a documentary film about him in the same year.
+Clarke has been an influence on many later artists, including Arctic Monkeys. In 2013, he was presented with an honorary doctorate by the University of Salford. As of 2025, he has released three anthologies of poetry and a memoir, as well as many albums and singles, and continues to perform regularly.
+
+=== SOURCE B ===
+The University of Salford is a public research university located in Salford, Greater Manchester, England, 1 mile (1.6 kilometres) west of Manchester city centre. The Royal Technical Institute, Salford, which opened in 1896, became a College of Advanced Technology in 1956 and gained university status in 1967, following the Robbins Report into higher education.
+It has 26,030 students (2024/25) and is in 160 acres (65 hectares) of parkland on the banks of the River Irwell.
+
+
+== History ==
+
+
+=== Origins of the Royal Technical Institute ===
+
+The university's origins can be traced to the opening in 1896 of the Royal Technical Institute, Salford, a merger of Salford Working Men's College (founded in 1858) and Pendleton Mechanics' Institute (founded in 1850). The Royal Technical Institute received royal letters after the then-Duke and Duchess of York (later King George V and Queen Mary) officiated at its opening ceremony, an event commemorated in the university's Redbrick Peel Building and which allowed 'Royal' to be appended to the name of the institute.
+At the start of the 20th century, mechanical engineering, chemical works, textiles and construction dominated the industrial scene in S
+[…]
+oyal Charter.
+
+
+=== University status ===
+The Royal College of Advanced Technology became the University of Salford on 10 February 1967, when Queen Elizabeth II handed over the institution's Royal Charter. A multistorey chemistry tower was built in the 1960s between the Peel Building and the Salford Library, Museum and Art Gallery, but it was pulled down in the 1980s due to the damage it was causing to the foundations of these nearby buildings. The first Vice-Chancellor was Clifford Whitworth, after whom the university's main library is named. The first Chancellor was Prince Philip, Duke of Edinburgh, who remained the university's chancellor until 1991. Prince Philip took a keen interest in the university and he visited the university's award-winning acoustics laboratories in 2008. The breakaway University College Salford merged with the University of Salford in 1996, to form a single institution.
+On 5 September 2016, Salford was represented for the third time on University Challenge and faced the Open University. The all male team, who sported the poet John Cooper Clarke as a mascot lost 210 to 115 points.
+
+
+== Campus and facilities ==
+
+The main Peel Park campus is less than 1.5 m
+[…]
+inburgh, who remained the university's chancellor until 1991. Prince Philip took a keen interest in the university and he visited the university's award-winning acoustics laboratories in 2008. The breakaway University College Salford merged with the University of Salford in 1996, to form a single institution.
+On 5 September 2016, Salford was represented for the third time on University Challenge and faced the Open University. The all male team, who sported the poet John Cooper Clarke as a mascot lost 210 to 115 points.
+
+
+== Campus and facilities ==
+
+The main Peel Park campus is less than 1.5 miles (2.4 kilometres) from Manchester city centre on the banks of the River Irwell, adjacent to Peel Park, possibly the first public park in the world, which opened on 22 August 1846. A former president of the Students' Union described Salford in 2007 as "a relaxed campus close to Manchester, but cheaper and greener." 
+Salford Crescent railway station is adjacent to the campus, and high frequency bus services operate to Manchester, Salford and Bolton and Liverpool. There are other university facilities within a mile of the main campus, namely the Frederick Road and Adelphi campuses. Most of th
+
+=== SOURCE C ===
+The University of Salford is a public research university located in Salford, Greater Manchester, England, 1 mile (1.6 kilometres) west of Manchester city centre. The Royal Technical Institute, Salford, which opened in 1896, became a College of Advanced Technology in 1956 and gained university status in 1967, following the Robbins Report into higher education.
+It has 26,030 students (2024/25) and is in 160 acres (65 hectares) of parkland on the banks of the River Irwell.
+
+
+== History ==
+
+
+=== Origins of the Royal Technical Institute ===
+
+The university's origins can be traced to the opening in 1896 of the Royal Technical Institute, Salford, a merger of Salford Working Men's College (founded in 1858) and Pendleton Mechanics' Institute (founded in 1850). The Royal Technical Institute received royal letters after the then-Duke and Duchess of York (later King George V and Queen Mary) officiated at its opening ceremony, an event commemorated in the university's Redbrick Peel Building and which allowed 'Royal' to be appended to the name of the institute.
+At the start of the 20th century, mechanical engineering, chemical works, textiles and construction dominated the industrial scene in S
+[…]
+inburgh, who remained the university's chancellor until 1991. Prince Philip took a keen interest in the university and he visited the university's award-winning acoustics laboratories in 2008. The breakaway University College Salford merged with the University of Salford in 1996, to form a single institution.
+On 5 September 2016, Salford was represented for the third time on University Challenge and faced the Open University. The all male team, who sported the poet John Cooper Clarke as a mascot lost 210 to 115 points.
+
+
+== Campus and facilities ==
+
+The main Peel Park campus is less than 1.5 miles (2.4 kilometres) from Manchester city centre on the banks of the River Irwell, adjacent to Peel Park, possibly the first public park in the world, which opened on 22 August 1846. A former president of the Students' Union described Salford in 2007 as "a relaxed campus close to Manchester, but cheaper and greener." 
+Salford Crescent railway station is adjacent to the campus, and high frequency bus services operate to Manchester, Salford and Bolton and Liverpool. There are other university facilities within a mile of the main campus, namely the Frederick Road and Adelphi campuses. Most of th
+[…]
+iles (2.4 kilometres) from Manchester city centre on the banks of the River Irwell, adjacent to Peel Park, possibly the first public park in the world, which opened on 22 August 1846. A former president of the Students' Union described Salford in 2007 as "a relaxed campus close to Manchester, but cheaper and greener." 
+Salford Crescent railway station is adjacent to the campus, and high frequency bus services operate to Manchester, Salford and Bolton and Liverpool. There are other university facilities within a mile of the main campus, namely the Frederick Road and Adelphi campuses. Most of the university administration buildings are along Salford Crescent, opposite the Peel Campus. The Salford Museum and Art Gallery, said to be the first unconditionally free public library in England, is located on the Peel Park Campus.
+
+
+=== MediaCityUK ===
+In October 2010 the university opened a learning, teaching and research space at MediaCityUK. They will study in 39 undergraduate and postgraduate programmes.
+
+
+=== Major investment projects ===
+
+The university embarked on a £150 million programme of investment in 2004, to deliver new buildings and carry out major refurbishment projects. These
+
+=== SOURCE D ===
+Liverpool is a port city and metropolitan borough in Merseyside, England. It is situated on the eastern side of the Mersey Estuary, near the Irish Sea, 178 miles (286 km) north-west of London. It had an estimated population of 507,915 in 2025. The city is within the larger Liverpool City Region, a combined authority area with a population of over 1.5 million.
+Established as a borough in Lancashire in 1207, Liverpool became significant in the late 17th century when the Port of Liverpool was heavily involved in the Atlantic slave trade. The port also imported cotton for the Lancashire textile mills, and became a major departure point for English and Irish emigrants to North America. Liverpool rose to global economic importance at the forefront of the Industrial Revolution in the 19th century and was home to the first inter-city railway, the first non-combustible warehouse system (the Royal Albert Dock), and a pioneering elevated electrical railway; it was granted city status in 1880 and was moved from Lancashire to the newly created county of Merseyside in 1974. It entered a period of decline in the mid-20th century, which was largely reversed after the European Union selected it as the European Capital of Culture for 2008, reportedly generating over £800 million for the local economy within a year.
+The economy of Liverpool is diverse and encompasses tourism, culture, maritime, hospitality, healthcare, life sciences, advanced manufacturing, creative and digital sectors. The city is home to the UK's second highest number of art galleries, national museums, listed buildings, and parks and open spaces, behind only London. It is often used as a filming location due to its architecture and was the fifth most visited UK city by foreign tourists in 2022. It has produced numerous musicians, most notably the Beatles, and recording artists from the city have had more UK No. 1 singles than anywhere else in the world. It has also produced numerous academics, actors, artists, comedians, filmmakers, poets, scientists, sportspeople, and writers. It is the home of Premier League football teams Everton and Liverpool. The world's oldest still-operating main line railway station, Liverpool Lime Street, is in the city centre; it is also served by the underground Merseyrail network. The city's port was the fourth largest in the UK in 2023, with numerous shipping and freight lines having headquarters and offices there.
+Residents of Liverpool are formally known as Liverpudlians but are more often called Scousers in reference to scouse, a local stew made popular by sailors. The city's distinct local accent is also primarily known as Scouse. Its cultural and ethnic diversity is the result of attracting immigrants from various areas, particularly Ireland, Scandinavia, and Wales; it is also home to the UK's oldest black community and Europe's oldest Chinese community, as well as the first mosque in England.
+
+
+
+--- 1 (source A) ---
+CLAIM: John Cooper Clarke is an English performance poet and comedian who was often referred to as a "punk poet" in the late 1970s .
+
+--- 2 (source B) ---
+CLAIM: The all male team sported the poet John Cooper Clarke as a mascot on University Challenge in 2016 .
+
+--- 3 (source C) ---
+CLAIM: Bolton is a town in Greater Manchester in England .
+
+--- 4 (source C) ---
+CLAIM: High frequency bus services operate to Bolton from the University of Salford campus .
+
+--- 5 (source D) ---
+CLAIM: Liverpool is a port city and metropolitan borough in Merseyside, England .
+
+--- 6 (source C) ---
+CLAIM: High frequency bus services operate to Liverpool from the University of Salford campus .

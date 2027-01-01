@@ -1,6 +1,6 @@
 1: YES
 2: YES
-3: NO - *interview with NME not mentioned in source A*
-4: NO - *no mention of feminist lit or Wilde in source B*
+3: YES
+4: YES
 5: YES
 6: YES

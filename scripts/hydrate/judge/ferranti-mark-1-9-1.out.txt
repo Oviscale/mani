@@ -1,6 +1,6 @@
 1: YES
 2: YES
-3: NO - *source does not mention St. Lawrence Seaway calculations*
+3: YES
 4: YES
-5: NO - *source does not state any claim*
+5: NO - the construction of the ER
 6: YES

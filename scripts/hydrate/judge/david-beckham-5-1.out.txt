@@ -2,5 +2,5 @@
 2: YES
 3: YES
 4: YES
-5: NO - *Mentions AC Milan in 2009–2010, not 2009–2010*
+5: YES
 6: YES

@@ -1,0 +1,40 @@
+For each numbered claim, decide whether the source text it names states that claim.
+
+Answer with one line per number and nothing else:
+  <number>: YES
+  <number>: NO - <the part the source does not state, in under 12 words>
+
+Say NO if the source does not mention it, if the source says something different,
+or if the claim joins two things the source does not join. Do not use any knowledge
+of your own. Judge each claim only against the source it names.
+
+=== SOURCE A ===
+Port of Spain (Trinidadian English: Port ah Spain [ˈpʊo̯t a ˈspɪe̯n] ) is the capital and chief port of Trinidad and Tobago. With a municipal population of 49,867 (2017), an urban population of 81,142 and a transient daily population of 250,000, it is Trinidad and Tobago's third largest municipality, after Chaguanas and San Fernando.
+Port of Spain is located on the Gulf of Paria, on the northwest coast of the island of Trinidad and is part of a larger conurbation stretching from Chaguaramas in the west to Arima in the east with an estimated population of 600,000.
+The city serves primarily as a retail and administrative centre and it has been the capital of the island since 1757. It is also an important financial services centre for the Caribbean and is home to two of the largest banks in the region. The Piarco International Airport is the main airport on the island, connecting the capital to various major global destinations.
+Port of Spain was also the de facto capital of the short-lived West Indies Federation, which united the Caribbean.
+The city is also home to the largest container port on the island and is one of several shipping hubs of the Caribbean, exporting both agricultural products and manufactured goods. Bauxite from Guyana is trans-shipped via facilities at Chaguaramas, about 8 kilometres (5 mi) west of the city. The pre-Lenten Carnival is the city's main annual cultural festival and tourist attraction.
+Today, Port of Spain is a leading city in the Caribbean region. Trinidad and Tobago hosted the Fifth Summit of the Americas in 2009, whose guests included US president Barack Obama and US secretary of state Hillary Clinton.
+Port of Spain is also home to the biggest and most successful stock exchange in the Caribbean, the Trinidad and Tobago Stock Exchange (TTSE). The Nicholas Tower, as well as other skyscrapers, are well known throughout the region. These buildings dominate the city's skyline. Some of the tallest skyscrapers in the Caribbean are located in Port of Spain.
+
+=== SOURCE B ===
+Fisk University is a private historically black liberal arts college in Nashville, Tennessee, United States. It was founded in 1866 and its 40-acre (16 ha) campus is a historic district listed on the National Register of Historic Places.
+In 1930, Fisk became the first historically black institution to gain accreditation by the Southern Association of Colleges and Schools (SACS). Fisk is the oldest institution for higher education in Nashville.
+
+--- 1 (source A) ---
+CLAIM: Port of Spain is located on the Gulf of Paria, on the northwest coast of the island of Trinidad and is part of a larger conurbation stretching from Chaguaramas in the west to Arima in the east with an estimated population of 600,000 .
+
+--- 2 (source A) ---
+CLAIM: The city serves primarily as a retail and administrative centre and it has been the capital of the island since 1757 .
+
+--- 3 (source B) ---
+CLAIM: Fisk University is a private historically black liberal arts college in Nashville, Tennessee, United States .
+
+--- 4 (source B) ---
+CLAIM: It was founded in 1866 and its 40-acre (16 ha) campus is a historic district listed on the National Register of Historic Places .
+
+--- 5 (source B) ---
+CLAIM: In 1930, Fisk became the first historically black institution to gain accreditation by the Southern Association of Colleges and Schools (SACS) .
+
+--- 6 (source B) ---
+CLAIM: Fisk is the oldest institution for higher education in Nashville .

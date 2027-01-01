@@ -1,0 +1,61 @@
+For each numbered claim, decide whether the source text it names states that claim.
+
+Answer with one line per number and nothing else:
+  <number>: YES
+  <number>: NO - <the part the source does not state, in under 12 words>
+
+Say NO if the source does not mention it, if the source says something different,
+or if the claim joins two things the source does not join. Do not use any knowledge
+of your own. Judge each claim only against the source it names.
+
+=== SOURCE A ===
+Jesse Haworth (1835–1921) was a British cotton magnate who provided financial support for the archaeological work of W.M. Flinders Petrie.
+His interest in Egyptology probably began in 1877, when the novelist Amelia B. Edwards published her best seller, A Thousand Miles Up the Nile. Edwards was a long-time supporter of Petrie. Haworth and his wife read her book and they were soon following her journey up the Nile.
+Haworth was a partner in the Manchester firm of James Dilworth and Sons. As well as sponsoring Egyptology, he also collected paintings and Wedgwood ceramics.
+Petrie recalls in his autobiography "While in England, I heard that the offer of help in excavating came from Jesse Haworth of Manchester, though the kind intervention of Miss Edwards. Just at the same time, I had an offer of assistance from Martyn Kennard who had a family interest in Egypt. Nevertheless, I did not wish to pledge my time to be entirely at the service of anyone. The plan, which worked very smoothly, was that I drew on my two friends for all the costs of workmen and transport, while I paid all my expenses. In return, we equally divided all that came to England. Thus it was in my interest to fund as much as I could."
+In 1890 Haworth and Kennard presented their collection of objects from Kahun, and another Fayoum town site Gurob, to The Manchester Museum. In 1912 with the collection rapidly expanding, Haworth made a substantial contribution to the building fund to primarily house the Egyptian collections. In recognition of his generosity, and of his position as one of the first patrons of scientific excavation in Egypt, The University of Manchester conferred upon Jesse Haworth the honorary Degree of Doctor of Laws.
+In 1919, Jesse Haworth donated a further £10,000 to the museum, and under the terms of his Will, in 1921, he bequeathed a further £30,000 along with his private collection of Egyptian Antiquities.
+In 1920, Haworth approved plans for a third stage of the Museum building which would provide a further display area as well as much-needed workrooms and a storage space for the collection. His widow opened this extension in November 1927.
+
+=== SOURCE B ===
+Manchester Museum is a museum displaying works of archaeology, anthropology and natural history and is owned by the University of Manchester, in England. Sited on Oxford Road (A34) at the heart of the university's group of neo-Gothic buildings, it provides access to about 4.5 million items from every continent. It is the UK’s largest university museum and serves both as a major visitor attraction and as a resource for academic research and teaching. It has around 650,000 visitors each year.
+
+
+== History ==
+
+The museum's first collections were assembled by the Manchester Society of Natural History formed in 1821 with the purchase of the collection of John Leigh Philips. The society established a museum in Peter Street, Manchester, on a site later occupied by the Young Men's Christian Association, in 1835. In 1850 the collections of the Manchester Geological Society (founded 1838) were added. By the 1860s both societies encountered financial difficulties and, on the advice of the evolutionary biologist Thomas Huxley, Owens College (now the University of Manchester) accepted responsibility for the collections in 1867. The museum in Peter Street was sold in 1875 after Owens College mov
+[…]
+ the museum's range of natural history, using a design inspired by a Gothic library to capitalise on the gallery's Gothic Revival architecture. Displays explore the variety of the natural world, where the collection came from, why people collect specimens, how they are used, and what they can tell scientists.
+In 2004 the museum acquired a reproduction cast of a fossil Tyrannosaurus rex which is mounted in a running posture. "Stan", as it is called, is based on the second most complete T. rex excavated in 1992 in South Dakota, by Stan Sacrison.
+Alchemy was a project initiating and facilitating artists' access to the museum and university. Funded by Arts Council England it offered four Alchemy Artist Fellowships, curated artist interventions in the permanent galleries and facilitated research and the loan of the museum's collections for contemporary art projects. Alchemy was the museum's first such sustained research programme. It aimed to reinvigorate displays, encourage diverse approaches and present alternative voices.
+In August 2007, a temporary exhibition Myths About Race was opened. Many Victorian institutions are now viewed as having contributed to the racist thinking that jus
+[…]
+artists' access to the museum and university. Funded by Arts Council England it offered four Alchemy Artist Fellowships, curated artist interventions in the permanent galleries and facilitated research and the loan of the museum's collections for contemporary art projects. Alchemy was the museum's first such sustained research programme. It aimed to reinvigorate displays, encourage diverse approaches and present alternative voices.
+In August 2007, a temporary exhibition Myths About Race was opened. Many Victorian institutions are now viewed as having contributed to the racist thinking that justified slavery. As part of the Revealing Histories: Remembering Slavery project, it explored difficult and sensitive issues.
+Lindow Man was on display for a year from April 2008, on loan from the British Museum.
+
+
+== Collections ==
+
+
+=== Anthropology ===
+
+The collection totals about 16,000 artefacts, nearly half of which are from Africa. Material from Oceania makes up a quarter and much of the remainder comes from Asia and the Americas. The first large donation came from Robert Dukinfield Darbishire (1826–1908), beginning in 1904/05. Darbishire gave about 700 items, including ceramics from Per
+
+--- 1 (source A) ---
+CLAIM: Edwards was a long-time supporter of Petrie.
+
+--- 2 (source A) ---
+CLAIM: Haworth and his wife read her book and they were soon following her journey up the Nile.
+
+--- 3 (source A) ---
+CLAIM: Haworth was a partner in the Manchester firm of James Dilworth and Sons.
+
+--- 4 (source A) ---
+CLAIM: As well as sponsoring Egyptology, he also collected paintings and Wedgwood ceramics.
+
+--- 5 (source A) ---
+CLAIM: Petrie recalls in his autobiography "While in England, I heard that the offer of help in excavating came from Jesse Haworth o
+
+--- 6 (source B) ---
+CLAIM: Gothic Revival (also referred to as Victorian Gothic or Neo-Gothic) is an architectural movement that after a gradual build-up beginning in the second half of the 17th century became a widespread movement in the first half of the 19th century, mostly in England .

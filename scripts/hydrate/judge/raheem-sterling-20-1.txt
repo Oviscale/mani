@@ -1,0 +1,52 @@
+For each numbered claim, decide whether the source text it names states that claim.
+
+Answer with one line per number and nothing else:
+  <number>: YES
+  <number>: NO - <the part the source does not state, in under 12 words>
+
+Say NO if the source does not mention it, if the source says something different,
+or if the claim joins two things the source does not join. Do not use any knowledge
+of your own. Judge each claim only against the source it names.
+
+=== SOURCE A ===
+Brendan Rodgers (born 26 January 1973) is a Northern Irish professional football manager and former player who is the head coach of Saudi Pro League side Al Qadsiah.
+Rodgers began his career as a defender at Ballymena United, where he stayed until he was signed by Reading at the age of 18, although a genetic knee condition forced him to retire at age 20. He remained at Reading as a coach and then academy director, and continued to play non-league football at Newport IOW, Witney Town and Newbury Town for several years. After a period travelling around Spain to study coaching methods, he was invited by José Mourinho to join Chelsea as youth manager in 2004, later being promoted to reserve manager in 2006.
+In 2008, he was appointed manager of Watford, where he remained until he accepted an offer to become manager of his former club Reading in 2009. He left the club by mutual consent after some disappointing results six months later. He returned to management with Swansea City in 2010, leading the club to promotion to the Premier League, the first Welsh team to do so, before guiding them to finish 11th the following season. On 1 June 2012, Rodgers became the new manager of Liverpool, whom he led to runners-up position in the league in the 2013–14 season before his dismissal in October 2015.
+Rodgers became manager of Celtic in May 2016 and led them to an undefeated domestic season in his first year, and trebles in both of his first two seasons. He left Celtic for Leicester City in February 2019, winning the 2021 FA Cup in his second full season, before he left by mutual consent in April 2023. He returned to Celtic in June 2023 and won two further Scottish league titles in his first two seasons back at the club, before resigning in October 2025.
+
+=== SOURCE B ===
+Raheem Shaquille Sterling (born 8 December 1994) is a professional footballer who plays as a winger. Born in Jamaica, he has played for the England national team.
+Sterling began his career at Queens Park Rangers, before signing for Liverpool in 2010. He was awarded the Golden Boy award in 2014. In July 2015, following a lengthy dispute over a new contract, he was signed by Manchester City in a transfer worth £49 million with add-ons, the highest transfer fee paid for an English player at the time. He went on to help City win consecutive Premier League titles in the 2017–18 and 2018–19 seasons. In the 2018–19 season, he was included in the PFA Premier League Team of the Year and won the PFA Young Player of the Year and FWA Footballer of the Year. He won two further Premier League titles with the club in 2020–21 and 2021–22, before signing for Chelsea in July 2022. Sterling is currently the all-time English top assist provider in the UEFA Champions League, with 23. He joined Arsenal on loan for the 2024–25 season before returning to Chelsea. After leaving Chelsea, he joined Dutch Eredivisie club Feyenoord as a free agent in February 2026. At the end of the 2025–26 season, Sterling le
+[…]
+h booked their place in the fourth round. On 20 January 2019, he headed a goal to help City win 3–0 over Huddersfield Town. On 3 February 2019, he helped assist two of Sergio Agüero's goal to beat Arsenal 3–1, which helped City move two points behind Liverpool. On 20 February, in a first leg match of the Champions League against Schalke, he scored the winning goal in the 90th minute in a 3–2 win.
+In the 2019 EFL Cup final on 24 February, he scored the winning penalty in the penalty shootout to win the cup. The following month, he scored a hat-trick for the first time since 2015 within the space of 13 minutes – the fastest hat-trick of the season – to secure a 3–1 victory over Watford. He scored again in the return leg of Man City's Champions League clash with Schalke to help the club record a 7–0 (10–2) victory and equal the record for the largest winning margin in the knockout-phase of the competition. On 17 April 2019, Sterling scored two in Manchester City's 4–3 win over Tottenham Hotspur in their UEFA Champions League quarter-final second-leg; however, they were knocked out on away goals after losing 1–0 in the first leg. On 18 May 2019, Sterling scored twice as Manchester City
+[…]
+e of 13 minutes – the fastest hat-trick of the season – to secure a 3–1 victory over Watford. He scored again in the return leg of Man City's Champions League clash with Schalke to help the club record a 7–0 (10–2) victory and equal the record for the largest winning margin in the knockout-phase of the competition. On 17 April 2019, Sterling scored two in Manchester City's 4–3 win over Tottenham Hotspur in their UEFA Champions League quarter-final second-leg; however, they were knocked out on away goals after losing 1–0 in the first leg. On 18 May 2019, Sterling scored twice as Manchester City defeated Watford 6–0 in the 2019 FA Cup final to clinch a domestic treble.
+In the 2018–19 season, he was included in the PFA Premier League Team of the Year and won the PFA Young Player of the Year and FWA Footballer of the Year.
+
+
+==== 2019–2020: Thirty-goal season ====
+
+In the 2019 FA Community Shield against Liverpool on 4 August, Sterling scored the opening goal of the match in an eventual 1–1 draw; Manchester City ultimately won the title 5–4 on penalties. In Manchester City's opening game of the 2019–20 Premier League, Sterling scored a second-half hat-trick – his third of the calendar 
+
+=== SOURCE C ===
+Dublin is the capital and largest city of Ireland. Situated on Dublin Bay at the mouth of the River Liffey, it is in the province of Leinster, and is bordered on the south by the Dublin Mountains, part of the Wicklow Mountains range. Dublin is the largest city by population on the island of Ireland; at the 2022 census, the city council area had a population of 592,713, while the city, including suburbs, had a population of 1,263,219, and County Dublin had a population of 1,501,500. Various definitions of a metropolitan Greater Dublin Area exist.
+A settlement was established in the area by the Gaels during or before the 7th century, followed by the Vikings. As the Kingdom of Dublin grew, it became Ireland's principal settlement by the 12th century, following the Anglo-Norman invasion of Ireland. Dublin expanded rapidly from the 17th century and was briefly the second-largest city in the British Empire and sixth largest in Western Europe after the Acts of Union in 1800. Following independence in 1922, Dublin became the capital of the Irish Free State, renamed Ireland in 1937.
+
+--- 1 (source A) ---
+CLAIM: Rodgers began his career as a defender at Ballymena United, where he stayed until he was signed by Reading at the age of 18, although a genetic knee condition forced him to retire at age 20.
+
+--- 2 (source A) ---
+CLAIM: He remained at Reading as a coach and then academy director, and continued to play non-league football at Newport IOW, Witney Town and Newbury Town for several years.
+
+--- 3 (source A) ---
+CLAIM: After a period travelling around Spain to study coaching methods, he was invited by José Mourinho to join Chelsea as youth manager in 2004, later being promoted to reserve mana
+
+--- 4 (source B) ---
+CLAIM: Dublin is the capital and largest city of Ireland .
+
+--- 5 (source C) ---
+CLAIM: Situated on Dublin Bay at the mouth of the River Liffey, it is in the province of Leinster, and is bordered on the south by the Dublin Mountains, part of the Wicklow Mountains range.
+
+--- 6 (source C) ---
+CLAIM: Various definitions of a metropolitan Greater Dublin Area exist.

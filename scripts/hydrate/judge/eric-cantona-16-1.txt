@@ -1,0 +1,40 @@
+For each numbered claim, decide whether the source text it names states that claim.
+
+Answer with one line per number and nothing else:
+  <number>: YES
+  <number>: NO - <the part the source does not state, in under 12 words>
+
+Say NO if the source does not mention it, if the source says something different,
+or if the claim joins two things the source does not join. Do not use any knowledge
+of your own. Judge each claim only against the source it names.
+
+=== SOURCE A ===
+Sir Alexander Chapman Ferguson (born 31 December 1941), also known as Sir Alex or by the nickname Fergie,  is a Scottish former professional football manager and player, best known for managing Manchester United from 1986 to 2013. Widely regarded as one of the greatest managers of all time, Ferguson has won more trophies than any other manager in the history of football. He is often credited for valuing youth during his time at Manchester United, particularly in the 1990s with the "Class of '92", who contributed to making the club one of the most successful in the world.
+Ferguson played as a forward for several Scottish clubs, including Dunfermline Athletic and Rangers, and was a Scottish international, earning four caps. While playing for Dunfermline, he was the top goalscorer in the Scottish league during the 1965–66 season. Towards the end of his playing career, he also worked as a coach, then started his managerial career with East Stirlingshire and St Mirren. Ferguson then enjoyed a highly successful period as manager of Aberdeen, winning three Scottish league championships, four Scottish Cups and both the UEFA Cup Winners' Cup and the UEFA Super Cup in 1983. He briefly managed Scotland following the death of Jock Stein, taking the team to the 1986 World Cup.
+Ferguson was appointed manager of Manchester United in November 1986. During his 26 years with Manchester United, he won 38 trophies, including 13 Premier League titles, five FA Cups, and two UEFA Champions League titles, in 1999, which completed the first continental treble by an English club, and in 2008. He was knighted in the 1999 Queen's Birthday Honours list for his services to the game. He was among the inaugural inductees into the English Football Hall of Fame in 2002, and the Scottish Football Hall of Fame in 2004. He is the longest-serving manager of Manchester United, having overtaken Sir Matt Busby's record on 19 December 2010. He retired from management at the end of the 2012–13 season, having won the Premier League in his final season.
+
+
+
+=== SOURCE B ===
+Alan Shearer (born 13 August 1970) is an English football pundit and former professional player who played as a striker. With 260 goals, Shearer is the Premier League's all-time record goalscorer. He was named Football Writers' Association Player of the Year in 1994 and won the PFA Player of the Year award in 1995. In 1996, he came third in both Ballon d'Or and FIFA World Player of the Year awards. In 2004, he was named by Pelé in the FIFA 100 list of the world's greatest living players. Shearer was one of the first two players inducted into the Premier League Hall of Fame in 2021.
+Shearer played his entire career in the top level of English football. He started his career at Southampton in 1988 before moving in 1992 to Blackburn Rovers, where he established himself as among the most prolific goalscorers in Europe and won the 1994–95 Premier League. In the summer of 1996, he joined his hometown club Newcastle United for a then world record £15 million, and in his first season won his third consecutive Premier League Golden Boot. He played in the 1998 FA Cup and 1999 FA Cup finals, captaining the team in the latter, and eventually became the club's all-time top scorer. He retired at the end of the 2005–06 season.
+For the England national team, Shearer appeared 63 times and scored 30 goals. UEFA Euro 1996 was his biggest success at international football; England reached the semi-finals and Shearer was awarded the UEFA Euro Golden Boot and was named in the UEFA Euro Team of the Tournament. He went on to captain England at 1998 FIFA World Cup and UEFA Euro 2000, then retired from international football.
+Since retiring as a player in 2006, Shearer has worked as a television pundit for the BBC. He is one of the hosts of the podcast The Rest Is Football. In 2009, he briefly left his BBC role to become Newcastle United's manager in the last eight games of their 2008–09 season, in an unsuccessful attempt to save them from relegation. Shearer is a Commander of the Order of the British Empire (CBE), a Deputy Lieutenant of Northumberland, a Freeman of Newcastle upon Tyne and an honorary Doctor of Civil Law of Northumbria and Newcastle Universities.
+
+--- 1 (source A) ---
+CLAIM: He is often credited for valuing youth during his time at Manchester United, particularly in the 1990s with the "Class of '92", who contributed to making the club one of the most successful in the world .
+
+--- 2 (source B) ---
+CLAIM: Alan Shearer is an English football pundit and former professional player who played as a striker .
+
+--- 3 (source B) ---
+CLAIM: With 260 goals, Shearer is the Premier League's all-time record goalscorer .
+
+--- 4 (source B) ---
+CLAIM: He was named Football Writers' Association Player of the Year in 1994 and won the PFA Player of the Year award in 1995 .
+
+--- 5 (source B) ---
+CLAIM: In 1996, he came third in both Ballon d'Or and FIFA World Player of the Year awards .
+
+--- 6 (source B) ---
+CLAIM: In 2004, he was named by Pelé in the FIFA 100 list of the world's greatest living players .

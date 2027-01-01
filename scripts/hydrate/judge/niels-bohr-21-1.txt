@@ -1,0 +1,23 @@
+For each numbered claim, decide whether the source text it names states that claim.
+
+Answer with one line per number and nothing else:
+  <number>: YES
+  <number>: NO - <the part the source does not state, in under 12 words>
+
+Say NO if the source does not mention it, if the source says something different,
+or if the claim joins two things the source does not join. Do not use any knowledge
+of your own. Judge each claim only against the source it names.
+
+=== SOURCE A ===
+Arnold Johannes Wilhelm Sommerfeld (German: [ˈaʁnɔlt ˈzɔmɐˌfɛlt]; 5 December 1868 – 26 April 1951) was a German theoretical physicist who pioneered developments in both atomic and quantum physics, and also educated and mentored many students for the new era of theoretical physics.
+Sommerfeld served as doctoral advisor and postdoctoral advisor to seven Nobel Prize winners and supervised at least 30 other famous physicists and chemists. Sommerfeld was nominated for the Nobel Prize in Physics 84 times, more than any other physicist, but he never received the award.
+Sommerfeld introduced the second quantum number, azimuthal quantum number, and the third quantum number, magnetic quantum number. He also introduced the fine-structure constant and pioneered X-ray wave theory.
+
+--- 1 (source A) ---
+CLAIM: Sommerfeld served as doctoral advisor and postdoctoral advisor to seven Nobel Prize winners and supervised at least 30 other famous physicists and chemists.
+
+--- 2 (source A) ---
+CLAIM: Sommerfeld was nominated for the Nobel Prize in Physics 84 times, more than any other physicist, but he never received the award.
+
+--- 3 (source A) ---
+CLAIM: Sommerfeld introduced the second quantum number, azimuthal quantum number, and the third quantum number, magnetic quantum number.

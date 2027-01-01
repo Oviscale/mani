@@ -1,0 +1,68 @@
+For each numbered claim, decide whether the source text it names states that claim.
+
+Answer with one line per number and nothing else:
+  <number>: YES
+  <number>: NO - <the part the source does not state, in under 12 words>
+
+Say NO if the source does not mention it, if the source says something different,
+or if the claim joins two things the source does not join. Do not use any knowledge
+of your own. Judge each claim only against the source it names.
+
+=== SOURCE A ===
+George Summerbee (22 October 1914 – 19 April 1955) was an English professional footballer who played as a wing-half in The Football League for four clubs. He was father of Mike Summerbee and grandfather of Nicky Summerbee, who both played for Manchester City.
+
+=== SOURCE B ===
+Cheltenham ( CHELT-ən-əm) is a historic spa town and borough adjacent to the Cotswolds in Gloucestershire, England. Cheltenham became known as a health and holiday spa town resort following the discovery of mineral springs in 1716, and claims to be the most complete Regency town in Britain. It is directly northeast of Gloucester.
+The town hosts several cultural festivals, often featuring nationally and internationally famous contributors and attendees: the Cheltenham Literature Festival, the Cheltenham Jazz Festival, the Cheltenham Science Festival, the Cheltenham Music Festival, the Cheltenham International Film Festival, the Cheltenham Cricket Festival and the Cheltenham Food & Drink Festival. In steeplechase horse racing, the Gold Cup is the main event of the Cheltenham Festival held every March. It is also home to a number of leading independent schools, including Cheltenham College and Cheltenham Ladies' College.
+
+=== SOURCE C ===
+Michael George Summerbee  (born 15 December 1942) is an English former footballer, who played as a forward in the successful Manchester City side of the late 1960s and early 1970s.
+
+
+== Club career ==
+Summerbee was born in Preston, Lancashire, and raised in Cheltenham, Gloucestershire. He attended Naunton Park Secondary Modern School where he was influenced by sports teacher, Arnold Wills, with whom he was publicly reunited 50 years later when Summerbee was Guest of Honour at the 150th anniversary celebrations of Cheltenham YMCA, to which both had belonged in their youth. Summerbee made his league debut playing for Swindon Town in 1959 at the age of 16. He made more than 200 appearances for the Wiltshire club, scoring 40 goals. In 1965 Manchester City manager Joe Mercer signed Summerbee for a fee of £35,000. In his first Manchester City season, Summerbee started every match, the only Manchester City player to do so that season.
+Playing on the right wing, Summerbee was one of the most influential players in the Manchester City side which won four trophies in three seasons from 1968 to 1970. Something of a practical joker, Summerbee (or "Buzzer" as teammates nicknamed him) was also k
+[…]
+ague debut playing for Swindon Town in 1959 at the age of 16. He made more than 200 appearances for the Wiltshire club, scoring 40 goals. In 1965 Manchester City manager Joe Mercer signed Summerbee for a fee of £35,000. In his first Manchester City season, Summerbee started every match, the only Manchester City player to do so that season.
+Playing on the right wing, Summerbee was one of the most influential players in the Manchester City side which won four trophies in three seasons from 1968 to 1970. Something of a practical joker, Summerbee (or "Buzzer" as teammates nicknamed him) was also known for a fiery temperament, a trait described by teammate Francis Lee as "retaliating first". Summerbee left Manchester City in June 1975, moving to Burnley, for a £25,000 fee, after making more than 400 appearances for City.
+Summerbee signed for Blackpool on Christmas Eve 1976. The transfer had been the Blackpool chairman's idea, not that of manager Allan Brown. Summerbee later admitted that he should not have joined the club. He made just three League appearances for the Seasiders.
+Summerbee ended his footballing career at Stockport County, where he was player-manager in the 1978–79 season
+[…]
+nown for a fiery temperament, a trait described by teammate Francis Lee as "retaliating first". Summerbee left Manchester City in June 1975, moving to Burnley, for a £25,000 fee, after making more than 400 appearances for City.
+Summerbee signed for Blackpool on Christmas Eve 1976. The transfer had been the Blackpool chairman's idea, not that of manager Allan Brown. Summerbee later admitted that he should not have joined the club. He made just three League appearances for the Seasiders.
+Summerbee ended his footballing career at Stockport County, where he was player-manager in the 1978–79 season. In 1980, he returned to the game for a single match, playing for non-League Mossley in their single goal FA Cup defeat of Crewe Alexandra.
+
+
+== International career ==
+Over a five-year period, which encompassed the 1970 World Cup Summerbee played for England eight times. He made his international debut against Scotland in front of 134,000 spectators at Hampden Park on 24 February 1968, and helped to secure a 1–1 draw to clinch qualification to UEFA Euro 1968.
+
+
+== Later life ==
+Off the pitch, Summerbee has been involved with a number of business ventures with varying degrees of success, incl
+---
+Cheltenham ( CHELT-ən-əm) is a historic spa town and borough adjacent to the Cotswolds in Gloucestershire, England. Cheltenham became known as a health and holiday spa town resort following the discovery of mineral springs in 1716, and claims to be the most complete Regency town in Britain. It is directly northeast of Gloucester.
+The town hosts several cultural festivals, often featuring nationally and internationally famous contributors and attendees: the Cheltenham Literature Festival, the Cheltenham Jazz Festival, the Cheltenham Science Festival, the Cheltenham Music Festival, the Cheltenham International Film Festival, the Cheltenham Cricket Festival and the Cheltenham Food & Drink Festival. In steeplechase horse racing, the Gold Cup is the main event of the Cheltenham Festival held every March. It is also home to a number of leading independent schools, including Cheltenham College and Cheltenham Ladies' College.
+
+=== SOURCE D ===
+Francis Henry Lee  (29 April 1944 – 2 October 2023), also known as Franny Lee, was an English professional footballer and businessman. He was also later the chairman and main shareholder of Manchester City, as well as briefly a racehorse trainer and amateur cricket player.
+A striker, he played for Bolton Wanderers, Manchester City, Derby County and the England national team. Noted for his speed and determination, he scored more than 200 goals in his career, in which he won League Championship medals with Manchester City and Derby. In 2010, he was inducted into the English Football Hall of Fame.
+Lee holds the English record for the greatest number of penalties scored in a season, a feat that earned him the nickname "Lee 1 (Pen)", because that was the way his name often seemed to appear on the list of goal scorers for City in the match results listings of the Sunday papers. This led to accusations of diving. One such accusation, by Leeds United's Norman Hunter, led to an on-pitch fight.
+In 1966, Lee founded F. H. Lee Ltd, a firm that recycled paper to manufacture products such as kitchen roll and toilet paper. It operated until 2003 and made him a millionaire. In 1994, Lee became the major shareholder and chairman of Manchester City, but stepped down four years later.
+
+--- 1 (source A) ---
+CLAIM: George Summerbee (22 October 1914 – 19 April 1955) was an English professional footballer who played as a wing-half in The Football League for four clubs .
+
+--- 2 (source A) ---
+CLAIM: He was father of Mike Summerbee and grandfather of Nicky Summerbee, who both played for Manchester City .
+
+--- 3 (source B) ---
+CLAIM: Cheltenham is a historic spa town and borough adjacent to the Cotswolds in Gloucestershire, England .
+
+--- 4 (source C) ---
+CLAIM: Summerbee was raised in Cheltenham, Gloucestershire .
+
+--- 5 (source D) ---
+CLAIM: Francis Henry Lee (29 April 1944 – 2 October 2023) was an English professional footballer and businessman .
+
+--- 6 (source D) ---
+CLAIM: He was also later the chairman and main shareholder of Manchester City, as well as briefly a racehorse trainer and amateur cricket player .

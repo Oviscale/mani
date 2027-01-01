@@ -1,0 +1,108 @@
+For each numbered claim, decide whether the source text it names states that claim.
+
+Answer with one line per number and nothing else:
+  <number>: YES
+  <number>: NO - <the part the source does not state, in under 12 words>
+
+Say NO if the source does not mention it, if the source says something different,
+or if the claim joins two things the source does not join. Do not use any knowledge
+of your own. Judge each claim only against the source it names.
+
+=== SOURCE A ===
+The Bridgewater Hall is a concert venue in Manchester city centre, England. It cost around £42 million to build in the 1990s, and hosts over 250 performances a year. It is home to the 165-year-old Hallé Orchestra as well as to the Hallé Choir and Hallé Youth Orchestra and it serves as the main concert venue for the BBC Philharmonic. 
+The building sits on a bed of 280 springs intended to insulate it from external sound. The hall is named after the Third Duke of Bridgewater who commissioned the eponymous Bridgewater Canal that crosses Manchester, although the hall and waterside frontage is situated on a specially constructed arm of the Rochdale Canal.
+
+
+== History ==
+Proposals to replace Manchester's historic concert venue, the Free Trade Hall, were made after it was damaged in the Second World War, but the hall, which was home to The Hallé orchestra was repaired and renovated in the 1950s. Despite being a popular venue, the Free Trade Hall, built in the 1850s, had poor acoustics and outdated audience facilities. Throughout the 1970s and 1980s, several schemes to replace it were considered but the project became more likely in 1988 after the creation of the Central Manchester Develop
+[…]
+ted on a specially constructed arm of the Rochdale Canal.
+
+
+== History ==
+Proposals to replace Manchester's historic concert venue, the Free Trade Hall, were made after it was damaged in the Second World War, but the hall, which was home to The Hallé orchestra was repaired and renovated in the 1950s. Despite being a popular venue, the Free Trade Hall, built in the 1850s, had poor acoustics and outdated audience facilities. Throughout the 1970s and 1980s, several schemes to replace it were considered but the project became more likely in 1988 after the creation of the Central Manchester Development Corporation.
+In the 1990s, land east of Lower Mosley Street and north of Great Bridgewater Street adjacent to the G-Mex exhibition centre (now Manchester Central Convention Complex) which was occupied by a former bus station and car park near the Rochdale Canal was identified as the site for a new hall. A competition inviting architects to present designs for the new concert hall was launched and a proposal by Renton Howard Wood Levin (RHWL) architects was chosen. The development included the construction of a basin on a specially built short arm of the Rochdale Canal and part of the Manc
+
+=== SOURCE B ===
+The Bridgewater Hall is a concert venue in Manchester city centre, England. It cost around £42 million to build in the 1990s, and hosts over 250 performances a year. It is home to the 165-year-old Hallé Orchestra as well as to the Hallé Choir and Hallé Youth Orchestra and it serves as the main concert venue for the BBC Philharmonic. 
+The building sits on a bed of 280 springs intended to insulate it from external sound. The hall is named after the Third Duke of Bridgewater who commissioned the eponymous Bridgewater Canal that crosses Manchester, although the hall and waterside frontage is situated on a specially constructed arm of the Rochdale Canal.
+
+
+== History ==
+Proposals to replace Manchester's historic concert venue, the Free Trade Hall, were made after it was damaged in the Second World War, but the hall, which was home to The Hallé orchestra was repaired and renovated in the 1950s. Despite being a popular venue, the Free Trade Hall, built in the 1850s, had poor acoustics and outdated audience facilities. Throughout the 1970s and 1980s, several schemes to replace it were considered but the project became more likely in 1988 after the creation of the Central Manchester Develop
+[…]
+ted on a specially constructed arm of the Rochdale Canal.
+
+
+== History ==
+Proposals to replace Manchester's historic concert venue, the Free Trade Hall, were made after it was damaged in the Second World War, but the hall, which was home to The Hallé orchestra was repaired and renovated in the 1950s. Despite being a popular venue, the Free Trade Hall, built in the 1850s, had poor acoustics and outdated audience facilities. Throughout the 1970s and 1980s, several schemes to replace it were considered but the project became more likely in 1988 after the creation of the Central Manchester Development Corporation.
+In the 1990s, land east of Lower Mosley Street and north of Great Bridgewater Street adjacent to the G-Mex exhibition centre (now Manchester Central Convention Complex) which was occupied by a former bus station and car park near the Rochdale Canal was identified as the site for a new hall. A competition inviting architects to present designs for the new concert hall was launched and a proposal by Renton Howard Wood Levin (RHWL) architects was chosen. The development included the construction of a basin on a specially built short arm of the Rochdale Canal and part of the Manc
+[…]
+hester and Salford Junction Canal, providing a waterfront setting for the hall.
+The Bridgewater Hall held its first concert on 11 September 1996 and was officially opened on 4 December by Queen Elizabeth II and the Duke of Edinburgh. The concert hall was one of a number of structures built in the 1990s that symbolised the transition to a new and modern Manchester following de-industrialisation and the 1996 bombing.
+The Bridgewater was well received and won a number of awards. In November 1996, only months after opening, the concert hall won the RIBA North West award. In 1998 the hall won the Civic Trust Special Award, which is given to a building which enhanced the appearance of a city centre.
+
+
+== Structure ==
+
+Construction of the hall was a joint venture between Manchester City Council and the Central Manchester Development Corporation; the project received significant funding from the European Regional Development Fund. The architects were RHWL and the builders were John Laing. The acoustics were designed by Rob Harris of Arup Acoustics in close consultation with the hall's intended musician residents. Arup were the building engineers. The Bridgewater Hall can seat 2,341 people 
+
+=== SOURCE C ===
+The Bridgewater Hall is a concert venue in Manchester city centre, England. It cost around £42 million to build in the 1990s, and hosts over 250 performances a year. It is home to the 165-year-old Hallé Orchestra as well as to the Hallé Choir and Hallé Youth Orchestra and it serves as the main concert venue for the BBC Philharmonic. 
+The building sits on a bed of 280 springs intended to insulate it from external sound. The hall is named after the Third Duke of Bridgewater who commissioned the eponymous Bridgewater Canal that crosses Manchester, although the hall and waterside frontage is situated on a specially constructed arm of the Rochdale Canal.
+
+
+== History ==
+Proposals to replace Manchester's historic concert venue, the Free Trade Hall, were made after it was damaged in the Second World War, but the hall, which was home to The Hallé orchestra was repaired and renovated in the 1950s. Despite being a popular venue, the Free Trade Hall, built in the 1850s, had poor acoustics and outdated audience facilities. Throughout the 1970s and 1980s, several schemes to replace it were considered but the project became more likely in 1988 after the creation of the Central Manchester Develop
+[…]
+ted on a specially constructed arm of the Rochdale Canal.
+
+
+== History ==
+Proposals to replace Manchester's historic concert venue, the Free Trade Hall, were made after it was damaged in the Second World War, but the hall, which was home to The Hallé orchestra was repaired and renovated in the 1950s. Despite being a popular venue, the Free Trade Hall, built in the 1850s, had poor acoustics and outdated audience facilities. Throughout the 1970s and 1980s, several schemes to replace it were considered but the project became more likely in 1988 after the creation of the Central Manchester Development Corporation.
+In the 1990s, land east of Lower Mosley Street and north of Great Bridgewater Street adjacent to the G-Mex exhibition centre (now Manchester Central Convention Complex) which was occupied by a former bus station and car park near the Rochdale Canal was identified as the site for a new hall. A competition inviting architects to present designs for the new concert hall was launched and a proposal by Renton Howard Wood Levin (RHWL) architects was chosen. The development included the construction of a basin on a specially built short arm of the Rochdale Canal and part of the Manc
+[…]
+ment Corporation.
+In the 1990s, land east of Lower Mosley Street and north of Great Bridgewater Street adjacent to the G-Mex exhibition centre (now Manchester Central Convention Complex) which was occupied by a former bus station and car park near the Rochdale Canal was identified as the site for a new hall. A competition inviting architects to present designs for the new concert hall was launched and a proposal by Renton Howard Wood Levin (RHWL) architects was chosen. The development included the construction of a basin on a specially built short arm of the Rochdale Canal and part of the Manchester and Salford Junction Canal, providing a waterfront setting for the hall.
+The Bridgewater Hall held its first concert on 11 September 1996 and was officially opened on 4 December by Queen Elizabeth II and the Duke of Edinburgh. The concert hall was one of a number of structures built in the 1990s that symbolised the transition to a new and modern Manchester following de-industrialisation and the 1996 bombing.
+The Bridgewater was well received and won a number of awards. In November 1996, only months after opening, the concert hall won the RIBA North West award. In 1998 the hall won the C
+
+=== SOURCE D ===
+The Bridgewater Hall is a concert venue in Manchester city centre, England. It cost around £42 million to build in the 1990s, and hosts over 250 performances a year. It is home to the 165-year-old Hallé Orchestra as well as to the Hallé Choir and Hallé Youth Orchestra and it serves as the main concert venue for the BBC Philharmonic. 
+The building sits on a bed of 280 springs intended to insulate it from external sound. The hall is named after the Third Duke of Bridgewater who commissioned the eponymous Bridgewater Canal that crosses Manchester, although the hall and waterside frontage is situated on a specially constructed arm of the Rochdale Canal.
+
+
+== History ==
+Proposals to replace Manchester's historic concert venue, the Free Trade Hall, were made after it was damaged in the Second World War, but the hall, which was home to The Hallé orchestra was repaired and renovated in the 1950s. Despite being a popular venue, the Free Trade Hall, built in the 1850s, had poor acoustics and outdated audience facilities. Throughout the 1970s and 1980s, several schemes to replace it were considered but the project became more likely in 1988 after the creation of the Central Manchester Develop
+[…]
+ment Corporation.
+In the 1990s, land east of Lower Mosley Street and north of Great Bridgewater Street adjacent to the G-Mex exhibition centre (now Manchester Central Convention Complex) which was occupied by a former bus station and car park near the Rochdale Canal was identified as the site for a new hall. A competition inviting architects to present designs for the new concert hall was launched and a proposal by Renton Howard Wood Levin (RHWL) architects was chosen. The development included the construction of a basin on a specially built short arm of the Rochdale Canal and part of the Manchester and Salford Junction Canal, providing a waterfront setting for the hall.
+The Bridgewater Hall held its first concert on 11 September 1996 and was officially opened on 4 December by Queen Elizabeth II and the Duke of Edinburgh. The concert hall was one of a number of structures built in the 1990s that symbolised the transition to a new and modern Manchester following de-industrialisation and the 1996 bombing.
+The Bridgewater was well received and won a number of awards. In November 1996, only months after opening, the concert hall won the RIBA North West award. In 1998 the hall won the C
+[…]
+hester and Salford Junction Canal, providing a waterfront setting for the hall.
+The Bridgewater Hall held its first concert on 11 September 1996 and was officially opened on 4 December by Queen Elizabeth II and the Duke of Edinburgh. The concert hall was one of a number of structures built in the 1990s that symbolised the transition to a new and modern Manchester following de-industrialisation and the 1996 bombing.
+The Bridgewater was well received and won a number of awards. In November 1996, only months after opening, the concert hall won the RIBA North West award. In 1998 the hall won the Civic Trust Special Award, which is given to a building which enhanced the appearance of a city centre.
+
+
+== Structure ==
+
+Construction of the hall was a joint venture between Manchester City Council and the Central Manchester Development Corporation; the project received significant funding from the European Regional Development Fund. The architects were RHWL and the builders were John Laing. The acoustics were designed by Rob Harris of Arup Acoustics in close consultation with the hall's intended musician residents. Arup were the building engineers. The Bridgewater Hall can seat 2,341 people 
+
+--- 1 (source A) ---
+CLAIM: Throughout the 1970s and 1980s, several schemes to replace it were considered .
+
+--- 2 (source B) ---
+CLAIM: The project became more likely in 1988 after the creation of the Central Manchester Development Corporation .
+
+--- 3 (source C) ---
+CLAIM: In the 1990s, land east of Lower Mosley Street and north of Great Bridgewater Street adjacent to the G-Mex exhibition centre (now Manchester Central Convention Complex) which was occupied by a former bus station and car park near the Rochdale Canal was identified as the site for a new hall .
+
+--- 4 (source C) ---
+CLAIM: A competition inviting architects to present designs for the new concert hall was launched and a proposal by Renton Howard Wood Levin (RHWL) architects was chosen .
+
+--- 5 (source C) ---
+CLAIM: The development included the construction of a basin on a specially built short arm of the Rochdale Canal and part of the Manchester and Salford Junction Canal, providing a waterfront setting for the hall .
+
+--- 6 (source D) ---
+CLAIM: The Bridgewater Hall held its first concert on 11 September 1996 and was officially opened on 4 December by Queen Elizabeth II and the Duke of Edinburgh .

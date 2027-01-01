@@ -1,0 +1,40 @@
+For each numbered claim, decide whether the source text it names states that claim.
+
+Answer with one line per number and nothing else:
+  <number>: YES
+  <number>: NO - <the part the source does not state, in under 12 words>
+
+Say NO if the source does not mention it, if the source says something different,
+or if the claim joins two things the source does not join. Do not use any knowledge
+of your own. Judge each claim only against the source it names.
+
+=== SOURCE A ===
+The British West Indies (BWI) were the territories in the West Indies under British rule, including Anguilla, the Cayman Islands, the Turks and Caicos Islands, Montserrat, the British Virgin Islands, Bermuda, Antigua and Barbuda, the Bahamas, Barbados, Dominica, Grenada, Jamaica, Saint Kitts and Nevis, Saint Lucia, Saint Vincent and the Grenadines, British Honduras, British Guiana and Trinidad and Tobago. 
+The Kingdom of England first established colonies in the region during the 17th century. Financed by valuable extractive commodities such as sugar production, the colonies were also at the centre of the Atlantic slave trade, with around 2.3 million slaves being brought to the British West Indies. The colonies also served as bases to project the power of the British Empire through the Royal Navy and Britain's Merchant Marine, and to expand and protect British overseas trade. Before the decolonization of the Americas in the later 1950s and 1960s, the term "British West Indies" was regularly used to include all British colonies in the region as part of the British Empire. Following the independence of most of the territories from the United Kingdom, the term Commonwealth Caribbean is now used.
+In 1912, the British government divided their territories into different colonies: The Bahamas, Barbados, British Guiana, British Honduras, Jamaica (with its dependencies the Turks and Caicos Islands and the Cayman Islands), Trinidad and Tobago, the Windward Islands, and the Leeward Islands. Between 1958 and 1962, all of the island territories except the British Virgin Islands, the Bahamas and Bermuda were organised into the West Indies Federation. It was hoped that the Federation would become independent as a single nation, but it had limited powers and faced many practical problems. Consequently, the West Indies Federation was dissolved in 1962.
+The territories are now fully independent sovereign states, except for five – Anguilla, the British Virgin Islands, the Cayman Islands, Montserrat, and the Turks and Caicos Islands – which remain British Overseas Territories, as does Bermuda. All remain within the Commonwealth of Nations. They also established the Caribbean Community, and many of the nations have joined various international bodies, such as the Organization of American States, the Association of Caribbean States, the World Trade Organization, the United Nations, and the Caribbean Development Bank among others.
+
+=== SOURCE B ===
+Barbados is an island country in the Atlantic Ocean. It is part of the Lesser Antilles of the West Indies and is the southernmost and easternmost island of the Caribbean region. It lies on the boundary of the South American and Caribbean tectonic plates. Its capital and largest city is Bridgetown.
+Inhabited by Kalinago people since the 13th century, and prior to that by other Indigenous peoples, the island was originally named Ichirouganaim. It was claimed for the Crown of Castile by Spanish navigators in the late 15th century, who named it Barbudos, and it first appeared on a Spanish map in 1511. The Portuguese Empire claimed the island between 1532 and 1536, but abandoned it in 1620; their only traces were the introduction of wild boars intended as a supply of meat whenever the island was visited. The indigenous population had mostly been sold into slavery, killed, or died of disease by that time.
+An English ship, the Olive Blossom, arrived in Barbados on 14 May 1625; its men took possession of the island in the name of King James I. In 1627, the first permanent settlers arrived from England, and Barbados became an English and later British colony. During this period, the colony operated on a plantation economy, relying initially on the labour of Irish indentured servants and subsequently African slaves, who worked on the island's plantations. Slavery continued until it was phased out through most of the British Empire by the Slavery Abolition Act 1833. The descendants of these enslaved Africans now account for over 90% of the island's population.
+On 30 November 1966, Barbados moved toward political independence and assumed the status of a Commonwealth realm, becoming a sovereign state with Elizabeth II as Queen of Barbados. On 30 November 2021, Barbados transitioned to a republic within the Commonwealth, replacing its monarchy with a ceremonial president.
+Barbados is ranked as one of the Caribbean's leading tourist destinations.
+
+--- 1 (source A) ---
+CLAIM: The Kingdom of England first established colonies in the region during the 17th century .
+
+--- 2 (source B) ---
+CLAIM: Barbados is an island country in the Atlantic Ocean .
+
+--- 3 (source B) ---
+CLAIM: It is part of the Lesser Antilles of the West Indies and is the southernmost and easternmost island of the Caribbean region .
+
+--- 4 (source B) ---
+CLAIM: It lies on the boundary of the South American and Caribbean tectonic plates .
+
+--- 5 (source B) ---
+CLAIM: Its capital and largest city is Bridgetown .
+
+--- 6 (source B) ---
+CLAIM: Inhabited by Kalinago people since the 13th century, and prior to that by other Indigenous peoples, the island was originally named Ichirouganaim .

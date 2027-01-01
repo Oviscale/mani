@@ -1,6 +1,6 @@
 1: YES
-2: YES
-3: NO - "pilot **plants**" (source says "pilot plants")
-4: NO - "Atomic Energy Research Establishment" (source says Ferranti Ltd.)
-5: NO - (no claim provided)
+2: NO - floodi
+3: YES
+4: YES
+5: YES
 6: YES

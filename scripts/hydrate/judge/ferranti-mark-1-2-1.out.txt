@@ -1,5 +1,5 @@
 1: YES
-2: YES - *claims "original designed at Manchester"* (source says "original designed in Manchester")
+2: YES
 3: YES
 4: YES
 5: YES

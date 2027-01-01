@@ -1,6 +1,6 @@
 1: YES
-2: NO - The source does not state Saxe became manager
+2: YES
 3: YES
-4: NO - Source says September 1985 is the "Delightful EP" release date
+4: YES
 5: YES
-6: NO - Source says Pills 'n' Thrills was produced by Paul Oakenfold and Steve Osborne
+6: YES

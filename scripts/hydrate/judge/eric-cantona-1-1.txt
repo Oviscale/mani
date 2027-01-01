@@ -1,0 +1,81 @@
+For each numbered claim, decide whether the source text it names states that claim.
+
+Answer with one line per number and nothing else:
+  <number>: YES
+  <number>: NO - <the part the source does not state, in under 12 words>
+
+Say NO if the source does not mention it, if the source says something different,
+or if the claim joins two things the source does not join. Do not use any knowledge
+of your own. Judge each claim only against the source it names.
+
+=== SOURCE A ===
+Eric Daniel Pierre Cantona (French: Éric; (French: [eʁik danjɛl pjɛʁ kɑ̃tɔna]; born 24 May 1966) is a French actor and former professional footballer. In his football career, Cantona was a physically strong and technically skilful player with both creative and goalscoring ability. Mostly utilised as a deep-lying forward, he was also capable of playing as a centre-forward, a dedicated striker, an attacking midfielder, or a central midfielder. Regarded as one of the greatest players of his generation, he was named by Pelé in the FIFA 100 list of the world's greatest living players in 2004.
+Cantona played for Auxerre, Martigues, Marseille, Bordeaux, Montpellier, Nîmes and Leeds United, before ending his career at Manchester United, with whom he won four Premier League titles in five years, including two League and FA Cup Doubles. He wore the iconic number 7 shirt at Manchester United and was known for turning up his collar. He is affectionately nicknamed "King Eric" by Manchester United fans. Cantona won league championships in England and France in seven of his last eight full seasons as a professional, and at least one trophy in eight of his last nine. At international level, he pla
+[…]
+s a stage actor in Face au Paradis, a play directed by his wife, Rachida Brakni. Cantona took an interest in the sport of beach soccer; as player-manager of the France national beach soccer team, he won the 2005 FIFA Beach Soccer World Cup.
+
+
+== Early life ==
+Eric Daniel Pierre Cantona was born in Marseille on 24 May 1966, the son of dressmaker Éléonore Raurich, and nurse and painter Albert Cantona. His mother was Catalan and came from Barcelona, while his paternal grandfather was Italian and had emigrated to Marseille from Ozieri in Sardinia. While fighting the armies of General Franco in the Spanish Civil War in 1938, Cantona's maternal grandfather, Pere Raurich, suffered a serious injury to his liver and had to retreat to France for medical treatment with his wife. They stayed in Saint-Priest, Ardèche, before settling in Marseille.
+
+
+== Club career ==
+
+
+=== Early career ===
+Cantona began his football career with SO Caillolais, his local team and one that had produced such talent as Roger Jouve and had players such as Jean Tigana and Christophe Galtier within its ranks. Originally, Cantona began to follow in his father's footsteps and often played as a goalkeeper, but his creativ
+[…]
+ Spanish Civil War in 1938, Cantona's maternal grandfather, Pere Raurich, suffered a serious injury to his liver and had to retreat to France for medical treatment with his wife. They stayed in Saint-Priest, Ardèche, before settling in Marseille.
+
+
+== Club career ==
+
+
+=== Early career ===
+Cantona began his football career with SO Caillolais, his local team and one that had produced such talent as Roger Jouve and had players such as Jean Tigana and Christophe Galtier within its ranks. Originally, Cantona began to follow in his father's footsteps and often played as a goalkeeper, but his creative instincts began to take over and he would play up front more and more often. In his time with SO Caillolais, Cantona played in more than 200 matches.
+
+
+=== Auxerre ===
+Cantona's first professional club was Auxerre, where he spent two years in the youth team before making his debut on 5 November 1983, in a 4–0 league victory over Nancy. In 1984 his footballing career was put on hold as he carried out his national service. On 14 May 1985, Cantona scored his first goal for Auxerre, scoring an open goal to put his team 2–0 up against Rouen in an important match to put pressure on Monaco. On the 
+
+=== SOURCE B ===
+Eric Daniel Pierre Cantona (French: Éric; (French: [eʁik danjɛl pjɛʁ kɑ̃tɔna]; born 24 May 1966) is a French actor and former professional footballer. In his football career, Cantona was a physically strong and technically skilful player with both creative and goalscoring ability. Mostly utilised as a deep-lying forward, he was also capable of playing as a centre-forward, a dedicated striker, an attacking midfielder, or a central midfielder. Regarded as one of the greatest players of his generation, he was named by Pelé in the FIFA 100 list of the world's greatest living players in 2004.
+Cantona played for Auxerre, Martigues, Marseille, Bordeaux, Montpellier, Nîmes and Leeds United, before ending his career at Manchester United, with whom he won four Premier League titles in five years, including two League and FA Cup Doubles. He wore the iconic number 7 shirt at Manchester United and was known for turning up his collar. He is affectionately nicknamed "King Eric" by Manchester United fans. Cantona won league championships in England and France in seven of his last eight full seasons as a professional, and at least one trophy in eight of his last nine. At international level, he pla
+[…]
+ Spanish Civil War in 1938, Cantona's maternal grandfather, Pere Raurich, suffered a serious injury to his liver and had to retreat to France for medical treatment with his wife. They stayed in Saint-Priest, Ardèche, before settling in Marseille.
+
+
+== Club career ==
+
+
+=== Early career ===
+Cantona began his football career with SO Caillolais, his local team and one that had produced such talent as Roger Jouve and had players such as Jean Tigana and Christophe Galtier within its ranks. Originally, Cantona began to follow in his father's footsteps and often played as a goalkeeper, but his creative instincts began to take over and he would play up front more and more often. In his time with SO Caillolais, Cantona played in more than 200 matches.
+
+
+=== Auxerre ===
+Cantona's first professional club was Auxerre, where he spent two years in the youth team before making his debut on 5 November 1983, in a 4–0 league victory over Nancy. In 1984 his footballing career was put on hold as he carried out his national service. On 14 May 1985, Cantona scored his first goal for Auxerre, scoring an open goal to put his team 2–0 up against Rouen in an important match to put pressure on Monaco. On the 
+[…]
+e instincts began to take over and he would play up front more and more often. In his time with SO Caillolais, Cantona played in more than 200 matches.
+
+
+=== Auxerre ===
+Cantona's first professional club was Auxerre, where he spent two years in the youth team before making his debut on 5 November 1983, in a 4–0 league victory over Nancy. In 1984 his footballing career was put on hold as he carried out his national service. On 14 May 1985, Cantona scored his first goal for Auxerre, scoring an open goal to put his team 2–0 up against Rouen in an important match to put pressure on Monaco. On the final matchday of the season, Auxerre played Strasbourg, with Auxerre needing one point to secure qualification for the following season's UEFA Cup. Trailing 1–0 at half-time, Cantona scored the equalising goal from 25 yards out and showed his talent to a wider audience for the first time. After his discharge he was loaned out to Martigues in the French Second Division before rejoining Auxerre and signing a professional contract in 1986. His performances in the First Division earned him his first full international cap.
+The following year, Cantona was again in trouble because of a dangerous ku
+
+--- 1 (source A) ---
+CLAIM: They stayed in Saint-Priest, Ardèche, before settling in Marseille .
+
+--- 2 (source A) ---
+CLAIM: Cantona began his football career with SO Caillolais, his local team and one that had produced such talent as Roger Jouve and had players such as Jean Tigana and Christophe Galtier within its ranks .
+
+--- 3 (source A) ---
+CLAIM: Originally, Cantona began to follow in his father's footsteps and often played as a goalkeeper, but his creative instincts began to take over and he would play up front more and more often .
+
+--- 4 (source B) ---
+CLAIM: In his time with SO Caillolais, Cantona played in more than 200 matches .
+
+--- 5 (source B) ---
+CLAIM: Cantona's first professional club was Auxerre, where he spent two years in the youth team before making his debut on 5 November 1983, in a 4–0 league victory over Nancy .
+
+--- 6 (source B) ---
+CLAIM: In 1984 his footballing career was put on hold as he carried out his national service .

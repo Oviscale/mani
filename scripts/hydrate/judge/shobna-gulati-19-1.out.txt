@@ -1,0 +1,6 @@
+1: YES
+2: YES
+3: YES
+4: NO - Sarah Lancashire
+5: YES
+6: YES

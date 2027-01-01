@@ -1,0 +1,42 @@
+For each numbered claim, decide whether the source text it names states that claim.
+
+Answer with one line per number and nothing else:
+  <number>: YES
+  <number>: NO - <the part the source does not state, in under 12 words>
+
+Say NO if the source does not mention it, if the source says something different,
+or if the claim joins two things the source does not join. Do not use any knowledge
+of your own. Judge each claim only against the source it names.
+
+=== SOURCE A ===
+Manchester is a city and metropolitan borough in North West England, at the centre of the eponymous county of Greater Manchester. It had a population of over 589,000 in 2024. It borders the Cheshire Plain to the south, the Pennines to the north and east, and the city of Salford to the west. The two cities and the surrounding towns form one of the United Kingdom's most populous conurbations, the Greater Manchester Built-up Area, which has a population of 2.87 million.
+The history of Manchester began with the civilian settlement associated with the Roman fort of Mamucium or Mancunium, established around AD 79 on a sandstone bluff near the confluence of the rivers Medlock and Irwell. Historically part of Lancashire, areas of Cheshire south of the River Mersey were incorporated into Manchester in the 20th century. Throughout the Middle Ages Manchester remained a manorial township, but began to expand significantly with a boom in textile manufacture during the Industrial Revolution, which resulted in it becoming the world's first industrialised city. Manchester attained city status in 1853. The Manchester Ship Canal opened in 1894, creating the Port of Manchester and linking the city to the Irish Sea, 36 miles (58 km) to the west. Its fortune declined after the Second World War, owing to deindustrialisation, and the 1996 Manchester bombing led to extensive investment and regeneration.
+Following considerable redevelopment, Manchester was the host city for the 2002 Commonwealth Games. The city is notable for its architecture, musical exports, links to media, links to science and engineering, sports clubs and its transport connections.
+
+=== SOURCE B ===
+The BBC Philharmonic is a national British broadcasting symphony orchestra and is one of five radio orchestras maintained by the British Broadcasting Corporation.  The Philharmonic is a department of the BBC North Group division based at MediaCityUK, Salford. The orchestra's primary concert venue is the Bridgewater Hall, Manchester.
+
+
+
+=== SOURCE C ===
+The Bridgewater Canal connects Runcorn, Manchester and Leigh, in North West England. It was commissioned by Francis Egerton, 3rd Duke of Bridgewater, to transport coal from his mines in Worsley to Manchester. It was opened in 1761 from Worsley to Manchester, and later extended from Manchester to Runcorn, and then from Worsley to Leigh.
+The canal is connected to the Manchester Ship Canal via a lock at Cornbrook; to the Rochdale Canal in Manchester; to the Trent and Mersey Canal at Preston Brook, southeast of Runcorn; and to the Leeds and Liverpool Canal at Leigh. It once connected with the River Mersey at Runcorn but has since been cut off by a slip road to the Silver Jubilee Bridge. Following the re-routing of roads to the Silver Jubilee Bridge, the Runcorn Locks Restoration Society campaigns to reinstate the flight of locks.
+The Bridgewater Canal is described as the first great achievement of the canal age, although the Sankey Canal opened earlier. Bridgewater captured the public imagination because of its engineering feats; it required the construction of an aqueduct to cross the River Irwell, and a tunnel at Worsley. Its success helped inspire a period of intense canal building in Britain, known as Canal Mania. It later faced intense competition from the Liverpool and Manchester Railway and the Macclesfield Canal. Navigable throughout its history, it is one of the few canals in Britain not to have been nationalised, and remains privately owned. Pleasure craft now use the canal which forms part of the Cheshire Ring network of canals.
+
+--- 1 (source A) ---
+CLAIM: The history of Manchester began with the civilian settlement associated with the Roman fort of Mamucium or Mancunium, established around AD 79 on a sandstone bluff near the confluence of the rivers Medlock and Irwell .
+
+--- 2 (source B) ---
+CLAIM: The BBC Philharmonic is a national British broadcasting symphony orchestra and is one of five radio orchestras maintained by the British Broadcasting Corporation .
+
+--- 3 (source B) ---
+CLAIM: The Philharmonic is a department of the BBC North Group division based at MediaCityUK, Salford .
+
+--- 4 (source B) ---
+CLAIM: The orchestra's primary concert venue is the Bridgewater Hall, Manchester .
+
+--- 5 (source C) ---
+CLAIM: The Bridgewater Canal connects Runcorn, Manchester and Leigh, in North West England .
+
+--- 6 (source C) ---
+CLAIM: It was commissioned by Francis Egerton, 3rd Duke of Bridgewater, to transport coal from his mines in Worsley to Manchester .

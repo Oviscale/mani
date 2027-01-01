@@ -1,6 +1,6 @@
 1: YES
 2: YES
 3: YES
-4: NO - **Birthplace and hospital details not explicitly stated**
-5: NO - **No mention of his parents' professions in Source D**
+4: YES
+5: YES
 6: YES

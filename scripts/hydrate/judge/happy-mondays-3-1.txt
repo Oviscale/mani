@@ -45,16 +45,16 @@ thmic style that owed much to house music, Krautrock, funk, and northern soul. M
 CLAIM: Factory Records initially told her it would not be "cost effective" for her to tour, and she won a newspaper competition to join the band's Ibiza dates in the summer of 1990 .
 
 --- 2 (source A) ---
-CLAIM: She went on to sing on Yes Please !
+CLAIM: She went on to sing on and to join the band for three world tours .
 
 --- 3 (source A) ---
-CLAIM: and to join the band for three world tours .
-
---- 4 (source A) ---
 CLAIM: The band headlined the Friday night at Glastonbury Festival 1990 .
 
---- 5 (source A) ---
+--- 4 (source A) ---
 CLAIM: In November of that year, Paul McCartney commented in NME: "I saw the Happy Mondays on TV, and they reminded me of the Beatles in their 'Strawberry Fields' phase." .
 
---- 6 (source B) ---
+--- 5 (source B) ---
 CLAIM: Musically, the band fused indie pop guitars with a rhythmic style that owed much to house music, Krautrock, funk, and northern soul .
+
+--- 6 (source B) ---
+CLAIM: Much of their music was remixed by popular DJs, emphasising the dance influences even further .

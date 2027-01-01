@@ -1,0 +1,147 @@
+For each numbered claim, decide whether the source text it names states that claim.
+
+Answer with one line per number and nothing else:
+  <number>: YES
+  <number>: NO - <the part the source does not state, in under 12 words>
+
+Say NO if the source does not mention it, if the source says something different,
+or if the claim joins two things the source does not join. Do not use any knowledge
+of your own. Judge each claim only against the source it names.
+
+=== SOURCE A ===
+Greater Manchester is a metropolitan and ceremonial county in North West England. It borders Lancashire to the north, West Yorkshire and Derbyshire to the east, Cheshire to the south, and Merseyside to the west. Its largest settlement is the city of Manchester.
+The county has an area of 1,276 km2 (493 sq mi) and is highly urbanised, with an estimated population of 3,009,664 in 2024. Manchester is in the centre of the county, with the city of Salford immediately adjacent to the west. Other large settlements include Rochdale in the north-east, Stockport in the south-east, Sale in the south-west, Wigan in the far north-west, and Bolton in the north-west. The majority of the county's settlements are part of the Greater Manchester Built-up Area, which extends into Cheshire and Merseyside and is the second most populous urban area in the United Kingdom. For local government purposes the county comprises ten metropolitan boroughs: Manchester, Salford, Bolton, Bury, Oldham, Rochdale, Stockport, Tameside, Trafford and Wigan. The borough councils collaborate through the Greater Manchester Combined Authority. Greater Manchester was created in 1974 from parts of north-east Cheshire, south-east Lancashire, and a small part of the West Riding of Yorkshire.
+The centre and south-west of Greater Manchester are lowlands, similar to the West Lancashire Coastal Plain to the north-west and the Cheshire Plain to the south-west. The north and east are part of the Pennines: the West Pennine Moors in the northwest, the South Pennines in the northeast and the Peak District in the east. Most of the county's rivers rise in the Pennines and are tributaries of the Mersey and Irwell, the latter of which is itself a tributary of the Mersey. The county is connected to the Mersey Estuary by the Manchester Ship Canal, which for its entire length within Greater Manchester consists of canalised sections of the Mersey and Irwell.
+What is now Greater Manchester was largely rural until the Industrial Revolution, when the region underwent rapid industrialisation. The area's towns and cities became major centres for the manufacture of cotton textiles, aided by the exploitation of the Lancashire Coalfield. The region was also an engineering and scientific centre, leading to achievements such as the first inter-city railway. Following deindustrialisation in the mid-20th century the county has emerged as a major centre for the service sector, media and digital industries. It is also recognised for its contributions to guitar and dance music, and for its football teams.
+
+=== SOURCE B ===
+Canon Slade School is a coeducational Church of England secondary school and sixth form located in Bradshaw in the Metropolitan Borough of Bolton, Greater Manchester, England.
+
+
+== History ==
+
+The school was founded in 1855 by Canon James Slade as Bolton Church Institute, aimed at educating the poorer children of Bolton. The Church Institute was on Institute Street, next to St Peter's Church. The school became a direct grant grammar school and moved to its current site on Bradshaw Brow in 1956. It later became a comprehensive school. It holds an annual Founder's Day service at St Peter's and in 2005 celebrated its 150th anniversary with an event at the Bolton Arena. A brief history was created by the historian John Aldred, a former history teacher at the school, and a whole school photograph was taken to commemorate the occasion.
+The original school building in Institute Street is now a Society of Friends Meeting House and offices.
+
+
+== About the school ==
+The school has around 1,700 pupils on roll, including 340 in the sixth form. It has a reputation for its academic work, for several years the sixth form has been ranked amongst the top thirty nationally for A-level results in a c
+[…]
+n 2005 celebrated its 150th anniversary with an event at the Bolton Arena. A brief history was created by the historian John Aldred, a former history teacher at the school, and a whole school photograph was taken to commemorate the occasion.
+The original school building in Institute Street is now a Society of Friends Meeting House and offices.
+
+
+== About the school ==
+The school has around 1,700 pupils on roll, including 340 in the sixth form. It has a reputation for its academic work, for several years the sixth form has been ranked amongst the top thirty nationally for A-level results in a comprehensive state school, and also for sport (Sportsmark Award and regular success in national competitions), for music, drama and other activities. It was a Specialist Arts College and is a Training School and has Healthy School and Leading Edgy status. Since 2004 the school has been an Ambassador School for the National Academy of Gifted and Talented Youth. In 2009 the school was awarded Gold Standard by the Specialist School and Academies Trust for Community Cohesion.
+Canon Slade School is set on a 57-acre (230,000 m2) site in the foothills of the West Pennine Moors on which are hundreds o
+[…]
+omprehensive state school, and also for sport (Sportsmark Award and regular success in national competitions), for music, drama and other activities. It was a Specialist Arts College and is a Training School and has Healthy School and Leading Edgy status. Since 2004 the school has been an Ambassador School for the National Academy of Gifted and Talented Youth. In 2009 the school was awarded Gold Standard by the Specialist School and Academies Trust for Community Cohesion.
+Canon Slade School is set on a 57-acre (230,000 m2) site in the foothills of the West Pennine Moors on which are hundreds of mature trees, a river bank, two wildlife ponds, one of which is inhabited by several endangered species of amphibian, extensive sports fields, including a cross-country course and floodlit all-weather pitch.
+Previously a voluntary aided school administered by Bolton Metropolitan Borough Council, in December 2017 Canon Slade School converted to academy status. The school is now sponsored by The Bishop Fraser Trust.
+
+
+== Admissions ==
+The admissions policy gives priority to looked after children and children from "committed Christian families". The number of intended admissions each year to Ye
+---
+Greater Manchester is a metropolitan and ceremonial county in North West England. It borders Lancashire to the north, West Yorkshire and Derbyshire to the east, Cheshire to the south, and Merseyside to the west. Its largest settlement is the city of Manchester.
+The county has an area of 1,276 km2 (493 sq mi) and is highly urbanised, with an estimated population of 3,009,664 in 2024. Manchester is in the centre of the county, with the city of Salford immediately adjacent to the west. Other large settlements include Rochdale in the north-east, Stockport in the south-east, Sale in the south-west, Wigan in the far north-west, and Bolton in the north-west. The majority of the county's settlements are part of the Greater Manchester Built-up Area, which extends into Cheshire and Merseyside and is the second most populous urban area in the United Kingdom. For local government purposes the county comprises ten metropolitan boroughs: Manchester, Salford, Bolton, Bury, Oldham, Rochdale, Stockport, Tameside, Trafford and Wigan. The borough councils collaborate through the Greater Manchester Combined Authority. Greater Manchester was created in 1974 from parts of north-east Cheshire, south-east Lancashire, and a small part of the West Riding of Yorkshire.
+The centre and south-west of Greater Manchester are lowlands, similar to the West Lancashire Coastal Plain to the north-west and the Cheshire Plain to the south-west. The north and east are part of the Pennines: the West Pennine Moors in the northwest, the South Pennines in the northeast and the Peak District in the east. Most of the county's rivers rise in the Pennines and are tributaries of the Mersey and Irwell, the latter of which is itself a tributary of the Mersey. The county is connected to the Mersey Estuary by the Manchester Ship Canal, which for its entire length within Greater Manchester consists of canalised sections of the Mersey and Irwell.
+What is now Greater Manchester was largely rural until the Industrial Revolution, when the region underwent rapid industrialisation. The area's towns and cities became major centres for the manufacture of cotton textiles, aided by the exploitation of the Lancashire Coalfield. The region was also an engineering and scientific centre, leading to achievements such as the first inter-city railway. Following deindustrialisation in the mid-20th century the county has emerged as a major centre for the service sector, media and digital industries. It is also recognised for its contributions to guitar and dance music, and for its football teams.
+
+=== SOURCE C ===
+Bolton Arena is a multi-purpose indoor arena, located at Middlebrook on the boundary between Horwich and Lostock in the Metropolitan Borough of Bolton, Greater Manchester, England. It has a seating capacity of 6,500 people and hosts indoor sporting events.
+The facility also includes a tennis centre with eight indoor acrylic courts and two floodlit clay courts, which is one of the Lawn Tennis Association's nineteen High Performance Centres.
+
+=== SOURCE D ===
+Canon Slade School is a coeducational Church of England secondary school and sixth form located in Bradshaw in the Metropolitan Borough of Bolton, Greater Manchester, England.
+
+
+== History ==
+
+The school was founded in 1855 by Canon James Slade as Bolton Church Institute, aimed at educating the poorer children of Bolton. The Church Institute was on Institute Street, next to St Peter's Church. The school became a direct grant grammar school and moved to its current site on Bradshaw Brow in 1956. It later became a comprehensive school. It holds an annual Founder's Day service at St Peter's and in 2005 celebrated its 150th anniversary with an event at the Bolton Arena. A brief history was created by the historian John Aldred, a former history teacher at the school, and a whole school photograph was taken to commemorate the occasion.
+The original school building in Institute Street is now a Society of Friends Meeting House and offices.
+
+
+== About the school ==
+The school has around 1,700 pupils on roll, including 340 in the sixth form. It has a reputation for its academic work, for several years the sixth form has been ranked amongst the top thirty nationally for A-level results in a c
+[…]
+n 2005 celebrated its 150th anniversary with an event at the Bolton Arena. A brief history was created by the historian John Aldred, a former history teacher at the school, and a whole school photograph was taken to commemorate the occasion.
+The original school building in Institute Street is now a Society of Friends Meeting House and offices.
+
+
+== About the school ==
+The school has around 1,700 pupils on roll, including 340 in the sixth form. It has a reputation for its academic work, for several years the sixth form has been ranked amongst the top thirty nationally for A-level results in a comprehensive state school, and also for sport (Sportsmark Award and regular success in national competitions), for music, drama and other activities. It was a Specialist Arts College and is a Training School and has Healthy School and Leading Edgy status. Since 2004 the school has been an Ambassador School for the National Academy of Gifted and Talented Youth. In 2009 the school was awarded Gold Standard by the Specialist School and Academies Trust for Community Cohesion.
+Canon Slade School is set on a 57-acre (230,000 m2) site in the foothills of the West Pennine Moors on which are hundreds o
+[…]
+omprehensive state school, and also for sport (Sportsmark Award and regular success in national competitions), for music, drama and other activities. It was a Specialist Arts College and is a Training School and has Healthy School and Leading Edgy status. Since 2004 the school has been an Ambassador School for the National Academy of Gifted and Talented Youth. In 2009 the school was awarded Gold Standard by the Specialist School and Academies Trust for Community Cohesion.
+Canon Slade School is set on a 57-acre (230,000 m2) site in the foothills of the West Pennine Moors on which are hundreds of mature trees, a river bank, two wildlife ponds, one of which is inhabited by several endangered species of amphibian, extensive sports fields, including a cross-country course and floodlit all-weather pitch.
+Previously a voluntary aided school administered by Bolton Metropolitan Borough Council, in December 2017 Canon Slade School converted to academy status. The school is now sponsored by The Bishop Fraser Trust.
+
+
+== Admissions ==
+The admissions policy gives priority to looked after children and children from "committed Christian families". The number of intended admissions each year to Ye
+---
+Bolton Arena is a multi-purpose indoor arena, located at Middlebrook on the boundary between Horwich and Lostock in the Metropolitan Borough of Bolton, Greater Manchester, England. It has a seating capacity of 6,500 people and hosts indoor sporting events.
+The facility also includes a tennis centre with eight indoor acrylic courts and two floodlit clay courts, which is one of the Lawn Tennis Association's nineteen High Performance Centres.
+
+=== SOURCE E ===
+The National Academy for Gifted and Talented Youth (NAGTY) was based at the University of Warwick and was founded in 2002 by a government (DfES) initiative for high-achieving secondary students in England. It closed in August 2007, after Warwick University decided not to apply for the new contract.
+The academy provided extracurricular activities for students between 11 and 19 years of age. It accepted students from all schools, whether state, CTCs, grammar or private, in the country and accepted all students deemed to be in the top 5%.
+The academy itself was split into four distinct components, each of which had different aims and fields of work. The Student Academy was intended to provide provision directly for students; the Professional Academy aimed to improve the provision for Gifted and Talented youngsters in schools and colleges; the 'Expertise centre' intended to provide organizations with support when working with G&T students; and the Research centre conducted research into gifted children and the most effective methods of teaching them.
+NAGTY was originally contracted for five years. In 2006, the DfES decided not to extend the contract and instead replace it with a "Managing Contractor for Gifted and Talented Education". This change in approach left Warwick University unwilling to bid, leading to the formation of the Young Gifted and Talented program, the replacement for NAGTY. Warwick has decided to work with partners to launch its own independent operation, the International Gateway for Gifted Youth, IGGY, with the first pilot program launching in 2008. The International Gateway for Gifted Youth re-launched as IGGY, a social network for gifted 13- to 18-year-olds, in October 2012.
+
+
+
+=== SOURCE F ===
+Canon Slade School is a coeducational Church of England secondary school and sixth form located in Bradshaw in the Metropolitan Borough of Bolton, Greater Manchester, England.
+
+
+== History ==
+
+The school was founded in 1855 by Canon James Slade as Bolton Church Institute, aimed at educating the poorer children of Bolton. The Church Institute was on Institute Street, next to St Peter's Church. The school became a direct grant grammar school and moved to its current site on Bradshaw Brow in 1956. It later became a comprehensive school. It holds an annual Founder's Day service at St Peter's and in 2005 celebrated its 150th anniversary with an event at the Bolton Arena. A brief history was created by the historian John Aldred, a former history teacher at the school, and a whole school photograph was taken to commemorate the occasion.
+The original school building in Institute Street is now a Society of Friends Meeting House and offices.
+
+
+== About the school ==
+The school has around 1,700 pupils on roll, including 340 in the sixth form. It has a reputation for its academic work, for several years the sixth form has been ranked amongst the top thirty nationally for A-level results in a c
+[…]
+n 2005 celebrated its 150th anniversary with an event at the Bolton Arena. A brief history was created by the historian John Aldred, a former history teacher at the school, and a whole school photograph was taken to commemorate the occasion.
+The original school building in Institute Street is now a Society of Friends Meeting House and offices.
+
+
+== About the school ==
+The school has around 1,700 pupils on roll, including 340 in the sixth form. It has a reputation for its academic work, for several years the sixth form has been ranked amongst the top thirty nationally for A-level results in a comprehensive state school, and also for sport (Sportsmark Award and regular success in national competitions), for music, drama and other activities. It was a Specialist Arts College and is a Training School and has Healthy School and Leading Edgy status. Since 2004 the school has been an Ambassador School for the National Academy of Gifted and Talented Youth. In 2009 the school was awarded Gold Standard by the Specialist School and Academies Trust for Community Cohesion.
+Canon Slade School is set on a 57-acre (230,000 m2) site in the foothills of the West Pennine Moors on which are hundreds o
+[…]
+omprehensive state school, and also for sport (Sportsmark Award and regular success in national competitions), for music, drama and other activities. It was a Specialist Arts College and is a Training School and has Healthy School and Leading Edgy status. Since 2004 the school has been an Ambassador School for the National Academy of Gifted and Talented Youth. In 2009 the school was awarded Gold Standard by the Specialist School and Academies Trust for Community Cohesion.
+Canon Slade School is set on a 57-acre (230,000 m2) site in the foothills of the West Pennine Moors on which are hundreds of mature trees, a river bank, two wildlife ponds, one of which is inhabited by several endangered species of amphibian, extensive sports fields, including a cross-country course and floodlit all-weather pitch.
+Previously a voluntary aided school administered by Bolton Metropolitan Borough Council, in December 2017 Canon Slade School converted to academy status. The school is now sponsored by The Bishop Fraser Trust.
+
+
+== Admissions ==
+The admissions policy gives priority to looked after children and children from "committed Christian families". The number of intended admissions each year to Ye
+---
+The National Academy for Gifted and Talented Youth (NAGTY) was based at the University of Warwick and was founded in 2002 by a government (DfES) initiative for high-achieving secondary students in England. It closed in August 2007, after Warwick University decided not to apply for the new contract.
+The academy provided extracurricular activities for students between 11 and 19 years of age. It accepted students from all schools, whether state, CTCs, grammar or private, in the country and accepted all students deemed to be in the top 5%.
+The academy itself was split into four distinct components, each of which had different aims and fields of work. The Student Academy was intended to provide provision directly for students; the Professional Academy aimed to improve the provision for Gifted and Talented youngsters in schools and colleges; the 'Expertise centre' intended to provide organizations with support when working with G&T students; and the Research centre conducted research into gifted children and the most effective methods of teaching them.
+NAGTY was originally contracted for five years. In 2006, the DfES decided not to extend the contract and instead replace it with a "Managing Contractor for Gifted and Talented Education". This change in approach left Warwick University unwilling to bid, leading to the formation of the Young Gifted and Talented program, the replacement for NAGTY. Warwick has decided to work with partners to launch its own independent operation, the International Gateway for Gifted Youth, IGGY, with the first pilot program launching in 2008. The International Gateway for Gifted Youth re-launched as IGGY, a social network for gifted 13- to 18-year-olds, in October 2012.
+
+
+
+--- 1 (source A) ---
+CLAIM: Greater Manchester is a metropolitan and ceremonial county in North West England .
+
+--- 2 (source B) ---
+CLAIM: Canon Slade School is located in Greater Manchester, England .
+
+--- 3 (source C) ---
+CLAIM: Bolton Arena is a multi-purpose indoor arena located at Middlebrook on the boundary between Horwich and Lostock in the Metropolitan Borough of Bolton .
+
+--- 4 (source D) ---
+CLAIM: Canon Slade School celebrated its 150th anniversary with an event at Bolton Arena .
+
+--- 5 (source E) ---
+CLAIM: The National Academy for Gifted and Talented Youth was based at the University of Warwick and was founded in 2002 by a government (DfES) initiative for high-achieving secondary students in England .
+
+--- 6 (source F) ---
+CLAIM: Canon Slade School has been an Ambassador School for the National Academy of Gifted and Talented Youth since 2004 .

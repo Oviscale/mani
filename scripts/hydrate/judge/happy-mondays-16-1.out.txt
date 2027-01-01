@@ -1,6 +1,6 @@
 1: YES
-2: NO - *actual cost was £100m, not £100 million*
+2: YES
 3: YES
 4: YES
 5: YES
-6: NO - *source D does not mention popular DJs remixing their music*
+6: YES

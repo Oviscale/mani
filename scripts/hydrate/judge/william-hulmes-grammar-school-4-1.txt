@@ -1,0 +1,74 @@
+For each numbered claim, decide whether the source text it names states that claim.
+
+Answer with one line per number and nothing else:
+  <number>: YES
+  <number>: NO - <the part the source does not state, in under 12 words>
+
+Say NO if the source does not mention it, if the source says something different,
+or if the claim joins two things the source does not join. Do not use any knowledge
+of your own. Judge each claim only against the source it names.
+
+=== SOURCE A ===
+William Hulme's Grammar School is a coeducational all-through comprehensive school in Whalley Range, Manchester, England.
+
+
+== History ==
+William Hulme (1631–1691) of Hulme Hall, Stockport, was the founder of "Hulme's Charity" later known as the Hulme Trust. Following the premature death of his son, he left provision for the foundation of exhibitions for four students to study for Bachelor of Arts degrees at Brasenose College in Oxford. The income for this charity was originally £64, which came from rents and dues on his many outlying properties. Over the years, this sum grew so much that on several occasions it was necessary to extend the scope of his bequest. In 1881, the Trustees of his charity were empowered to build schools in Manchester, Oldham and Bury.
+The Manchester school was founded on 26 January 1887 as a grammar school. Originally named The Hulme Grammar School, in 1939 it changed its name to William Hulme's Grammar School. Until 1975 it was a direct grant school; when this scheme was abolished, it chose to become independent.
+In 2006, the school announced that it was joining the state sector, abolishing all tuition fees and selection. It applied for and gained academy
+[…]
+arge tunnel network. In the original building, there is a ground floor hall surrounded by balconies on many levels. The main staircase is opposed by large stained glass windows. The basement level was refurbished on one side in 2007 in order to allow lessons to be held in two small classrooms. At the front of the school in the basement are the staff changing rooms and medical centre.
+The stage of the main hall lies opposite the hall entrance, above which are a number of oil paintings of previous headmasters. A portrait of Patriarca was commissioned in 2008. Around the oak-panelled walls of the hall are boards bearing the names of old boys who have been awarded Scholarships or Exhibitions to Oxford or Cambridge, long serving teachers and all past headmasters. Above these are numerous house flags and shields. On the west wall is the stage staff balcony. Beneath the balcony is the organ. There is also a fairly new grand piano which is frequently used for public concerts and recitals. Beneath the main hall was originally the changing rooms but is now the music department which is equipped with an older grand piano in the rehearsal studio, along with several upright pianos and a number 
+[…]
+ hall are boards bearing the names of old boys who have been awarded Scholarships or Exhibitions to Oxford or Cambridge, long serving teachers and all past headmasters. Above these are numerous house flags and shields. On the west wall is the stage staff balcony. Beneath the balcony is the organ. There is also a fairly new grand piano which is frequently used for public concerts and recitals. Beneath the main hall was originally the changing rooms but is now the music department which is equipped with an older grand piano in the rehearsal studio, along with several upright pianos and a number of computers and keyboards.
+
+
+=== Harris House, Hardraw ===
+The school, through the J.G. Bird Trust, owned a former school and attached headmaster's house in the village of Hardraw, near Hawes, Wensleydale. School parties frequented this listed building, known as Harris House, to take part in outdoor pursuits. Built in 1875, it closed as a school in the 1960s and was bought by WHGS, which at the time owned several centres similar to but smaller than this. The centre was known as Hulme House until 1993, when W. C. Harris, an Old Hulmeian, left £50,000 in his will for the renovation of the prope
+
+=== SOURCE B ===
+William Hulme's Grammar School is a coeducational all-through comprehensive school in Whalley Range, Manchester, England.
+
+
+== History ==
+William Hulme (1631–1691) of Hulme Hall, Stockport, was the founder of "Hulme's Charity" later known as the Hulme Trust. Following the premature death of his son, he left provision for the foundation of exhibitions for four students to study for Bachelor of Arts degrees at Brasenose College in Oxford. The income for this charity was originally £64, which came from rents and dues on his many outlying properties. Over the years, this sum grew so much that on several occasions it was necessary to extend the scope of his bequest. In 1881, the Trustees of his charity were empowered to build schools in Manchester, Oldham and Bury.
+The Manchester school was founded on 26 January 1887 as a grammar school. Originally named The Hulme Grammar School, in 1939 it changed its name to William Hulme's Grammar School. Until 1975 it was a direct grant school; when this scheme was abolished, it chose to become independent.
+In 2006, the school announced that it was joining the state sector, abolishing all tuition fees and selection. It applied for and gained academy
+[…]
+ hall are boards bearing the names of old boys who have been awarded Scholarships or Exhibitions to Oxford or Cambridge, long serving teachers and all past headmasters. Above these are numerous house flags and shields. On the west wall is the stage staff balcony. Beneath the balcony is the organ. There is also a fairly new grand piano which is frequently used for public concerts and recitals. Beneath the main hall was originally the changing rooms but is now the music department which is equipped with an older grand piano in the rehearsal studio, along with several upright pianos and a number of computers and keyboards.
+
+
+=== Harris House, Hardraw ===
+The school, through the J.G. Bird Trust, owned a former school and attached headmaster's house in the village of Hardraw, near Hawes, Wensleydale. School parties frequented this listed building, known as Harris House, to take part in outdoor pursuits. Built in 1875, it closed as a school in the 1960s and was bought by WHGS, which at the time owned several centres similar to but smaller than this. The centre was known as Hulme House until 1993, when W. C. Harris, an Old Hulmeian, left £50,000 in his will for the renovation of the prope
+[…]
+of computers and keyboards.
+
+
+=== Harris House, Hardraw ===
+The school, through the J.G. Bird Trust, owned a former school and attached headmaster's house in the village of Hardraw, near Hawes, Wensleydale. School parties frequented this listed building, known as Harris House, to take part in outdoor pursuits. Built in 1875, it closed as a school in the 1960s and was bought by WHGS, which at the time owned several centres similar to but smaller than this. The centre was known as Hulme House until 1993, when W. C. Harris, an Old Hulmeian, left £50,000 in his will for the renovation of the property. The house was then renamed after its principal benefactor. Harris House has now been sold and is now a holiday let.
+
+
+== School life ==
+
+
+=== Combined Cadet Force ===
+Towards the end of their second year (Year 8), the dwindling majority of pupils will join the voluntary CCF (the "Corps"). Uniform is issued and cadets accompany the Contingent on a field day in June and, if they wish, summer camp. They train once a week at school, following syllabuses which lead to promotion and qualifications.
+Cadets join either the Army (Duke of Lancaster's Regiment) or the RAF Section, which is currently
+
+--- 1 (source A) ---
+CLAIM: Above these are numerous house flags and shields .
+
+--- 2 (source A) ---
+CLAIM: On the west wall is the stage staff balcony .
+
+--- 3 (source A) ---
+CLAIM: Beneath the balcony is the organ .
+
+--- 4 (source A) ---
+CLAIM: There is also a fairly new grand piano which is frequently used for public concerts and recitals .
+
+--- 5 (source A) ---
+CLAIM: Beneath the main hall was originally the changing rooms but is now the music department which is equipped with an older grand piano in the rehearsal studio, along with several upright pianos and a number of computers and keyboards .
+
+--- 6 (source B) ---
+CLAIM: The school, through the J.G. Bird Trust, owned a former school and attached headmaster's house in the village of Hardraw, near Hawes, Wensleydale .

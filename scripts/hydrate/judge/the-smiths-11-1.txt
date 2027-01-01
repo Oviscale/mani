@@ -1,0 +1,42 @@
+For each numbered claim, decide whether the source text it names states that claim.
+
+Answer with one line per number and nothing else:
+  <number>: YES
+  <number>: NO - <the part the source does not state, in under 12 words>
+
+Say NO if the source does not mention it, if the source says something different,
+or if the claim joins two things the source does not join. Do not use any knowledge
+of your own. Judge each claim only against the source it names.
+
+=== SOURCE A ===
+Chorlton-cum-Hardy is a suburban area of Manchester, England, three miles (4.8 km) southwest of the city centre. Chorlton ward had a population of 14,138 at the 2011 census, and Chorlton Park 15,147.
+By the 9th century, there was an Anglo-Saxon settlement here. In the Middle Ages, improved drainage methods led to population growth. In the late Victorian and Edwardian periods, its rural character made it popular among the middle class. The loss of its railway station, the conversion of larger houses into flats or bedsitters, and significant social housing development to the south of the area changed its character again in the 1970s. Chorlton Manchester Metrolink tram stop was built on the site of the former railway station, served by East Didsbury and Manchester Airport trams.
+Chorlton was a village on Lancashire's southern border with Cheshire, and a township within the ancient parish of Manchester. It was incorporated into the city of Manchester in 1904. Chorlton borders Stretford, Sale, Didsbury, Withington, and Whalley Range. The River Mersey runs along its southern boundary. The area's eastern boundary has changed since the 19th century because of incorporation into the City of Manchester and division into wards.
+
+=== SOURCE B ===
+EMI Group Limited (formerly EMI Group plc until 2007; originally an initialism for Electric and Musical Industries, abbreviated as EMI) was a British transnational conglomerate founded in March 1931 in London. At the time of its acquisition by Universal Music in 2012, it was the fourth largest business group and record label conglomerate in the music industry, and was one of the "Big Four" record companies (later the "Big Three"). Its labels included EMI Records, Parlophone, Virgin Records, and Capitol Records. Following EMI's dissolve, most were acquired by Universal Music Group. Parlophone was acquired by Warner Music.
+EMI was listed on the London Stock Exchange, and was also once a constituent of the FTSE 100 Index, but faced financial problems and was sold to Terra Firma Capital Partners in 2007. After the acquisition, EMI underwent a profound restructuring and became a private company. During Terra Firma's ownership, EMI accumulated around $4billion in debt. This led to its acquisition by Citigroup in February 2011. Citigroup's ownership was temporary, as EMI announced in November 2011 that it would sell its music arm to Vivendi's Universal Music Group for $1.9 billion and its publishing business to a Sony/ATV consortium for around $2.2 billion. Other members of the Sony consortium include the estate of Michael Jackson, the Blackstone Group, and the Abu Dhabi–owned Mubadala Development Company. Following the sale, EMI's locations in the United Kingdom, the United States, and Canada were divested to reduce debt.
+EMI Music Publishing is owned by Sony Music Publishing, the music publishing division of Sony Music which bought another 70% stake in EMI Music Publishing 2018.
+
+=== SOURCE C ===
+The Haçienda was a nightclub and music venue in Manchester, England, which became famous during the Madchester years of the 1980s and early 1990s. It was run by the record label Factory Records.
+The club opened in 1982, eventually fostering the Manchester acid house and rave scene in the late 1980s. The early success of Factory band New Order, particularly with their 1983 dance hit "Blue Monday", helped to subsidise the club even as it lost considerable amounts of money (in part due to clubbers' embrace of the street drug ecstasy, which drove down traditional alcohol sales).
+The club's subculture was noted by the Chief Constables of Merseyside and Greater Manchester as reducing football hooliganism. Crime and financial troubles plagued its later years, and it finally closed in 1997. It was demolished and replaced by apartments.
+
+--- 1 (source A) ---
+CLAIM: By the 9th century there was an Anglo-Saxon settlement here and in the Middle Ages improved drainage methods led to population growth .
+
+--- 2 (source A) ---
+CLAIM: The area's character changed in the late Victorian and Edwardian periods and again in the 1970s with the loss of its railway station and significant social housing development .
+
+--- 3 (source B) ---
+CLAIM: EMI Group Limited, formerly EMI Group plc until 2007 and originally an initialism for Electric and Musical Industries, was a British transnational conglomerate founded in March 1931 in London .
+
+--- 4 (source B) ---
+CLAIM: At the time of its acquisition by Universal Music in 2012 it was the fourth largest business group and record label conglomerate in the music industry and one of the "Big Four" record companies .
+
+--- 5 (source B) ---
+CLAIM: Its labels included EMI Records, Parlophone, Virgin Records, and Capitol Records .
+
+--- 6 (source C) ---
+CLAIM: The Haçienda was a nightclub and music venue in Manchester, England which became famous during the Madchester years of the 1980s and early 1990s run by the record label Factory Records .

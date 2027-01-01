@@ -1,0 +1,47 @@
+For each numbered claim, decide whether the source text it names states that claim.
+
+Answer with one line per number and nothing else:
+  <number>: YES
+  <number>: NO - <the part the source does not state, in under 12 words>
+
+Say NO if the source does not mention it, if the source says something different,
+or if the claim joins two things the source does not join. Do not use any knowledge
+of your own. Judge each claim only against the source it names.
+
+=== SOURCE A ===
+Arts Council England is an arm's length non-departmental public body of the Department for Culture, Media and Sport. It is also a registered charity. It was formed in 1994 when the Arts Council of Great Britain was divided into three separate bodies for England, Scotland and Wales. The arts funding system in England underwent considerable reorganisation in 2002 when all of the regional arts boards were subsumed into Arts Council England and became regional offices of the national organisation.
+Arts Council England is a government-funded body dedicated to promoting the performing, visual and literary arts in England. Since 1994, Arts Council England has been responsible for distributing lottery funding. This investment has helped to transform the building stock of arts organisations and to create many additional high-quality arts activities.
+On 1 October 2011 the Museums, Libraries and Archives Council was subsumed into the Arts Council in England and they assumed the responsibilities of the council.
+
+=== SOURCE B ===
+Arts Council England is an arm's length non-departmental public body of the Department for Culture, Media and Sport. It is also a registered charity. It was formed in 1994 when the Arts Council of Great Britain was divided into three separate bodies for England, Scotland and Wales. The arts funding system in England underwent considerable reorganisation in 2002 when all of the regional arts boards were subsumed into Arts Council England and became regional offices of the national organisation.
+Arts Council England is a government-funded body dedicated to promoting the performing, visual and literary arts in England. Since 1994, Arts Council England has been responsible for distributing lottery funding. This investment has helped to transform the building stock of arts organisations and to create many additional high-quality arts activities.
+On 1 October 2011 the Museums, Libraries and Archives Council was subsumed into the Arts Council in England and they assumed the responsibilities of the council.
+---
+Arts Council England is an arm's length non-departmental public body of the Department for Culture, Media and Sport. It is also a registered charity. It was formed in 1994 when the Arts Council of Great Britain was divided into three separate bodies for England, Scotland and Wales. The arts funding system in England underwent considerable reorganisation in 2002 when all of the regional arts boards were subsumed into Arts Council England and became regional offices of the national organisation.
+Arts Council England is a government-funded body dedicated to promoting the performing, visual and literary arts in England. Since 1994, Arts Council England has been responsible for distributing lottery funding. This investment has helped to transform the building stock of arts organisations and to create many additional high-quality arts activities.
+On 1 October 2011 the Museums, Libraries and Archives Council was subsumed into the Arts Council in England and they assumed the responsibilities of the council.
+
+=== SOURCE C ===
+Greater Manchester is a metropolitan and ceremonial county in North West England. It borders Lancashire to the north, West Yorkshire and Derbyshire to the east, Cheshire to the south, and Merseyside to the west. Its largest settlement is the city of Manchester.
+The county has an area of 1,276 km2 (493 sq mi) and is highly urbanised, with an estimated population of 3,009,664 in 2024. Manchester is in the centre of the county, with the city of Salford immediately adjacent to the west. Other large settlements include Rochdale in the north-east, Stockport in the south-east, Sale in the south-west, Wigan in the far north-west, and Bolton in the north-west. The majority of the county's settlements are part of the Greater Manchester Built-up Area, which extends into Cheshire and Merseyside and is the second most populous urban area in the United Kingdom. For local government purposes the county comprises ten metropolitan boroughs: Manchester, Salford, Bolton, Bury, Oldham, Rochdale, Stockport, Tameside, Trafford and Wigan. The borough councils collaborate through the Greater Manchester Combined Authority. Greater Manchester was created in 1974 from parts of north-east Cheshire, south-east Lancashire, and a small part of the West Riding of Yorkshire.
+The centre and south-west of Greater Manchester are lowlands, similar to the West Lancashire Coastal Plain to the north-west and the Cheshire Plain to the south-west. The north and east are part of the Pennines: the West Pennine Moors in the northwest, the South Pennines in the northeast and the Peak District in the east. Most of the county's rivers rise in the Pennines and are tributaries of the Mersey and Irwell, the latter of which is itself a tributary of the Mersey. The county is connected to the Mersey Estuary by the Manchester Ship Canal, which for its entire length within Greater Manchester consists of canalised sections of the Mersey and Irwell.
+What is now Greater Manchester was largely rural until the Industrial Revolution, when the region underwent rapid industrialisation. The area's towns and cities became major centres for the manufacture of cotton textiles, aided by the exploitation of the Lancashire Coalfield. The region was also an engineering and scientific centre, leading to achievements such as the first inter-city railway. Following deindustrialisation in the mid-20th century the county has emerged as a major centre for the service sector, media and digital industries. It is also recognised for its contributions to guitar and dance music, and for its football teams.
+
+--- 1 (source A) ---
+CLAIM: Arts Council England is a government-funded body dedicated to promoting the performing, visual and literary arts in England.
+
+--- 2 (source B) ---
+CLAIM: Since 1994, Arts Council England has been responsible for distributing lotte
+
+--- 3 (source C) ---
+CLAIM: Greater Manchester is a metropolitan and ceremonial county in North West England .
+
+--- 4 (source C) ---
+CLAIM: It borders Lancashire to the north, West Yorkshire and Derbyshire to the east, Cheshire to the south, and Merseyside to the west.
+
+--- 5 (source C) ---
+CLAIM: Its largest settlement is the city of Manchester.
+
+--- 6 (source C) ---
+CLAIM: The county has an area of 1,276 km2 (493 sq mi) and is highly urbanised, with an estimated population of 3,009,664 in 2024.

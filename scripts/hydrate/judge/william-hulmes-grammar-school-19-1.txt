@@ -1,0 +1,40 @@
+For each numbered claim, decide whether the source text it names states that claim.
+
+Answer with one line per number and nothing else:
+  <number>: YES
+  <number>: NO - <the part the source does not state, in under 12 words>
+
+Say NO if the source does not mention it, if the source says something different,
+or if the claim joins two things the source does not join. Do not use any knowledge
+of your own. Judge each claim only against the source it names.
+
+=== SOURCE A ===
+Magazine were a British rock band formed in 1977 in Manchester, England by singer Howard Devoto and guitarist John McGeoch. After leaving the punk rock group Buzzcocks in early 1977, Devoto decided to create a more progressive rock band. The original line-up of Magazine was composed of Devoto, McGeoch, Barry Adamson on bass, Bob Dickinson on keyboards and Martin Jackson on drums.
+Their debut album, Real Life (1978), was critically acclaimed and later considered one of the first British post-punk albums. After releasing two other albums, Secondhand Daylight and The Correct Use of Soap, McGeoch left the band in 1980 to join Siouxsie and the Banshees. Magazine released another studio album and disbanded in 1981. All four of their albums reached the top 40 on the UK Albums Chart.
+They reunited in 2009 for a UK tour with Noko on guitar. Magazine released an album of new material, No Thyself, in October 2011, followed by a short UK tour.
+Magazine have been cited as an influence by bands and musicians such as Simple Minds, the Smiths, Radiohead, Pulp, Pond, and John Frusciante.
+
+=== SOURCE B ===
+Michael Platt (born 23 March 1984) is a former Ireland international rugby league footballer who played for the Salford Red Devils; he joined the Salford Red Devils in April 2014 and is contacted until the end of the 2014 season following a successful trial with the Superleague club. Michael joined the Red Devils following 3 appearances with the North Wales Crusaders in 2014. Platt's 1st choice position is Full Back but he has been more effective at Centre for the Bradford Bulls winning the 'Rugby League World Centre of the Month' for August.
+
+=== SOURCE C ===
+Andrew George Hinchcliffe (born 5 February 1969) is an English former professional footballer. He is now a television pundit and match summariser for Sky Sports.
+As a player, he was a left-back from 1986 until 2002. He began his career with Manchester City in the old First Division but later played in the Premier League for both Everton and Sheffield Wednesday. He was part of the Everton side that lifted the FA Cup in 1995. He was also capped seven times by England between 1996 and 1998 having initially won a single cap for the England U21 team.
+
+--- 1 (source A) ---
+CLAIM: The original line-up of Magazine was composed of Devoto, McGeoch, Barry Adamson on bass, Bob Dickinson on keyboards and Martin Jackson on drums .
+
+--- 2 (source A) ---
+CLAIM: Their debut album, Real Life (1978), was critically acclaimed and later considered one of the first British post-punk albums .
+
+--- 3 (source A) ---
+CLAIM: After releasing two other albums, Secondhand Daylight and The Correct Use of Soap, McGeoch left the band in 1980 to join Siouxsie and the Banshees .
+
+--- 4 (source B) ---
+CLAIM: Michael joined the Red Devils following 3 appearances with the North Wales Crusaders in 2014 .
+
+--- 5 (source B) ---
+CLAIM: Platt's 1st choice position is Full Back but he has been more effective at Centre for the Bradford Bulls winning the 'Rugby League World Centre of the Month' for August .
+
+--- 6 (source C) ---
+CLAIM: Andrew George Hinchcliffe (born 5 February 1969) is an English former professional footballer .

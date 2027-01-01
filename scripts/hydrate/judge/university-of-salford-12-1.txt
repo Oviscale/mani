@@ -1,0 +1,159 @@
+For each numbered claim, decide whether the source text it names states that claim.
+
+Answer with one line per number and nothing else:
+  <number>: YES
+  <number>: NO - <the part the source does not state, in under 12 words>
+
+Say NO if the source does not mention it, if the source says something different,
+or if the claim joins two things the source does not join. Do not use any knowledge
+of your own. Judge each claim only against the source it names.
+
+=== SOURCE A ===
+Irene Zubaida Khan (born 24 December 1956) is a British-Bangladeshi lawyer and human rights activist. She currently serves as the permanent representative of Bangladesh to the United Nations since August 2026. Before joining this she was the UN special rapporteur on freedom of expression and opinion.
+Khan served as the seventh secretary general of Amnesty International during 2001–2009. In 2011, she was elected director-general of the International Development Law Organization (IDLO) in Rome, an intergovernmental organisation that works to promote the rule of law, and sustainable development. She was a consulting editor of The Daily Star in Bangladesh from 2010 to 2011.
+
+=== SOURCE B ===
+The University of Salford is a public research university located in Salford, Greater Manchester, England, 1 mile (1.6 kilometres) west of Manchester city centre. The Royal Technical Institute, Salford, which opened in 1896, became a College of Advanced Technology in 1956 and gained university status in 1967, following the Robbins Report into higher education.
+It has 26,030 students (2024/25) and is in 160 acres (65 hectares) of parkland on the banks of the River Irwell.
+
+
+== History ==
+
+
+=== Origins of the Royal Technical Institute ===
+
+The university's origins can be traced to the opening in 1896 of the Royal Technical Institute, Salford, a merger of Salford Working Men's College (founded in 1858) and Pendleton Mechanics' Institute (founded in 1850). The Royal Technical Institute received royal letters after the then-Duke and Duchess of York (later King George V and Queen Mary) officiated at its opening ceremony, an event commemorated in the university's Redbrick Peel Building and which allowed 'Royal' to be appended to the name of the institute.
+At the start of the 20th century, mechanical engineering, chemical works, textiles and construction dominated the industrial scene in S
+[…]
+ at Chester's campus. In 2016, 19 sports were involved and Chester won 12–7 overall. The following year took place at Salford, and with an overall score of 12–8, Salford took the trophy.
+
+
+== Student body ==
+At Salford there is a variance in the degrees obtained by white students and by BAME students. The reported gap for 2017/2018 for first and 2.1 class degree level is 15% between white and BAME students as published in a university report. The university intend to respond by creating an 'inclusive environment'. To date this has involved surveying students and signing up to the Race Equality Charter. The university has 10% more BAME students than the national average at both undergraduate and postgraduate level. As of 9 August 2018, BAME staff representation (13%) does not match the BAME student population representation.
+Representation of female staff is 51% compared to 56% undergraduate students. The number of staff who are LGBT is 4% and is equivalent to the number of students who report as being LGBT, however 49% of students did not report their sexuality. Disabled staff (4%) are underrepresented compared to undergraduate students (21%).
+
+
+== Notable people ==
+
+
+== See also =
+[…]
+ Charter. The university has 10% more BAME students than the national average at both undergraduate and postgraduate level. As of 9 August 2018, BAME staff representation (13%) does not match the BAME student population representation.
+Representation of female staff is 51% compared to 56% undergraduate students. The number of staff who are LGBT is 4% and is equivalent to the number of students who report as being LGBT, however 49% of students did not report their sexuality. Disabled staff (4%) are underrepresented compared to undergraduate students (21%).
+
+
+== Notable people ==
+
+
+== See also ==
+Armorial of UK universities
+College of advanced technology (United Kingdom)
+List of universities in the United Kingdom
+
+
+== References ==
+
+
+== External links ==
+
+University of Salford – official website
+University of Salford Students' Union Archived 6 July 2020 at the Wayback Machine – official website
+Salford Royal Technical Institute and Royal Technical College Records, 1896-1960
+Salford Students' Union Collection, 1954-2015
+University of Salford Photographic Collection, 1890s-2004
+
+=== SOURCE C ===
+Jacqueline Margaret Kay (born 9 November 1961) is a Scottish poet, playwright, and novelist, known for her works Other Lovers (1993), Trumpet (1998) and Red Dust Road (2011). Kay has won many awards, including the Somerset Maugham Award in 1994, the Guardian Fiction Prize in 1998 and the Scottish Mortgage Investment Trust Book of the Year Award in 2011.
+From 2016 to 2021, Jackie Kay was the Makar, the poet laureate of Scotland. She was Chancellor of the University of Salford between 2015 and 2022.
+
+=== SOURCE D ===
+The University of Salford is a public research university located in Salford, Greater Manchester, England, 1 mile (1.6 kilometres) west of Manchester city centre. The Royal Technical Institute, Salford, which opened in 1896, became a College of Advanced Technology in 1956 and gained university status in 1967, following the Robbins Report into higher education.
+It has 26,030 students (2024/25) and is in 160 acres (65 hectares) of parkland on the banks of the River Irwell.
+
+
+== History ==
+
+
+=== Origins of the Royal Technical Institute ===
+
+The university's origins can be traced to the opening in 1896 of the Royal Technical Institute, Salford, a merger of Salford Working Men's College (founded in 1858) and Pendleton Mechanics' Institute (founded in 1850). The Royal Technical Institute received royal letters after the then-Duke and Duchess of York (later King George V and Queen Mary) officiated at its opening ceremony, an event commemorated in the university's Redbrick Peel Building and which allowed 'Royal' to be appended to the name of the institute.
+At the start of the 20th century, mechanical engineering, chemical works, textiles and construction dominated the industrial scene in S
+[…]
+ibitions that showcase the work of up and coming artists, university staff, students and the community of Salford.
+The Tom Husband Leisure Centre is on the Peel Park Campus and adjacent to the Students' Union. It contains a gym, 25m swimming pool, sauna and spa, squash courts, climbing wall, and a multi-use sports hall.
+The Adelphi Studio Theatre is a small theatre venue based in the School of Music, Media and Performance's Adelphi Building.
+
+
+== Organisation and administration ==
+
+
+=== Chancellors ===
+Prince Philip, Duke of Edinburgh (1967–1991)
+Sarah, Duchess of York (1992–1995)
+Sir Walter Bodmer (1995–2006)
+Sir Martin Harris (2007–2009)
+Irene Zubaida Khan (2009–2014)
+Jackie Kay (2014–2021)
+Lucy Meacock (2022–present)
+
+
+=== Vice-Chancellors ===
+Clifford Whitworth (1967–74)
+John Harold Horlock (1974–81)
+Sir John Michael Ashworth (1981–89)
+Thomas Mutrie Husband (1990–97)
+Michael Harloe (1997–2009)
+Martin Hall (2009–14)
+Helen Marshall (2015–2023)
+Nic Beech (2023–present)
+
+
+=== Research and development centres ===
+The United National Institute for Prosthetics and Orthotics Development is located in the university's Prosthetics and Orthotics division of its School of Health, Sport and
+[…]
+odmer (1995–2006)
+Sir Martin Harris (2007–2009)
+Irene Zubaida Khan (2009–2014)
+Jackie Kay (2014–2021)
+Lucy Meacock (2022–present)
+
+
+=== Vice-Chancellors ===
+Clifford Whitworth (1967–74)
+John Harold Horlock (1974–81)
+Sir John Michael Ashworth (1981–89)
+Thomas Mutrie Husband (1990–97)
+Michael Harloe (1997–2009)
+Martin Hall (2009–14)
+Helen Marshall (2015–2023)
+Nic Beech (2023–present)
+
+
+=== Research and development centres ===
+The United National Institute for Prosthetics and Orthotics Development is located in the university's Prosthetics and Orthotics division of its School of Health, Sport and Rehabilitation Sciences. It is the only prosthetics and orthotics higher education provider in England.
+The KidsCan Children's Cancer Research Centre is in the university's John Armstrong Welsh Laboratories at the Centre for Biochemistry, Drug Design and Cancer Research. It was established in 2002 to develop treatments with fewer side effects for children and young adults.
+
+
+== Academic profile ==
+The university is organised into four schools:
+
+School of Arts, Media and Creative Technology
+School of Science, Engineering and Environment
+School of Health and Society
+Salford Business School
+Inte
+
+--- 1 (source A) ---
+CLAIM: Irene Zubaida Khan is a British-Bangladeshi lawyer and human rights activist .
+
+--- 2 (source B) ---
+CLAIM: This source does not mention a connection to the University of Salford .
+
+--- 3 (source C) ---
+CLAIM: Jacqueline Margaret Kay is a Scottish poet, playwright, and novelist, known for her works Other Lovers (1993), Trumpet (1998) and Red Dust Road (2011) .
+
+--- 4 (source D) ---
+CLAIM: She was Chancellor of the University of Salford between 2015 and 2022 .
+
+--- 5 (source D) ---
+CLAIM: Lucy Meacock is a British journalist and broadcaster .

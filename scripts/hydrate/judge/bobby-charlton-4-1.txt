@@ -1,0 +1,45 @@
+For each numbered claim, decide whether the source text it names states that claim.
+
+Answer with one line per number and nothing else:
+  <number>: YES
+  <number>: NO - <the part the source does not state, in under 12 words>
+
+Say NO if the source does not mention it, if the source says something different,
+or if the claim joins two things the source does not join. Do not use any knowledge
+of your own. Judge each claim only against the source it names.
+
+=== SOURCE A ===
+Sir Robert Charlton (11 October 1937 – 21 October 2023) was an English footballer who played as an attacking midfielder, left winger or centre-forward. Widely considered one of the greatest players of all time, he was a member of the England team that won the 1966 FIFA World Cup, the year he also won the Ballon d'Or. He finished second in the Ballon d'Or voting in 1967 and 1968. He played almost all of his club football at Manchester United, where he became renowned for his attacking instincts, passing abilities from midfield, ferocious long-range shooting from both left and right foot, fitness, and stamina. He was cautioned only twice in his career: once against Argentina in the 1966 World Cup, and once in a league match against Chelsea. With success at club and international level, he was one of eleven players to have won the FIFA World Cup, the European Cup and the Ballon d'Or. His elder brother Jack, who was also in the World Cup–winning team, was a defender for Leeds United and also for ten years was the manager of the Republic of Ireland.
+Born in Ashington, Northumberland, Charlton made his debut for the Manchester United first-team in 1956, at 18, and soon gained a regular p
+[…]
+Athletic in February. United won the league championship but were denied the 20th century's first "double" when they controversially lost the 1957 FA Cup Final to Aston Villa. Charlton, still only 19, was selected for the game, which saw United goalkeeper Ray Wood carried off with a broken cheekbone after a clash with Villa centre forward Peter McParland. Charlton was a candidate to go in goal to replace Wood (in the days before substitutes, and certainly before goalkeeping substitutes), but it was teammate Jackie Blanchflower who ended up playing in goal.
+Charlton was an established player by the time the next season was fully underway, which saw United, as current League champions, become the first English team to compete in the European Cup. Previously, the Football Association had scorned the competition, but United made progress, reaching the semi-finals where they lost to holders Real Madrid. Their reputation was further enhanced the next season in the 1957–58 European Cup as they reached the quarter-finals to play Red Star Belgrade. In the first leg at home, United won 2–1. The return in Yugoslavia saw Charlton score twice as United stormed 3–0 ahead, although the hosts came
+[…]
+ the time the next season was fully underway, which saw United, as current League champions, become the first English team to compete in the European Cup. Previously, the Football Association had scorned the competition, but United made progress, reaching the semi-finals where they lost to holders Real Madrid. Their reputation was further enhanced the next season in the 1957–58 European Cup as they reached the quarter-finals to play Red Star Belgrade. In the first leg at home, United won 2–1. The return in Yugoslavia saw Charlton score twice as United stormed 3–0 ahead, although the hosts came back to earn a 3–3 draw. However, United maintained their aggregate lead to reach the last four and were in jubilant mood as they left to catch their flight home, thinking of an important League game against Wolves at the weekend.
+
+
+=== 1958 Munich air disaster ===
+
+On 6 February 1958, Charlton was returning to England with the Manchester United Team after a European Cup match in Belgrade, Yugoslavia (now Serbia), having eliminated Red Star Belgrade to advance to the semi-finals of the competition. The aeroplane which took the United players and staff home from Zemun Airport needed to stop in
+
+=== SOURCE B ===
+The 1957–58 European Cup was the third season of the European Cup, Europe's premier club football tournament. The competition was won by Real Madrid, who beat Milan 3–2 in the final, in extra time following a 2–2 draw after 90 minutes. This was Real Madrid's third European Cup title in a row. However, the 1957–58 season was marred by the air disaster in Munich, when eight Manchester United players died on their way home from Belgrade, after a 3–3 draw in the quarter-final second leg with Red Star Belgrade. The English champions were ultimately defeated in the semi-finals by the eventual runners-up, Milan of Italy, after being highly touted to win the competition and dominate European football for many years like Real Madrid before them, with the "Busby Babes" having an average age of only 22.
+It was the first time that teams from the Republic of Ireland, Northern Ireland and East Germany participated, while Turkey could not send any club, since the Turkish FA failed to register Beşiktaş for the draw in time. Sevilla was invited despite having been runners-up in Spain the year before, as Spanish champions Real Madrid had already qualified as holders; the two Spanish sides met in the quarter-finals, the first time two sides from the same country played against each other in the competition.
+
+--- 1 (source A) ---
+CLAIM: Charlton was an established player by the time the next season was fully underway, which saw United, as current League champions, become the first English team to compete in the European Cup .
+
+--- 2 (source A) ---
+CLAIM: Previously, the Football Association had scorned the competition, but United made progress, reaching the semi-finals where they lost to holders Real Madrid .
+
+--- 3 (source A) ---
+CLAIM: Their reputation was further enhanced the next season in the 1957–58 European Cup as they reached the quarter-finals to play Red Star Belgrade .
+
+--- 4 (source B) ---
+CLAIM: The 1957–58 European Cup was the third season of the European Cup, Europe's premier club football tournament .
+
+--- 5 (source B) ---
+CLAIM: The competition was won by Real Madrid, who beat Milan 3–2 in the final, in extra time following a 2–2 draw after 90 minutes .
+
+--- 6 (source B) ---
+CLAIM: This was Real Madrid's third European Cup title in a row .

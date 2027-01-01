@@ -1,0 +1,133 @@
+For each numbered claim, decide whether the source text it names states that claim.
+
+Answer with one line per number and nothing else:
+  <number>: YES
+  <number>: NO - <the part the source does not state, in under 12 words>
+
+Say NO if the source does not mention it, if the source says something different,
+or if the claim joins two things the source does not join. Do not use any knowledge
+of your own. Judge each claim only against the source it names.
+
+=== SOURCE A ===
+The British Independent Film Awards (BIFA) is an organisation that celebrates, supports, and promotes British independent cinema and film-making talent in the United Kingdom. Nominations for the annual awards ceremony are announced in early November, with the ceremony itself taking place in early December.
+Since 2015, BIFA has also hosted UK-wide talent development and film screening programmes, with the support of Creative Skillset and the  British Film Institute.
+
+=== SOURCE B ===
+Ayub Khan Din (Urdu: ایوب خان دین; born 11 July 1961) is a British writer and actor. He wrote the BAFTA, BIFA and London Film Critics Circle award-winning film East Is East (1999), adapted from his 1996 Olivier-nominated play of the same name. His 2008 comedy play Rafta, Rafta... won the Olivier Award. He went on to write the film sequel West Is West (2010). On television, he created the Channel 4 comedy-drama Ackley Bridge (2017–2022).
+As an actor, Khan Din's roles include Sammy in Hanif Kureishi's film Sammy and Rosie Get Laid (1987), Hanif Ruparell in the soap opera Coronation Street (1992–1993), and Ravi Shah in the ITV series London Bridge (1996).
+
+
+== Early life ==
+Khan was born on 11 July 1961 to a British Pakistani father and English mother and lived in Salford. Upon leaving school, he studied drama at the Salford College of Technology. When he completed his course in 1982, he left to study acting at Mountview Academy of Theatre Arts, London, graduating in 1984. He then pursued a career in acting, initially in theatre.
+
+
+== Personal life ==
+Ayub Khan Din is married to British-Nigerian actress Buki Armstrong. The couple have two daughters and currently reside in Granada, Spa
+[…]
+He was one of the leading characters in the film The Idiot (1992).
+In the mid 1990s, Khan Din began writing plays, the first was East is East (1996) first produced by Tamasha Theatre Company in co-production with the Royal Court and Birmingham Repertory Theatre. It is often cited as one of the key works to bring Asian culture to mainstream British audiences. The play, published by Nick Hern Books, was nominated for a 1998 Laurence Olivier Theatre Award for Best New Comedy. The play draws very much from Khan-Din's own childhood in Salford, where he grew up in a large family with a British Pakistani father and a white British mother. They had ten children. The marriage was abusive and violent but his father nursed his mother when she was dying of Alzheimer's disease. After her death, he returned to Pakistan but died before the first performance of the play. In interviews, Khan-Din has said that the young boy Sajid Khan is a self-portrait, and that Sajid's parents are very exact portraits of his own parents.
+The film version of East is East (1999) stars Om Puri as the father and Linda Bassett as the mother. Khan Din adapted his own play, and won both a British Independent Film Award a
+[…]
+tani father and a white British mother. They had ten children. The marriage was abusive and violent but his father nursed his mother when she was dying of Alzheimer's disease. After her death, he returned to Pakistan but died before the first performance of the play. In interviews, Khan-Din has said that the young boy Sajid Khan is a self-portrait, and that Sajid's parents are very exact portraits of his own parents.
+The film version of East is East (1999) stars Om Puri as the father and Linda Bassett as the mother. Khan Din adapted his own play, and won both a British Independent Film Award and a London Critics' Circle Film Award for his screenplay, as well as being nominated for two BAFTA Awards for Best Adapted Screenplay and the Carl Foreman Award for the Most Promising Newcomer, he was also nominated for a European Film Award for Best European Screenwriter.
+In 2000, East is East received two further BAFTA nominations that year for Best Film and the Alexander Korda Award for Best British Film the latter of which it won.
+In 2007, Khan Din's new comedy play Rafta, Rafta... an adaptation from the 1963 Bill Naughton play, All in Good Time. It is set in the working class English tow
+---
+The British Independent Film Awards (BIFA) is an organisation that celebrates, supports, and promotes British independent cinema and film-making talent in the United Kingdom. Nominations for the annual awards ceremony are announced in early November, with the ceremony itself taking place in early December.
+Since 2015, BIFA has also hosted UK-wide talent development and film screening programmes, with the support of Creative Skillset and the  British Film Institute.
+
+=== SOURCE C ===
+Ayub Khan Din (Urdu: ایوب خان دین; born 11 July 1961) is a British writer and actor. He wrote the BAFTA, BIFA and London Film Critics Circle award-winning film East Is East (1999), adapted from his 1996 Olivier-nominated play of the same name. His 2008 comedy play Rafta, Rafta... won the Olivier Award. He went on to write the film sequel West Is West (2010). On television, he created the Channel 4 comedy-drama Ackley Bridge (2017–2022).
+As an actor, Khan Din's roles include Sammy in Hanif Kureishi's film Sammy and Rosie Get Laid (1987), Hanif Ruparell in the soap opera Coronation Street (1992–1993), and Ravi Shah in the ITV series London Bridge (1996).
+
+
+== Early life ==
+Khan was born on 11 July 1961 to a British Pakistani father and English mother and lived in Salford. Upon leaving school, he studied drama at the Salford College of Technology. When he completed his course in 1982, he left to study acting at Mountview Academy of Theatre Arts, London, graduating in 1984. He then pursued a career in acting, initially in theatre.
+
+
+== Personal life ==
+Ayub Khan Din is married to British-Nigerian actress Buki Armstrong. The couple have two daughters and currently reside in Granada, Spa
+[…]
+tani father and a white British mother. They had ten children. The marriage was abusive and violent but his father nursed his mother when she was dying of Alzheimer's disease. After her death, he returned to Pakistan but died before the first performance of the play. In interviews, Khan-Din has said that the young boy Sajid Khan is a self-portrait, and that Sajid's parents are very exact portraits of his own parents.
+The film version of East is East (1999) stars Om Puri as the father and Linda Bassett as the mother. Khan Din adapted his own play, and won both a British Independent Film Award and a London Critics' Circle Film Award for his screenplay, as well as being nominated for two BAFTA Awards for Best Adapted Screenplay and the Carl Foreman Award for the Most Promising Newcomer, he was also nominated for a European Film Award for Best European Screenwriter.
+In 2000, East is East received two further BAFTA nominations that year for Best Film and the Alexander Korda Award for Best British Film the latter of which it won.
+In 2007, Khan Din's new comedy play Rafta, Rafta... an adaptation from the 1963 Bill Naughton play, All in Good Time. It is set in the working class English tow
+[…]
+ Toronto International Film Festival and London International Film Festival's. The film's story is set in 1976, five years after the events in East is East. Father George Khan is worried that his youngest son, Sajid, now 15, is turning his back on his Pakistani heritage, so he decides to take him for a visit to Pakistan. A film adaptation of Rafta, Rafta... was released under the title All in Good Time (2012) directed by Nigel Cole and with Reece Ritchie in the leading role.
+In 2013, Khan Din adapted E R Braithwaite's autobiographical novel To Sir, With Love for the stage as part of Royal & Derngate, Northampton's Made In Northampton season. The play was directed by Mark Babych and starred Matthew Kelly and Ansu Kabia.
+In 2014, Khan Din starred in a revival of East is East, at the Trafalgar Studios, London playing the role of the father "George" alongside Jane Horrocks .
+
+
+== Selected filmography ==
+
+
+== Television ==
+
+
+== Writing credits ==
+
+
+== Awards and nominations ==
+
+
+=== BAFTA Awards ===
+1 win and 4 nominations
+
+
+=== British Independent Film Awards ===
+1 win and 1 nomination
+
+
+=== London Film Critics' Circle ===
+1 win and 1 nomination
+
+
+=== Laurence Olivier Awards ===
+1 win,
+
+=== SOURCE D ===
+The British Academy Film Awards (the BAFTAs or BAFTA Awards; officially the EE British Academy Film Awards since 2013) is an annual film award show hosted by the British Academy of Film and Television Arts (BAFTA) to honour the best British and international film contributions. The ceremony was first held in London at Odeon Luxe Leicester Square Cinema, then the Royal Opera House from 2007 to 2016. The event was held at the Royal Albert Hall from 2017 to 2022, before moving to the Royal Festival Hall for 2023. The statue awarded to recipients depicts a theatrical mask. The BAFTA Awards are recognised internationally as the highest honour in British cinema, equivalent to the BAFTA TV Awards for television, Laurence Olivier Awards for theatre, and the BRIT Awards for music. The BAFTA Film Awards are considered equivalent to the Academy Awards. 
+The first BAFTA Awards ceremony was held in 1949, and the ceremony was first broadcast on the BBC in 1956 with Vivien Leigh as the host. The ceremony was initially held in April or May; since 2001, it typically takes place in February. The BAFTAs have been sponsored by EE since 2013.
+
+=== SOURCE E ===
+Ayub Khan Din (Urdu: ایوب خان دین; born 11 July 1961) is a British writer and actor. He wrote the BAFTA, BIFA and London Film Critics Circle award-winning film East Is East (1999), adapted from his 1996 Olivier-nominated play of the same name. His 2008 comedy play Rafta, Rafta... won the Olivier Award. He went on to write the film sequel West Is West (2010). On television, he created the Channel 4 comedy-drama Ackley Bridge (2017–2022).
+As an actor, Khan Din's roles include Sammy in Hanif Kureishi's film Sammy and Rosie Get Laid (1987), Hanif Ruparell in the soap opera Coronation Street (1992–1993), and Ravi Shah in the ITV series London Bridge (1996).
+
+
+== Early life ==
+Khan was born on 11 July 1961 to a British Pakistani father and English mother and lived in Salford. Upon leaving school, he studied drama at the Salford College of Technology. When he completed his course in 1982, he left to study acting at Mountview Academy of Theatre Arts, London, graduating in 1984. He then pursued a career in acting, initially in theatre.
+
+
+== Personal life ==
+Ayub Khan Din is married to British-Nigerian actress Buki Armstrong. The couple have two daughters and currently reside in Granada, Spa
+[…]
+tani father and a white British mother. They had ten children. The marriage was abusive and violent but his father nursed his mother when she was dying of Alzheimer's disease. After her death, he returned to Pakistan but died before the first performance of the play. In interviews, Khan-Din has said that the young boy Sajid Khan is a self-portrait, and that Sajid's parents are very exact portraits of his own parents.
+The film version of East is East (1999) stars Om Puri as the father and Linda Bassett as the mother. Khan Din adapted his own play, and won both a British Independent Film Award and a London Critics' Circle Film Award for his screenplay, as well as being nominated for two BAFTA Awards for Best Adapted Screenplay and the Carl Foreman Award for the Most Promising Newcomer, he was also nominated for a European Film Award for Best European Screenwriter.
+In 2000, East is East received two further BAFTA nominations that year for Best Film and the Alexander Korda Award for Best British Film the latter of which it won.
+In 2007, Khan Din's new comedy play Rafta, Rafta... an adaptation from the 1963 Bill Naughton play, All in Good Time. It is set in the working class English tow
+[…]
+nd a London Critics' Circle Film Award for his screenplay, as well as being nominated for two BAFTA Awards for Best Adapted Screenplay and the Carl Foreman Award for the Most Promising Newcomer, he was also nominated for a European Film Award for Best European Screenwriter.
+In 2000, East is East received two further BAFTA nominations that year for Best Film and the Alexander Korda Award for Best British Film the latter of which it won.
+In 2007, Khan Din's new comedy play Rafta, Rafta... an adaptation from the 1963 Bill Naughton play, All in Good Time. It is set in the working class English town of Bolton, and examines a story of marital difficulties within an immigrant Indian family it opened on the Lyttelton stage of the National Theatre in London directed by Nicholas Hytner it won the Laurence Olivier Award for Best New Comedy in 2008. The play debuted in New York Off-Broadway at the Theatre Row New Group Theatre in May 2008, and has since then debuted at the HuM Theatre in Singapore in May 2010, in Mumbai at the Indian Institute of Technology in 2011 and more recently at the Old Globe Theatre, in San Diego in 2012.
+The sequel to East is East, West is West (2010) premiered at the
+---
+The British Academy Film Awards (the BAFTAs or BAFTA Awards; officially the EE British Academy Film Awards since 2013) is an annual film award show hosted by the British Academy of Film and Television Arts (BAFTA) to honour the best British and international film contributions. The ceremony was first held in London at Odeon Luxe Leicester Square Cinema, then the Royal Opera House from 2007 to 2016. The event was held at the Royal Albert Hall from 2017 to 2022, before moving to the Royal Festival Hall for 2023. The statue awarded to recipients depicts a theatrical mask. The BAFTA Awards are recognised internationally as the highest honour in British cinema, equivalent to the BAFTA TV Awards for television, Laurence Olivier Awards for theatre, and the BRIT Awards for music. The BAFTA Film Awards are considered equivalent to the Academy Awards. 
+The first BAFTA Awards ceremony was held in 1949, and the ceremony was first broadcast on the BBC in 1956 with Vivien Leigh as the host. The ceremony was initially held in April or May; since 2001, it typically takes place in February. The BAFTAs have been sponsored by EE since 2013.
+
+--- 1 (source A) ---
+CLAIM: The British Independent Film Awards (BIFA) is an organisation that celebrates supports and promotes British independent cinema and film-making talent in the United Kingdom .
+
+--- 2 (source A) ---
+CLAIM: Nominations for the annual awards ceremony are announced in early November with the ceremony in early December.
+
+--- 3 (source B) ---
+CLAIM: Khan Din won a British Independent Film Award for his screenplay for East Is East .
+
+--- 4 (source C) ---
+CLAIM: The British Academy Film Awards (BAFTA Awards) is an annual film award show hosted by the British Academy of Film and Television Arts to honour the best British and international film contributions .
+
+--- 5 (source D) ---
+CLAIM: The ceremony was first held in London at Odeon Luxe Leicester Square Cinema.
+
+--- 6 (source E) ---
+CLAIM: Khan Din was nominated for two BAFTA Awards for Best Adapted Screenplay and the Carl Foreman Award for the Most Promising Newcomer for East Is East .

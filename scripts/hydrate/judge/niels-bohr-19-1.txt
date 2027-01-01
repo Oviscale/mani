@@ -1,0 +1,79 @@
+For each numbered claim, decide whether the source text it names states that claim.
+
+Answer with one line per number and nothing else:
+  <number>: YES
+  <number>: NO - <the part the source does not state, in under 12 words>
+
+Say NO if the source does not mention it, if the source says something different,
+or if the claim joins two things the source does not join. Do not use any knowledge
+of your own. Judge each claim only against the source it names.
+
+=== SOURCE A ===
+Sir Charles Galton Darwin  (19 December 1887 – 31 December 1962) was an English physicist who served as director of the National Physical Laboratory (NPL) during the Second World War. He was a son of the mathematician Sir George Darwin and a grandson of Charles Darwin.
+
+=== SOURCE B ===
+Niels Henrik David Bohr (; Danish: [ˈne̝ls ˈpoɐ̯ˀ]; 7 October 1885 – 18 November 1962) was a Danish theoretical physicist who made foundational contributions to understanding atomic structure and quantum theory, for which he received the Nobel Prize in Physics in 1922. He was also a philosopher and a promoter of scientific research.
+Bohr developed the Bohr model of the atom, in which he proposed that energy levels of electrons are discrete and that the electrons revolve in stable orbits around the atomic nucleus but can jump from one energy level (or orbit) to another. Although the Bohr model has been supplanted by other models, its underlying principles remain valid. He conceived the principle of complementarity: that items could be separately analysed in terms of contradictory properties, like behaving as a wave or a stream of particles. The notion of complementarity dominated Bohr's thinking in both science and philosophy.
+Bohr founded the Institute of Theoretical Physics at the University of Copenhagen, now known as the Niels Bohr Institute, which opened in 1920. Bohr mentored and collaborated with physicists including Hans Kramers, Oskar Klein, George de Hevesy, and Werner Hei
+[…]
+ what is now known as the old quantum theory.
+
+In 1885, Johann Balmer had come up with his Balmer series to describe the visible spectral lines of a hydrogen atom:
+
+1λ=RH(122−1n2)for n=3,4,5,...
+where λ is the wavelength of the absorbed or emitted light and RH is the Rydberg constant. Balmer's formula was corroborated by the discovery of additional spectral lines, but for thirty years, no one could explain why it worked. In the first paper of his trilogy, Bohr was able to derive it from his model:
+
+RZ=2π2meZ2e4h3
+where me is the electron's mass, e is its charge, h is the Planck constant and Z is the atom's atomic number (1 for hydrogen).
+The model's first hurdle was the Pickering series, lines that did not fit Balmer's formula. When challenged on this by Alfred Fowler, Bohr replied that they were caused by ionised helium, helium atoms with only one electron. The Bohr model was found to work for such ions. Many older physicists, like Thomson, Rayleigh and Hendrik Lorentz, did not like the trilogy, but the younger generation, including Rutherford, David Hilbert, Albert Einstein, Enrico Fermi, Max Born and Arnold Sommerfeld saw it as a breakthrough. Einstein called Bohr's model "the h
+[…]
+is the atom's atomic number (1 for hydrogen).
+The model's first hurdle was the Pickering series, lines that did not fit Balmer's formula. When challenged on this by Alfred Fowler, Bohr replied that they were caused by ionised helium, helium atoms with only one electron. The Bohr model was found to work for such ions. Many older physicists, like Thomson, Rayleigh and Hendrik Lorentz, did not like the trilogy, but the younger generation, including Rutherford, David Hilbert, Albert Einstein, Enrico Fermi, Max Born and Arnold Sommerfeld saw it as a breakthrough. Einstein called Bohr's model "the highest form of musicality in the sphere of thought." The trilogy's acceptance was entirely due to its ability to explain phenomena that stymied other models, and to predict results that were subsequently verified by experiments. Today, the Bohr model of the atom has been superseded, but is still the best known model of the atom, as it often appears in high school physics and chemistry texts.
+Bohr did not enjoy teaching medical students. He later admitted that he was not a good lecturer, because he needed a balance between clarity and truth, between "Klarheit und Wahrheit". He decided to return
+
+=== SOURCE C ===
+The Balmer series, or Balmer lines in atomic physics, is one of a set of six named series describing the spectral line emissions of the hydrogen atom. The Balmer series is calculated using the Balmer formula, an empirical equation discovered by Johann Balmer in 1885.
+The visible spectrum of light from hydrogen displays four wavelengths, 410 nm, 434 nm, 486 nm, and 656 nm, that correspond to emissions of photons by electrons in excited states transitioning to the quantum level described by the principal quantum number n equals 2. There are several prominent ultraviolet Balmer lines with wavelengths shorter than 400 nm. The series continues with an infinite number of lines whose wavelengths asymptotically approach the limit of 364.5 nm in the ultraviolet.
+After Balmer's discovery, five other hydrogen spectral series were discovered, corresponding to electrons transitioning to values of n other than two.
+
+
+
+=== SOURCE D ===
+Niels Henrik David Bohr (; Danish: [ˈne̝ls ˈpoɐ̯ˀ]; 7 October 1885 – 18 November 1962) was a Danish theoretical physicist who made foundational contributions to understanding atomic structure and quantum theory, for which he received the Nobel Prize in Physics in 1922. He was also a philosopher and a promoter of scientific research.
+Bohr developed the Bohr model of the atom, in which he proposed that energy levels of electrons are discrete and that the electrons revolve in stable orbits around the atomic nucleus but can jump from one energy level (or orbit) to another. Although the Bohr model has been supplanted by other models, its underlying principles remain valid. He conceived the principle of complementarity: that items could be separately analysed in terms of contradictory properties, like behaving as a wave or a stream of particles. The notion of complementarity dominated Bohr's thinking in both science and philosophy.
+Bohr founded the Institute of Theoretical Physics at the University of Copenhagen, now known as the Niels Bohr Institute, which opened in 1920. Bohr mentored and collaborated with physicists including Hans Kramers, Oskar Klein, George de Hevesy, and Werner Hei
+[…]
+senberg. He predicted the properties of a new zirconium-like element, which was named hafnium, after the Latin name for Copenhagen, where it was discovered. Later, the synthetic element bohrium was named after him because of his groundbreaking work on the structure of atoms.
+During the 1930s, Bohr helped refugees from Nazism. After Denmark was occupied by the Germans, he met with Heisenberg, who had become the head of the German nuclear weapon project. In September 1943 word reached Bohr that he was about to be arrested by the Germans, so he fled to Sweden. From there, he was flown to Britain, where he joined the British Tube Alloys nuclear weapons project, and was part of the British mission to the Manhattan Project. After the war, Bohr called for international cooperation on nuclear energy. He was involved with the establishment of CERN and the Research Establishment Risø of the Danish Atomic Energy Commission and became the first chairman of the Nordic Institute for Theoretical Physics in 1957. In 1999, he was named the fourth greatest physicist of all time by Physics World.
+
+
+== Early life and education ==
+Niels Henrik David Bohr was born on 7 October 1885 in Copenhagen, Denmar
+[…]
+k, the second of three children of Christian Bohr, Professor of Physiology at the University of Copenhagen, and Ellen Bohr (née Adler), the daughter of Danish Jewish banker David Baruch Adler. He had an elder sister, Jenny, and a younger brother, Harald. Jenny became a teacher, while Harald became a mathematician and footballer who played for the Danish national team at the 1908 Summer Olympics in London. Niels was a passionate footballer as well, and the two brothers played several matches for the Copenhagen-based Akademisk Boldklub (Academic Football Club), with Niels as goalkeeper.
+Bohr was educated at Gammelholm Latin School, starting when he was seven. In 1903, Bohr enrolled as an undergraduate at the University of Copenhagen. His major was physics, which he studied under Christian Christiansen, the university's only professor of physics at that time. He also studied astronomy and mathematics under Thorvald Thiele, and philosophy under Harald Høffding, a friend of his father.
+
+In 1905, a gold medal competition was sponsored by the Royal Danish Academy of Sciences and Letters to investigate a method for measuring the surface tension of liquids that had been proposed by Lord Ray
+
+=== SOURCE E ===
+David Hilbert  (; German: [ˈdaːvɪt ˈhɪlbɐt]; 23 January 1862 – 14 February 1943) was a German logician, mathematician and philosopher of mathematics. He is one of the most influential mathematicians of all time.
+Hilbert discovered and developed a broad range of fundamental ideas including invariant theory, the calculus of variations, commutative algebra, algebraic number theory, the foundations of geometry, spectral theory of operators and its application to integral equations, mathematical physics, and the foundations of mathematics (particularly proof theory). He adopted and defended Georg Cantor's set theory and transfinite numbers. In 1900, he presented a collection of problems that set a course for mathematical research of the 20th century.
+Hilbert and his students contributed to establishing rigor and developed important tools used in modern mathematical physics. He was a co-founder of proof theory and mathematical logic.
+
+--- 1 (source A) ---
+CLAIM: He was a son of the mathematician Sir George Darwin and a grandson of Charles Darwin.
+
+--- 2 (source B) ---
+CLAIM: The Balmer series, or Balmer lines in atomic physics, is one of a set of six named series describing the spectral line emissions of the hydrogen atom .
+
+--- 3 (source C) ---
+CLAIM: The Balmer series is calculated using the Balmer formula, an empirical equation discovered by Johann Balmer in 1885.
+
+--- 4 (source C) ---
+CLAIM: The visible spectrum of light from hydrogen displays four wavelengths, 410 nm, 434 nm, 486 nm, and 656 nm.
+
+--- 5 (source D) ---
+CLAIM: David Hilbert was a German logician, mathematician and philosopher of mathematics .
+
+--- 6 (source E) ---
+CLAIM: He is one of the most influential mathematicians of all time.

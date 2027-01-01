@@ -1,0 +1,38 @@
+For each numbered claim, decide whether the source text it names states that claim.
+
+Answer with one line per number and nothing else:
+  <number>: YES
+  <number>: NO - <the part the source does not state, in under 12 words>
+
+Say NO if the source does not mention it, if the source says something different,
+or if the claim joins two things the source does not join. Do not use any knowledge
+of your own. Judge each claim only against the source it names.
+
+=== SOURCE A ===
+Lynda Nead  is a British curator and art historian. Her work studies British art, media, culture and often focuses on gender.
+She teaches courses on nineteenth and twentieth-century British art and culture, along with lectures on approaches to the History of Art. She has also contributed to a number of arts documentaries on the BBC, Channel 4 and Sky Arts and is a regular contributor to arts programmes on BBC Radio 4, such as Front Row and Free Thinking.
+Her recent book, British Blonde: Women, Desire and the Image in Postwar Britain, centres on Ruth Ellis, Diana Dors and Barbara Windsor and includes material delivered as the Paul Mellon Lectures at the Victoria & Albert Museum and Yale University in 2023–2024 – it was published by Yale University Press for the Paul Mellon Centre on 9 September 2025. As of 2025 she is working on a book on the 1947 British film It Always Rains on Sunday, for the British Film Institute Film Classics series, published by Bloomsbury Press.
+
+=== SOURCE B ===
+The University of the Arts London (UAL) is a public collegiate university in London, England, United Kingdom. It specialises in the arts, design, fashion, and the performing arts. The university is a federation of six arts colleges: Camberwell College of Arts, Central Saint Martins, Chelsea College of Arts, the London College of Communication, the London College of Fashion, and Wimbledon College of Arts.
+The University of the Arts London was established as the London Institute in 1986, became a university in 2003, and took its present name in 2004. The university hosts one of the largest international student bodies among all universities in the United Kingdom.
+
+
+
+--- 1 (source A) ---
+CLAIM: Lynda Nead is a British curator and art historian .
+
+--- 2 (source A) ---
+CLAIM: Her work studies British art, media, culture and often focuses on gender .
+
+--- 3 (source A) ---
+CLAIM: She teaches courses on nineteenth and twentieth-century British art and culture, along with lectures on approaches to the History of Art .
+
+--- 4 (source A) ---
+CLAIM: She has also contributed to a number of arts documentaries on the BBC, Channel 4 and Sky Arts and is a regular contributor to arts programmes on BBC Radio 4, such as Front Row and Free Thinking .
+
+--- 5 (source B) ---
+CLAIM: University of the Arts London (UAL) is a public collegiate university in London, England, United Kingdom .
+
+--- 6 (source B) ---
+CLAIM: It specialises in the arts, design, fashion, and the performing arts .

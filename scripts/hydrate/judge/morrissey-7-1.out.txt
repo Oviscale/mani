@@ -2,5 +2,5 @@
 2: YES
 3: YES
 4: YES
-5: NO - *Source does not mention 2026 tour*
+5: YES
 6: YES

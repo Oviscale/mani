@@ -9,10 +9,6 @@ or if the claim joins two things the source does not join. Do not use any knowle
 of your own. Judge each claim only against the source it names.
 
 === SOURCE A ===
-Tom Kilburn  (11 August 1921 – 17 January 2001) was an English mathematician and computer scientist. Over his 30-year career, he was involved in the development of five computers of great historical significance. With Freddie Williams he worked on the Williams–Kilburn tube and the world's first electronic stored-program computer, the Manchester Baby, while working at the University of Manchester. His work propelled Manchester and Britain into the forefront of the emerging field of computer science.
-A graduate of the University of Cambridge, Kilburn worked on radar at the Telecommunications Research Establishment (TRE) in Malvern supervised by Frederic Calland Williams during the Second World War.  After the war ended, he was recruited by Williams to work on the development of computers at the University of Manchester. He led the development of a succession of innovative Manchester computers that incorporated a host of ground-breaking innovations and developments, including the Ferranti Mark 1, the world's first commercial computer, and the Atlas, one of the first time-sharing multiprocessing computers that incorporated job scheduling, spooling, interrupts, instruction pipelining and paging.
-
-=== SOURCE B ===
 The Ferranti Mark 1, also known as the Manchester Electronic Computer in its sales literature, and thus sometimes called the Manchester Ferranti, was produced by British electrical engineering firm Ferranti Ltd.  It was the world's first commercially available electronic general-purpose stored-program digital computer.
 Although preceded as a commercial digital computer by the BINAC and the Z4, the Z4 was electromechanical and lacked software programmability, while BINAC never operated successfully after delivery.
 The Ferranti Mark 1 was "the tidied up and commercialised version of the Manchester Mark I". The first machine was delivered to the Victoria University of Manchester in February 1951 (publicly demonstrated in July) ahead of the UNIVAC I which was delivered to the United States Census Bureau on 14 June 1951, having been sold on 31 March 1951.
@@ -22,39 +18,72 @@ The Ferranti Mark 1 was "the tidied up and commercialised version of the Manches
 
 Based on the Manchester Mark 1, which was designed at the University of Manchester by Freddie Williams and Tom Kilburn, the machine was built by Ferranti of the United Kingdom. The main improvements over it were in the size of the primary and secondary storage, a faster multiplier, and additional ins
 […]
-er Mark I". The first machine was delivered to the Victoria University of Manchester in February 1951 (publicly demonstrated in July) ahead of the UNIVAC I which was delivered to the United States Census Bureau on 14 June 1951, having been sold on 31 March 1951.
+racters representing a five-bit value that could be represented on the paper tape input. The engineers decided to use the simplest mapping between the paper holes and the binary digits they represented, but the mapping between the holes and the physical keyboard was never meant to be a binary mapping. As a result, the characters representing the values from 0–31 (five-bit numbers) looked entirely random, specifically /E@A:SIU½DRJNFCKTZLWHYPQOBG"MXV£.
+The first machine was delivered to the University of Manchester. Ferranti had high hopes for further sales, and were encouraged by an order placed by the Atomic Energy Research Establishment for delivery in autumn 1952. However, a change of government while the second machine was being built led to all government contracts over £100,000 being cancelled, leaving Ferranti with a partially completed Mark 1. The company ultimately sold it to the University of Toronto, who had been building their own machine, but saw the chance to buy the complete Mark 1 for even less. They purchased it for around $30,000, a "fire sale" price, and Beatrice Worsley gave it the nickname FERUT. FERUT was extensively used in business, engineering, and academia,
+[…]
+d by the Atomic Energy Research Establishment for delivery in autumn 1952. However, a change of government while the second machine was being built led to all government contracts over £100,000 being cancelled, leaving Ferranti with a partially completed Mark 1. The company ultimately sold it to the University of Toronto, who had been building their own machine, but saw the chance to buy the complete Mark 1 for even less. They purchased it for around $30,000, a "fire sale" price, and Beatrice Worsley gave it the nickname FERUT. FERUT was extensively used in business, engineering, and academia, among other duties, carrying out calculations as part of the construction of the St. Lawrence Seaway.
+Alan Turing wrote a programming manual.
+
+
+== Mark 1 Star ==
+After the first two machines, a revised version of the design became available, known as the Ferranti Mark 1 Star or the Ferranti Mark 1*. The revisions mainly cleaned up the instruction set for better usability. Instead of the original mapping from holes to binary digits that resulted in the random-looking mapping, the new machines mapped digits to holes to produce a much simpler mapping, ø£½0@:$ABCDEFGHIJKLMNPQRSTUVWXYZ. Additional
+---
+The University of Toronto (U of T) is a public research university with three main campuses in Toronto and Mississauga, Ontario, Canada. It is the oldest institution of higher learning in Ontario, founded by royal charter in 1827 as King's College. Originally controlled by the Church of England, the university assumed its present name in 1850 upon becoming a secular institution.
+The University of Toronto operates as a single institution across three campuses in the Greater Toronto Area, known as St. George, Mississauga, and Scarborough. The university's large downtown Toronto location, St. George, is the oldest of the three and comprises several colleges, each with varying autonomy over financial and institutional affairs and significant differences in character and history. Its suburban campuses in the former city of Scarborough to the east and city of Mississauga to the west were established in the 1960s, and together make up nearly half of the university's undergraduate student body.
+With more than 100,000 students enrolled and over 720,000 alumni, the University of Toronto is the largest post-secondary institution in Canada. It offers over 700 undergraduate and 200 graduate programs. The university receives the most annual scientific research funding and endowment of any Canadian university. It is also one of two members of the Association of American Universities outside the United States, alongside McGill University in Montreal. Academically, the University of Toronto is noted for influential movements and curricula in literary criticism and communication theory, known collectively as the Toronto School.
+The university was the birthplace of insulin, stem cell research, the first artificial cardiac pacemaker, and the site of the first successful lung transplant and nerve transplant. The university was also home to the first electron microscope, the development of deep learning, neural networks, multi-touch technology, the identification of the first black hole Cygnus X-1, and the development of the theory of NP-completeness. The University of Toronto is the recipient of both the single largest philanthropic gift in Canadian history, a CA$250 million donation from James and Louise Temerty in 2020, and the largest ever research grant in Canada, a CA$200 million grant from the Government of Canada in 2023.
+The Varsity Blues represent the university in intercollegiate league matches, primarily within U Sports, with ties to gridiron football, rowing and ice hockey. The earliest recorded instance of gridiron football was at University of Toronto's University College in November 1861. The university's Hart House is an early example of the North American student centre, simultaneously serving cultural, intellectual, and recreational interests within its large Gothic-revival complex.
+As of 2026, 12 Nobel laureates, 6 Turing Award winners, 100 Rhodes Scholars, and 1 Fields Medalist have been affiliated with the university. University of Toronto alumni additionally include five prime ministers of Canada (including William Lyon Mackenzie King and Lester B. Pearson), three governors general of Canada, nine foreign leaders, seventeen justices of the Supreme Court of Canada, and eight mayors of Toronto.
+
+=== SOURCE B ===
+Beatrice Helen Worsley (18 October 1921 – 8 May 1972), better known as "Trixie" Worsely,  was a Canadian computer scientist, the first woman in the country to work in that profession. She received her Ph.D. from the University of Cambridge with Douglas Hartree as adviser, also with advice from Alan Turing, one of the earliest Ph.D.s to be granted in what would today be known as computer science, in parallel with David Wheeler's Ph.D. studies at Cambridge under Maurice Wilkes. She wrote the first program to run on EDSAC, co-wrote the first compiler for Toronto's Ferranti Mark 1, wrote numerous papers in computer science, and taught computers and engineering at Queen's University and the University of Toronto for over 20 years before her death at the early age of 50.
+
+
+
+=== SOURCE C ===
+The Ferranti Mark 1, also known as the Manchester Electronic Computer in its sales literature, and thus sometimes called the Manchester Ferranti, was produced by British electrical engineering firm Ferranti Ltd.  It was the world's first commercially available electronic general-purpose stored-program digital computer.
+Although preceded as a commercial digital computer by the BINAC and the Z4, the Z4 was electromechanical and lacked software programmability, while BINAC never operated successfully after delivery.
+The Ferranti Mark 1 was "the tidied up and commercialised version of the Manchester Mark I". The first machine was delivered to the Victoria University of Manchester in February 1951 (publicly demonstrated in July) ahead of the UNIVAC I which was delivered to the United States Census Bureau on 14 June 1951, having been sold on 31 March 1951.
 
 
 == History and specifications ==
 
-Based on the Manchester Mark 1, which was designed at the University of Manchester by Freddie Williams and Tom Kilburn, the machine was built by Ferranti of the United Kingdom. The main improvements over it were in the size of the primary and secondary storage, a faster multiplier, and additional instructions. Assembly of the computer began in the autumn of 1950 and lasted six months.
-The Mark 1 used a 20-bit word stored as a single line of dots of electric charges settled on the surface of a Williams tube display, each cathodic tube storing 64 lines of dots. Instructions were stored in a single word, while numbers were stored in two words. The main memory consisted of eight tubes, each storing one such page of 64 words. Other tubes stored the single 80-bit accumulator (A), the 40-bit "multiplicand/quotient register" (MQ) and eight "B-lines", or index registers, which was one of the uniqu
+Based on the Manchester Mark 1, which was designed at the University of Manchester by Freddie Williams and Tom Kilburn, the machine was built by Ferranti of the United Kingdom. The main improvements over it were in the size of the primary and secondary storage, a faster multiplier, and additional ins
 […]
-tructions. Assembly of the computer began in the autumn of 1950 and lasted six months.
-The Mark 1 used a 20-bit word stored as a single line of dots of electric charges settled on the surface of a Williams tube display, each cathodic tube storing 64 lines of dots. Instructions were stored in a single word, while numbers were stored in two words. The main memory consisted of eight tubes, each storing one such page of 64 words. Other tubes stored the single 80-bit accumulator (A), the 40-bit "multiplicand/quotient register" (MQ) and eight "B-lines", or index registers, which was one of the unique features of the Mark 1 design. The accumulator could also be addressed as two 40-bit words. An extra 20-bit word per tube stored an offset value into the secondary storage. Secondary storage was provided in the form of a 512-page magnetic drum, storing two pages per track, with about 30 milliseconds revolution time. The drum provided eight times the storage of the original designed at Manchester.
-The instructions, like the Manchester machine, used a single-address format in which operands were modified and left in the accumulator. There were about fifty instructions in total. The basic cycle
+racters representing a five-bit value that could be represented on the paper tape input. The engineers decided to use the simplest mapping between the paper holes and the binary digits they represented, but the mapping between the holes and the physical keyboard was never meant to be a binary mapping. As a result, the characters representing the values from 0–31 (five-bit numbers) looked entirely random, specifically /E@A:SIU½DRJNFCKTZLWHYPQOBG"MXV£.
+The first machine was delivered to the University of Manchester. Ferranti had high hopes for further sales, and were encouraged by an order placed by the Atomic Energy Research Establishment for delivery in autumn 1952. However, a change of government while the second machine was being built led to all government contracts over £100,000 being cancelled, leaving Ferranti with a partially completed Mark 1. The company ultimately sold it to the University of Toronto, who had been building their own machine, but saw the chance to buy the complete Mark 1 for even less. They purchased it for around $30,000, a "fire sale" price, and Beatrice Worsley gave it the nickname FERUT. FERUT was extensively used in business, engineering, and academia,
+[…]
+d by the Atomic Energy Research Establishment for delivery in autumn 1952. However, a change of government while the second machine was being built led to all government contracts over £100,000 being cancelled, leaving Ferranti with a partially completed Mark 1. The company ultimately sold it to the University of Toronto, who had been building their own machine, but saw the chance to buy the complete Mark 1 for even less. They purchased it for around $30,000, a "fire sale" price, and Beatrice Worsley gave it the nickname FERUT. FERUT was extensively used in business, engineering, and academia, among other duties, carrying out calculations as part of the construction of the St. Lawrence Seaway.
+Alan Turing wrote a programming manual.
 
-=== SOURCE C ===
-The Williams tube, or the Williams–Kilburn tube named after British inventors Freddie Williams and Tom Kilburn, is an early form of computer memory. It was the first random-access digital storage device, and was used successfully in several early computers.
-The Williams tube works by displaying a grid of dots on a cathode-ray tube (CRT). Due to the way CRTs work, this creates a small charge of static electricity over each dot. The charge at the location of each of the dots is read by a thin metal sheet just in front of the display. Since the display faded over time, it was periodically refreshed. It operates faster than earlier acoustic delay-line memory, at the speed of the electrons inside the vacuum tube, rather than at the speed of sound. The system was adversely affected by nearby electrical fields, and required frequent adjustment to remain operational. Williams–Kilburn tubes were used primarily on high-speed computer designs.
-Williams and Kilburn applied for British patents on 11 December 1946, and 2 October 1947, followed by United  States patent applications on 10 December 1947, and 16 May 1949.
+
+== Mark 1 Star ==
+After the first two machines, a revised version of the design became available, known as the Ferranti Mark 1 Star or the Ferranti Mark 1*. The revisions mainly cleaned up the instruction set for better usability. Instead of the original mapping from holes to binary digits that resulted in the random-looking mapping, the new machines mapped digits to holes to produce a much simpler mapping, ø£½0@:$ABCDEFGHIJKLMNPQRSTUVWXYZ. Additional
+---
+Beatrice Helen Worsley (18 October 1921 – 8 May 1972), better known as "Trixie" Worsely,  was a Canadian computer scientist, the first woman in the country to work in that profession. She received her Ph.D. from the University of Cambridge with Douglas Hartree as adviser, also with advice from Alan Turing, one of the earliest Ph.D.s to be granted in what would today be known as computer science, in parallel with David Wheeler's Ph.D. studies at Cambridge under Maurice Wilkes. She wrote the first program to run on EDSAC, co-wrote the first compiler for Toronto's Ferranti Mark 1, wrote numerous papers in computer science, and taught computers and engineering at Queen's University and the University of Toronto for over 20 years before her death at the early age of 50.
+
+
+
+=== SOURCE D ===
+The St. Lawrence Seaway (French: la Voie Maritime du Saint-Laurent) is a system of rivers, locks, canals, and channels in Eastern Canada and the Northern United States that permits oceangoing vessels to travel from the Atlantic Ocean to the Great Lakes of North America, as far inland as Duluth, Minnesota, at the western end of Lake Superior. The seaway is named for the St. Lawrence River, which flows straight from Lake Ontario to the Atlantic Gulf of St. Lawrence. Legally, the seaway extends from Montreal, Quebec, to Lake Erie, and includes the Welland Canal. Ships from the Atlantic Ocean are able to reach ports in all five of the Great Lakes via the Great Lakes Waterway.
+The St. Lawrence River portion of the seaway is not a continuous waterway; rather, it consists of several stretches of navigable channels within the river, a number of locks, and canals along the banks of the St. Lawrence River to bypass several rapids and dams. A number of the locks are managed by the St. Lawrence Seaway Management Corporation in Canada, and others in the United States by the Great Lakes St. Lawrence Seaway Development Corporation; the two bodies together advertise the seaway as part of "Highway H2O". The section of the river from Montreal to the Atlantic Ocean is under Canadian jurisdiction, regulated by the offices of Transport Canada in the Port of Quebec.
 
 
 
 --- 1 (source A) ---
-CLAIM: 
+CLAIM: The University of Toronto purchased the second Ferranti Mark 1 for around $30,000 .
 
 --- 2 (source B) ---
-CLAIM: The Williams tube, or the Williams–Kilburn tube named after British inventors Freddie Williams and Tom Kilburn, is an early form of computer memory .
+CLAIM: Beatrice Helen Worsley (18 October 1921 – 8 May 1972), better known as "Trixie" Worsely, was a Canadian computer scientist, the first woman in the country to work in that profession .
 
---- 3 (source C) ---
-CLAIM: It was the first random-access digital storage device, and was used successfully in several early computers.
+--- 3 (source B) ---
+CLAIM: She received her Ph.D. from the University of Cambridge with Douglas Hartree as adviser, also with advice from Alan Turing, one of the earliest Ph.D.s to be granted in what would today be known as computer science, in parallel with David Wheeler's Ph.D. studies at Cambridge under Maurice Wilkes.
 
 --- 4 (source C) ---
-CLAIM: The Williams tube works by displaying a grid of dots on a cathode-ray tube (CRT).
+CLAIM: Beatrice Worsley gave the nickname FERUT to the University of Toronto's Ferranti Mark 1 .
 
---- 5 (source C) ---
-CLAIM: Due to the way CRTs work, this creates a small charge of static electricity over each dot.
+--- 5 (source D) ---
+CLAIM: The St. Lawrence Seaway (French: la Voie Maritime du Saint-Laurent) is a system of rivers, locks, canals, and channels in Eastern Canada and the Northern United States that permits oceangoing vessels to travel from the Atlantic Ocean to the Great Lakes of North America, as far inland as Duluth, Minnesota, at the western end of Lake Superior .
 
---- 6 (source C) ---
-CLAIM: The charge at the location of each of the dots is read by a thin metal sheet just in front of the display.
+--- 6 (source D) ---
+CLAIM: The seaway is named for the St. Lawrence River, which flows straight from Lake Ontario to the Atlantic Gulf of St. Lawrence.

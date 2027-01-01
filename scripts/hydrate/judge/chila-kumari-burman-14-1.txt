@@ -1,0 +1,35 @@
+For each numbered claim, decide whether the source text it names states that claim.
+
+Answer with one line per number and nothing else:
+  <number>: YES
+  <number>: NO - <the part the source does not state, in under 12 words>
+
+Say NO if the source does not mention it, if the source says something different,
+or if the claim joins two things the source does not join. Do not use any knowledge
+of your own. Judge each claim only against the source it names.
+
+=== SOURCE A ===
+Leeds Beckett University (LBU), formerly known as Leeds Metropolitan University (LMU) and before that as Leeds Polytechnic, is a public university in Leeds, West Yorkshire, England. It has campuses in the city centre and Headingley. The university's origins can be traced to 1824, with the foundation of the Leeds Mechanics Institute. Leeds Polytechnic was formed in 1970, and was part of the Leeds Local Education Authority until it became an independent Higher Education Corporation on 1 April 1989. In 1992, the institution gained university status. The current name was adopted in September 2014.
+
+
+
+=== SOURCE B ===
+The UCL Slade School of Fine Art (informally The Slade) is the art school of University College London (UCL) and is based in London, England. It has been ranked as the UK's top art and design educational institution. The school operates as a department of UCL's Faculty of Arts and Humanities.
+
+--- 1 (source A) ---
+CLAIM: The university's origins can be traced to 1824, with the foundation of the Leeds Mechanics Institute .
+
+--- 2 (source A) ---
+CLAIM: Leeds Polytechnic was formed in 1970, and was part of the Leeds Local Education Authority until it became an independent Higher Education Corporation on 1 April 1989 .
+
+--- 3 (source A) ---
+CLAIM: In 1992, the institution gained university status .
+
+--- 4 (source A) ---
+CLAIM: The current name was adopted in September 2014 .
+
+--- 5 (source B) ---
+CLAIM: The UCL Slade School of Fine Art (informally The Slade) is the art school of University College London (UCL) and is based in London, England .
+
+--- 6 (source B) ---
+CLAIM: It has been ranked as the UK's top art and design educational institution .

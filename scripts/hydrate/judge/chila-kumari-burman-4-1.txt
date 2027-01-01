@@ -1,0 +1,98 @@
+For each numbered claim, decide whether the source text it names states that claim.
+
+Answer with one line per number and nothing else:
+  <number>: YES
+  <number>: NO - <the part the source does not state, in under 12 words>
+
+Say NO if the source does not mention it, if the source says something different,
+or if the claim joins two things the source does not join. Do not use any knowledge
+of your own. Judge each claim only against the source it names.
+
+=== SOURCE A ===
+Chila Kumari Singh Burman  is a British artist, celebrated for her radical feminist practice, which examines representation, gender and cultural identity. She works across a wide range of mediums including printmaking, drawing, painting, installation and film.
+A significant figure in the Black British Art movement of the 1980s, Burman remains one of the first British Asian female artists to have a monograph written about her work; Lynda Nead's Chila Kumari Burman: Beyond Two Cultures (1995).
+In 2018, she received an honorary doctorate from University of the Arts London for her impact and legacy as an international artist. In 2020, she was invited into the Art Workers' Guild as a Brother  and in 2022, Burman was appointed a Member of the Order of the British Empire (MBE) in the Queen's Birthday Honours for services to visual art.
+
+
+== Early life ==
+Born in Bootle, near Liverpool, England, to Indian Hindu Punjabi parents, Burman attended the Southport College of Art, Leeds Polytechnic and the Slade School of Fine Art, UCL where she graduated in 1982.
+
+
+== Career ==
+For more than four decades, Burman's practice has been at the intersection of feminism, race and representation. A key f
+[…]
+niversity, Singapore, 2000) toured to Ivan Dougherty Gallery, Sydney, Australia, in 2000 and Ostiasiataka Museet (Museum of Far Eastern Antiquities) Stockholm, in 2001, Sternersenmuseet, Oslo, Norway, and Taipei Fine Arts Museum, Taiwan; X-ray Art Centre (Rui Wen Hua Yi Shu Zhong Xin), Beijing, China, in 2002 (exhibition catalogue).
+In 2018, Burman's survey show Tales of Valiant Queens was displayed at Middlesbrough Institute of Modern Art. Bringing together works made between the 1970s up to 2018. The show focused on themes of female empowerment, social and political activism, folk traditions and colonial legacy. The show included many iconic pieces alongside newer works. The show was reviewed as one that showed "how the race, gender and class barriers the Burman family encountered formed the political dynamism of her work".
+In 2020, Burman was selected as the fourth artist to complete the Tate Britain Winter Commission. The resulting installation Remembering A Brave New World, addressed the colonial history of Tate Britain and its Eurocentric position. Adorning the gallery façade with references to Indian mythology, popular culture, female empowerment, political activism and colo
+[…]
+ and colonial legacy. The show included many iconic pieces alongside newer works. The show was reviewed as one that showed "how the race, gender and class barriers the Burman family encountered formed the political dynamism of her work".
+In 2020, Burman was selected as the fourth artist to complete the Tate Britain Winter Commission. The resulting installation Remembering A Brave New World, addressed the colonial history of Tate Britain and its Eurocentric position. Adorning the gallery façade with references to Indian mythology, popular culture, female empowerment, political activism and colonial legacy. It tried to show a need for better informed conversations, and more effective strategies for tackling racism in the art world and wider society. Burman has since gone on to complete light installation projects Do you see words in rainbows for Covent Garden's historic market stall building, Liverpool Love of My Life for the Liverpool Town Hall, and Blackpool Light of My Life for Blackpool's Grade II listed Grundy Art Gallery. Burman has also featured in Sky Arts documentary special Statues Redressed and BBC2 documentary Art That Made Us, and has completed a number of commission pie
+
+=== SOURCE B ===
+Chila Kumari Singh Burman  is a British artist, celebrated for her radical feminist practice, which examines representation, gender and cultural identity. She works across a wide range of mediums including printmaking, drawing, painting, installation and film.
+A significant figure in the Black British Art movement of the 1980s, Burman remains one of the first British Asian female artists to have a monograph written about her work; Lynda Nead's Chila Kumari Burman: Beyond Two Cultures (1995).
+In 2018, she received an honorary doctorate from University of the Arts London for her impact and legacy as an international artist. In 2020, she was invited into the Art Workers' Guild as a Brother  and in 2022, Burman was appointed a Member of the Order of the British Empire (MBE) in the Queen's Birthday Honours for services to visual art.
+
+
+== Early life ==
+Born in Bootle, near Liverpool, England, to Indian Hindu Punjabi parents, Burman attended the Southport College of Art, Leeds Polytechnic and the Slade School of Fine Art, UCL where she graduated in 1982.
+
+
+== Career ==
+For more than four decades, Burman's practice has been at the intersection of feminism, race and representation. A key f
+[…]
+ and colonial legacy. The show included many iconic pieces alongside newer works. The show was reviewed as one that showed "how the race, gender and class barriers the Burman family encountered formed the political dynamism of her work".
+In 2020, Burman was selected as the fourth artist to complete the Tate Britain Winter Commission. The resulting installation Remembering A Brave New World, addressed the colonial history of Tate Britain and its Eurocentric position. Adorning the gallery façade with references to Indian mythology, popular culture, female empowerment, political activism and colonial legacy. It tried to show a need for better informed conversations, and more effective strategies for tackling racism in the art world and wider society. Burman has since gone on to complete light installation projects Do you see words in rainbows for Covent Garden's historic market stall building, Liverpool Love of My Life for the Liverpool Town Hall, and Blackpool Light of My Life for Blackpool's Grade II listed Grundy Art Gallery. Burman has also featured in Sky Arts documentary special Statues Redressed and BBC2 documentary Art That Made Us, and has completed a number of commission pie
+[…]
+nial legacy. It tried to show a need for better informed conversations, and more effective strategies for tackling racism in the art world and wider society. Burman has since gone on to complete light installation projects Do you see words in rainbows for Covent Garden's historic market stall building, Liverpool Love of My Life for the Liverpool Town Hall, and Blackpool Light of My Life for Blackpool's Grade II listed Grundy Art Gallery. Burman has also featured in Sky Arts documentary special Statues Redressed and BBC2 documentary Art That Made Us, and has completed a number of commission pieces for brands including Netflix's White Tiger campaign and Byredo's new fragrance Mumbai Noise.
+In 2023, Burman was part of the jury for the John Moores Painting Prize, along with Alexis Harding, The White Pube, Marlene Smith and Yu Hong.
+
+
+== Writing and publications ==
+Alongside visual arts, Burman has written extensively on feminism, race, art and activism. In 1987, she wrote "There have always been Great Blackwomen Artists", exploring the situation of black women artists in relation to Linda Nochlin's 1971 essay "Why have there been no Great Women Artists?" (first published in Women Artis
+
+=== SOURCE C ===
+Chila Kumari Singh Burman  is a British artist, celebrated for her radical feminist practice, which examines representation, gender and cultural identity. She works across a wide range of mediums including printmaking, drawing, painting, installation and film.
+A significant figure in the Black British Art movement of the 1980s, Burman remains one of the first British Asian female artists to have a monograph written about her work; Lynda Nead's Chila Kumari Burman: Beyond Two Cultures (1995).
+In 2018, she received an honorary doctorate from University of the Arts London for her impact and legacy as an international artist. In 2020, she was invited into the Art Workers' Guild as a Brother  and in 2022, Burman was appointed a Member of the Order of the British Empire (MBE) in the Queen's Birthday Honours for services to visual art.
+
+
+== Early life ==
+Born in Bootle, near Liverpool, England, to Indian Hindu Punjabi parents, Burman attended the Southport College of Art, Leeds Polytechnic and the Slade School of Fine Art, UCL where she graduated in 1982.
+
+
+== Career ==
+For more than four decades, Burman's practice has been at the intersection of feminism, race and representation. A key f
+[…]
+nial legacy. It tried to show a need for better informed conversations, and more effective strategies for tackling racism in the art world and wider society. Burman has since gone on to complete light installation projects Do you see words in rainbows for Covent Garden's historic market stall building, Liverpool Love of My Life for the Liverpool Town Hall, and Blackpool Light of My Life for Blackpool's Grade II listed Grundy Art Gallery. Burman has also featured in Sky Arts documentary special Statues Redressed and BBC2 documentary Art That Made Us, and has completed a number of commission pieces for brands including Netflix's White Tiger campaign and Byredo's new fragrance Mumbai Noise.
+In 2023, Burman was part of the jury for the John Moores Painting Prize, along with Alexis Harding, The White Pube, Marlene Smith and Yu Hong.
+
+
+== Writing and publications ==
+Alongside visual arts, Burman has written extensively on feminism, race, art and activism. In 1987, she wrote "There have always been Great Blackwomen Artists", exploring the situation of black women artists in relation to Linda Nochlin's 1971 essay "Why have there been no Great Women Artists?" (first published in Women Artis
+[…]
+ces for brands including Netflix's White Tiger campaign and Byredo's new fragrance Mumbai Noise.
+In 2023, Burman was part of the jury for the John Moores Painting Prize, along with Alexis Harding, The White Pube, Marlene Smith and Yu Hong.
+
+
+== Writing and publications ==
+Alongside visual arts, Burman has written extensively on feminism, race, art and activism. In 1987, she wrote "There have always been Great Blackwomen Artists", exploring the situation of black women artists in relation to Linda Nochlin's 1971 essay "Why have there been no Great Women Artists?" (first published in Women Artists Slide Library Journal no. 15 (February 1987), and then in Hilary Robinson (ed.), Visibly Female (London: Camden Press, 1987); also reproduced in Collective Black Women Writers, Charting the Journey: An Anthology on Black and Third World Writers (London: Sheba Publishers).
+Her work appeared on the bookjacket of Meera Syal's two novels on first publication: Anita and Me (Doubleday/Transworld, 1996); Life Isn't All Ha Ha Hee Hee (Doubleday/Transworld, 1999), as well as on the covers of James Proctor (ed.), Writing Black Britain, 1948–1998 (Manchester University Press, 2001); Roger Bromley (ed.
+
+--- 1 (source A) ---
+CLAIM: The resulting installation Remembering A Brave New World addressed the colonial history of Tate Britain and its Eurocentric position .
+
+--- 2 (source B) ---
+CLAIM: Adorning the gallery façade with references to Indian mythology, popular culture, female empowerment, political activism and colonial legacy, it tried to show a need for better informed conversations, and more effective strategies for tackling racism in the art world and wider society .
+
+--- 3 (source B) ---
+CLAIM: Burman has since gone on to complete light installation projects Do you see words in rainbows for Covent Garden's historic market stall building, Liverpool Love of My Life for the Liverpool Town Hall, and Blackpool Light of My Life for Blackpool's Grade II listed Grundy Art Gallery .
+
+--- 4 (source B) ---
+CLAIM: Burman has also featured in Sky Arts documentary special Statues Redressed and BBC2 documentary Art That Made Us .
+
+--- 5 (source C) ---
+CLAIM: Burman has completed a number of commission pieces for brands including Netflix's White Tiger campaign and Byredo's new fragrance Mumbai Noise .
+
+--- 6 (source C) ---
+CLAIM: In 2023, Burman was part of the jury for the John Moores Painting Prize, along with Alexis Harding, The White Pube, Marlene Smith and Yu Hong .

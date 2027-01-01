@@ -9,12 +9,8 @@ or if the claim joins two things the source does not join. Do not use any knowle
 of your own. Judge each claim only against the source it names.
 
 === SOURCE A ===
-The University of Toronto (U of T) is a public research university with three main campuses in Toronto and Mississauga, Ontario, Canada. It is the oldest institution of higher learning in Ontario, founded by royal charter in 1827 as King's College. Originally controlled by the Church of England, the university assumed its present name in 1850 upon becoming a secular institution.
-The University of Toronto operates as a single institution across three campuses in the Greater Toronto Area, known as St. George, Mississauga, and Scarborough. The university's large downtown Toronto location, St. George, is the oldest of the three and comprises several colleges, each with varying autonomy over financial and institutional affairs and significant differences in character and history. Its suburban campuses in the former city of Scarborough to the east and city of Mississauga to the west were established in the 1960s, and together make up nearly half of the university's undergraduate student body.
-With more than 100,000 students enrolled and over 720,000 alumni, the University of Toronto is the largest post-secondary institution in Canada. It offers over 700 undergraduate and 200 graduate programs. The university receives the most annual scientific research funding and endowment of any Canadian university. It is also one of two members of the Association of American Universities outside the United States, alongside McGill University in Montreal. Academically, the University of Toronto is noted for influential movements and curricula in literary criticism and communication theory, known collectively as the Toronto School.
-The university was the birthplace of insulin, stem cell research, the first artificial cardiac pacemaker, and the site of the first successful lung transplant and nerve transplant. The university was also home to the first electron microscope, the development of deep learning, neural networks, multi-touch technology, the identification of the first black hole Cygnus X-1, and the development of the theory of NP-completeness. The University of Toronto is the recipient of both the single largest philanthropic gift in Canadian history, a CA$250 million donation from James and Louise Temerty in 2020, and the largest ever research grant in Canada, a CA$200 million grant from the Government of Canada in 2023.
-The Varsity Blues represent the university in intercollegiate league matches, primarily within U Sports, with ties to gridiron football, rowing and ice hockey. The earliest recorded instance of gridiron football was at University of Toronto's University College in November 1861. The university's Hart House is an early example of the North American student centre, simultaneously serving cultural, intellectual, and recreational interests within its large Gothic-revival complex.
-As of 2026, 12 Nobel laureates, 6 Turing Award winners, 100 Rhodes Scholars, and 1 Fields Medalist have been affiliated with the university. University of Toronto alumni additionally include five prime ministers of Canada (including William Lyon Mackenzie King and Lester B. Pearson), three governors general of Canada, nine foreign leaders, seventeen justices of the Supreme Court of Canada, and eight mayors of Toronto.
+Avro (an initialism of the founder's name, A.V. Roe) was a British aircraft manufacturer. Its designs include the Avro 504, used as a trainer in the First World War, the Avro Lancaster, one of the pre-eminent bombers of the Second World War, and the delta wing Avro Vulcan, a stalwart of the Cold War.
+Avro was founded in 1910 by Alliott Verdon Roe at the Brownsfield Mill on Great Ancoats Street in Manchester. The company remained based primarily in Lancashire throughout its 53 years of existence, with key development and manufacturing sites in Alexandra Park, Chadderton, Trafford Park, and Woodford, Greater Manchester. The company was merged into Hawker Siddeley Aviation in 1963, although the Avro name has been used for some aircraft since then.
 
 === SOURCE B ===
 The Ferranti Mark 1, also known as the Manchester Electronic Computer in its sales literature, and thus sometimes called the Manchester Ferranti, was produced by British electrical engineering firm Ferranti Ltd.  It was the world's first commercially available electronic general-purpose stored-program digital computer.
@@ -26,37 +22,44 @@ The Ferranti Mark 1 was "the tidied up and commercialised version of the Manches
 
 Based on the Manchester Mark 1, which was designed at the University of Manchester by Freddie Williams and Tom Kilburn, the machine was built by Ferranti of the United Kingdom. The main improvements over it were in the size of the primary and secondary storage, a faster multiplier, and additional ins
 […]
-racters representing a five-bit value that could be represented on the paper tape input. The engineers decided to use the simplest mapping between the paper holes and the binary digits they represented, but the mapping between the holes and the physical keyboard was never meant to be a binary mapping. As a result, the characters representing the values from 0–31 (five-bit numbers) looked entirely random, specifically /E@A:SIU½DRJNFCKTZLWHYPQOBG"MXV£.
-The first machine was delivered to the University of Manchester. Ferranti had high hopes for further sales, and were encouraged by an order placed by the Atomic Energy Research Establishment for delivery in autumn 1952. However, a change of government while the second machine was being built led to all government contracts over £100,000 being cancelled, leaving Ferranti with a partially completed Mark 1. The company ultimately sold it to the University of Toronto, who had been building their own machine, but saw the chance to buy the complete Mark 1 for even less. They purchased it for around $30,000, a "fire sale" price, and Beatrice Worsley gave it the nickname FERUT. FERUT was extensively used in business, engineering, and academia,
+ly, several commands that used the index registers had side effects that led to quirky programming, but these were modified to have no side effects. The original machines' JUMP instructions landed at a location "one before" the actual address, for reasons similar to the odd index behaviour, but these proved useful only in theory and quite annoying in practice, and were similarly modified. Input/output was also modified, with five-bit numbers being output least significant digit to the right, as is typical for most numeric writing. These, among other changes, greatly improved the ease of programming the newer machines.
+The Mark 1/1* weighed 10,000 pounds (5.0 short tons; 4.5 t).
+At least seven of the Mark 1* machines were delivered between 1953 and 1957, one of them to Shell labs in Amsterdam. Another was installed at Avro, the aircraft manufacturers, at their Chadderton factory in Manchester. This was used for work on the Vulcan among other projects.
+Conway Berners-Lee and Mary Lee Woods, the parents of Tim Berners-Lee, inventor of the World Wide Web, both worked on the Ferranti Mark 1 and Mark 1*.
+
+
+== Computer music ==
+Included in the Ferranti Mark 1's instruction set was a hoot 
 […]
-d by the Atomic Energy Research Establishment for delivery in autumn 1952. However, a change of government while the second machine was being built led to all government contracts over £100,000 being cancelled, leaving Ferranti with a partially completed Mark 1. The company ultimately sold it to the University of Toronto, who had been building their own machine, but saw the chance to buy the complete Mark 1 for even less. They purchased it for around $30,000, a "fire sale" price, and Beatrice Worsley gave it the nickname FERUT. FERUT was extensively used in business, engineering, and academia, among other duties, carrying out calculations as part of the construction of the St. Lawrence Seaway.
-Alan Turing wrote a programming manual.
+mming the newer machines.
+The Mark 1/1* weighed 10,000 pounds (5.0 short tons; 4.5 t).
+At least seven of the Mark 1* machines were delivered between 1953 and 1957, one of them to Shell labs in Amsterdam. Another was installed at Avro, the aircraft manufacturers, at their Chadderton factory in Manchester. This was used for work on the Vulcan among other projects.
+Conway Berners-Lee and Mary Lee Woods, the parents of Tim Berners-Lee, inventor of the World Wide Web, both worked on the Ferranti Mark 1 and Mark 1*.
 
 
-== Mark 1 Star ==
-After the first two machines, a revised version of the design became available, known as the Ferranti Mark 1 Star or the Ferranti Mark 1*. The revisions mainly cleaned up the instruction set for better usability. Instead of the original mapping from holes to binary digits that resulted in the random-looking mapping, the new machines mapped digits to holes to produce a much simpler mapping, ø£½0@:$ABCDEFGHIJKLMNPQRSTUVWXYZ. Additional
+== Computer music ==
+Included in the Ferranti Mark 1's instruction set was a hoot command, which enabled the machine to give auditory feedback to its operators. The sound generated could be altered in pitch, a feature which was exploited when the Mark 1 made the earliest known recording of computer-generated music, playing a medley which included "God Save the King", "Baa Baa Black Sheep", and "In the Mood". The recording was made by the BBC towards the end of 1951, with the programming being done by Christopher Strachey, a mathematics teacher at Harrow and a friend of Alan Turing. It was not, however, the first computer to have played music; CSIRAC, Australia's first digit
 ---
-The University of Toronto (U of T) is a public research university with three main campuses in Toronto and Mississauga, Ontario, Canada. It is the oldest institution of higher learning in Ontario, founded by royal charter in 1827 as King's College. Originally controlled by the Church of England, the university assumed its present name in 1850 upon becoming a secular institution.
-The University of Toronto operates as a single institution across three campuses in the Greater Toronto Area, known as St. George, Mississauga, and Scarborough. The university's large downtown Toronto location, St. George, is the oldest of the three and comprises several colleges, each with varying autonomy over financial and institutional affairs and significant differences in character and history. Its suburban campuses in the former city of Scarborough to the east and city of Mississauga to the west were established in the 1960s, and together make up nearly half of the university's undergraduate student body.
-With more than 100,000 students enrolled and over 720,000 alumni, the University of Toronto is the largest post-secondary institution in Canada. It offers over 700 undergraduate and 200 graduate programs. The university receives the most annual scientific research funding and endowment of any Canadian university. It is also one of two members of the Association of American Universities outside the United States, alongside McGill University in Montreal. Academically, the University of Toronto is noted for influential movements and curricula in literary criticism and communication theory, known collectively as the Toronto School.
-The university was the birthplace of insulin, stem cell research, the first artificial cardiac pacemaker, and the site of the first successful lung transplant and nerve transplant. The university was also home to the first electron microscope, the development of deep learning, neural networks, multi-touch technology, the identification of the first black hole Cygnus X-1, and the development of the theory of NP-completeness. The University of Toronto is the recipient of both the single largest philanthropic gift in Canadian history, a CA$250 million donation from James and Louise Temerty in 2020, and the largest ever research grant in Canada, a CA$200 million grant from the Government of Canada in 2023.
-The Varsity Blues represent the university in intercollegiate league matches, primarily within U Sports, with ties to gridiron football, rowing and ice hockey. The earliest recorded instance of gridiron football was at University of Toronto's University College in November 1861. The university's Hart House is an early example of the North American student centre, simultaneously serving cultural, intellectual, and recreational interests within its large Gothic-revival complex.
-As of 2026, 12 Nobel laureates, 6 Turing Award winners, 100 Rhodes Scholars, and 1 Fields Medalist have been affiliated with the university. University of Toronto alumni additionally include five prime ministers of Canada (including William Lyon Mackenzie King and Lester B. Pearson), three governors general of Canada, nine foreign leaders, seventeen justices of the Supreme Court of Canada, and eight mayors of Toronto.
+Avro (an initialism of the founder's name, A.V. Roe) was a British aircraft manufacturer. Its designs include the Avro 504, used as a trainer in the First World War, the Avro Lancaster, one of the pre-eminent bombers of the Second World War, and the delta wing Avro Vulcan, a stalwart of the Cold War.
+Avro was founded in 1910 by Alliott Verdon Roe at the Brownsfield Mill on Great Ancoats Street in Manchester. The company remained based primarily in Lancashire throughout its 53 years of existence, with key development and manufacturing sites in Alexandra Park, Chadderton, Trafford Park, and Woodford, Greater Manchester. The company was merged into Hawker Siddeley Aviation in 1963, although the Avro name has been used for some aircraft since then.
+
+=== SOURCE C ===
+Conway Maurice Berners-Lee (19 September 1921 – 1 February 2019) was an English mathematician and computer scientist who worked as a member of the team that developed the Ferranti Mark 1, the world's first commercial stored program electronic computer. He was born in Birmingham in 1921 and was the father of Tim Berners-Lee, the inventor of the World Wide Web, and Mike Berners-Lee, researcher into climate change.
 
 --- 1 (source A) ---
-CLAIM: It is the oldest institution of higher learning in Ontario, founded by royal charter in 1827 as King's College.
+CLAIM: The company remained based primarily in Lancashire throughout its 53 years of existence, with key development and manufacturing sites in Alexandra Park, Chadderton, Trafford Park, and Woodford, Greater Manchester.
 
 --- 2 (source A) ---
-CLAIM: Originally controlled by the Church of England, the university assumed its present name in 1850 upon becoming a secular institution.
+CLAIM: The company was merged into Hawker Siddeley Aviation in 1963, although the.
 
---- 3 (source A) ---
-CLAIM: The University of Toronto operates as a single institution across three campuses in the Greater Toronto Area, known as St. George, Mississauga, and Scarborough.
+--- 3 (source B) ---
+CLAIM: A Ferranti Mark 1* was installed at Avro's Chadderton factory in Manchester and used for work on the Vulcan .
 
---- 4 (source A) ---
-CLAIM: The university's large downtown Toronto location, St. George, is the oldest of the three and comprises several colleges, each with varying autonomy over fina.
+--- 4 (source C) ---
+CLAIM: Conway Maurice Berners-Lee (19 September 1921 – 1 February 2019) was an English mathematician and computer scientist who worked as a member of the team that developed the Ferranti Mark 1, the world's first commercial stored program electronic computer .
 
---- 5 (source B) ---
-CLAIM: The University of Toronto purchased the second Ferranti Mark 1 for around $30,000 .
+--- 5 (source C) ---
+CLAIM: He was born in Birmingham in 1921 and was the father of Tim Berners-Lee, the inventor of the World Wide Web, and Mike Berners-Lee, researcher into climate change.
 
---- 6 (source A) ---
-CLAIM: 
+--- 6 (source C) ---
+CLAIM: Conway Berners-Lee worked on the Ferranti Mark 1 and Mark 1*.

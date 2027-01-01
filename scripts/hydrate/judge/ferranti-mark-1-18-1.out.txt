@@ -1,6 +1,6 @@
 1: YES
-2: NO - Kilburn was involved in *five* computers, not *five* *great* historical significance ones
+2: YES
 3: YES
 4: YES
 5: YES
-6: NO - Source only names Kilburn; Williams is not mentioned
+6: NO - over fina

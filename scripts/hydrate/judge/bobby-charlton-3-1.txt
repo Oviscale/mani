@@ -1,0 +1,47 @@
+For each numbered claim, decide whether the source text it names states that claim.
+
+Answer with one line per number and nothing else:
+  <number>: YES
+  <number>: NO - <the part the source does not state, in under 12 words>
+
+Say NO if the source does not mention it, if the source says something different,
+or if the claim joins two things the source does not join. Do not use any knowledge
+of your own. Judge each claim only against the source it names.
+
+=== SOURCE A ===
+The 1957 FA Cup final was a football match played on 4 May 1957 at Wembley Stadium between Aston Villa and Manchester United. Villa won 2–1, with both of their goals scored by Peter McParland. Tommy Taylor scored United's goal. It was Villa's first major trophy for 37 years and prevented United from doing The Double, Matt Busbys' side having been crowned Football League champions having won the First Division.
+The final was marred by a collision after only six minutes between Villa forward Peter McParland and United goalkeeper Ray Wood, which left Wood unconscious with a broken cheekbone. Wood left the pitch and Jackie Blanchflower took over in goal for United. Wood eventually rejoined the game in an outfield position as a virtual passenger (slang for a player that is on the field but not proactively participating) before returning to goal for the last seven minutes of the game.
+Villa's victory gave them their seventh FA Cup title, a record at the time, but since passed by three clubs including Manchester United, who have thirteen wins. They reached the final in 2000, when they lost to Chelsea, and in 2015, when they lost to Arsenal.
+Six of the 11 players who took to the field for United in this game died in the Munich air disaster nine months later; as did a further two players who did not appear in the game, while two others (who both appeared in the game) were injured in the crash to such an extent that they never played again. The only United players who appeared in the final a year later were full-back Bill Foulkes and forward Bobby Charlton. The death of Foulkes in November 2013 and of Charlton in October 2023 leaves no surviving players from the United team, while the deaths of Nigel Sims in January 2018 and Peter McParland in May 2025 leaves no surviving players from the winning Aston Villa team, the latter being the last surviving player to have won the FA cup with Aston Villa, and the last surviving player from the match overall.
+In December 2007, BBC Four's Timeshift series screened a documentary, A Game of Two Eras, which compared the 1957 final with its 2007 counterpart.
+
+
+
+=== SOURCE B ===
+Sir Robert Charlton (11 October 1937 – 21 October 2023) was an English footballer who played as an attacking midfielder, left winger or centre-forward. Widely considered one of the greatest players of all time, he was a member of the England team that won the 1966 FIFA World Cup, the year he also won the Ballon d'Or. He finished second in the Ballon d'Or voting in 1967 and 1968. He played almost all of his club football at Manchester United, where he became renowned for his attacking instincts, passing abilities from midfield, ferocious long-range shooting from both left and right foot, fitness, and stamina. He was cautioned only twice in his career: once against Argentina in the 1966 World Cup, and once in a league match against Chelsea. With success at club and international level, he was one of eleven players to have won the FIFA World Cup, the European Cup and the Ballon d'Or. His elder brother Jack, who was also in the World Cup–winning team, was a defender for Leeds United and also for ten years was the manager of the Republic of Ireland.
+Born in Ashington, Northumberland, Charlton made his debut for the Manchester United first-team in 1956, at 18, and soon gained a regular p
+[…]
+ainst Charlton Athletic in October 1956 where he scored two goals in a game that finished 4–2. At the same time, he was doing his National service with the Royal Army Ordnance Corps in Shrewsbury, where Busby had advised him to apply as it meant he could still play for Manchester United at the weekend. Also doing his army service in Shrewsbury at the same time was his United teammate Duncan Edwards.
+Charlton played 17 times for United in that first season, scoring twice on his debut and managing a total of 12 goals in all competitions, and including a hat-trick in a 5–1 away win over Charlton Athletic in February. United won the league championship but were denied the 20th century's first "double" when they controversially lost the 1957 FA Cup Final to Aston Villa. Charlton, still only 19, was selected for the game, which saw United goalkeeper Ray Wood carried off with a broken cheekbone after a clash with Villa centre forward Peter McParland. Charlton was a candidate to go in goal to replace Wood (in the days before substitutes, and certainly before goalkeeping substitutes), but it was teammate Jackie Blanchflower who ended up playing in goal.
+Charlton was an established player by
+[…]
+Athletic in February. United won the league championship but were denied the 20th century's first "double" when they controversially lost the 1957 FA Cup Final to Aston Villa. Charlton, still only 19, was selected for the game, which saw United goalkeeper Ray Wood carried off with a broken cheekbone after a clash with Villa centre forward Peter McParland. Charlton was a candidate to go in goal to replace Wood (in the days before substitutes, and certainly before goalkeeping substitutes), but it was teammate Jackie Blanchflower who ended up playing in goal.
+Charlton was an established player by the time the next season was fully underway, which saw United, as current League champions, become the first English team to compete in the European Cup. Previously, the Football Association had scorned the competition, but United made progress, reaching the semi-finals where they lost to holders Real Madrid. Their reputation was further enhanced the next season in the 1957–58 European Cup as they reached the quarter-finals to play Red Star Belgrade. In the first leg at home, United won 2–1. The return in Yugoslavia saw Charlton score twice as United stormed 3–0 ahead, although the hosts came
+
+--- 1 (source A) ---
+CLAIM: Tommy Taylor scored United's goal .
+
+--- 2 (source A) ---
+CLAIM: It was Villa's first major trophy for 37 years and prevented United from doing The Double, Matt Busbys' side having been crowned Football League champions having won the First Division .
+
+--- 3 (source B) ---
+CLAIM: Charlton, still only 19, was selected for the game, which saw United goalkeeper Ray Wood carried off with a broken cheekbone after a clash with Villa centre forward Peter McParland .
+
+--- 4 (source A) ---
+CLAIM: The final was marred by a collision after only six minutes between Villa forward Peter McParland and United goalkeeper Ray Wood, which left Wood unconscious with a broken cheekbone .
+
+--- 5 (source A) ---
+CLAIM: Wood left the pitch and Jackie Blanchflower took over in goal for United .
+
+--- 6 (source B) ---
+CLAIM: Charlton was a candidate to go in goal to replace Wood (in the days before substitutes, and certainly before goalkeeping substitutes), but it was teammate Jackie Blanchflower who ended up playing in goal .

@@ -1,0 +1,35 @@
+For each numbered claim, decide whether the source text it names states that claim.
+
+Answer with one line per number and nothing else:
+  <number>: YES
+  <number>: NO - <the part the source does not state, in under 12 words>
+
+Say NO if the source does not mention it, if the source says something different,
+or if the claim joins two things the source does not join. Do not use any knowledge
+of your own. Judge each claim only against the source it names.
+
+=== SOURCE A ===
+The Bay is a British crime drama and police procedural television series produced by Tall Story Pictures and distributed worldwide by ITV Studios Global Entertainment that first aired in March 2019 on ITV. The first two series starred Morven Christie as Lisa Armstrong, a Family Liaison Officer (FLO). Marsha Thomason took over the leading role from series three as DS Jenn Townsend. The first series centred around an investigation into teenage missing twins from a family living in Morecambe. The name of the series is derived from Morecambe Bay, an economically deprived area of north-west coastal England. The characters and cultural references are accurately linked to the difficulties of living in such a community, which in reality has suffered greatly under British governmental austerity programs implemented after the 2008 economic crisis.
+The first series received an average of 7.2 million views across the six episodes. A second series of six episodes was confirmed on 4 May 2019 and it was originally planned for it to be broadcast in mid-2020. However, due to the COVID-19 pandemic, it was pushed back to early 2021; in January of that year, all six episodes were immediately made available on the ITV Hub, receiving an average of 7.9 million views.
+A third series was filmed in the summer 2021. Christie decided to leave the show following production on the second series and Marsha Thomason was cast as the new lead, DS Jenn Townsend. After the last episode of series 3 was broadcast a fourth series was announced, and filming completed June 2022. It was renewed for a fifth series and filming began in July 2023. The fifth series aired in 2025.
+
+=== SOURCE B ===
+Moston is a suburb of Manchester, in Greater Manchester, England, approximately 3 miles (4.8 km) north-east of the city centre. Historically in Lancashire, Moston is a predominantly residential area, with a population of 14,518 at the 2011 census and an area of approximately 1,300 acres (5.3 km2).
+
+--- 1 (source A) ---
+CLAIM: The first two series starred Morven Christie as Lisa Armstrong, a Family Liaison Officer (FLO) .
+
+--- 2 (source A) ---
+CLAIM: Marsha Thomason took over the leading role from series three as DS Jenn Townsend .
+
+--- 3 (source A) ---
+CLAIM: The first series centred around an investigation into teenage missing twins from a family living in Morecambe .
+
+--- 4 (source A) ---
+CLAIM: The name of the series is derived from Morecambe Bay, an economically deprived area of north-west coastal England .
+
+--- 5 (source A) ---
+CLAIM: The characters and cultural references are accurately linked to the difficulties of living .
+
+--- 6 (source B) ---
+CLAIM: Moston is a suburb of Manchester, in Greater Manchester, England, approximately 3 miles (4.8 km) north-east of the city centre .

@@ -9,9 +9,8 @@ or if the claim joins two things the source does not join. Do not use any knowle
 of your own. Judge each claim only against the source it names.
 
 === SOURCE A ===
-The Williams tube, or the Williams–Kilburn tube named after British inventors Freddie Williams and Tom Kilburn, is an early form of computer memory. It was the first random-access digital storage device, and was used successfully in several early computers.
-The Williams tube works by displaying a grid of dots on a cathode-ray tube (CRT). Due to the way CRTs work, this creates a small charge of static electricity over each dot. The charge at the location of each of the dots is read by a thin metal sheet just in front of the display. Since the display faded over time, it was periodically refreshed. It operates faster than earlier acoustic delay-line memory, at the speed of the electrons inside the vacuum tube, rather than at the speed of sound. The system was adversely affected by nearby electrical fields, and required frequent adjustment to remain operational. Williams–Kilburn tubes were used primarily on high-speed computer designs.
-Williams and Kilburn applied for British patents on 11 December 1946, and 2 October 1947, followed by United  States patent applications on 10 December 1947, and 16 May 1949.
+The St. Lawrence Seaway (French: la Voie Maritime du Saint-Laurent) is a system of rivers, locks, canals, and channels in Eastern Canada and the Northern United States that permits oceangoing vessels to travel from the Atlantic Ocean to the Great Lakes of North America, as far inland as Duluth, Minnesota, at the western end of Lake Superior. The seaway is named for the St. Lawrence River, which flows straight from Lake Ontario to the Atlantic Gulf of St. Lawrence. Legally, the seaway extends from Montreal, Quebec, to Lake Erie, and includes the Welland Canal. Ships from the Atlantic Ocean are able to reach ports in all five of the Great Lakes via the Great Lakes Waterway.
+The St. Lawrence River portion of the seaway is not a continuous waterway; rather, it consists of several stretches of navigable channels within the river, a number of locks, and canals along the banks of the St. Lawrence River to bypass several rapids and dams. A number of the locks are managed by the St. Lawrence Seaway Management Corporation in Canada, and others in the United States by the Great Lakes St. Lawrence Seaway Development Corporation; the two bodies together advertise the seaway as part of "Highway H2O". The section of the river from Montreal to the Atlantic Ocean is under Canadian jurisdiction, regulated by the offices of Transport Canada in the Port of Quebec.
 
 
 
@@ -25,95 +24,47 @@ The Ferranti Mark 1 was "the tidied up and commercialised version of the Manches
 
 Based on the Manchester Mark 1, which was designed at the University of Manchester by Freddie Williams and Tom Kilburn, the machine was built by Ferranti of the United Kingdom. The main improvements over it were in the size of the primary and secondary storage, a faster multiplier, and additional ins
 […]
-er Mark I". The first machine was delivered to the Victoria University of Manchester in February 1951 (publicly demonstrated in July) ahead of the UNIVAC I which was delivered to the United States Census Bureau on 14 June 1951, having been sold on 31 March 1951.
+d by the Atomic Energy Research Establishment for delivery in autumn 1952. However, a change of government while the second machine was being built led to all government contracts over £100,000 being cancelled, leaving Ferranti with a partially completed Mark 1. The company ultimately sold it to the University of Toronto, who had been building their own machine, but saw the chance to buy the complete Mark 1 for even less. They purchased it for around $30,000, a "fire sale" price, and Beatrice Worsley gave it the nickname FERUT. FERUT was extensively used in business, engineering, and academia, among other duties, carrying out calculations as part of the construction of the St. Lawrence Seaway.
+Alan Turing wrote a programming manual.
 
 
-== History and specifications ==
-
-Based on the Manchester Mark 1, which was designed at the University of Manchester by Freddie Williams and Tom Kilburn, the machine was built by Ferranti of the United Kingdom. The main improvements over it were in the size of the primary and secondary storage, a faster multiplier, and additional instructions. Assembly of the computer began in the autumn of 1950 and lasted six months.
-The Mark 1 used a 20-bit word stored as a single line of dots of electric charges settled on the surface of a Williams tube display, each cathodic tube storing 64 lines of dots. Instructions were stored in a single word, while numbers were stored in two words. The main memory consisted of eight tubes, each storing one such page of 64 words. Other tubes stored the single 80-bit accumulator (A), the 40-bit "multiplicand/quotient register" (MQ) and eight "B-lines", or index registers, which was one of the uniqu
+== Mark 1 Star ==
+After the first two machines, a revised version of the design became available, known as the Ferranti Mark 1 Star or the Ferranti Mark 1*. The revisions mainly cleaned up the instruction set for better usability. Instead of the original mapping from holes to binary digits that resulted in the random-looking mapping, the new machines mapped digits to holes to produce a much simpler mapping, ø£½0@:$ABCDEFGHIJKLMNPQRSTUVWXYZ. Additional
 […]
-tructions. Assembly of the computer began in the autumn of 1950 and lasted six months.
-The Mark 1 used a 20-bit word stored as a single line of dots of electric charges settled on the surface of a Williams tube display, each cathodic tube storing 64 lines of dots. Instructions were stored in a single word, while numbers were stored in two words. The main memory consisted of eight tubes, each storing one such page of 64 words. Other tubes stored the single 80-bit accumulator (A), the 40-bit "multiplicand/quotient register" (MQ) and eight "B-lines", or index registers, which was one of the unique features of the Mark 1 design. The accumulator could also be addressed as two 40-bit words. An extra 20-bit word per tube stored an offset value into the secondary storage. Secondary storage was provided in the form of a 512-page magnetic drum, storing two pages per track, with about 30 milliseconds revolution time. The drum provided eight times the storage of the original designed at Manchester.
-The instructions, like the Manchester machine, used a single-address format in which operands were modified and left in the accumulator. There were about fifty instructions in total. The basic cycle
+ among other duties, carrying out calculations as part of the construction of the St. Lawrence Seaway.
+Alan Turing wrote a programming manual.
+
+
+== Mark 1 Star ==
+After the first two machines, a revised version of the design became available, known as the Ferranti Mark 1 Star or the Ferranti Mark 1*. The revisions mainly cleaned up the instruction set for better usability. Instead of the original mapping from holes to binary digits that resulted in the random-looking mapping, the new machines mapped digits to holes to produce a much simpler mapping, ø£½0@:$ABCDEFGHIJKLMNPQRSTUVWXYZ. Additionally, several commands that used the index registers had side effects that led to quirky programming, but these were modified to have no side effects. The original machines' JUMP instructions landed at a location "one before" the actual address, for reasons similar to the odd index behaviour, but these proved useful only in theory and quite annoying in practice, and were similarly modified. Input/output was also modified, with five-bit numbers being output least significant digit to the right, as is typical for most numeric writing. These, among other changes, greatly improved the ease of progra
 ---
-The Williams tube, or the Williams–Kilburn tube named after British inventors Freddie Williams and Tom Kilburn, is an early form of computer memory. It was the first random-access digital storage device, and was used successfully in several early computers.
-The Williams tube works by displaying a grid of dots on a cathode-ray tube (CRT). Due to the way CRTs work, this creates a small charge of static electricity over each dot. The charge at the location of each of the dots is read by a thin metal sheet just in front of the display. Since the display faded over time, it was periodically refreshed. It operates faster than earlier acoustic delay-line memory, at the speed of the electrons inside the vacuum tube, rather than at the speed of sound. The system was adversely affected by nearby electrical fields, and required frequent adjustment to remain operational. Williams–Kilburn tubes were used primarily on high-speed computer designs.
-Williams and Kilburn applied for British patents on 11 December 1946, and 2 October 1947, followed by United  States patent applications on 10 December 1947, and 16 May 1949.
+The St. Lawrence Seaway (French: la Voie Maritime du Saint-Laurent) is a system of rivers, locks, canals, and channels in Eastern Canada and the Northern United States that permits oceangoing vessels to travel from the Atlantic Ocean to the Great Lakes of North America, as far inland as Duluth, Minnesota, at the western end of Lake Superior. The seaway is named for the St. Lawrence River, which flows straight from Lake Ontario to the Atlantic Gulf of St. Lawrence. Legally, the seaway extends from Montreal, Quebec, to Lake Erie, and includes the Welland Canal. Ships from the Atlantic Ocean are able to reach ports in all five of the Great Lakes via the Great Lakes Waterway.
+The St. Lawrence River portion of the seaway is not a continuous waterway; rather, it consists of several stretches of navigable channels within the river, a number of locks, and canals along the banks of the St. Lawrence River to bypass several rapids and dams. A number of the locks are managed by the St. Lawrence Seaway Management Corporation in Canada, and others in the United States by the Great Lakes St. Lawrence Seaway Development Corporation; the two bodies together advertise the seaway as part of "Highway H2O". The section of the river from Montreal to the Atlantic Ocean is under Canadian jurisdiction, regulated by the offices of Transport Canada in the Port of Quebec.
 
 
 
 === SOURCE C ===
-The Ferranti Mark 1, also known as the Manchester Electronic Computer in its sales literature, and thus sometimes called the Manchester Ferranti, was produced by British electrical engineering firm Ferranti Ltd.  It was the world's first commercially available electronic general-purpose stored-program digital computer.
-Although preceded as a commercial digital computer by the BINAC and the Z4, the Z4 was electromechanical and lacked software programmability, while BINAC never operated successfully after delivery.
-The Ferranti Mark 1 was "the tidied up and commercialised version of the Manchester Mark I". The first machine was delivered to the Victoria University of Manchester in February 1951 (publicly demonstrated in July) ahead of the UNIVAC I which was delivered to the United States Census Bureau on 14 June 1951, having been sold on 31 March 1951.
+Alan Mathison Turing (; 23 June 1912 – 7 June 1954) was an English mathematician and logician widely regarded as the father of theoretical computer science. He formalised the concepts of algorithm and computation with the Turing machine, a model of a general-purpose computer, and his contributions to cryptanalysis helped the Allies of World War II decipher messages encrypted by the German Enigma machine. He also contributed the Turing test to philosophy of artificial intelligence and the Turing pattern concept to mathematical and theoretical biology.
+Born in London and raised in southern England, Turing graduated from King's College, Cambridge, and earned a doctorate from Princeton University in 1938. During World War II, he worked at the Government Code and Cypher School at Bletchley Park, Britain's codebreaking centre, and focused on decrypting German naval messages as the head of Hut 8. His techniques improved on the pre-war Polish bomba method and hastened cryptanalysis of the Enigma ciphering system. The resulting intelligence, known as Ultra, proved helpful in the Battle of the Atlantic. After the war, Turing joined the National Physical Laboratory, where he designed the Automatic Computing Engine, an early stored-program computer.
+In 1948, he joined Max Newman's Computing Machine Laboratory at the University of Manchester, contributing to the development of early Manchester computers. He also turned to mathematical biology, working on the chemical basis of morphogenesis and theorizing chemical oscillators independently of their experimental observation. In 1952, after acknowledging a sexual relationship with another man, Turing was prosecuted for gross indecency. He received probation conditional on chemical castration and lost his security clearance. He died on 7 June 1954, aged 41, by cyanide poisoning. The inquest ruled his death a suicide.
+Turing left a lasting legacy in mathematics, computing, and codebreaking. His wartime work, covered by the Official Secrets Act, went unrecognised during his lifetime. He later received numerous honors and memorials. His death was examined and interpreted by his family and biographers, who variously accepted, supported, questioned, or disputed the inquest's verdict. Following a 2009 campaign, British prime minister Gordon Brown officially apologised for the "appalling way [Turing] was treated", and Queen Elizabeth II granted Turing a pardon in 2013. The Alan Turing law refers to part of a 2017 UK law that retroactively pardoned men cautioned or convicted under the criminalisation of homosexual acts.
 
 
-== History and specifications ==
-
-Based on the Manchester Mark 1, which was designed at the University of Manchester by Freddie Williams and Tom Kilburn, the machine was built by Ferranti of the United Kingdom. The main improvements over it were in the size of the primary and secondary storage, a faster multiplier, and additional ins
-[…]
-command, which enabled the machine to give auditory feedback to its operators. The sound generated could be altered in pitch, a feature which was exploited when the Mark 1 made the earliest known recording of computer-generated music, playing a medley which included "God Save the King", "Baa Baa Black Sheep", and "In the Mood". The recording was made by the BBC towards the end of 1951, with the programming being done by Christopher Strachey, a mathematics teacher at Harrow and a friend of Alan Turing. It was not, however, the first computer to have played music; CSIRAC, Australia's first digital computer, achieved that with a rendition of "Colonel Bogey".
-
-
-== Computer games ==
-
-In November 1951, Dietrich Prinz wrote one of the earliest computer games, a chess-playing program for the Manchester Ferranti Mark 1 computer.  The limitation of the Mark 1 computer did not allow for a whole game of chess to be programmed.  Prinz could only program mate-in-two chess problems.  The program examined every possible move for White and Black (thousands of possible moves) until a solution was found, which took 15–20 minutes for easy problems but several hours in general.  The program's restricti
-[…]
-ons were: no castling, no double pawn move, no en passant capture, no pawn promotion, nevertheless it could distinguish between checkmate and stalemate.
-
-
-== See also ==
-History of computing hardware
-List of vacuum-tube computers
-Manchester computers
-Dietrich Prinz's Chess Program
-
-
-== References ==
-
-
-=== Notes ===
-
-
-=== Citations ===
-
-
-=== Bibliography ===
-
-
-== Further reading ==
-Lavington, Simon (1980), "7", Early British Computers, Manchester University Press, ISBN 0-7190-0803-4
-Williams, Michael (1997), "8.3.2", A History of Computing Technology, IEEE Computer Society Press, ISBN 978-0-8186-7739-7
-Lavington, Simon (2019), Early Computing in Britain:Ferranti Ltd. and Government Funding, 1948 — 1958, Springer, ISBN 978-3-030-15103-4
-
-
-== External links ==
-Ferranti Mark 1 at Computer50
-A simulator of the Ferranti Mark 1, executing Christopher Strachey's Love letter algorithm from 1952
-SimH cpanel on GitHub—SIMH fork that includes a Mark I emulator and the draughts and love letters programs by Strachey
-The Ferranti Mark 1* that went to Shell labs in Amsterdam, Netherlands (Dutch only), Google translation
-"The Ferranti Mark 1 Gallery (Digital 60)". curation.cs.manchester.ac.uk. Arch
-
-=== SOURCE D ===
-Computer data storage or digital data storage is the retention of digital data via technology consisting of computer components and recording media. Digital data storage is a core function and fundamental component of computers. 
-Generally, the faster and volatile storage components are referred to as "memory", while slower persistent components are referred to as "storage". This distinction was extended in the Von Neumann architecture, where the central processing unit (CPU) consists of two main parts: The control unit and the arithmetic logic unit (ALU). The former controls the flow of data between the CPU and memory, while the latter performs arithmetic and logical operations on data. In practice, almost all computers use a memory hierarchy, which puts memory close to the CPU and storage further away. 
-In modern computers, hard disk drives (HDDs) or solid-state drives (SSDs) are usually used as storage.
 
 --- 1 (source A) ---
-CLAIM: Since the display faded over time, it was periodically refreshed.
+CLAIM: Legally, the seaway extends from Montreal, Quebec, to Lake Erie, and includes the Welland Canal.
 
 --- 2 (source A) ---
-CLAIM: It operates faster than earlier acoustic delay-line memory, at the speed of the electrons inside.
+CLAIM: Ships from the Atlantic Ocean are able to reach ports in all five of the Great Lakes via the Great Lakes Waterway.
 
---- 3 (source B) ---
-CLAIM: The Ferranti Mark 1 used Williams tubes for its main memory .
+--- 3 (source A) ---
+CLAIM: The St. Lawrence Ri.
 
---- 4 (source A) ---
-CLAIM: 
+--- 4 (source B) ---
+CLAIM: The University of Toronto's Ferranti Mark 1 (FERUT) carried out calculations as part of the construction of the St. Lawrence Seaway .
 
 --- 5 (source C) ---
-CLAIM: Computer data storage or digital data storage is the retention of digital data via technology consisting of computer components and recording media .
+CLAIM: He formalised the concepts of algorithm and computation with the Turing machine, a model of a general-purpose computer, and his contributions to cryptanalysis helped the Allies of World War II decipher messages encrypted by the German Enigma machine.
 
---- 6 (source D) ---
-CLAIM: Digital data storage is a core function and fundamental component of computers.
+--- 6 (source C) ---
+CLAIM: He also contributed the Turing test to philosophy of artificial intelligence and the Turing pattern concept to mathematical and theoretical biology.

@@ -1,0 +1,115 @@
+For each numbered claim, decide whether the source text it names states that claim.
+
+Answer with one line per number and nothing else:
+  <number>: YES
+  <number>: NO - <the part the source does not state, in under 12 words>
+
+Say NO if the source does not mention it, if the source says something different,
+or if the claim joins two things the source does not join. Do not use any knowledge
+of your own. Judge each claim only against the source it names.
+
+=== SOURCE A ===
+ITV is a British free-to-air public broadcast television network. It is branded as ITV1 in most of the UK except for central and northern Scotland, where it is branded as STV. It was launched in 1955 as Independent Television to provide competition to BBC Television (established in 1936). ITV is the oldest commercial network in the UK. Since the passing of the Broadcasting Act 1990, it has been legally known as Channel 3 to distinguish it from the other analogue channels at the time: BBC One, BBC Two and Channel 4.
+ITV was, for decades, a network of separate companies that provided regional television services and also shared programmes among themselves to be shown on the entire network. Each franchise was originally owned by a different company. After several mergers, the fifteen regional franchises are now held by two companies: ITV plc, which runs the ITV1 channel, and STV Group, which runs the STV channel.
+The ITV network is a separate entity from ITV plc, the company that resulted from the merger of Granada plc and Carlton Communications in 2004. ITV plc holds the Channel 3 broadcasting licences for every region except for central and northern Scotland, which are held by STV Group.
+Today, ITV plc simply commissions the network schedule centrally; programmes are made by its own subsidiary ITV Studios and independent production companies. Regional programming remains in news and some current affairs series.
+Although the ITV network's history goes back to 1955, many regional franchisees changed over the years. Some of the most important names in the network's past—notably Thames, ABC and ATV—have no connection with the modern network.
+
+=== SOURCE B ===
+Ayub Khan Din (Urdu: ایوب خان دین; born 11 July 1961) is a British writer and actor. He wrote the BAFTA, BIFA and London Film Critics Circle award-winning film East Is East (1999), adapted from his 1996 Olivier-nominated play of the same name. His 2008 comedy play Rafta, Rafta... won the Olivier Award. He went on to write the film sequel West Is West (2010). On television, he created the Channel 4 comedy-drama Ackley Bridge (2017–2022).
+As an actor, Khan Din's roles include Sammy in Hanif Kureishi's film Sammy and Rosie Get Laid (1987), Hanif Ruparell in the soap opera Coronation Street (1992–1993), and Ravi Shah in the ITV series London Bridge (1996).
+
+
+== Early life ==
+Khan was born on 11 July 1961 to a British Pakistani father and English mother and lived in Salford. Upon leaving school, he studied drama at the Salford College of Technology. When he completed his course in 1982, he left to study acting at Mountview Academy of Theatre Arts, London, graduating in 1984. He then pursued a career in acting, initially in theatre.
+
+
+== Personal life ==
+Ayub Khan Din is married to British-Nigerian actress Buki Armstrong. The couple have two daughters and currently reside in Granada, Spa
+[…]
+1993), and Ravi Shah in the ITV series London Bridge (1996).
+
+
+== Early life ==
+Khan was born on 11 July 1961 to a British Pakistani father and English mother and lived in Salford. Upon leaving school, he studied drama at the Salford College of Technology. When he completed his course in 1982, he left to study acting at Mountview Academy of Theatre Arts, London, graduating in 1984. He then pursued a career in acting, initially in theatre.
+
+
+== Personal life ==
+Ayub Khan Din is married to British-Nigerian actress Buki Armstrong. The couple have two daughters and currently reside in Granada, Spain. Khan Din's brothers are Lee Din and Rasshied Din. Lee is a make-up artist in the TV industry and tutor at the School of Make-up in Manchester, and Rassheid is, among other things, the designer of the Diana, Princess of Wales, memorial centre at Althorp.
+
+
+== Career ==
+As an actor, Khan Din appeared in some 20 British films and TV series in the late 1980s. He was cast in the co-lead role of Sammy in Hanif Kureishi's film Sammy and Rosie Get Laid (1987) with Frances Barber. Throughout the late 1980s and early 1990s, he worked extensively on the stage, debuting at the Royal National Theatre. 
+[…]
+tani father and a white British mother. They had ten children. The marriage was abusive and violent but his father nursed his mother when she was dying of Alzheimer's disease. After her death, he returned to Pakistan but died before the first performance of the play. In interviews, Khan-Din has said that the young boy Sajid Khan is a self-portrait, and that Sajid's parents are very exact portraits of his own parents.
+The film version of East is East (1999) stars Om Puri as the father and Linda Bassett as the mother. Khan Din adapted his own play, and won both a British Independent Film Award and a London Critics' Circle Film Award for his screenplay, as well as being nominated for two BAFTA Awards for Best Adapted Screenplay and the Carl Foreman Award for the Most Promising Newcomer, he was also nominated for a European Film Award for Best European Screenwriter.
+In 2000, East is East received two further BAFTA nominations that year for Best Film and the Alexander Korda Award for Best British Film the latter of which it won.
+In 2007, Khan Din's new comedy play Rafta, Rafta... an adaptation from the 1963 Bill Naughton play, All in Good Time. It is set in the working class English tow
+---
+ITV is a British free-to-air public broadcast television network. It is branded as ITV1 in most of the UK except for central and northern Scotland, where it is branded as STV. It was launched in 1955 as Independent Television to provide competition to BBC Television (established in 1936). ITV is the oldest commercial network in the UK. Since the passing of the Broadcasting Act 1990, it has been legally known as Channel 3 to distinguish it from the other analogue channels at the time: BBC One, BBC Two and Channel 4.
+ITV was, for decades, a network of separate companies that provided regional television services and also shared programmes among themselves to be shown on the entire network. Each franchise was originally owned by a different company. After several mergers, the fifteen regional franchises are now held by two companies: ITV plc, which runs the ITV1 channel, and STV Group, which runs the STV channel.
+The ITV network is a separate entity from ITV plc, the company that resulted from the merger of Granada plc and Carlton Communications in 2004. ITV plc holds the Channel 3 broadcasting licences for every region except for central and northern Scotland, which are held by STV Group.
+Today, ITV plc simply commissions the network schedule centrally; programmes are made by its own subsidiary ITV Studios and independent production companies. Regional programming remains in news and some current affairs series.
+Although the ITV network's history goes back to 1955, many regional franchisees changed over the years. Some of the most important names in the network's past—notably Thames, ABC and ATV—have no connection with the modern network.
+
+=== SOURCE C ===
+London Bridge is a British soap opera made by Carlton for ITV and shown in the London region, as well as a few other ITV regions, including Central Independent Television and Granada Television. London Bridge revolved around a restaurant, SE1, and the neighbouring block of flats. It ran from 15 February 1996 to 31 March 1999.
+It featured many actors who have gone on to star in bigger TV shows, including Bad Girls actresses Simone Lahbib and Mandana Jones and No Angels star Sunetra Sarker.
+
+
+
+=== SOURCE D ===
+Ayub Khan Din (Urdu: ایوب خان دین; born 11 July 1961) is a British writer and actor. He wrote the BAFTA, BIFA and London Film Critics Circle award-winning film East Is East (1999), adapted from his 1996 Olivier-nominated play of the same name. His 2008 comedy play Rafta, Rafta... won the Olivier Award. He went on to write the film sequel West Is West (2010). On television, he created the Channel 4 comedy-drama Ackley Bridge (2017–2022).
+As an actor, Khan Din's roles include Sammy in Hanif Kureishi's film Sammy and Rosie Get Laid (1987), Hanif Ruparell in the soap opera Coronation Street (1992–1993), and Ravi Shah in the ITV series London Bridge (1996).
+
+
+== Early life ==
+Khan was born on 11 July 1961 to a British Pakistani father and English mother and lived in Salford. Upon leaving school, he studied drama at the Salford College of Technology. When he completed his course in 1982, he left to study acting at Mountview Academy of Theatre Arts, London, graduating in 1984. He then pursued a career in acting, initially in theatre.
+
+
+== Personal life ==
+Ayub Khan Din is married to British-Nigerian actress Buki Armstrong. The couple have two daughters and currently reside in Granada, Spa
+[…]
+1993), and Ravi Shah in the ITV series London Bridge (1996).
+
+
+== Early life ==
+Khan was born on 11 July 1961 to a British Pakistani father and English mother and lived in Salford. Upon leaving school, he studied drama at the Salford College of Technology. When he completed his course in 1982, he left to study acting at Mountview Academy of Theatre Arts, London, graduating in 1984. He then pursued a career in acting, initially in theatre.
+
+
+== Personal life ==
+Ayub Khan Din is married to British-Nigerian actress Buki Armstrong. The couple have two daughters and currently reside in Granada, Spain. Khan Din's brothers are Lee Din and Rasshied Din. Lee is a make-up artist in the TV industry and tutor at the School of Make-up in Manchester, and Rassheid is, among other things, the designer of the Diana, Princess of Wales, memorial centre at Althorp.
+
+
+== Career ==
+As an actor, Khan Din appeared in some 20 British films and TV series in the late 1980s. He was cast in the co-lead role of Sammy in Hanif Kureishi's film Sammy and Rosie Get Laid (1987) with Frances Barber. Throughout the late 1980s and early 1990s, he worked extensively on the stage, debuting at the Royal National Theatre. 
+[…]
+in. Khan Din's brothers are Lee Din and Rasshied Din. Lee is a make-up artist in the TV industry and tutor at the School of Make-up in Manchester, and Rassheid is, among other things, the designer of the Diana, Princess of Wales, memorial centre at Althorp.
+
+
+== Career ==
+As an actor, Khan Din appeared in some 20 British films and TV series in the late 1980s. He was cast in the co-lead role of Sammy in Hanif Kureishi's film Sammy and Rosie Get Laid (1987) with Frances Barber. Throughout the late 1980s and early 1990s, he worked extensively on the stage, debuting at the Royal National Theatre. He was one of the leading characters in the film The Idiot (1992).
+In the mid 1990s, Khan Din began writing plays, the first was East is East (1996) first produced by Tamasha Theatre Company in co-production with the Royal Court and Birmingham Repertory Theatre. It is often cited as one of the key works to bring Asian culture to mainstream British audiences. The play, published by Nick Hern Books, was nominated for a 1998 Laurence Olivier Theatre Award for Best New Comedy. The play draws very much from Khan-Din's own childhood in Salford, where he grew up in a large family with a British Pakis
+---
+London Bridge is a British soap opera made by Carlton for ITV and shown in the London region, as well as a few other ITV regions, including Central Independent Television and Granada Television. London Bridge revolved around a restaurant, SE1, and the neighbouring block of flats. It ran from 15 February 1996 to 31 March 1999.
+It featured many actors who have gone on to star in bigger TV shows, including Bad Girls actresses Simone Lahbib and Mandana Jones and No Angels star Sunetra Sarker.
+
+
+
+--- 1 (source A) ---
+CLAIM: ITV is a British free-to-air public broadcast television network launched in 1955 as Independent Television .
+
+--- 2 (source A) ---
+CLAIM: It is branded as ITV1 in most of the UK and has been legally known as Channel 3 since the Broadcasting Act 1990.
+
+--- 3 (source B) ---
+CLAIM: Coronation Street and London Bridge both aired on ITV where Khan Din had acting roles .
+
+--- 4 (source C) ---
+CLAIM: London Bridge is a British soap opera made by Carlton for ITV and shown in the London region as well as a few other ITV regions including Central Independent Television and Granada Television .
+
+--- 5 (source C) ---
+CLAIM: It ran from 15 February 1996 to 31 March 1999 revolving around a restaurant SE1 and the neighbouring block of flats.
+
+--- 6 (source D) ---
+CLAIM: Khan Din played Ravi Shah in this ITV series in 1996 .

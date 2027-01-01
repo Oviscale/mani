@@ -1,6 +1,6 @@
-1: YES
-2: YES
-3: YES
+1: NO - Princeton Universit
+2: NO - for the Ferranti Mark 1
+3: NO - 'Dam in the Amstel') is the capital
 4: YES
-5: NO - *mentions only modern HDDs/SSDs as storage*
+5: YES
 6: YES

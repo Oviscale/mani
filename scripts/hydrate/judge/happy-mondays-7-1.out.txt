@@ -1,11 +1,6 @@
-1: NO - source A does not mention any UK singles chart success for a single beyond "Step On" and "Kinky Afro" (both #5).
-
-2: NO - source B states they ceased activity in 2001, not 2000.
-
+1: YES
+2: YES
 3: YES
-
 4: YES
-
 5: YES
-
 6: YES

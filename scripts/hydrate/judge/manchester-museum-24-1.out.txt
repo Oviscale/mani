@@ -1,0 +1,6 @@
+1: NO - the entire claim
+2: YES
+3: YES
+4: NO - Torres Strait I
+5: YES
+6: YES

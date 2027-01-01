@@ -1,0 +1,33 @@
+For each numbered claim, decide whether the source text it names states that claim.
+
+Answer with one line per number and nothing else:
+  <number>: YES
+  <number>: NO - <the part the source does not state, in under 12 words>
+
+Say NO if the source does not mention it, if the source says something different,
+or if the claim joins two things the source does not join. Do not use any knowledge
+of your own. Judge each claim only against the source it names.
+
+=== SOURCE A ===
+The Football Association Challenge Cup, more commonly known as the FA Cup, is an annual knockout football competition in domestic English football. First played during the 1871–72 season, it is the oldest national football competition in the world. It is organised by and named after the Football Association (the FA). A concurrent Women's FA Cup has been held since 1970.
+The competition is open to all eligible clubs down to level 9 of the English football league system, with level 10 clubs acting as stand-ins in the event of non-entries from above. A record 763 clubs competed in 2011–12. The tournament consists of 12 randomly drawn rounds followed by the semi-finals and the final. Entrants are not seeded, although a system of byes based on league level ensures higher ranked teams enter in later rounds – the minimum number of games needed to win, depending on which round a team enters the competition, ranges from six to fourteen.
+The first six rounds are the Qualifying Competition, and are contested by clubs in the National League System, levels 5 to 10 of the English football system, more commonly called non-League. 32 of these teams progress to the first round of the Competition Proper, meeting the first of the 48 professional teams from Leagues One and Two. The last entrants are the 20 Premier League and 24 Championship clubs, into the draw for the third round proper. In the modern era, only one non-League team has ever reached the quarter-finals, and teams below Level 2 have never reached the final. As a result, significant focus is given to the smaller teams who progress furthest, especially if they achieve an unlikely "giant-killing" victory.
+Winners receive the FA Cup trophy, of which there have been two designs and five actual cups; the latest is a 2014 replica of the second design, introduced in 1911. Winners also qualify for the UEFA Europa League (formerly for the UEFA Cup Winners' Cup until 1998–99 season) and a place in the upcoming FA Community Shield. Arsenal are the most successful club with fourteen titles, most recently in 2020. Additionally, their former manager Arsène Wenger holds the record for most tournament wins, having secured seven titles. Manchester City are the current holders, having defeated Chelsea 1–0 in the 2026 final.
+
+--- 1 (source A) ---
+CLAIM: It is organised by and named after the Football Association (the FA).
+
+--- 2 (source A) ---
+CLAIM: A concurrent Women's FA Cup has been held since 1970.
+
+--- 3 (source A) ---
+CLAIM: The competition is open to all eligible clubs down to level 9 of the English football league system, with level 10 clubs acting as stand-ins in the event of non-entries from above.
+
+--- 4 (source A) ---
+CLAIM: A record 763 clubs competed in 2011–12.
+
+--- 5 (source A) ---
+CLAIM: The tournament consists of 12 randomly drawn rounds followed by the semi-finals and the final.
+
+--- 6 (source A) ---
+CLAIM: Entrants ar

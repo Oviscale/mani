@@ -1,0 +1,62 @@
+For each numbered claim, decide whether the source text it names states that claim.
+
+Answer with one line per number and nothing else:
+  <number>: YES
+  <number>: NO - <the part the source does not state, in under 12 words>
+
+Say NO if the source does not mention it, if the source says something different,
+or if the claim joins two things the source does not join. Do not use any knowledge
+of your own. Judge each claim only against the source it names.
+
+=== SOURCE A ===
+Sir Alfred Ernest Ramsey (22 January 1920 – 28 April 1999) was an English football player and manager. As a player, he represented the England national team and captained the side, but he is best known for his time as England manager from 1963 to 1974, which included guiding them to victory in the 1966 FIFA World Cup. Knighted in 1967 in recognition of the World Cup win, Ramsey also managed his country to third place in the 1968 European Championship and the quarter-finals of the 1970 World Cup and the 1972 European Championship. As a player, Ramsey was a defender and a member of England's 1950 World Cup squad.
+Ramsey was born and raised in a quiet Essex village. He showed sporting promise from an early age and, after serving in the British Army during the Second World War, embarked on a football career, primarily as a right-back. He was considered a rather slow but accomplished player with a tremendous grasp of the tactical side of the game. Nicknamed "The General", he played for England 32 times between 1948 and 1953, captaining the side three times, scoring three times and appearing in the 1950 World Cup. He played his club football for Southampton and Tottenham Hotspur and was part of the Tottenham side that won the English League championship in the 1950–51 season.
+Ramsey retired from playing aged 35 to become the manager of Ipswich Town, then in the third tier of English football. Ipswich rose through the divisions over the next six years, winning the Third Division South in 1956–57 and the Second Division in 1960–61. In the 1961–62 season, Ipswich's first campaign in the top division, Ramsey's team defied expectations to become champions of England. Ramsey took charge of the England team a year later. In a distinct break with common practice of the day, he used a narrow formation that led to his England side being dubbed "The Wingless Wonders". England's World Cup victory at Wembley in 1966 made Ramsey a national hero, though he had his critics, both at the time and since. He lost the England job acrimoniously, following the team's failure to qualify for the 1974 World Cup.
+After managing England, Ramsey briefly held football-related roles at Birmingham City and Panathinaikos, before retiring in 1979–80. He led a somewhat reclusive life in Ipswich over the next two decades and died in 1999, aged 79. A statue of Ramsey was dedicated at the reconstructed Wembley Stadium in 2009, and various honours have been afforded to him in Ipswich. He is the first person to have been inducted into the English Football Hall of Fame twice: an inaugural inductee in 2002, in recognition of his achievements as a manager, and admitted again in 2010 for his achievements as a player. He remains widely regarded as one of British football's greatest ever managers. In 2022, FourFourTwo ranked him at No. 26 on its list of the Top 100 football managers of all time.
+
+=== SOURCE B ===
+Sir Robert Charlton (11 October 1937 – 21 October 2023) was an English footballer who played as an attacking midfielder, left winger or centre-forward. Widely considered one of the greatest players of all time, he was a member of the England team that won the 1966 FIFA World Cup, the year he also won the Ballon d'Or. He finished second in the Ballon d'Or voting in 1967 and 1968. He played almost all of his club football at Manchester United, where he became renowned for his attacking instincts, passing abilities from midfield, ferocious long-range shooting from both left and right foot, fitness, and stamina. He was cautioned only twice in his career: once against Argentina in the 1966 World Cup, and once in a league match against Chelsea. With success at club and international level, he was one of eleven players to have won the FIFA World Cup, the European Cup and the Ballon d'Or. His elder brother Jack, who was also in the World Cup–winning team, was a defender for Leeds United and also for ten years was the manager of the Republic of Ireland.
+Born in Ashington, Northumberland, Charlton made his debut for the Manchester United first-team in 1956, at 18, and soon gained a regular p
+[…]
+on. He changed to player-manager the following season. He next accepted a post as a director with Wigan Athletic, then became a member of Manchester United's board of directors in 1984.
+At international level, Charlton was named in the England squad for four World Cups (1958, 1962, 1966, and 1970), though he did not play in the first. At the time of his retirement from the England team in 1970, he was the nation's most capped player, having turned out 106 times at the highest level; Bobby Moore overtook this in 1973. Charlton was the long-time record goalscorer for both Manchester United and England, and United's long-time record appearance maker – his total of 758 matches for United took until 2008 to be beaten, when Ryan Giggs did so in that year's Champions League final. With 249 goals, he was the club's highest all-time goalscorer for more than 40 years, until his record was surpassed by Wayne Rooney in 2017. He is also the third-highest goalscorer for England; his record of 49 goals was beaten in 2015 by Rooney, and again by Harry Kane in 2022.
+Overall, he made over 1,000 appearances in his career.
+
+
+== Early life ==
+Robert Charlton was born on 11 October 1937 in Ashington, No
+[…]
+ngland, and United's long-time record appearance maker – his total of 758 matches for United took until 2008 to be beaten, when Ryan Giggs did so in that year's Champions League final. With 249 goals, he was the club's highest all-time goalscorer for more than 40 years, until his record was surpassed by Wayne Rooney in 2017. He is also the third-highest goalscorer for England; his record of 49 goals was beaten in 2015 by Rooney, and again by Harry Kane in 2022.
+Overall, he made over 1,000 appearances in his career.
+
+
+== Early life ==
+Robert Charlton was born on 11 October 1937 in Ashington, Northumberland, England, to coal miner Robert "Bob" Charlton (24 May 1909 – April 1982) and Elizabeth Ellen "Cissie" Charlton (née Milburn; 11 November 1912 – 25 March 1996). He was related to several professional footballers on his mother's side of the family: his uncles were Jack Milburn (Leeds United and Bradford City), George Milburn (Leeds United and Chesterfield), Jim Milburn (Leeds United and Bradford Park Avenue) and Stan Milburn (Chesterfield, Leicester City and Rochdale), and legendary Newcastle United and England footballer Jackie Milburn was his mother's cousin. However, Charlton cre
+
+=== SOURCE C ===
+Sir Robert Charlton (11 October 1937 – 21 October 2023) was an English footballer who played as an attacking midfielder, left winger or centre-forward. Widely considered one of the greatest players of all time, he was a member of the England team that won the 1966 FIFA World Cup, the year he also won the Ballon d'Or. He finished second in the Ballon d'Or voting in 1967 and 1968. He played almost all of his club football at Manchester United, where he became renowned for his attacking instincts, passing abilities from midfield, ferocious long-range shooting from both left and right foot, fitness, and stamina. He was cautioned only twice in his career: once against Argentina in the 1966 World Cup, and once in a league match against Chelsea. With success at club and international level, he was one of eleven players to have won the FIFA World Cup, the European Cup and the Ballon d'Or. His elder brother Jack, who was also in the World Cup–winning team, was a defender for Leeds United and also for ten years was the manager of the Republic of Ireland.
+Born in Ashington, Northumberland, Charlton made his debut for the Manchester United first-team in 1956, at 18, and soon gained a regular p
+[…]
+s, and stamina. He was cautioned only twice in his career: once against Argentina in the 1966 World Cup, and once in a league match against Chelsea. With success at club and international level, he was one of eleven players to have won the FIFA World Cup, the European Cup and the Ballon d'Or. His elder brother Jack, who was also in the World Cup–winning team, was a defender for Leeds United and also for ten years was the manager of the Republic of Ireland.
+Born in Ashington, Northumberland, Charlton made his debut for the Manchester United first-team in 1956, at 18, and soon gained a regular place in the team, becoming a Football League First Division champion the following year in 1957. He then survived the Munich air disaster of February 1958 after being rescued by teammate Harry Gregg; Charlton was the last survivor of the plane crash from the club. After helping United to win the FA Cup in 1963 and the Football League in 1965 and 1967, he captained the team that won the European Cup in 1968, scoring two goals in the final to help them become the first English club to win the competition. Charlton left Manchester United to become manager of Preston North End for the 1973–74 seas
+[…]
+lace in the team, becoming a Football League First Division champion the following year in 1957. He then survived the Munich air disaster of February 1958 after being rescued by teammate Harry Gregg; Charlton was the last survivor of the plane crash from the club. After helping United to win the FA Cup in 1963 and the Football League in 1965 and 1967, he captained the team that won the European Cup in 1968, scoring two goals in the final to help them become the first English club to win the competition. Charlton left Manchester United to become manager of Preston North End for the 1973–74 season. He changed to player-manager the following season. He next accepted a post as a director with Wigan Athletic, then became a member of Manchester United's board of directors in 1984.
+At international level, Charlton was named in the England squad for four World Cups (1958, 1962, 1966, and 1970), though he did not play in the first. At the time of his retirement from the England team in 1970, he was the nation's most capped player, having turned out 106 times at the highest level; Bobby Moore overtook this in 1973. Charlton was the long-time record goalscorer for both Manchester United and E
+
+--- 1 (source A) ---
+CLAIM: Sir Alfred Ernest Ramsey (22 January 1920 – 28 April 1999) was an English football player and manager .
+
+--- 2 (source A) ---
+CLAIM: As a player, he represented the England national team and captained the side, but he is best known for his time as England manager from 1963 to 1974, which included guiding them to victory in the 1966 FIFA World Cup .
+
+--- 3 (source A) ---
+CLAIM: Knighted in 1967 in recognition of the World Cup win, Ramsey also managed his country to third place in the 1968 European Championship and the quarter-finals of the 1970 World Cup and the 1972 European Championship .
+
+--- 4 (source B) ---
+CLAIM: Charlton was the long-time record goalscorer for both Manchester United and England, and United's long-time record appearance maker – his total of 758 matches for United took until 2008 to be beaten, when Ryan Giggs did so in that year's Champions League final .
+
+--- 5 (source B) ---
+CLAIM: With 249 goals, he was the club's highest all-time goalscorer for more than 40 years, until his record was surpassed by Wayne Rooney in 2017 .
+
+--- 6 (source C) ---
+CLAIM: After helping United to win the FA Cup in 1963 and the Football League in 1965 and 1967, he captained the team that won the European Cup in 1968, scoring two goals in the final to help them become the first English club to win the competition .

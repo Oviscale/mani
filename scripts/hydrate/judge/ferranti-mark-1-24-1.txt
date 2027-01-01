@@ -9,54 +9,10 @@ or if the claim joins two things the source does not join. Do not use any knowle
 of your own. Judge each claim only against the source it names.
 
 === SOURCE A ===
-Beatrice Helen Worsley (18 October 1921 – 8 May 1972), better known as "Trixie" Worsely,  was a Canadian computer scientist, the first woman in the country to work in that profession. She received her Ph.D. from the University of Cambridge with Douglas Hartree as adviser, also with advice from Alan Turing, one of the earliest Ph.D.s to be granted in what would today be known as computer science, in parallel with David Wheeler's Ph.D. studies at Cambridge under Maurice Wilkes. She wrote the first program to run on EDSAC, co-wrote the first compiler for Toronto's Ferranti Mark 1, wrote numerous papers in computer science, and taught computers and engineering at Queen's University and the University of Toronto for over 20 years before her death at the early age of 50.
-
-
-
-=== SOURCE B ===
-The Ferranti Mark 1, also known as the Manchester Electronic Computer in its sales literature, and thus sometimes called the Manchester Ferranti, was produced by British electrical engineering firm Ferranti Ltd.  It was the world's first commercially available electronic general-purpose stored-program digital computer.
-Although preceded as a commercial digital computer by the BINAC and the Z4, the Z4 was electromechanical and lacked software programmability, while BINAC never operated successfully after delivery.
-The Ferranti Mark 1 was "the tidied up and commercialised version of the Manchester Mark I". The first machine was delivered to the Victoria University of Manchester in February 1951 (publicly demonstrated in July) ahead of the UNIVAC I which was delivered to the United States Census Bureau on 14 June 1951, having been sold on 31 March 1951.
-
-
-== History and specifications ==
-
-Based on the Manchester Mark 1, which was designed at the University of Manchester by Freddie Williams and Tom Kilburn, the machine was built by Ferranti of the United Kingdom. The main improvements over it were in the size of the primary and secondary storage, a faster multiplier, and additional ins
-[…]
-racters representing a five-bit value that could be represented on the paper tape input. The engineers decided to use the simplest mapping between the paper holes and the binary digits they represented, but the mapping between the holes and the physical keyboard was never meant to be a binary mapping. As a result, the characters representing the values from 0–31 (five-bit numbers) looked entirely random, specifically /E@A:SIU½DRJNFCKTZLWHYPQOBG"MXV£.
-The first machine was delivered to the University of Manchester. Ferranti had high hopes for further sales, and were encouraged by an order placed by the Atomic Energy Research Establishment for delivery in autumn 1952. However, a change of government while the second machine was being built led to all government contracts over £100,000 being cancelled, leaving Ferranti with a partially completed Mark 1. The company ultimately sold it to the University of Toronto, who had been building their own machine, but saw the chance to buy the complete Mark 1 for even less. They purchased it for around $30,000, a "fire sale" price, and Beatrice Worsley gave it the nickname FERUT. FERUT was extensively used in business, engineering, and academia,
-[…]
-d by the Atomic Energy Research Establishment for delivery in autumn 1952. However, a change of government while the second machine was being built led to all government contracts over £100,000 being cancelled, leaving Ferranti with a partially completed Mark 1. The company ultimately sold it to the University of Toronto, who had been building their own machine, but saw the chance to buy the complete Mark 1 for even less. They purchased it for around $30,000, a "fire sale" price, and Beatrice Worsley gave it the nickname FERUT. FERUT was extensively used in business, engineering, and academia, among other duties, carrying out calculations as part of the construction of the St. Lawrence Seaway.
-Alan Turing wrote a programming manual.
-
-
-== Mark 1 Star ==
-After the first two machines, a revised version of the design became available, known as the Ferranti Mark 1 Star or the Ferranti Mark 1*. The revisions mainly cleaned up the instruction set for better usability. Instead of the original mapping from holes to binary digits that resulted in the random-looking mapping, the new machines mapped digits to holes to produce a much simpler mapping, ø£½0@:$ABCDEFGHIJKLMNPQRSTUVWXYZ. Additional
----
-Beatrice Helen Worsley (18 October 1921 – 8 May 1972), better known as "Trixie" Worsely,  was a Canadian computer scientist, the first woman in the country to work in that profession. She received her Ph.D. from the University of Cambridge with Douglas Hartree as adviser, also with advice from Alan Turing, one of the earliest Ph.D.s to be granted in what would today be known as computer science, in parallel with David Wheeler's Ph.D. studies at Cambridge under Maurice Wilkes. She wrote the first program to run on EDSAC, co-wrote the first compiler for Toronto's Ferranti Mark 1, wrote numerous papers in computer science, and taught computers and engineering at Queen's University and the University of Toronto for over 20 years before her death at the early age of 50.
-
-
-
-=== SOURCE C ===
-The St. Lawrence Seaway (French: la Voie Maritime du Saint-Laurent) is a system of rivers, locks, canals, and channels in Eastern Canada and the Northern United States that permits oceangoing vessels to travel from the Atlantic Ocean to the Great Lakes of North America, as far inland as Duluth, Minnesota, at the western end of Lake Superior. The seaway is named for the St. Lawrence River, which flows straight from Lake Ontario to the Atlantic Gulf of St. Lawrence. Legally, the seaway extends from Montreal, Quebec, to Lake Erie, and includes the Welland Canal. Ships from the Atlantic Ocean are able to reach ports in all five of the Great Lakes via the Great Lakes Waterway.
-The St. Lawrence River portion of the seaway is not a continuous waterway; rather, it consists of several stretches of navigable channels within the river, a number of locks, and canals along the banks of the St. Lawrence River to bypass several rapids and dams. A number of the locks are managed by the St. Lawrence Seaway Management Corporation in Canada, and others in the United States by the Great Lakes St. Lawrence Seaway Development Corporation; the two bodies together advertise the seaway as part of "Highway H2O". The section of the river from Montreal to the Atlantic Ocean is under Canadian jurisdiction, regulated by the offices of Transport Canada in the Port of Quebec.
-
-
+Mary Lee Berners-Lee (née Woods; 12 March 1924 – 29 November 2017) was an English mathematician and computer scientist who worked in a team that developed programs for the Ferranti Mark 1 computer. She was the mother of Tim Berners-Lee, the inventor of the World Wide Web, and Mike Berners-Lee, an English researcher and writer on greenhouse gases.
 
 --- 1 (source A) ---
-CLAIM: Beatrice Helen Worsley (18 October 1921 – 8 May 1972), better known as "Trixie" Worsely, was a Canadian computer scientist, the first woman in the country to work in that profession .
+CLAIM: She was the mother of Tim Berners-Lee, the inventor of the World Wide Web, and Mike Berners-Lee, an English researcher and writer on greenhouse gases.
 
 --- 2 (source A) ---
-CLAIM: She received her Ph.D. from the University of Cambridge with Douglas Hartree as adviser, also with advice from Alan Turing, one of the earliest Ph.D.s to be granted in what would today be known as computer science, in parallel with David Wheeler's Ph.D. studies at Cambridge under Maurice Wilkes.
-
---- 3 (source B) ---
-CLAIM: Beatrice Worsley gave the nickname FERUT to the University of Toronto's Ferranti Mark 1 .
-
---- 4 (source A) ---
-CLAIM: 
-
---- 5 (source C) ---
-CLAIM: The St. Lawrence Seaway (French: la Voie Maritime du Saint-Laurent) is a system of rivers, locks, canals, and channels in Eastern Canada and the Northern United States that permits oceangoing vessels to travel from the Atlantic Ocean to the Great Lakes of North America, as far inland as Duluth, Minnesota, at the western end of Lake Superior .
-
---- 6 (source C) ---
-CLAIM: The seaway is named for the St. Lawrence River, which flows straight from Lake Ontario to the Atlantic Gulf of St. Lawrence.
+CLAIM: Mary Lee Woods worked on programs for the Ferranti Mark 1.

@@ -61,21 +61,37 @@ The Ferranti Mark 1 was "the tidied up and commercialised version of the Manches
 == History and specifications ==
 
 Based on the Manchester Mark 1, which was designed at the University of Manchester by Freddie Williams and Tom Kilburn, the machine was built by Ferranti of the United Kingdom. The main improvements over it were in the size of the primary and secondary storage, a faster multiplier, and additional ins
+[…]
+ among other duties, carrying out calculations as part of the construction of the St. Lawrence Seaway.
+Alan Turing wrote a programming manual.
+
+
+== Mark 1 Star ==
+After the first two machines, a revised version of the design became available, known as the Ferranti Mark 1 Star or the Ferranti Mark 1*. The revisions mainly cleaned up the instruction set for better usability. Instead of the original mapping from holes to binary digits that resulted in the random-looking mapping, the new machines mapped digits to holes to produce a much simpler mapping, ø£½0@:$ABCDEFGHIJKLMNPQRSTUVWXYZ. Additionally, several commands that used the index registers had side effects that led to quirky programming, but these were modified to have no side effects. The original machines' JUMP instructions landed at a location "one before" the actual address, for reasons similar to the odd index behaviour, but these proved useful only in theory and quite annoying in practice, and were similarly modified. Input/output was also modified, with five-bit numbers being output least significant digit to the right, as is typical for most numeric writing. These, among other changes, greatly improved the ease of progra
+[…]
+ly, several commands that used the index registers had side effects that led to quirky programming, but these were modified to have no side effects. The original machines' JUMP instructions landed at a location "one before" the actual address, for reasons similar to the odd index behaviour, but these proved useful only in theory and quite annoying in practice, and were similarly modified. Input/output was also modified, with five-bit numbers being output least significant digit to the right, as is typical for most numeric writing. These, among other changes, greatly improved the ease of programming the newer machines.
+The Mark 1/1* weighed 10,000 pounds (5.0 short tons; 4.5 t).
+At least seven of the Mark 1* machines were delivered between 1953 and 1957, one of them to Shell labs in Amsterdam. Another was installed at Avro, the aircraft manufacturers, at their Chadderton factory in Manchester. This was used for work on the Vulcan among other projects.
+Conway Berners-Lee and Mary Lee Woods, the parents of Tim Berners-Lee, inventor of the World Wide Web, both worked on the Ferranti Mark 1 and Mark 1*.
+
+
+== Computer music ==
+Included in the Ferranti Mark 1's instruction set was a hoot 
 
 --- 1 (source A) ---
-CLAIM: However, a change of government while the second machine was being built led to all government contracts over £100,000 being cancelled, leaving Ferranti with a partially completed Mark 1.
-
---- 2 (source A) ---
-CLAIM: The company ultimately sold it to the University of Toronto, who had been building their own machine, but saw the chance to buy the complete Mark 1 for even less.
-
---- 3 (source A) ---
 CLAIM: They purchased it for around $30,000, a "fire sale" price, and Beatrice Worsley gave it the nickname FERUT.
 
---- 4 (source B) ---
+--- 2 (source B) ---
 CLAIM: FERUT was extensively used in business, engineering, and academia, among other duties, carrying out calculations as part of the construction of the St. Lawrence Seaway.
 
---- 5 (source B) ---
+--- 3 (source B) ---
 CLAIM: Alan Turing wrote a programming manual.
 
+--- 4 (source B) ---
+CLAIM: The revisions mainly cleaned up the instruction set for better usability.
+
+--- 5 (source B) ---
+CLAIM: Instead of the original mapping from holes to binary digits that resulted in the random-looking mapping, the new machines mapped digits to holes to produce a much simpler mapping, ø£½0@:$ABCDEFGHIJKLMNPQRSTUVWXYZ.
+
 --- 6 (source C) ---
-CLAIM: 
+CLAIM: Additionally, several commands that used the index registers had side effects that led to quirky programming, but these were modified to have no side effects.

@@ -1,0 +1,36 @@
+For each numbered claim, decide whether the source text it names states that claim.
+
+Answer with one line per number and nothing else:
+  <number>: YES
+  <number>: NO - <the part the source does not state, in under 12 words>
+
+Say NO if the source does not mention it, if the source says something different,
+or if the claim joins two things the source does not join. Do not use any knowledge
+of your own. Judge each claim only against the source it names.
+
+=== SOURCE A ===
+Hugh Oldham (c. 1452 – 25 June 1519) was an English cleric who was Bishop of Exeter (1505–19) and a notable patron of education as a founder and patron of The Manchester Grammar School and Corpus Christi College, Oxford.
+Born in Lancashire to a family of minor gentry, he probably attended both Oxford and Cambridge universities, following which he was a clerk at Durham, then a rector in Cornwall before being employed by Lady Margaret Beaufort (mother of King Henry VII), rising to be the chancellor of her household by 1503. During this time he was preferred with many religious posts all over the country, being made archdeacon of Exeter in 1502 and finally bishop of that city in 1505, a decision that was probably influenced by Lady Margaret.
+He was a conscientious bishop who ensured that only educated people were appointed to ecclesiastical posts. His patronage of educational establishments included the foundation of The Manchester Grammar School and Corpus Christi College, Oxford for which he donated £4,000. After his death he was buried in Exeter Cathedral in a chantry chapel that he had caused to be built for that purpose. The chapel is decorated with numerous carvings of owls, which were his personal device.
+
+=== SOURCE B ===
+The Bishop of Exeter is the ordinary of the Church of England Diocese of Exeter in the Province of Canterbury. The current bishop is Mike Harrison, since 2024.
+From the first bishop until the sixteenth century the Bishops of Exeter were in full communion with the Roman Catholic Church. However, during the Reformation the Church of England broke away from the authority of the Pope and the Roman Catholic Church, at first temporarily and later more permanently. Since the Reformation, the Bishop and Diocese of Exeter has been part of the reformed and catholic Church of England. The bishop's residence is The Bishop's Palace, Exeter.
+
+--- 1 (source A) ---
+CLAIM: Hugh Oldham (c. 1452 – 25 June 1519) was an English cleric who was Bishop of Exeter (1505–19) and a notable patron of education as a founder and patron of The Manchester Grammar School and Corpus Christi College, Oxford .
+
+--- 2 (source A) ---
+CLAIM: Born in Lancashire to a family of minor gentry, he probably attended both Oxford and Cambridge universities, following which he was a clerk at Durham, then a rector in Cornwall before being employed by Lady Margaret Beaufort (mother of King Henry VII), rising to be the chancellor of her household by 1503 .
+
+--- 3 (source A) ---
+CLAIM: During this time he was preferred with many religious posts all over the country, being made archdeacon of Exeter in 1502 and finally bishop of that city in 1505 .
+
+--- 4 (source B) ---
+CLAIM: The Bishop of Exeter is the ordinary of the Church of England Diocese of Exeter in the Province of Canterbury .
+
+--- 5 (source B) ---
+CLAIM: The current bishop is Mike Harrison, since 2024 .
+
+--- 6 (source B) ---
+CLAIM: From the first bishop until the sixteenth century the Bishops of Exeter were in full communion with the Roman Catholic Church .

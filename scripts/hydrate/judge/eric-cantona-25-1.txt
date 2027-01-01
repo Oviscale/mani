@@ -1,0 +1,37 @@
+For each numbered claim, decide whether the source text it names states that claim.
+
+Answer with one line per number and nothing else:
+  <number>: YES
+  <number>: NO - <the part the source does not state, in under 12 words>
+
+Say NO if the source does not mention it, if the source says something different,
+or if the claim joins two things the source does not join. Do not use any knowledge
+of your own. Judge each claim only against the source it names.
+
+=== SOURCE A ===
+Aimé Étienne Jacquet (French pronunciation: [eme ʒakɛ]; born 27 November 1941) is a French former professional football player and manager. He was the manager of the France national team from 1993 until 1998. 
+He managed France to victory in the 1998 FIFA World Cup as the host nation, stepping down from his position immediately after the tournament.
+
+
+
+=== SOURCE B ===
+Channel 4 is a British free-to-air public broadcast television channel owned and operated by Channel Four Television Corporation. It is publicly owned but, unlike the BBC, it receives no public funding and is funded entirely by its commercial activities, including advertising. It began its transmission on 2 November 1982 and was established to provide a fourth television service in the United Kingdom after BBC One, ITV and BBC Two.
+Originally a subsidiary of the Independent Broadcasting Authority (IBA), the station is now owned and operated by Channel Four Television Corporation, a public corporation of the Department for Culture, Media and Sport, which was established in 1990 and came into operation in 1993. Until 2010, Channel 4 did not broadcast in Wales, but many of its programmes were re-broadcast there by the Welsh fourth channel S4C. In 2010, Channel 4 extended service into Wales and became a nationwide television channel. The network's national headquarters is at the Majestic, Leeds, with its London headquarters at 124 Horseferry Road, London and creative hubs in Manchester, Glasgow and Bristol.
+
+--- 1 (source A) ---
+CLAIM: He was the manager of the France national team from 1993 until 1998 .
+
+--- 2 (source A) ---
+CLAIM: He managed France to victory in the 1998 FIFA World Cup as the host nation, stepping down from his position immediately after the tournament .
+
+--- 3 (source B) ---
+CLAIM: Channel 4 is a British free-to-air public broadcast television channel owned and operated by Channel Four Television Corporation .
+
+--- 4 (source B) ---
+CLAIM: It is publicly owned but, unlike the BBC, it receives no public funding and is funded entirely by its commercial activities, including advertising .
+
+--- 5 (source B) ---
+CLAIM: It began its transmission on 2 November 1982 and was established to provide a fourth television service in the United Kingdom after BBC One, ITV and BBC Two .
+
+--- 6 (source B) ---
+CLAIM: Originally a subsidiary of the Independent Broadcasting Authority (IBA), the station is now owned and operated by Channel Four Television Corporation, a public corporation of the Department for Culture, Media and Sport, which was established in 1990 and came into .

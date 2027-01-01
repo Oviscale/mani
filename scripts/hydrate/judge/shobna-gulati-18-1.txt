@@ -1,0 +1,40 @@
+For each numbered claim, decide whether the source text it names states that claim.
+
+Answer with one line per number and nothing else:
+  <number>: YES
+  <number>: NO - <the part the source does not state, in under 12 words>
+
+Say NO if the source does not mention it, if the source says something different,
+or if the claim joins two things the source does not join. Do not use any knowledge
+of your own. Judge each claim only against the source it names.
+
+=== SOURCE A ===
+Punjabi Hindus are ethnic Punjabis who adhere to Hinduism. Punjabi Hindus mostly inhabit the Indian state of Punjab, as well as Haryana, Himachal Pradesh, Delhi, and Chandigarh.
+Punjabi Hindus are of a diverse range of castes, with the urban castes, particularly Khatris and Aroras, having historically played a dominant role in the region's trade, commerce, and industry. According to available demographic data, out of the Punjab state's total Hindu population of 38.5% (2011 census), Scheduled Castes constitute approximately 11%, while Other Backward Classes account for around 8.3%.
+
+=== SOURCE B ===
+Openshaw is a suburb of Manchester, Greater Manchester, England, about three miles east of Manchester city centre. Historically part of Lancashire, Openshaw was incorporated into the city of Manchester in 1890. Its name derives from the Old English Opinschawe, which means an open wood or coppice.
+During the Second Industrial Revolution, when Openshaw become an area of heavy industry, socialism and trade unionism flourished. In 1910 the Openshaw Socialists were formed; Keir Hardie, founder of the Labour Party, spoke at their inaugural meeting. Annie Lee became Manchester's first socialist woman alderman in 1936, having been secretary of the Openshaw Independent Labour Party since the 1890s. Following profound de-industrialisation. Openshaw is now a multicultural area with diverse shops and services opening, reflecting the demographic change.
+
+=== SOURCE C ===
+Manchester is a city and metropolitan borough in North West England, at the centre of the eponymous county of Greater Manchester. It had a population of over 589,000 in 2024. It borders the Cheshire Plain to the south, the Pennines to the north and east, and the city of Salford to the west. The two cities and the surrounding towns form one of the United Kingdom's most populous conurbations, the Greater Manchester Built-up Area, which has a population of 2.87 million.
+The history of Manchester began with the civilian settlement associated with the Roman fort of Mamucium or Mancunium, established around AD 79 on a sandstone bluff near the confluence of the rivers Medlock and Irwell. Historically part of Lancashire, areas of Cheshire south of the River Mersey were incorporated into Manchester in the 20th century. Throughout the Middle Ages Manchester remained a manorial township, but began to expand significantly with a boom in textile manufacture during the Industrial Revolution, which resulted in it becoming the world's first industrialised city. Manchester attained city status in 1853. The Manchester Ship Canal opened in 1894, creating the Port of Manchester and linking the city to the Irish Sea, 36 miles (58 km) to the west. Its fortune declined after the Second World War, owing to deindustrialisation, and the 1996 Manchester bombing led to extensive investment and regeneration.
+Following considerable redevelopment, Manchester was the host city for the 2002 Commonwealth Games. The city is notable for its architecture, musical exports, links to media, links to science and engineering, sports clubs and its transport connections.
+
+--- 1 (source A) ---
+CLAIM: According to available demographic data, out of the Punjab state's total Hindu population of 38.5% (2011 census), Scheduled Castes constitute approximately 11%, while Other Backward Classes account for around 8.3% .
+
+--- 2 (source B) ---
+CLAIM: Openshaw is a suburb of Manchester, Greater Manchester, England, about three miles east of Manchester city centre .
+
+--- 3 (source B) ---
+CLAIM: Historically part of Lancashire, Openshaw was incorporated into the city of Manchester in 1890 .
+
+--- 4 (source B) ---
+CLAIM: Its name derives from the Old English Opinschawe, which means an open wood or coppice .
+
+--- 5 (source B) ---
+CLAIM: During the Second Industrial Revolution, when Openshaw become an area of heavy industry, socialism and trade unionism flourished .
+
+--- 6 (source C) ---
+CLAIM: Manchester is a city and metropolitan borough in North West England, at the centre of the eponymous county of Greater Manchester .

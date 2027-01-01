@@ -1,6 +1,6 @@
 1: YES
 2: YES
-3: NO - Morrissey is mentioned as a musician and lyricist in the Smiths
+3: NO - no direct connection to Morrissey
 4: YES
-5: NO - Morrissey is mentioned as a singer and songwriter in the Smiths
+5: NO - no direct connection to Morrissey
 6: YES

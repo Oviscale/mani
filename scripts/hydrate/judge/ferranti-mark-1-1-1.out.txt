@@ -3,4 +3,4 @@
 3: YES
 4: YES
 5: YES
-6: NO - Source does not mention offset storage per tube
+6: YES

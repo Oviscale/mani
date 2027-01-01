@@ -1,0 +1,54 @@
+For each numbered claim, decide whether the source text it names states that claim.
+
+Answer with one line per number and nothing else:
+  <number>: YES
+  <number>: NO - <the part the source does not state, in under 12 words>
+
+Say NO if the source does not mention it, if the source says something different,
+or if the claim joins two things the source does not join. Do not use any knowledge
+of your own. Judge each claim only against the source it names.
+
+=== SOURCE A ===
+AFC Bournemouth (  BORN-məth) is a professional football club based in Kings Park, Boscombe, a suburb of Bournemouth, Dorset, England. The club competes in the Premier League, the top tier of English football. Formed in 1899 as Boscombe, the club adopted their current name in 1971. Nicknamed "The Cherries", and commonly referred to as Bournemouth, they have played their home games at Dean Court since 1910. 
+The club competed in regional football leagues before going up from the Hampshire League to the Southern League in 1920. By then, known as Bournemouth & Boscombe Athletic, they were elected into the Football League in 1923. They remained in the Third Division South for 35 years, winning the Third Division South Cup in 1946. Placed in the newly reorganised Third Division in 1958, they suffered relegation in 1970, but would win an immediate promotion in 1970–71. Relegated back into the Fourth Division in 1975, Bournemouth were promoted again in 1981–82 and after lifting the Associate Members' Cup in 1984 would go on to win the Third Division title in 1986–87. They spent three seasons in the second tier but entered administration in 1997 and ended up back in the fourth tier with relegation in 2002, though immediately gained promotion by winning the play-offs in 2003.
+Bournemouth entered administration for a second time and were relegated back into League Two in 2008, but ended the year by appointing Eddie Howe as manager. Under Howe's stewardship, Bournemouth won three promotions in six years to win a place in the first tier of English football for the first time in their history. This was achieved with a second-place finish in League Two in 2009–10, a second-place finish in League One in 2012–13 and a Championship title in 2014–15. The club remained in the Premier League for five seasons before suffering relegation in 2020, but they returned in 2022 as Championship runners-up, this time under the management of Scott Parker. Following their return to the top flight, the club achieved their highest league finish to date, by finishing 6th in 2025–26, thus earning European football and qualifying for the UEFA Europa League for the first time in their history, under the management of Andoni Iraola.
+
+
+
+=== SOURCE B ===
+Raheem Shaquille Sterling (born 8 December 1994) is a professional footballer who plays as a winger. Born in Jamaica, he has played for the England national team.
+Sterling began his career at Queens Park Rangers, before signing for Liverpool in 2010. He was awarded the Golden Boy award in 2014. In July 2015, following a lengthy dispute over a new contract, he was signed by Manchester City in a transfer worth £49 million with add-ons, the highest transfer fee paid for an English player at the time. He went on to help City win consecutive Premier League titles in the 2017–18 and 2018–19 seasons. In the 2018–19 season, he was included in the PFA Premier League Team of the Year and won the PFA Young Player of the Year and FWA Footballer of the Year. He won two further Premier League titles with the club in 2020–21 and 2021–22, before signing for Chelsea in July 2022. Sterling is currently the all-time English top assist provider in the UEFA Champions League, with 23. He joined Arsenal on loan for the 2024–25 season before returning to Chelsea. After leaving Chelsea, he joined Dutch Eredivisie club Feyenoord as a free agent in February 2026. At the end of the 2025–26 season, Sterling le
+[…]
+n at home, scoring his 50th goal for Manchester City in all competitions in the process. In November 2018, he signed a three-year extension to keep him at City until 2023.
+In December 2018, Sterling alleged that sections of the media served to "fuel racism" with their portrayal of young black footballers. The comments emerged after Sterling was subjected to alleged racist abuse during City's 2–0 defeat at Chelsea.
+He began 2019 with a 2–1 win against Liverpool, where he assisted Leroy Sané's winning goal. On 6 January 2019, he scored a goal and assisted one in a 7–0 win against Rotherham, which booked their place in the fourth round. On 20 January 2019, he headed a goal to help City win 3–0 over Huddersfield Town. On 3 February 2019, he helped assist two of Sergio Agüero's goal to beat Arsenal 3–1, which helped City move two points behind Liverpool. On 20 February, in a first leg match of the Champions League against Schalke, he scored the winning goal in the 90th minute in a 3–2 win.
+In the 2019 EFL Cup final on 24 February, he scored the winning penalty in the penalty shootout to win the cup. The following month, he scored a hat-trick for the first time since 2015 within the spac
+[…]
+alencia, who reacted by grabbing Sterling's neck; both received red cards for their actions. Valencia later apologised for his reaction. On 14 June, Sterling started in England's opening group match, a 2–1 loss to Italy in Manaus, and was rated as the team's best performing player by the BBC.
+On 27 March 2015, Sterling scored his first senior goal for England in a 4–0 UEFA Euro 2016 qualifier against Lithuania at Wembley Stadium. On 9 October 2015, Sterling scored his second goal of the qualifying campaign in a 2–0 victory against Estonia, by which point the team were already qualified. He was one of 23 players chosen for the final tournament.
+He was named in the 23-man England national team squad for the 2018 FIFA World Cup.
+After a run of 27 games without a goal for England, Sterling scored twice in a UEFA Nations League group game against Spain on 15 October 2018. England went on to win the match 3–2.
+Sterling scored his first hat-trick for England on 22 March 2019 in a 5–0 win over the Czech Republic at Wembley Stadium in a UEFA Euro 2020 qualifier.
+In November 2019, Sterling was dropped from the England team after clashing with international teammate but club rival Joe Gomez.
+
+
+=== SOURCE C ===
+The 2019 EFL Cup final was an association football match that took place on 24 February 2019 at Wembley Stadium in London, England, to determine the winners of the 2018–19 EFL Cup. It was contested by Chelsea and holders Manchester City, who retained their title with a 4–3 victory on penalties following a 0–0 draw after extra time; it was the first time Manchester City had successfully defended a title. As winners, they would have entered the second qualifying round of the 2019–20 UEFA Europa League, but instead qualified directly for the 2019–20 UEFA Champions League by finishing first in the 2018–19 Premier League. The final was also a rematch of that season's FA Community Shield which Manchester City won 2–0.
+
+--- 1 (source A) ---
+CLAIM: Nicknamed "The Cherries", and commonly referred to as Bournemouth, they have played their home games at Dean Court since 1910.
+
+--- 2 (source A) ---
+CLAIM: The club competed in regional football leagues before going up from the Hampshire League to the Southern League in 1920.
+
+--- 3 (source A) ---
+CLAIM: By then, known as Bournemouth & Boscombe Athletic, they were elected into the Football League in 1923.
+
+--- 4 (source A) ---
+CLAIM: They remained in the Third Division South for 35 years, winning t
+
+--- 5 (source B) ---
+CLAIM: The 2019 EFL Cup final was an association football match that took place on 24 February 2019 at Wembley Stadium in London, England, to determine the winners of the 2018–19 EFL Cup .
+
+--- 6 (source C) ---
+CLAIM: As winners, they would have entered the second qualifying round of the 2019–20 UEFA Europa League, but instead qualified directly for the 2019–20 UEFA Champions League by finishing first in the 2018–19 Premier League.

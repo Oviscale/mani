@@ -1,0 +1,48 @@
+For each numbered claim, decide whether the source text it names states that claim.
+
+Answer with one line per number and nothing else:
+  <number>: YES
+  <number>: NO - <the part the source does not state, in under 12 words>
+
+Say NO if the source does not mention it, if the source says something different,
+or if the claim joins two things the source does not join. Do not use any knowledge
+of your own. Judge each claim only against the source it names.
+
+=== SOURCE A ===
+Shobna Gulati (born 7 August 1966) is an English actor and presenter. Gulati is known for playing Anita in dinnerladies and Sunita Alahan in the soap opera Coronation Street from 2001 to 2013. They also played Mari Hoff in the 2006 UK Tour of The Rise and Fall of Little Voice. From 2013 to 2014, Gulati appeared as a panellist on the lunchtime talk show Loose Women. They took over the role of Ray in the West End production of Everybody's Talking About Jamie in 2019 and also reprised the role for the film adaptation. Most recently, they played the role of Nima in Hullraisers and reprised the role of Ray in Everybody's Talking About Jamie for its 2023–2024 UK and Ireland Tour and as Miss Prism in the West End transfer of Oscar Wilde's The Importance of Being Earnest.
+Gulati was appointed Member of the Order of the British Empire (MBE) in the 2024 Birthday Honours for services to the cultural industries.
+
+
+== Early life ==
+
+Gulati was born in Oldham to Punjabi Hindu parents. Gulati was raised a Hindu, and married in a Hindu ceremony.
+Gulati grew up in Openshaw, Manchester, and became friends with actress Sarah Lancashire. Gulati has a degree in Arabic and Middle Eastern politics from t
+[…]
+ogramme Celebrity MasterChef. They performed in the first stage tour of dinnerladies in early 2009 and they have appeared as a guest story teller for Bedtime Stories on CBBC. Gulati made their Loose Women debut on 18 November 2010 to celebrate 50 years of Coronation Street, appearing with regulars Kate Thornton, Sherrie Hewson and Carol McGiffin. Gulati returned to the show on 11 April 2012 appearing alongside regulars Andrea McLean, Jane McDonald and Janet Street-Porter during soap week. Gulati returned to the show as a regular from 13 March 2013, taking over from Sally Lindsay who took time off to film Mount Pleasant, from September 2013, Gulati became an occasional panellist on the show, before leaving on 30 May 2014.
+In June 2011, Gulati was a guest on Countdown. Announcing their departure from Coronation Street, they expressed their desire to write and perform more comedy than their work in a soap opera had permitted them time to do. In 2016, they appeared in the ITV/Netflix series Paranoid. Gulati made a guest appearance in Casualty on 29 October 2016.
+In 2017, they appeared as Saba in the British romantic comedy film Finding Fatimah. 
+In 2018, Gulati appeared in the Doctor W
+[…]
+off to film Mount Pleasant, from September 2013, Gulati became an occasional panellist on the show, before leaving on 30 May 2014.
+In June 2011, Gulati was a guest on Countdown. Announcing their departure from Coronation Street, they expressed their desire to write and perform more comedy than their work in a soap opera had permitted them time to do. In 2016, they appeared in the ITV/Netflix series Paranoid. Gulati made a guest appearance in Casualty on 29 October 2016.
+In 2017, they appeared as Saba in the British romantic comedy film Finding Fatimah. 
+In 2018, Gulati appeared in the Doctor Who episodes "Arachnids in the UK" and "Demons of the Punjab" as Najia Khan, mother of The Doctor's companion Yaz Khan.
+Gulati played Ray in the West End production of Everybody's Talking About Jamie at the Apollo Theatre in 2018. Now adapted as a screenplay, Gulati played the part of Ray alongside Sarah Lancashire. Everybody's Talking About Jamie was released on 17 September 2021. In 2022, they led the company of The Rise and Fall of Little Voice as Mari Hoff, and starred in the show alongside their son Akshay. Gulati reprised the role of Ray in the 2023-2024 UK and Ireland Tour of Everybody's
+
+--- 1 (source A) ---
+CLAIM: From September 2013, Gulati became an occasional panellist on the show, before leaving on 30 May 2014 .
+
+--- 2 (source A) ---
+CLAIM: In June 2011, Gulati was a guest on Countdown .
+
+--- 3 (source A) ---
+CLAIM: Announcing their departure from Coronation Street, they expressed their desire to write and perform more comedy than their work in a soap opera had permitted them time to do .
+
+--- 4 (source A) ---
+CLAIM: In 2016, they appeared in the ITV/Netflix series Paranoid .
+
+--- 5 (source A) ---
+CLAIM: Gulati made a guest appearance in Casualty on 29 October 2016 .
+
+--- 6 (source A) ---
+CLAIM: In 2017, they appeared as Saba in the British romantic comedy film Finding Fatimah .

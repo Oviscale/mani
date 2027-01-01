@@ -1,0 +1,145 @@
+For each numbered claim, decide whether the source text it names states that claim.
+
+Answer with one line per number and nothing else:
+  <number>: YES
+  <number>: NO - <the part the source does not state, in under 12 words>
+
+Say NO if the source does not mention it, if the source says something different,
+or if the claim joins two things the source does not join. Do not use any knowledge
+of your own. Judge each claim only against the source it names.
+
+=== SOURCE A ===
+Niels Henrik David Bohr (; Danish: [ˈne̝ls ˈpoɐ̯ˀ]; 7 October 1885 – 18 November 1962) was a Danish theoretical physicist who made foundational contributions to understanding atomic structure and quantum theory, for which he received the Nobel Prize in Physics in 1922. He was also a philosopher and a promoter of scientific research.
+Bohr developed the Bohr model of the atom, in which he proposed that energy levels of electrons are discrete and that the electrons revolve in stable orbits around the atomic nucleus but can jump from one energy level (or orbit) to another. Although the Bohr model has been supplanted by other models, its underlying principles remain valid. He conceived the principle of complementarity: that items could be separately analysed in terms of contradictory properties, like behaving as a wave or a stream of particles. The notion of complementarity dominated Bohr's thinking in both science and philosophy.
+Bohr founded the Institute of Theoretical Physics at the University of Copenhagen, now known as the Niels Bohr Institute, which opened in 1920. Bohr mentored and collaborated with physicists including Hans Kramers, Oskar Klein, George de Hevesy, and Werner Hei
+[…]
+senberg. He predicted the properties of a new zirconium-like element, which was named hafnium, after the Latin name for Copenhagen, where it was discovered. Later, the synthetic element bohrium was named after him because of his groundbreaking work on the structure of atoms.
+During the 1930s, Bohr helped refugees from Nazism. After Denmark was occupied by the Germans, he met with Heisenberg, who had become the head of the German nuclear weapon project. In September 1943 word reached Bohr that he was about to be arrested by the Germans, so he fled to Sweden. From there, he was flown to Britain, where he joined the British Tube Alloys nuclear weapons project, and was part of the British mission to the Manhattan Project. After the war, Bohr called for international cooperation on nuclear energy. He was involved with the establishment of CERN and the Research Establishment Risø of the Danish Atomic Energy Commission and became the first chairman of the Nordic Institute for Theoretical Physics in 1957. In 1999, he was named the fourth greatest physicist of all time by Physics World.
+
+
+== Early life and education ==
+Niels Henrik David Bohr was born on 7 October 1885 in Copenhagen, Denmar
+[…]
+ where he joined the British Tube Alloys nuclear weapons project, and was part of the British mission to the Manhattan Project. After the war, Bohr called for international cooperation on nuclear energy. He was involved with the establishment of CERN and the Research Establishment Risø of the Danish Atomic Energy Commission and became the first chairman of the Nordic Institute for Theoretical Physics in 1957. In 1999, he was named the fourth greatest physicist of all time by Physics World.
+
+
+== Early life and education ==
+Niels Henrik David Bohr was born on 7 October 1885 in Copenhagen, Denmark, the second of three children of Christian Bohr, Professor of Physiology at the University of Copenhagen, and Ellen Bohr (née Adler), the daughter of Danish Jewish banker David Baruch Adler. He had an elder sister, Jenny, and a younger brother, Harald. Jenny became a teacher, while Harald became a mathematician and footballer who played for the Danish national team at the 1908 Summer Olympics in London. Niels was a passionate footballer as well, and the two brothers played several matches for the Copenhagen-based Akademisk Boldklub (Academic Football Club), with Niels as goalkeeper.
+Bohr was
+
+=== SOURCE B ===
+Niels Henrik David Bohr (; Danish: [ˈne̝ls ˈpoɐ̯ˀ]; 7 October 1885 – 18 November 1962) was a Danish theoretical physicist who made foundational contributions to understanding atomic structure and quantum theory, for which he received the Nobel Prize in Physics in 1922. He was also a philosopher and a promoter of scientific research.
+Bohr developed the Bohr model of the atom, in which he proposed that energy levels of electrons are discrete and that the electrons revolve in stable orbits around the atomic nucleus but can jump from one energy level (or orbit) to another. Although the Bohr model has been supplanted by other models, its underlying principles remain valid. He conceived the principle of complementarity: that items could be separately analysed in terms of contradictory properties, like behaving as a wave or a stream of particles. The notion of complementarity dominated Bohr's thinking in both science and philosophy.
+Bohr founded the Institute of Theoretical Physics at the University of Copenhagen, now known as the Niels Bohr Institute, which opened in 1920. Bohr mentored and collaborated with physicists including Hans Kramers, Oskar Klein, George de Hevesy, and Werner Hei
+[…]
+hat both Bohr and his Institute were past their prime, and that Bohr's presence would overshadow others. After a long debate, Bohr pledged his support to CERN in February 1952, and Geneva was chosen as the site in October. The CERN Theory Group was based in Copenhagen until their new accommodation in Geneva was ready in 1957. Victor Weisskopf, who later became the Director General of CERN, summed up Bohr's role, saying that "there were other personalities who started and conceived the idea of CERN. The enthusiasm and ideas of the other people would not have been enough, however, if a man of his stature had not supported it."
+Meanwhile, Scandinavian countries formed the Nordic Institute for Theoretical Physics in 1957, with Bohr as its chairman. He was also involved with the founding of the Research Establishment Risø of the Danish Atomic Energy Commission, and served as its first chairman from February 1956.
+Bohr died of heart failure on 18 November 1962 at his home in Carlsberg, Copenhagen. He was cremated, and his ashes were buried in the family plot in the Assistens Cemetery in the Nørrebro section of Copenhagen, along with those of his parents, his brother Harald, and his son C
+[…]
+s stature had not supported it."
+Meanwhile, Scandinavian countries formed the Nordic Institute for Theoretical Physics in 1957, with Bohr as its chairman. He was also involved with the founding of the Research Establishment Risø of the Danish Atomic Energy Commission, and served as its first chairman from February 1956.
+Bohr died of heart failure on 18 November 1962 at his home in Carlsberg, Copenhagen. He was cremated, and his ashes were buried in the family plot in the Assistens Cemetery in the Nørrebro section of Copenhagen, along with those of his parents, his brother Harald, and his son Christian. Years later, his wife's ashes were also interred there. On 7 October 1965, on what would have been his 80th birthday, the Institute for Theoretical Physics at the University of Copenhagen was officially renamed to what it had been called unofficially for many years: the Niels Bohr Institute.
+
+
+== Family ==
+
+In 1910, Bohr met Margrethe Nørlund, the sister of mathematician Niels Erik Nørlund. Bohr resigned his membership in the Church of Denmark on 16 April 1912, and he and Margrethe were married in a civil ceremony at the town hall in Slagelse on 1 August. Years later, his brother, Ha
+
+=== SOURCE C ===
+Niels Henrik David Bohr (; Danish: [ˈne̝ls ˈpoɐ̯ˀ]; 7 October 1885 – 18 November 1962) was a Danish theoretical physicist who made foundational contributions to understanding atomic structure and quantum theory, for which he received the Nobel Prize in Physics in 1922. He was also a philosopher and a promoter of scientific research.
+Bohr developed the Bohr model of the atom, in which he proposed that energy levels of electrons are discrete and that the electrons revolve in stable orbits around the atomic nucleus but can jump from one energy level (or orbit) to another. Although the Bohr model has been supplanted by other models, its underlying principles remain valid. He conceived the principle of complementarity: that items could be separately analysed in terms of contradictory properties, like behaving as a wave or a stream of particles. The notion of complementarity dominated Bohr's thinking in both science and philosophy.
+Bohr founded the Institute of Theoretical Physics at the University of Copenhagen, now known as the Niels Bohr Institute, which opened in 1920. Bohr mentored and collaborated with physicists including Hans Kramers, Oskar Klein, George de Hevesy, and Werner Hei
+[…]
+n; Erik, a chemical engineer; and Ernest, a lawyer. Like his uncle Harald, Ernest Bohr became an Olympic athlete, playing field hockey for Denmark at the 1948 Summer Olympics in London.
+
+
+== Recognition ==
+
+
+=== Awards ===
+
+
+=== Memberships ===
+
+
+== Commemoration ==
+The Bohr model's semicentennial was commemorated in Denmark on 21 November 1963 with a postage stamp depicting Bohr, the hydrogen atom and the formula for the difference of any two hydrogen energy levels: hν=ϵ2−ϵ1. Several other countries have also issued postage stamps depicting Bohr. In 1997, the Danish National Bank began circulating the 500-krone banknote with the portrait of Bohr smoking a pipe. On 7 October 2012, Bohr's birthday was celebrated in a Google Doodle depicting the Bohr model of the hydrogen atom. An asteroid, 3948 Bohr, was named after him, as was the Bohr lunar crater, and bohrium, the chemical element with atomic number 107, in acknowledgement of his work on the structure of atoms.
+
+
+== Bibliography ==
+
+
+== See also ==
+Einstein–Podolsky–Rosen paradox – Historical critique of quantum mechanics
+
+
+== Notes ==
+
+
+== References ==
+
+
+== Further reading ==
+
+
+== External links ==
+
+Niels Bohr Archive
+Author pr
+[…]
+ating the 500-krone banknote with the portrait of Bohr smoking a pipe. On 7 October 2012, Bohr's birthday was celebrated in a Google Doodle depicting the Bohr model of the hydrogen atom. An asteroid, 3948 Bohr, was named after him, as was the Bohr lunar crater, and bohrium, the chemical element with atomic number 107, in acknowledgement of his work on the structure of atoms.
+
+
+== Bibliography ==
+
+
+== See also ==
+Einstein–Podolsky–Rosen paradox – Historical critique of quantum mechanics
+
+
+== Notes ==
+
+
+== References ==
+
+
+== Further reading ==
+
+
+== External links ==
+
+Niels Bohr Archive
+Author profile in the database zbMATH
+Works by Niels Bohr at Project Gutenberg
+Niels Bohr at IMDb
+Newspaper clippings about Niels Bohr in the 20th Century Press Archives of the ZBW
+Niels Bohr on Nobelprize.org  including the Nobel Lecture, 11 December 1922 The Structure of the Atom
+Oral history interview transcript for Niels Bohr on 31 October 1962, American Institute of Physics, Niels Bohr Library & Archives – interviews conducted by Thomas S. Kuhn, Leon Rosenfeld, Erik Rudinger, and Aage Petersen
+1 November 1962
+7 November 1962
+14 November 1962
+17 November 1962
+"The Bohr-Heisenberg meeting in Septemb
+
+=== SOURCE D ===
+Bohr is a lunar impact crater that is located along the western lunar limb, in the area that is affected by librations. It is attached to the southwestern rim of the larger, eroded Vasco da Gama formation, and to the southeast of the degraded crater Einstein.
+This formation is dated to the Nectarian period of the lunar geologic timescale. The rim of Bohr is worn and eroded, and a pair of small, bowl-shaped craters lies across the western inner wall. The rim to the northeast has been shored up by the adjacent Vasco da Gama, but the remainder forms an irregular ring of rugged ground. To the southwest of Bohr is Vallis Bohr, a valley trending in a north–south direction. This long cleft is associated with the formation of the Mare Orientale farther to the south.
+This crater is named after Danish physicist Niels Bohr (1885-1962), the 1922 Nobel laurette in Physics. The name was introduced into lunar nomenclature by David W. G. Arthur and Ewen Whitaker with the Rectified Lunar Atlas (1963). Its designation was formally adopted by the International Astronomical Union in 1964.
+
+--- 1 (source A) ---
+CLAIM: He was involved with the establishment of CERN and the Research Establishment Risø of the Danish Atomic Energy Commission and became the first chairman of the Nordic Institute for Theoretical Physics in 1957.
+
+--- 2 (source B) ---
+CLAIM: Bohr died on 18 November 1962.
+
+--- 3 (source C) ---
+CLAIM: Bohr is a lunar impact crater located along the western lunar limb, in the area affected by librations .
+
+--- 4 (source D) ---
+CLAIM: It is attached to the southwestern rim of the larger, eroded Vasco da Gama formation, and to the southeast of the degraded crater Einstein.
+
+--- 5 (source D) ---
+CLAIM: This formation is dated to the Nectarian period of the lunar geologic timescale.
+
+--- 6 (source D) ---
+CLAIM: The rim of Bohr is worn and eroded, and a pair of small, bowl-shaped craters lies across the western inner wall.

@@ -1,0 +1,63 @@
+For each numbered claim, decide whether the source text it names states that claim.
+
+Answer with one line per number and nothing else:
+  <number>: YES
+  <number>: NO - <the part the source does not state, in under 12 words>
+
+Say NO if the source does not mention it, if the source says something different,
+or if the claim joins two things the source does not join. Do not use any knowledge
+of your own. Judge each claim only against the source it names.
+
+=== SOURCE A ===
+Manchester Museum is a museum displaying works of archaeology, anthropology and natural history and is owned by the University of Manchester, in England. Sited on Oxford Road (A34) at the heart of the university's group of neo-Gothic buildings, it provides access to about 4.5 million items from every continent. It is the UK’s largest university museum and serves both as a major visitor attraction and as a resource for academic research and teaching. It has around 650,000 visitors each year.
+
+
+== History ==
+
+The museum's first collections were assembled by the Manchester Society of Natural History formed in 1821 with the purchase of the collection of John Leigh Philips. The society established a museum in Peter Street, Manchester, on a site later occupied by the Young Men's Christian Association, in 1835. In 1850 the collections of the Manchester Geological Society (founded 1838) were added. By the 1860s both societies encountered financial difficulties and, on the advice of the evolutionary biologist Thomas Huxley, Owens College (now the University of Manchester) accepted responsibility for the collections in 1867. The museum in Peter Street was sold in 1875 after Owens College mov
+[…]
+archaeology and the museum, including William Flinders Petrie and William Boyd Dawkins. Egyptian Worlds, takes visitors on a journey through the landscape, customs and practices of the Ancient Egyptians. Exploring Objects, reveals the archaeology collections through 'visible storage' with a difference. The gallery incorporates a haptic interactive.
+
+In June 2013 time-lapse footage showing a 10-inch Egyptian statue in the museum's collection, apparently spinning around unaided, attracted worldwide media attention. Various theories were put forward, with the university's Professor Brian Cox suggesting "differential friction" between the glass shelf and the object, possibly caused by vibrations made by visitors, caused the object to move. The museum's Egyptologist Campbell Price, said "it has been on those surfaces since we have had it and it has never moved before. And why would it go around in a perfect circle?". The Manchester Evening News reported that the incident "sent visitor numbers soaring at the Manchester Museum", and Tim Manley, head of marketing and communications, commented that "There's been a definite spike in visitors".
+Nature's Library opened in April 2013 displaying
+[…]
+esting "differential friction" between the glass shelf and the object, possibly caused by vibrations made by visitors, caused the object to move. The museum's Egyptologist Campbell Price, said "it has been on those surfaces since we have had it and it has never moved before. And why would it go around in a perfect circle?". The Manchester Evening News reported that the incident "sent visitor numbers soaring at the Manchester Museum", and Tim Manley, head of marketing and communications, commented that "There's been a definite spike in visitors".
+Nature's Library opened in April 2013 displaying the museum's range of natural history, using a design inspired by a Gothic library to capitalise on the gallery's Gothic Revival architecture. Displays explore the variety of the natural world, where the collection came from, why people collect specimens, how they are used, and what they can tell scientists.
+In 2004 the museum acquired a reproduction cast of a fossil Tyrannosaurus rex which is mounted in a running posture. "Stan", as it is called, is based on the second most complete T. rex excavated in 1992 in South Dakota, by Stan Sacrison.
+Alchemy was a project initiating and facilitating 
+
+=== SOURCE B ===
+Manchester Museum is a museum displaying works of archaeology, anthropology and natural history and is owned by the University of Manchester, in England. Sited on Oxford Road (A34) at the heart of the university's group of neo-Gothic buildings, it provides access to about 4.5 million items from every continent. It is the UK’s largest university museum and serves both as a major visitor attraction and as a resource for academic research and teaching. It has around 650,000 visitors each year.
+
+
+== History ==
+
+The museum's first collections were assembled by the Manchester Society of Natural History formed in 1821 with the purchase of the collection of John Leigh Philips. The society established a museum in Peter Street, Manchester, on a site later occupied by the Young Men's Christian Association, in 1835. In 1850 the collections of the Manchester Geological Society (founded 1838) were added. By the 1860s both societies encountered financial difficulties and, on the advice of the evolutionary biologist Thomas Huxley, Owens College (now the University of Manchester) accepted responsibility for the collections in 1867. The museum in Peter Street was sold in 1875 after Owens College mov
+[…]
+esting "differential friction" between the glass shelf and the object, possibly caused by vibrations made by visitors, caused the object to move. The museum's Egyptologist Campbell Price, said "it has been on those surfaces since we have had it and it has never moved before. And why would it go around in a perfect circle?". The Manchester Evening News reported that the incident "sent visitor numbers soaring at the Manchester Museum", and Tim Manley, head of marketing and communications, commented that "There's been a definite spike in visitors".
+Nature's Library opened in April 2013 displaying the museum's range of natural history, using a design inspired by a Gothic library to capitalise on the gallery's Gothic Revival architecture. Displays explore the variety of the natural world, where the collection came from, why people collect specimens, how they are used, and what they can tell scientists.
+In 2004 the museum acquired a reproduction cast of a fossil Tyrannosaurus rex which is mounted in a running posture. "Stan", as it is called, is based on the second most complete T. rex excavated in 1992 in South Dakota, by Stan Sacrison.
+Alchemy was a project initiating and facilitating 
+[…]
+ the museum's range of natural history, using a design inspired by a Gothic library to capitalise on the gallery's Gothic Revival architecture. Displays explore the variety of the natural world, where the collection came from, why people collect specimens, how they are used, and what they can tell scientists.
+In 2004 the museum acquired a reproduction cast of a fossil Tyrannosaurus rex which is mounted in a running posture. "Stan", as it is called, is based on the second most complete T. rex excavated in 1992 in South Dakota, by Stan Sacrison.
+Alchemy was a project initiating and facilitating artists' access to the museum and university. Funded by Arts Council England it offered four Alchemy Artist Fellowships, curated artist interventions in the permanent galleries and facilitated research and the loan of the museum's collections for contemporary art projects. Alchemy was the museum's first such sustained research programme. It aimed to reinvigorate displays, encourage diverse approaches and present alternative voices.
+In August 2007, a temporary exhibition Myths About Race was opened. Many Victorian institutions are now viewed as having contributed to the racist thinking that jus
+
+--- 1 (source A) ---
+CLAIM: Various theories were put forward, with the university's Professor Brian Cox suggesting "differential friction" between the glass shelf and the object, possibly caused by vibrations made by visitors, caused the object to move.
+
+--- 2 (source A) ---
+CLAIM: The museum's Egyptologist Campbell Price, said "it has been on those surfaces since we have had it and it has never moved before.
+
+--- 3 (source A) ---
+CLAIM: The Manchester Evening News reported that the incident "sent visitor numbers soaring at the Manchester Museum", and Tim Manley, head of marketing and communications, commented that "There's been a definite spike in visitors".
+
+--- 4 (source B) ---
+CLAIM: Nature's Library opened in April 2013 displaying the museum's range of natural history, using a design inspired by a Gothic library to capitalise on the gallery's Gothic Revival architecture.
+
+--- 5 (source B) ---
+CLAIM: Displays explore the variety of the natural world, where the collection came from, why people collect specimens, how they are used, and what they can tell scientists.
+
+--- 6 (source B) ---
+CLAIM: In 2004 the museum acquired a reproduction cast of a fossil Tyrannosaurus rex which is mounted in a running posture.

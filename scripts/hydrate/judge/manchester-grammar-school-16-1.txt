@@ -1,0 +1,40 @@
+For each numbered claim, decide whether the source text it names states that claim.
+
+Answer with one line per number and nothing else:
+  <number>: YES
+  <number>: NO - <the part the source does not state, in under 12 words>
+
+Say NO if the source does not mention it, if the source says something different,
+or if the claim joins two things the source does not join. Do not use any knowledge
+of your own. Judge each claim only against the source it names.
+
+=== SOURCE A ===
+Eton College (  EE-tən) is an English public school (a fee-charging boarding school) providing  education for boys aged 13–18, located in Eton, Berkshire. The school was founded in 1440 by Henry VI as Kynge's College of Our Ladye of Eton besyde Windesore, and is the largest boarding school in England.
+Eton is known for its history, wealth, and notable alumni (Old Etonians), having been referred to as "the nurse of England's statesmen". It is also one of three public schools (the others being Harrow and Radley) to have retained a boys-only, boarding-only tradition.
+The school is part of the Headmasters' and Headmistresses' Conference and the Eton Group.
+
+=== SOURCE B ===
+Latin (lingua Latina or Latinum) is a classical language belonging to the Italic branch of the Indo-European languages. Latin was originally spoken by the Latins in Latium (now known as Lazio), the lower Tiber area around Rome, Italy. Through the expansion of the Roman Republic, it became the dominant language in the Italian Peninsula and subsequently throughout the Roman Empire. It has greatly influenced many languages, including English, having contributed many words to the English lexicon, particularly after the Christianisation of the Anglo-Saxons and the Norman Conquest. Latin roots appear frequently in the technical vocabulary used by fields such as theology, the sciences, medicine, and law.
+By the late Roman Republic, Old Latin had evolved into standardised Classical Latin. Vulgar Latin refers to the less prestigious colloquial registers, attested in inscriptions and some literary works such as those of the comic playwrights Plautus and Terence and the author Petronius. While often called a "dead language", Latin did not undergo language death as formally defined. Between the 6th and 9th centuries, natural language change in the vernacular Latin of different regions evolved into distinct Romance languages. After the fall of the Western Roman Empire, Latin remained the common language of international communication, science, scholarship and academia in Europe into the early 19th century, by which time modern languages had supplanted it in common academic and political usage.
+Late Latin is the literary form of the language from the 3rd century AD onward. No longer spoken as a native language, Medieval Latin was used across Western and Catholic Europe during the Middle Ages as a working and literary language from the 9th century to the Renaissance, which then developed a classicising form, called Renaissance Latin. This was the basis for Neo-Latin, which evolved during the early modern period. Latin was taught to be written and spoken at least until the late seventeenth century, when spoken skills began to erode; Contemporary Latin is generally studied to be read rather than spoken. Ecclesiastical Latin remains the official language of the Holy See and the Roman Rite of the Catholic Church.
+Latin grammar is highly fusional, with classes of inflections for case, number, person, gender, tense, mood, voice, and aspect. The Latin alphabet is directly derived from the Etruscan and Greek alphabets.
+
+
+
+--- 1 (source A) ---
+CLAIM: Eton is known for its history, wealth, and notable alumni (Old Etonians), having been referred to as "the nurse of England's statesmen" .
+
+--- 2 (source A) ---
+CLAIM: It is also one of three public schools (the others being Harrow and Radley) to have retained a boys-only, boarding-only tradition .
+
+--- 3 (source A) ---
+CLAIM: The school is part of the Headmasters' and Headmistresses' Conference and the Eton Group .
+
+--- 4 (source B) ---
+CLAIM: Latin (lingua Latina or Latinum) is a classical language belonging to the Italic branch of the Indo-European languages .
+
+--- 5 (source B) ---
+CLAIM: Latin was originally spoken by the Latins in Latium (now known as Lazio), the lower Tiber area around Rome, Italy .
+
+--- 6 (source B) ---
+CLAIM: Through the expansion of the Roman Republic, it became the dominant language in the Italian Peninsula and subsequently throughout the Roman Empire .

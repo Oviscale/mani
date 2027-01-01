@@ -1,6 +1,6 @@
 1: YES
-2: YES
+2: NO - exam
 3: YES
 4: YES
-5: NO - Source A does not mention the hoot command, music recording, or Strachey’s role.
-6: YES
+5: YES
+6: NO - Ferran

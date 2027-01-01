@@ -1,5 +1,6 @@
-2: YES
+1: YES
+2: NO - using Williams tubes for primary storage
 3: YES
 4: YES
-5: NO - *whether an electronic computer could ever be truly creative*
-6: NO - *the machine was scrapped towards the end of 1950*
+5: YES
+6: NO - development of pilot plan

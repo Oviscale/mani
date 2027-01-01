@@ -9,67 +9,10 @@ or if the claim joins two things the source does not join. Do not use any knowle
 of your own. Judge each claim only against the source it names.
 
 === SOURCE A ===
-The Ferranti Mark 1, also known as the Manchester Electronic Computer in its sales literature, and thus sometimes called the Manchester Ferranti, was produced by British electrical engineering firm Ferranti Ltd.  It was the world's first commercially available electronic general-purpose stored-program digital computer.
-Although preceded as a commercial digital computer by the BINAC and the Z4, the Z4 was electromechanical and lacked software programmability, while BINAC never operated successfully after delivery.
-The Ferranti Mark 1 was "the tidied up and commercialised version of the Manchester Mark I". The first machine was delivered to the Victoria University of Manchester in February 1951 (publicly demonstrated in July) ahead of the UNIVAC I which was delivered to the United States Census Bureau on 14 June 1951, having been sold on 31 March 1951.
-
-
-== History and specifications ==
-
-Based on the Manchester Mark 1, which was designed at the University of Manchester by Freddie Williams and Tom Kilburn, the machine was built by Ferranti of the United Kingdom. The main improvements over it were in the size of the primary and secondary storage, a faster multiplier, and additional ins
-[…]
-command, which enabled the machine to give auditory feedback to its operators. The sound generated could be altered in pitch, a feature which was exploited when the Mark 1 made the earliest known recording of computer-generated music, playing a medley which included "God Save the King", "Baa Baa Black Sheep", and "In the Mood". The recording was made by the BBC towards the end of 1951, with the programming being done by Christopher Strachey, a mathematics teacher at Harrow and a friend of Alan Turing. It was not, however, the first computer to have played music; CSIRAC, Australia's first digital computer, achieved that with a rendition of "Colonel Bogey".
-
-
-== Computer games ==
-
-In November 1951, Dietrich Prinz wrote one of the earliest computer games, a chess-playing program for the Manchester Ferranti Mark 1 computer.  The limitation of the Mark 1 computer did not allow for a whole game of chess to be programmed.  Prinz could only program mate-in-two chess problems.  The program examined every possible move for White and Black (thousands of possible moves) until a solution was found, which took 15–20 minutes for easy problems but several hours in general.  The program's restricti
-[…]
-ons were: no castling, no double pawn move, no en passant capture, no pawn promotion, nevertheless it could distinguish between checkmate and stalemate.
-
-
-== See also ==
-History of computing hardware
-List of vacuum-tube computers
-Manchester computers
-Dietrich Prinz's Chess Program
-
-
-== References ==
-
-
-=== Notes ===
-
-
-=== Citations ===
-
-
-=== Bibliography ===
-
-
-== Further reading ==
-Lavington, Simon (1980), "7", Early British Computers, Manchester University Press, ISBN 0-7190-0803-4
-Williams, Michael (1997), "8.3.2", A History of Computing Technology, IEEE Computer Society Press, ISBN 978-0-8186-7739-7
-Lavington, Simon (2019), Early Computing in Britain:Ferranti Ltd. and Government Funding, 1948 — 1958, Springer, ISBN 978-3-030-15103-4
-
-
-== External links ==
-Ferranti Mark 1 at Computer50
-A simulator of the Ferranti Mark 1, executing Christopher Strachey's Love letter algorithm from 1952
-SimH cpanel on GitHub—SIMH fork that includes a Mark I emulator and the draughts and love letters programs by Strachey
-The Ferranti Mark 1* that went to Shell labs in Amsterdam, Netherlands (Dutch only), Google translation
-"The Ferranti Mark 1 Gallery (Digital 60)". curation.cs.manchester.ac.uk. Arch
----
-BINAC (Binary Automatic Computer) is an early electronic computer that was designed for Northrop Aircraft Company by the Eckert–Mauchly Computer Corporation (EMCC) in 1949.  Eckert and Mauchly had started the design of EDVAC at the University of Pennsylvania, but chose to leave and start EMCC, the first computer company in the United States. BINAC was their first product, the first stored-program computer in the United States; BINAC is also sometimes claimed to be the world's first commercial digital computer even though it was limited in scope and never fully functional after delivery.
+The UNIVAC I (Universal Automatic Computer I) was the first general-purpose electronic digital computer for business applications produced in the United States. It was designed principally by J. Presper Eckert and John Mauchly, the inventors of the ENIAC.  Design work was started by their company, Eckert–Mauchly Computer Corporation (EMCC), and was completed after the company had been acquired by Remington Rand (which later became part of Sperry, now Unisys). In the years before successor models of the UNIVAC I appeared, the machine was simply known as "the UNIVAC".
+The first UNIVAC was accepted by the United States Census Bureau on March 31, 1951, and was dedicated on June 14 that year. The fifth machine (built for the U.S. Atomic Energy Commission) was used by CBS to predict the result of the 1952 presidential election. With a sample of a mere 5.5% of the voter turnout, it famously predicted an Eisenhower landslide.
 
 === SOURCE B ===
-BINAC (Binary Automatic Computer) is an early electronic computer that was designed for Northrop Aircraft Company by the Eckert–Mauchly Computer Corporation (EMCC) in 1949.  Eckert and Mauchly had started the design of EDVAC at the University of Pennsylvania, but chose to leave and start EMCC, the first computer company in the United States. BINAC was their first product, the first stored-program computer in the United States; BINAC is also sometimes claimed to be the world's first commercial digital computer even though it was limited in scope and never fully functional after delivery.
-
-=== SOURCE C ===
-The Z4 was arguably the world's first commercial digital computer, and is the oldest surviving programmable computer. It was designed, and manufactured by early computer scientist Konrad Zuse's company Zuse Apparatebau, for an order placed by Henschel & Son, in 1942; though only partially assembled in Berlin, then completed in Göttingen in the Third Reich in April 1945, but not delivered before the collapse of Nazi Germany, in 1945. The Z4 was Zuse's final target for the Z3 design. Like the earlier Z2, it comprised a combination of mechanical memory and electromechanical logic.
-The Z4 was used at the ETH Zurich from 1950 to 1955, also serving as the inspiration for the construction of the ERMETH, the first Swiss computer, created under the direction of ETH engineer Ambros Speiser.
-
-=== SOURCE D ===
 The Ferranti Mark 1, also known as the Manchester Electronic Computer in its sales literature, and thus sometimes called the Manchester Ferranti, was produced by British electrical engineering firm Ferranti Ltd.  It was the world's first commercially available electronic general-purpose stored-program digital computer.
 Although preceded as a commercial digital computer by the BINAC and the Z4, the Z4 was electromechanical and lacked software programmability, while BINAC never operated successfully after delivery.
 The Ferranti Mark 1 was "the tidied up and commercialised version of the Manchester Mark I". The first machine was delivered to the Victoria University of Manchester in February 1951 (publicly demonstrated in July) ahead of the UNIVAC I which was delivered to the United States Census Bureau on 14 June 1951, having been sold on 31 March 1951.
@@ -79,65 +22,46 @@ The Ferranti Mark 1 was "the tidied up and commercialised version of the Manches
 
 Based on the Manchester Mark 1, which was designed at the University of Manchester by Freddie Williams and Tom Kilburn, the machine was built by Ferranti of the United Kingdom. The main improvements over it were in the size of the primary and secondary storage, a faster multiplier, and additional ins
 […]
-command, which enabled the machine to give auditory feedback to its operators. The sound generated could be altered in pitch, a feature which was exploited when the Mark 1 made the earliest known recording of computer-generated music, playing a medley which included "God Save the King", "Baa Baa Black Sheep", and "In the Mood". The recording was made by the BBC towards the end of 1951, with the programming being done by Christopher Strachey, a mathematics teacher at Harrow and a friend of Alan Turing. It was not, however, the first computer to have played music; CSIRAC, Australia's first digital computer, achieved that with a rendition of "Colonel Bogey".
+er Mark I". The first machine was delivered to the Victoria University of Manchester in February 1951 (publicly demonstrated in July) ahead of the UNIVAC I which was delivered to the United States Census Bureau on 14 June 1951, having been sold on 31 March 1951.
 
 
-== Computer games ==
+== History and specifications ==
 
-In November 1951, Dietrich Prinz wrote one of the earliest computer games, a chess-playing program for the Manchester Ferranti Mark 1 computer.  The limitation of the Mark 1 computer did not allow for a whole game of chess to be programmed.  Prinz could only program mate-in-two chess problems.  The program examined every possible move for White and Black (thousands of possible moves) until a solution was found, which took 15–20 minutes for easy problems but several hours in general.  The program's restricti
+Based on the Manchester Mark 1, which was designed at the University of Manchester by Freddie Williams and Tom Kilburn, the machine was built by Ferranti of the United Kingdom. The main improvements over it were in the size of the primary and secondary storage, a faster multiplier, and additional instructions. Assembly of the computer began in the autumn of 1950 and lasted six months.
+The Mark 1 used a 20-bit word stored as a single line of dots of electric charges settled on the surface of a Williams tube display, each cathodic tube storing 64 lines of dots. Instructions were stored in a single word, while numbers were stored in two words. The main memory consisted of eight tubes, each storing one such page of 64 words. Other tubes stored the single 80-bit accumulator (A), the 40-bit "multiplicand/quotient register" (MQ) and eight "B-lines", or index registers, which was one of the uniqu
 […]
-ons were: no castling, no double pawn move, no en passant capture, no pawn promotion, nevertheless it could distinguish between checkmate and stalemate.
-
-
-== See also ==
-History of computing hardware
-List of vacuum-tube computers
-Manchester computers
-Dietrich Prinz's Chess Program
-
-
-== References ==
-
-
-=== Notes ===
-
-
-=== Citations ===
-
-
-=== Bibliography ===
-
-
-== Further reading ==
-Lavington, Simon (1980), "7", Early British Computers, Manchester University Press, ISBN 0-7190-0803-4
-Williams, Michael (1997), "8.3.2", A History of Computing Technology, IEEE Computer Society Press, ISBN 978-0-8186-7739-7
-Lavington, Simon (2019), Early Computing in Britain:Ferranti Ltd. and Government Funding, 1948 — 1958, Springer, ISBN 978-3-030-15103-4
-
-
-== External links ==
-Ferranti Mark 1 at Computer50
-A simulator of the Ferranti Mark 1, executing Christopher Strachey's Love letter algorithm from 1952
-SimH cpanel on GitHub—SIMH fork that includes a Mark I emulator and the draughts and love letters programs by Strachey
-The Ferranti Mark 1* that went to Shell labs in Amsterdam, Netherlands (Dutch only), Google translation
-"The Ferranti Mark 1 Gallery (Digital 60)". curation.cs.manchester.ac.uk. Arch
+ time was 1.2 milliseconds, and a multiplication could be completed in the new parallel unit in about 2.16 milliseconds (about 5 times faster than the original). The multiplier used almost a quarter of the machine's 4,050 vacuum tubes. Several instructions were included to copy a word of memory from one of the Williams tubes to a paper tape machine, or read them back in. Several new instructions were added to the original Manchester design, including a random number instruction and several new instructions using the B-lines.
+The original Mark 1 had to be programmed by entering alphanumeric characters representing a five-bit value that could be represented on the paper tape input. The engineers decided to use the simplest mapping between the paper holes and the binary digits they represented, but the mapping between the holes and the physical keyboard was never meant to be a binary mapping. As a result, the characters representing the values from 0–31 (five-bit numbers) looked entirely random, specifically /E@A:SIU½DRJNFCKTZLWHYPQOBG"MXV£.
+The first machine was delivered to the University of Manchester. Ferranti had high hopes for further sales, and were encouraged by an order place
 ---
-The Z4 was arguably the world's first commercial digital computer, and is the oldest surviving programmable computer. It was designed, and manufactured by early computer scientist Konrad Zuse's company Zuse Apparatebau, for an order placed by Henschel & Son, in 1942; though only partially assembled in Berlin, then completed in Göttingen in the Third Reich in April 1945, but not delivered before the collapse of Nazi Germany, in 1945. The Z4 was Zuse's final target for the Z3 design. Like the earlier Z2, it comprised a combination of mechanical memory and electromechanical logic.
-The Z4 was used at the ETH Zurich from 1950 to 1955, also serving as the inspiration for the construction of the ERMETH, the first Swiss computer, created under the direction of ETH engineer Ambros Speiser.
+The UNIVAC I (Universal Automatic Computer I) was the first general-purpose electronic digital computer for business applications produced in the United States. It was designed principally by J. Presper Eckert and John Mauchly, the inventors of the ENIAC.  Design work was started by their company, Eckert–Mauchly Computer Corporation (EMCC), and was completed after the company had been acquired by Remington Rand (which later became part of Sperry, now Unisys). In the years before successor models of the UNIVAC I appeared, the machine was simply known as "the UNIVAC".
+The first UNIVAC was accepted by the United States Census Bureau on March 31, 1951, and was dedicated on June 14 that year. The fifth machine (built for the U.S. Atomic Energy Commission) was used by CBS to predict the result of the 1952 presidential election. With a sample of a mere 5.5% of the voter turnout, it famously predicted an Eisenhower landslide.
+---
+The UNIVAC I (Universal Automatic Computer I) was the first general-purpose electronic digital computer for business applications produced in the United States. It was designed principally by J. Presper Eckert and John Mauchly, the inventors of the ENIAC.  Design work was started by their company, Eckert–Mauchly Computer Corporation (EMCC), and was completed after the company had been acquired by Remington Rand (which later became part of Sperry, now Unisys). In the years before successor models of the UNIVAC I appeared, the machine was simply known as "the UNIVAC".
+The first UNIVAC was accepted by the United States Census Bureau on March 31, 1951, and was dedicated on June 14 that year. The fifth machine (built for the U.S. Atomic Energy Commission) was used by CBS to predict the result of the 1952 presidential election. With a sample of a mere 5.5% of the voter turnout, it famously predicted an Eisenhower landslide.
+
+=== SOURCE C ===
+The United States Census Bureau, officially the Bureau of the Census, is a federal statistical agency responsible for producing data about the American people and economy, under the United States Department of Commerce. The bureau's director is appointed by the president of the United States. 
+The Census Bureau's primary mission is conducting the United States census every ten years, which allocates the seats of the United States House of Representatives to the states based on their population. The bureau's various censuses and surveys help allocate over $675 billion in federal funds every year and it assists states, local communities, and businesses in making informed decisions. The information provided by the census informs decisions on where to build and maintain schools, hospitals, transportation infrastructure, and police and fire departments.
+In addition to the decennial census, the Census Bureau continually conducts over 130 surveys and programs a year, including the American Community Survey, the United States Economic Census, and the Current Population Survey. The United States Economic Census occurs every five years and reports on American business and the American economy in order to plan business decisions. Furthermore, economic and foreign trade indicators released by the federal government typically contain data produced by the Census Bureau.
+As of September 19, 2025, George Cook is the acting director of the Census Bureau.
+
+
 
 --- 1 (source A) ---
-CLAIM: The Ferranti Mark 1 was preceded as a commercial digital computer by the BINAC .
+CLAIM: Design work was started by their company, Eckert–Mauchly Computer Corporation (EMCC), and was completed after the company had been acquired by Remington Rand (which later became part of Sperry, now Unisys).
 
---- 2 (source B) ---
-CLAIM: 
+--- 2 (source A) ---
+CLAIM: In the years before successor models of the UNIVAC I appeared, the machine was simply known as "the UNIVAC".
 
---- 3 (source C) ---
-CLAIM: The Z4 was Zuse's final target for the Z3 design.
+--- 3 (source A) ---
+CLAIM: The first UNIVAC was accepted by the United States Census Bureau on March 31, 1951, and was dedicated on June 14 that year.
 
---- 4 (source C) ---
-CLAIM: Like the earlier Z2, it comprised a combination of mechanical memory and electromechanical logic.
+--- 4 (source B) ---
+CLAIM: The Ferranti Mark 1 was delivered ahead of the UNIVAC I .
 
 --- 5 (source C) ---
-CLAIM: The Z4 was used at the ETH Zurich from 1950 to 1955, also serving as the inspiration for the construction of the ER.
+CLAIM: The United States Census Bureau, officially the Bureau of the Census, is a federal statistical agency responsible for producing data about the American people and economy, under the United States Department of Commerce .
 
---- 6 (source D) ---
-CLAIM: The Ferranti Mark 1 was preceded as a commercial digital computer by the Z4 .
+--- 6 (source C) ---
+CLAIM: The bureau's director is appointed by the president of the United States.

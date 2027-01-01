@@ -1,0 +1,58 @@
+For each numbered claim, decide whether the source text it names states that claim.
+
+Answer with one line per number and nothing else:
+  <number>: YES
+  <number>: NO - <the part the source does not state, in under 12 words>
+
+Say NO if the source does not mention it, if the source says something different,
+or if the claim joins two things the source does not join. Do not use any knowledge
+of your own. Judge each claim only against the source it names.
+
+=== SOURCE A ===
+The Whitworth is an art gallery in Manchester, England, containing over 60,000 items in its collections. The gallery is located in Whitworth Park and is part of the University of Manchester.
+In 2015, the Whitworth reopened after it was transformed by a £15 million capital redevelopment that doubled its exhibition spaces, restored period features and opened itself up to its surrounding park. The gallery received more than 440,000 visitors in its first year and was awarded the Art Fund's Museum of the Year prize in 2015.
+The Whitworth is an Accredited museum with a Designated Collection recognised by Arts Council England.
+
+
+== History ==
+The gallery was founded in 1889 by Robert Dukinfield Darbishire with a donation from Sir Joseph Whitworth, as "The Whitworth Institute and Park". The first building was completed in 1908. In 1958, the gallery became part of the Victoria University of Manchester.
+In October 1974, the gallery became a Grade II listed building.
+In October 1995, the mezzanine court in the centre of the building was opened. The new gallery, designed chiefly for the display of sculpture, won a RIBA regional award. In 2010, the art gallery received 
+172,000 visitors, making
+[…]
+ne Ionic columns and a stone frieze below a balustraded parapet.
+
+
+=== Refurbishment and extension ===
+
+An architectural competition was launched by RIBA Competitions to design an extension in 2008 and funding was secured in February 2011. In September 2013, the gallery closed for refurbishment and extension works. The £15 million redevelopment was supported by the Heritage Lottery Fund and the University of Manchester. The refurbishment works, undertaken by architects MUMA envisaged the gallery reopening to the public by summer 2014, but complications delayed the opening.
+The development includes expanded gallery areas, a learning studio, study centre, an art garden and café. Developers have constructed a glass, stainless steel and brick extension consisting of two wings which extend into Whitworth Park from the back of the gallery building. The wings are connected by a glass promenade. The extension means the gallery is a third larger than previously.
+The extension, which opened on 14 February 2015, doubled the gallery's public space. It provides more space for displaying the more than 60,000 items in the gallery's collections and links the building to Whitworth Park.
+The refurbi
+[…]
+udes expanded gallery areas, a learning studio, study centre, an art garden and café. Developers have constructed a glass, stainless steel and brick extension consisting of two wings which extend into Whitworth Park from the back of the gallery building. The wings are connected by a glass promenade. The extension means the gallery is a third larger than previously.
+The extension, which opened on 14 February 2015, doubled the gallery's public space. It provides more space for displaying the more than 60,000 items in the gallery's collections and links the building to Whitworth Park.
+The refurbishment and extension work resulted in the development winning a RIBA National Award in 2015 and subsequently being shortlisted for the RIBA Stirling Prize.
+
+
+== Collections ==
+The Whitworth has notable collections of watercolours, sculptures, wallpapers and textiles, recognised as a Designated Collection by Arts Council England.
+The gallery holds major historic works by Thomas Gainsborough, Alexander and John Robert Cozens, Thomas Girtin and J. M. W. Turner. Modern and contemporary artists represented in the collections include Degas, van Gogh, Gauguin, Pissarro, Picasso, Moholy-Nagy, Paul Kle
+
+--- 1 (source A) ---
+CLAIM: The development includes expanded gallery areas, a learning studio, study centre, an art garden and café.
+
+--- 2 (source A) ---
+CLAIM: Developers have constructed a glass, stainless steel and brick extension consisting of two wings which extend into Whitworth Park from the back of the gallery building.
+
+--- 3 (source A) ---
+CLAIM: The wings are connected by a glass promenade.
+
+--- 4 (source A) ---
+CLAIM: The extension means the gallery is a third larger than previously.
+
+--- 5 (source A) ---
+CLAIM: The extension, which opened on 14 February 2015, doubled the gallery's public space.
+
+--- 6 (source A) ---
+CLAIM: It provides more space for displaying the more than 60,000 items in the gallery's collections and links the building to Whitworth Park.

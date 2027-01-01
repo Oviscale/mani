@@ -3,4 +3,4 @@
 3: YES
 4: YES
 5: YES
-6: NO - *Rowetta left in 2024, not 2025*
+6: YES

@@ -1,0 +1,34 @@
+For each numbered claim, decide whether the source text it names states that claim.
+
+Answer with one line per number and nothing else:
+  <number>: YES
+  <number>: NO - <the part the source does not state, in under 12 words>
+
+Say NO if the source does not mention it, if the source says something different,
+or if the claim joins two things the source does not join. Do not use any knowledge
+of your own. Judge each claim only against the source it names.
+
+=== SOURCE A ===
+The Bishop of Exeter is the ordinary of the Church of England Diocese of Exeter in the Province of Canterbury. The current bishop is Mike Harrison, since 2024.
+From the first bishop until the sixteenth century the Bishops of Exeter were in full communion with the Roman Catholic Church. However, during the Reformation the Church of England broke away from the authority of the Pope and the Roman Catholic Church, at first temporarily and later more permanently. Since the Reformation, the Bishop and Diocese of Exeter has been part of the reformed and catholic Church of England. The bishop's residence is The Bishop's Palace, Exeter.
+
+=== SOURCE B ===
+The Nobel Prizes (Swedish: Nobelpriset, Norwegian: Nobelprisen) are awarded annually by the Royal Swedish Academy of Sciences, the Swedish Academy, the Karolinska Institutet, and the Norwegian Nobel Committee to individuals and organizations who make outstanding contributions in the fields of chemistry, physics, literature, peace, and physiology or medicine. They were established by the 1895 will of Alfred Nobel, which dictates that the awards should be administered by the Nobel Foundation. An additional prize in memory of Alfred Nobel was established in 1968 by Sveriges Riksbank (Sweden's central bank) for outstanding contributions to the field of economics. Each recipient, a Nobelist or laureate, receives a gold medal, a diploma, and a sum of money which is decided annually by the Nobel Foundation.
+
+--- 1 (source A) ---
+CLAIM: However, during the Reformation the Church of England broke away from the authority of the Pope and the Roman Catholic Church, at first temporarily and later more permanently .
+
+--- 2 (source A) ---
+CLAIM: Since the Reformation, the Bishop and Diocese of Exeter has been part of the reformed and catholic Church of England .
+
+--- 3 (source A) ---
+CLAIM: The bishop's residence is The Bishop's Palace, Exeter .
+
+--- 4 (source B) ---
+CLAIM: The Nobel Prizes are awarded annually by the Royal Swedish Academy of Sciences, the Swedish Academy, the Karolinska Institutet, and the Norwegian Nobel Committee to individuals and organizations who make outstanding contributions in the fields of chemistry, physics, literature, peace, and physiology or medicine .
+
+--- 5 (source B) ---
+CLAIM: They were established by the 1895 will of Alfred Nobel, which dictates that the awards should be administered by the Nobel Foundation .
+
+--- 6 (source B) ---
+CLAIM: An additional prize in memory of Alfred Nobel was established in 1968 by Sveriges Riksbank (Sweden's central bank) for outstanding contributions to the field of economics .

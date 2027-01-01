@@ -2,5 +2,5 @@
 2: YES
 3: YES
 4: YES
-5: NO - Source does not mention Rowetta singing back-up on *Yes Please!*
-6: NO - Source does not mention the UK/Australia tour or Thin Lizzy cover single
+5: YES
+6: YES

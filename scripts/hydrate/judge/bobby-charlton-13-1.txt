@@ -1,0 +1,56 @@
+For each numbered claim, decide whether the source text it names states that claim.
+
+Answer with one line per number and nothing else:
+  <number>: YES
+  <number>: NO - <the part the source does not state, in under 12 words>
+
+Say NO if the source does not mention it, if the source says something different,
+or if the claim joins two things the source does not join. Do not use any knowledge
+of your own. Judge each claim only against the source it names.
+
+=== SOURCE A ===
+Sir Alexander Chapman Ferguson (born 31 December 1941), also known as Sir Alex or by the nickname Fergie,  is a Scottish former professional football manager and player, best known for managing Manchester United from 1986 to 2013. Widely regarded as one of the greatest managers of all time, Ferguson has won more trophies than any other manager in the history of football. He is often credited for valuing youth during his time at Manchester United, particularly in the 1990s with the "Class of '92", who contributed to making the club one of the most successful in the world.
+Ferguson played as a forward for several Scottish clubs, including Dunfermline Athletic and Rangers, and was a Scottish international, earning four caps. While playing for Dunfermline, he was the top goalscorer in the Scottish league during the 1965–66 season. Towards the end of his playing career, he also worked as a coach, then started his managerial career with East Stirlingshire and St Mirren. Ferguson then enjoyed a highly successful period as manager of Aberdeen, winning three Scottish league championships, four Scottish Cups and both the UEFA Cup Winners' Cup and the UEFA Super Cup in 1983. He briefly managed Scotland following the death of Jock Stein, taking the team to the 1986 World Cup.
+Ferguson was appointed manager of Manchester United in November 1986. During his 26 years with Manchester United, he won 38 trophies, including 13 Premier League titles, five FA Cups, and two UEFA Champions League titles, in 1999, which completed the first continental treble by an English club, and in 2008. He was knighted in the 1999 Queen's Birthday Honours list for his services to the game. He was among the inaugural inductees into the English Football Hall of Fame in 2002, and the Scottish Football Hall of Fame in 2004. He is the longest-serving manager of Manchester United, having overtaken Sir Matt Busby's record on 19 December 2010. He retired from management at the end of the 2012–13 season, having won the Premier League in his final season.
+
+
+
+=== SOURCE B ===
+Ashington is a town and civil parish in Newcastle, England, with a population of 27,864 at the 2011 Census. It was once a centre of the coal mining industry. Many inhabitants have a distinctive accent and dialect known as Geordie.
+
+=== SOURCE C ===
+The 1957 FA Cup final was a football match played on 4 May 1957 at Wembley Stadium between Aston Villa and Manchester United. Villa won 2–1, with both of their goals scored by Peter McParland. Tommy Taylor scored United's goal. It was Villa's first major trophy for 37 years and prevented United from doing The Double, Matt Busbys' side having been crowned Football League champions having won the First Division.
+The final was marred by a collision after only six minutes between Villa forward Peter McParland and United goalkeeper Ray Wood, which left Wood unconscious with a broken cheekbone. Wood left the pitch and Jackie Blanchflower took over in goal for United. Wood eventually rejoined the game in an outfield position as a virtual passenger (slang for a player that is on the field but not proactively participating) before returning to goal for the last seven minutes of the game.
+Villa's victory gave them their seventh FA Cup title, a record at the time, but since passed by three clubs including Manchester United, who have thirteen wins. They reached the final in 2000, when they lost to Chelsea, and in 2015, when they lost to Arsenal.
+Six of the 11 players who took to the field for United in this game died in the Munich air disaster nine months later; as did a further two players who did not appear in the game, while two others (who both appeared in the game) were injured in the crash to such an extent that they never played again. The only United players who appeared in the final a year later were full-back Bill Foulkes and forward Bobby Charlton. The death of Foulkes in November 2013 and of Charlton in October 2023 leaves no surviving players from the United team, while the deaths of Nigel Sims in January 2018 and Peter McParland in May 2025 leaves no surviving players from the winning Aston Villa team, the latter being the last surviving player to have won the FA cup with Aston Villa, and the last surviving player from the match overall.
+In December 2007, BBC Four's Timeshift series screened a documentary, A Game of Two Eras, which compared the 1957 final with its 2007 counterpart.
+
+
+
+=== SOURCE D ===
+The 1957–58 European Cup was the third season of the European Cup, Europe's premier club football tournament. The competition was won by Real Madrid, who beat Milan 3–2 in the final, in extra time following a 2–2 draw after 90 minutes. This was Real Madrid's third European Cup title in a row. However, the 1957–58 season was marred by the air disaster in Munich, when eight Manchester United players died on their way home from Belgrade, after a 3–3 draw in the quarter-final second leg with Red Star Belgrade. The English champions were ultimately defeated in the semi-finals by the eventual runners-up, Milan of Italy, after being highly touted to win the competition and dominate European football for many years like Real Madrid before them, with the "Busby Babes" having an average age of only 22.
+It was the first time that teams from the Republic of Ireland, Northern Ireland and East Germany participated, while Turkey could not send any club, since the Turkish FA failed to register Beşiktaş for the draw in time. Sevilla was invited despite having been runners-up in Spain the year before, as Spanish champions Real Madrid had already qualified as holders; the two Spanish sides met in the quarter-finals, the first time two sides from the same country played against each other in the competition.
+
+=== SOURCE E ===
+Sir Alfred Ernest Ramsey (22 January 1920 – 28 April 1999) was an English football player and manager. As a player, he represented the England national team and captained the side, but he is best known for his time as England manager from 1963 to 1974, which included guiding them to victory in the 1966 FIFA World Cup. Knighted in 1967 in recognition of the World Cup win, Ramsey also managed his country to third place in the 1968 European Championship and the quarter-finals of the 1970 World Cup and the 1972 European Championship. As a player, Ramsey was a defender and a member of England's 1950 World Cup squad.
+Ramsey was born and raised in a quiet Essex village. He showed sporting promise from an early age and, after serving in the British Army during the Second World War, embarked on a football career, primarily as a right-back. He was considered a rather slow but accomplished player with a tremendous grasp of the tactical side of the game. Nicknamed "The General", he played for England 32 times between 1948 and 1953, captaining the side three times, scoring three times and appearing in the 1950 World Cup. He played his club football for Southampton and Tottenham Hotspur and was part of the Tottenham side that won the English League championship in the 1950–51 season.
+Ramsey retired from playing aged 35 to become the manager of Ipswich Town, then in the third tier of English football. Ipswich rose through the divisions over the next six years, winning the Third Division South in 1956–57 and the Second Division in 1960–61. In the 1961–62 season, Ipswich's first campaign in the top division, Ramsey's team defied expectations to become champions of England. Ramsey took charge of the England team a year later. In a distinct break with common practice of the day, he used a narrow formation that led to his England side being dubbed "The Wingless Wonders". England's World Cup victory at Wembley in 1966 made Ramsey a national hero, though he had his critics, both at the time and since. He lost the England job acrimoniously, following the team's failure to qualify for the 1974 World Cup.
+After managing England, Ramsey briefly held football-related roles at Birmingham City and Panathinaikos, before retiring in 1979–80. He led a somewhat reclusive life in Ipswich over the next two decades and died in 1999, aged 79. A statue of Ramsey was dedicated at the reconstructed Wembley Stadium in 2009, and various honours have been afforded to him in Ipswich. He is the first person to have been inducted into the English Football Hall of Fame twice: an inaugural inductee in 2002, in recognition of his achievements as a manager, and admitted again in 2010 for his achievements as a player. He remains widely regarded as one of British football's greatest ever managers. In 2022, FourFourTwo ranked him at No. 26 on its list of the Top 100 football managers of all time.
+
+--- 1 (source A) ---
+CLAIM: He is often credited for valuing youth during his time at Manchester United, particularly in the 1990s with the "Class of '92", who contributed to making the club one of the most successful in the world .
+
+--- 2 (source A) ---
+CLAIM: Ferguson played as a forward for several Scottish clubs, including Dunfermline Athletic and Rangers, and was a Scottish international .
+
+--- 3 (source B) ---
+CLAIM: Many inhabitants have a distinctive accent and dialect known as Geordie .
+
+--- 4 (source C) ---
+CLAIM: Wood eventually rejoined the game .
+
+--- 5 (source D) ---
+CLAIM: The English champions were ultimately defeated in the semi-finals by the eventual runners-up, Milan of Italy, after being highly touted to win the competition and dominate European football .
+
+--- 6 (source E) ---
+CLAIM: As a player, Ramsey was a defender and a member of England's 1950 World Cup squad .

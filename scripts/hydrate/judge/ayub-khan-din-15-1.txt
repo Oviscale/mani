@@ -1,0 +1,70 @@
+For each numbered claim, decide whether the source text it names states that claim.
+
+Answer with one line per number and nothing else:
+  <number>: YES
+  <number>: NO - <the part the source does not state, in under 12 words>
+
+Say NO if the source does not mention it, if the source says something different,
+or if the claim joins two things the source does not join. Do not use any knowledge
+of your own. Judge each claim only against the source it names.
+
+=== SOURCE A ===
+Frances Barber (née Brookes, born 13 May 1958) is an English actress. She received Olivier Award nominations for her work in the plays Camille (1985), and Uncle Vanya (1997). Her film appearances include three collaborations with Gary Oldman in Prick Up Your Ears (1987), We Think the World of You (1988) and Dead Fish (2005); as well as Sammy and Rosie Get Laid (1987); Soft Top Hard Shoulder (1992); and latterly Film Stars Don't Die in Liverpool (2017). Barber's numerous television credits include The Street (2009), Doctor Who (2011), Silk (2012–2014), and Whitstable Pearl (2021–2025).
+
+=== SOURCE B ===
+Ayub Khan Din (Urdu: ایوب خان دین; born 11 July 1961) is a British writer and actor. He wrote the BAFTA, BIFA and London Film Critics Circle award-winning film East Is East (1999), adapted from his 1996 Olivier-nominated play of the same name. His 2008 comedy play Rafta, Rafta... won the Olivier Award. He went on to write the film sequel West Is West (2010). On television, he created the Channel 4 comedy-drama Ackley Bridge (2017–2022).
+As an actor, Khan Din's roles include Sammy in Hanif Kureishi's film Sammy and Rosie Get Laid (1987), Hanif Ruparell in the soap opera Coronation Street (1992–1993), and Ravi Shah in the ITV series London Bridge (1996).
+
+
+== Early life ==
+Khan was born on 11 July 1961 to a British Pakistani father and English mother and lived in Salford. Upon leaving school, he studied drama at the Salford College of Technology. When he completed his course in 1982, he left to study acting at Mountview Academy of Theatre Arts, London, graduating in 1984. He then pursued a career in acting, initially in theatre.
+
+
+== Personal life ==
+Ayub Khan Din is married to British-Nigerian actress Buki Armstrong. The couple have two daughters and currently reside in Granada, Spa
+[…]
+1993), and Ravi Shah in the ITV series London Bridge (1996).
+
+
+== Early life ==
+Khan was born on 11 July 1961 to a British Pakistani father and English mother and lived in Salford. Upon leaving school, he studied drama at the Salford College of Technology. When he completed his course in 1982, he left to study acting at Mountview Academy of Theatre Arts, London, graduating in 1984. He then pursued a career in acting, initially in theatre.
+
+
+== Personal life ==
+Ayub Khan Din is married to British-Nigerian actress Buki Armstrong. The couple have two daughters and currently reside in Granada, Spain. Khan Din's brothers are Lee Din and Rasshied Din. Lee is a make-up artist in the TV industry and tutor at the School of Make-up in Manchester, and Rassheid is, among other things, the designer of the Diana, Princess of Wales, memorial centre at Althorp.
+
+
+== Career ==
+As an actor, Khan Din appeared in some 20 British films and TV series in the late 1980s. He was cast in the co-lead role of Sammy in Hanif Kureishi's film Sammy and Rosie Get Laid (1987) with Frances Barber. Throughout the late 1980s and early 1990s, he worked extensively on the stage, debuting at the Royal National Theatre. 
+[…]
+in. Khan Din's brothers are Lee Din and Rasshied Din. Lee is a make-up artist in the TV industry and tutor at the School of Make-up in Manchester, and Rassheid is, among other things, the designer of the Diana, Princess of Wales, memorial centre at Althorp.
+
+
+== Career ==
+As an actor, Khan Din appeared in some 20 British films and TV series in the late 1980s. He was cast in the co-lead role of Sammy in Hanif Kureishi's film Sammy and Rosie Get Laid (1987) with Frances Barber. Throughout the late 1980s and early 1990s, he worked extensively on the stage, debuting at the Royal National Theatre. He was one of the leading characters in the film The Idiot (1992).
+In the mid 1990s, Khan Din began writing plays, the first was East is East (1996) first produced by Tamasha Theatre Company in co-production with the Royal Court and Birmingham Repertory Theatre. It is often cited as one of the key works to bring Asian culture to mainstream British audiences. The play, published by Nick Hern Books, was nominated for a 1998 Laurence Olivier Theatre Award for Best New Comedy. The play draws very much from Khan-Din's own childhood in Salford, where he grew up in a large family with a British Pakis
+---
+Frances Barber (née Brookes, born 13 May 1958) is an English actress. She received Olivier Award nominations for her work in the plays Camille (1985), and Uncle Vanya (1997). Her film appearances include three collaborations with Gary Oldman in Prick Up Your Ears (1987), We Think the World of You (1988) and Dead Fish (2005); as well as Sammy and Rosie Get Laid (1987); Soft Top Hard Shoulder (1992); and latterly Film Stars Don't Die in Liverpool (2017). Barber's numerous television credits include The Street (2009), Doctor Who (2011), Silk (2012–2014), and Whitstable Pearl (2021–2025).
+
+=== SOURCE C ===
+Idiot is a 1992 Hindi drama film based on Fyodor Dostoevsky's 1869 novel The Idiot. It was directed by Mani Kaul and stars Shah Rukh Khan and Ayub Khan-Din. The film debuted at the New York Film Festival in October 1992. In this version of the tale, placed in contemporary Mumbai, Prince Miskin (Khan-Din) is a man whose epilepsy is mistaken for idiocy.
+
+
+
+--- 1 (source A) ---
+CLAIM: Frances Barber née Brookes born 13 May 1958 is an English actress .
+
+--- 2 (source A) ---
+CLAIM: She received Olivier Award nominations for her work in the plays Camille (1985) and Uncle Vanya (1997).
+
+--- 3 (source B) ---
+CLAIM: She co-starred with Khan Din in the film Sammy and Rosie Get Laid (1987) playing alongside him as part of the cast .
+
+--- 4 (source C) ---
+CLAIM: Idiot is a 1992 Hindi drama film based on Fyodor Dostoevsky's 1869 novel The Idiot directed by Mani Kaul and starring Shah Rukh Khan and Ayub Khan-Din .
+
+--- 5 (source C) ---
+CLAIM: The film debuted at the New York Film Festival in October 1992.
+
+--- 6 (source C) ---
+CLAIM: Khan Din played Prince Miskin a man whose epilepsy is mistaken for idiocy in this contemporary Mumbai setting.

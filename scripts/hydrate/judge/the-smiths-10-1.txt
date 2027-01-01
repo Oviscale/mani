@@ -1,0 +1,65 @@
+For each numbered claim, decide whether the source text it names states that claim.
+
+Answer with one line per number and nothing else:
+  <number>: YES
+  <number>: NO - <the part the source does not state, in under 12 words>
+
+Say NO if the source does not mention it, if the source says something different,
+or if the claim joins two things the source does not join. Do not use any knowledge
+of your own. Judge each claim only against the source it names.
+
+=== SOURCE A ===
+Blue Rondo à la Turk was an early 1980s British musical ensemble, whose music featured elements of salsa, pop and jazz.  The group placed two songs on the UK Singles Chart (1981's "Me and Mr. Sanchez", and 1982's "Klactoveesedstein"), but is perhaps better known in retrospect for launching the careers of several players who went on to form Matt Bianco.
+
+=== SOURCE B ===
+The Smiths were an English rock band formed in Manchester in 1982, consisting of Morrissey (vocals), Johnny Marr (guitar), Andy Rourke (bass), and Mike Joyce (drums). Morrissey and Marr formed the band's principal songwriting partnership. The Smiths are regarded as one of the most important and influential British bands of the 1980s, and as pioneers of indie rock and independent music.
+The Smiths signed to the independent label Rough Trade Records in 1983 and released their debut studio album, The Smiths, in 1984, reaching number two on the UK Albums Chart. Their second album, Meat Is Murder (1985), adopted more political themes and became their only studio album to reach number one in the UK. The band's third album, The Queen Is Dead (1986), received widespread critical acclaim and has since been included in several publications' lists of the greatest albums of all time. Their final studio album, Strangeways, Here We Come (1987), incorporated a broader range of instrumentation and was released amid the band's breakup. Compilation albums include Hatful of Hollow (1984), The World Won't Listen and Louder Than Bombs (both 1987). The Smiths' most popular songs include "This Charming M
+[…]
+es". Around the time of the band's formation, Morrissey decided that he would be publicly known only by his surname, with Marr referring to him as "Mozzer" or "Moz". In 1983, he forbade those around him from using the name "Steven", which he despised.
+After remaining with the band for several rehearsals, Pomfret departed acrimoniously. He was replaced by the bass player Dale Hibbert, who worked at Manchester's Decibel Studios, where Marr had met him while recording Freak Party's demo. Through Hibbert, the Smiths recorded their first demo at Decibel one night in August 1982. Aided by drummer Simon Wolstencroft, whom Marr had worked with in Freak Party, the band recorded both "The Hand That Rocks the Cradle" and "Suffer Little Children". Wolstencroft was not interested in joining the band, so following auditions Mike Joyce joined; he later revealed that he was under the influence of magic mushrooms during his audition. Meanwhile, Morrissey took the demo recording to Factory Records, but Factory's Tony Wilson was not interested.
+In October 1982, the Smiths gave their first public performance as a support act for Blue Rondo à la Turk during a student music and fashion show, "An Evening
+[…]
+mon Wolstencroft, whom Marr had worked with in Freak Party, the band recorded both "The Hand That Rocks the Cradle" and "Suffer Little Children". Wolstencroft was not interested in joining the band, so following auditions Mike Joyce joined; he later revealed that he was under the influence of magic mushrooms during his audition. Meanwhile, Morrissey took the demo recording to Factory Records, but Factory's Tony Wilson was not interested.
+In October 1982, the Smiths gave their first public performance as a support act for Blue Rondo à la Turk during a student music and fashion show, "An Evening of Pure Pleasure", at Manchester's Ritz. During the performance, they played both their own compositions and "I Want a Boy for My Birthday". Morrissey had organised the gig's aesthetic; the band came onstage to Klaus Nomi's version of Henry Purcell's "The Cold Song" playing through the venue's sound system before his friend James Maker stepped onstage to introduce the band. Maker remained onstage during the performance, relating that "I was given a pair of maracas – an optional extra – and carte blanche. There were no instructions – I think it was generally accepted I would improvise... I was
+---
+Blue Rondo à la Turk was an early 1980s British musical ensemble, whose music featured elements of salsa, pop and jazz.  The group placed two songs on the UK Singles Chart (1981's "Me and Mr. Sanchez", and 1982's "Klactoveesedstein"), but is perhaps better known in retrospect for launching the careers of several players who went on to form Matt Bianco.
+
+=== SOURCE C ===
+Henry Purcell (, rare: ; c. 10 September 1659 – 21 November 1695) was an English composer and organist of the middle Baroque era. He was extremely prolific, his compositions including more than 100 songs, the tragic opera Dido and Aeneas, and incidental music to a version of Shakespeare's A Midsummer Night's Dream called The Fairy Queen. 
+Purcell's musical style was uniquely English, although it incorporated Italian and French elements. Purcell is generally considered to be one of the greatest English composers.
+
+=== SOURCE D ===
+The Smiths were an English rock band formed in Manchester in 1982, consisting of Morrissey (vocals), Johnny Marr (guitar), Andy Rourke (bass), and Mike Joyce (drums). Morrissey and Marr formed the band's principal songwriting partnership. The Smiths are regarded as one of the most important and influential British bands of the 1980s, and as pioneers of indie rock and independent music.
+The Smiths signed to the independent label Rough Trade Records in 1983 and released their debut studio album, The Smiths, in 1984, reaching number two on the UK Albums Chart. Their second album, Meat Is Murder (1985), adopted more political themes and became their only studio album to reach number one in the UK. The band's third album, The Queen Is Dead (1986), received widespread critical acclaim and has since been included in several publications' lists of the greatest albums of all time. Their final studio album, Strangeways, Here We Come (1987), incorporated a broader range of instrumentation and was released amid the band's breakup. Compilation albums include Hatful of Hollow (1984), The World Won't Listen and Louder Than Bombs (both 1987). The Smiths' most popular songs include "This Charming M
+[…]
+mon Wolstencroft, whom Marr had worked with in Freak Party, the band recorded both "The Hand That Rocks the Cradle" and "Suffer Little Children". Wolstencroft was not interested in joining the band, so following auditions Mike Joyce joined; he later revealed that he was under the influence of magic mushrooms during his audition. Meanwhile, Morrissey took the demo recording to Factory Records, but Factory's Tony Wilson was not interested.
+In October 1982, the Smiths gave their first public performance as a support act for Blue Rondo à la Turk during a student music and fashion show, "An Evening of Pure Pleasure", at Manchester's Ritz. During the performance, they played both their own compositions and "I Want a Boy for My Birthday". Morrissey had organised the gig's aesthetic; the band came onstage to Klaus Nomi's version of Henry Purcell's "The Cold Song" playing through the venue's sound system before his friend James Maker stepped onstage to introduce the band. Maker remained onstage during the performance, relating that "I was given a pair of maracas – an optional extra – and carte blanche. There were no instructions – I think it was generally accepted I would improvise... I was
+[…]
+ of Pure Pleasure", at Manchester's Ritz. During the performance, they played both their own compositions and "I Want a Boy for My Birthday". Morrissey had organised the gig's aesthetic; the band came onstage to Klaus Nomi's version of Henry Purcell's "The Cold Song" playing through the venue's sound system before his friend James Maker stepped onstage to introduce the band. Maker remained onstage during the performance, relating that "I was given a pair of maracas – an optional extra – and carte blanche. There were no instructions – I think it was generally accepted I would improvise... I was there to drink red wine, make extraneous hand gestures and keep well within the tight, chalked circle that Morrissey had drawn around me." Hibbert was allegedly unhappy with what he perceived as the band's "gay" aesthetic; in turn, Morrissey and Marr were unhappy with his bass playing, so he was replaced by Marr's old schoolfriend Andy Rourke. Hibbert denies that he objected to the band being perceived as gay, and said he was not sure why he was asked to leave.
+In December 1982, the Smiths recorded their second demo, at the Drone Studios in Chorlton-cum-Hardy; the tracks recorded were "What D
+---
+Henry Purcell (, rare: ; c. 10 September 1659 – 21 November 1695) was an English composer and organist of the middle Baroque era. He was extremely prolific, his compositions including more than 100 songs, the tragic opera Dido and Aeneas, and incidental music to a version of Shakespeare's A Midsummer Night's Dream called The Fairy Queen. 
+Purcell's musical style was uniquely English, although it incorporated Italian and French elements. Purcell is generally considered to be one of the greatest English composers.
+
+=== SOURCE E ===
+Chorlton-cum-Hardy is a suburban area of Manchester, England, three miles (4.8 km) southwest of the city centre. Chorlton ward had a population of 14,138 at the 2011 census, and Chorlton Park 15,147.
+By the 9th century, there was an Anglo-Saxon settlement here. In the Middle Ages, improved drainage methods led to population growth. In the late Victorian and Edwardian periods, its rural character made it popular among the middle class. The loss of its railway station, the conversion of larger houses into flats or bedsitters, and significant social housing development to the south of the area changed its character again in the 1970s. Chorlton Manchester Metrolink tram stop was built on the site of the former railway station, served by East Didsbury and Manchester Airport trams.
+Chorlton was a village on Lancashire's southern border with Cheshire, and a township within the ancient parish of Manchester. It was incorporated into the city of Manchester in 1904. Chorlton borders Stretford, Sale, Didsbury, Withington, and Whalley Range. The River Mersey runs along its southern boundary. The area's eastern boundary has changed since the 19th century because of incorporation into the City of Manchester and division into wards.
+
+--- 1 (source A) ---
+CLAIM: The group is perhaps better known in retrospect for launching the careers of several players who went on to form Matt Bianco .
+
+--- 2 (source B) ---
+CLAIM: The Smiths gave their first public performance as a support act for Blue Rondo à la Turk at Manchester's Ritz in October 1982 .
+
+--- 3 (source C) ---
+CLAIM: Henry Purcell (c. 10 September 1659 to 21 November 1695) was an English composer and organist of the middle Baroque era extremely prolific with compositions including more than 100 songs, the tragic opera Dido and Aeneas, and incidental music to The Fairy Queen .
+
+--- 4 (source C) ---
+CLAIM: Purcell's musical style was uniquely English incorporating Italian and French elements and he is generally considered one of the greatest English composers .
+
+--- 5 (source D) ---
+CLAIM: The Smiths came onstage to Klaus Nomi's version of Henry Purcell's "The Cold Song" at their first public performance .
+
+--- 6 (source E) ---
+CLAIM: Chorlton-cum-Hardy is a suburban area of Manchester, England, three miles southwest of the city centre with a population of 14,138 in Chorlton ward and 15,147 in Chorlton Park at the 2011 census .

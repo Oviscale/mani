@@ -1,6 +1,6 @@
 1: YES
-2: NO - Alan Erasmus was not a co-founder
+2: YES
 3: YES
 4: YES
-5: NO - Source states 2024 population is *over* 589,000, not exact
+5: YES
 6: YES
