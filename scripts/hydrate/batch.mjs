@@ -18,6 +18,7 @@
 // deletes a sentence outright rather than rewriting it.
 //
 //   doppler run ... -- node batch.mjs <batch-name> [--no-repair] [--limit N]
+import { fileURLToPath } from "node:url";
 import { execFileSync } from "node:child_process";
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import path from "node:path";
@@ -28,7 +29,7 @@ const flag = (n) => { const i = argv.indexOf(n); return i >= 0 ? argv[i + 1] : n
 const NO_REPAIR = argv.includes("--no-repair");
 const LIMIT = flag("--limit");
 
-const here = new URL(".", import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "$1");
+const here = fileURLToPath(new URL(".", import.meta.url)).replace(/[\\/]$/, "");
 const at = (f) => path.join(here, f);
 const run = (file, args) => execFileSync(process.execPath, [at(file), ...args], { encoding: "utf8", cwd: process.cwd(), stdio: ["ignore", "pipe", "inherit"] });
 

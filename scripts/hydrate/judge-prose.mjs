@@ -23,11 +23,11 @@
 import { execFileSync } from "node:child_process";
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from "node:fs";
 import path from "node:path";
-import { pathToFileURL } from "node:url";
+import { pathToFileURL, fileURLToPath } from "node:url";
 import { relevantPassages } from "./judge-window.mjs";
 import { batchesFor, layoutFor } from "./judge-batching.mjs";
 
-const here = new URL(".", import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "$1");
+const here = fileURLToPath(new URL(".", import.meta.url)).replace(/[\\/]$/, "");
 const { sentencesOf, bodyHash, markersIn, stripMarkers } = await import(pathToFileURL(`${here}/validate-prose.mjs`).href);
 
 const argv = process.argv.slice(2);

@@ -1,10 +1,11 @@
 // Does the control actually bite? Each mutation kills ONE mechanism in a copy of the
 // validator and runs the control against it. A mutation that leaves the control
 // green means the control was counting something else.
+import { fileURLToPath } from "node:url";
 import { execFileSync } from "node:child_process";
 import { readFileSync, writeFileSync, copyFileSync, rmSync } from "node:fs";
 
-const here = new URL(".", import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "$1");
+const here = fileURLToPath(new URL(".", import.meta.url)).replace(/[\\/]$/, "");
 const LIVE = `${here}/validate-prose.mjs`;
 const BACKUP = `${here}/validate-prose.backup.mjs`;
 const src = readFileSync(LIVE, "utf8");

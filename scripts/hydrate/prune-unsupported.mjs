@@ -24,7 +24,7 @@
 //
 //   node prune-unsupported.mjs <prose.json> <out.json> [--report <path>] [--max-share 0.33]
 import { readFileSync, writeFileSync } from "node:fs";
-import { pathToFileURL } from "node:url";
+import { pathToFileURL, fileURLToPath } from "node:url";
 
 const argv = process.argv.slice(2);
 const [IN, OUT] = argv;
@@ -32,7 +32,7 @@ const flag = (n) => { const i = argv.indexOf(n); return i >= 0 ? argv[i + 1] : n
 const REPORT = flag("--report");
 const MAX_SHARE = Number(flag("--max-share") ?? 0.33);
 
-const here = new URL(".", import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "$1");
+const here = fileURLToPath(new URL(".", import.meta.url)).replace(/[\\/]$/, "");
 const V = await import(pathToFileURL(`${here}/validate-prose.mjs`).href);
 const { sentencesOf, groundSentence, markersIn, clausesOf } = V;
 

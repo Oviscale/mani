@@ -5,12 +5,13 @@
 // A mutant counted as "killed" only when the control's OWN failure lines appear.
 // A mutant that breaks the parse also exits non-zero, and reading that as a kill
 // would score a gate that never ran.
+import { fileURLToPath } from "node:url";
 import { readFileSync, writeFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 
 const P = new URL("./subject-match.mjs", import.meta.url);
-const DIR = new URL(".", import.meta.url).pathname.slice(1);
+const DIR = fileURLToPath(new URL(".", import.meta.url)).replace(/[\\/]$/, "");
 const original = readFileSync(P, "utf8");
 const sha = (s) => createHash("sha256").update(s).digest("hex").slice(0, 16);
 const before = sha(original);

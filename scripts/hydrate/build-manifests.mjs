@@ -14,6 +14,7 @@
 //
 // With no --prose the text manifest is not written at all: the image pass is
 // independent of the writing pass and does not wait on it.
+import { fileURLToPath } from "node:url";
 import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import path from "node:path";
@@ -122,8 +123,12 @@ if (PROSE) {
   // The control is HONOURED here, not merely run. The header of control-validate.mjs
   // claimed this check existed for an hour before it did; an adversarial pass found
   // the claim by grepping for "control-marker" and getting nothing back.
-  const markerPath = flag("--control-marker", new URL("control-marker.json", import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "$1"));
-  const validatorPath = new URL("validate-prose.mjs", import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "$1");
+  // fileURLToPath, not .pathname: a URL pathname stays percent-encoded, so this
+  // repository's own `Apps 2` arrived as `Apps%202` and existsSync reported the
+  // control marker missing - which reads as "the control was never run" rather
+  // than "the path is wrong", and refuses to build anything.
+  const markerPath = flag("--control-marker", fileURLToPath(new URL("control-marker.json", import.meta.url)));
+  const validatorPath = fileURLToPath(new URL("validate-prose.mjs", import.meta.url));
   if (!existsSync(markerPath)) throw new Error(`no control marker at ${markerPath}: run control-validate.mjs first`);
   const marker = JSON.parse(readFileSync(markerPath, "utf8"));
   const validatorNow = createHash("sha256").update(readFileSync(validatorPath), "utf8").digest("hex");

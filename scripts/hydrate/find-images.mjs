@@ -31,7 +31,7 @@
 //
 //   node find-images.mjs <expanded.json> <out.json> [--limit N] [--only slug,...]
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
-import { pathToFileURL } from "node:url";
+import { pathToFileURL, fileURLToPath } from "node:url";
 
 const argv = process.argv.slice(2);
 const [EXPANDED, OUT] = argv;
@@ -187,7 +187,7 @@ function freeLicence(meta) {
   return FREE.get(canonical(meta.licenceName)) ?? null;
 }
 
-const here = new URL(".", import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "$1");
+const here = fileURLToPath(new URL(".", import.meta.url)).replace(/[\\/]$/, "");
 // The same folding the subject gate uses: accents down, case down, punctuation out.
 // Imported rather than rewritten, so a name that gate treats as equal is treated as
 // equal here too.
