@@ -231,11 +231,45 @@ function formerName(label, title, extract) {
   return new RegExp(`\\bIt was (?:previously |formerly )?known as (?:the )?${escape(label)}\\b`).test(extract.slice(0, 600));
 }
 
+// A football honour and the season article that documents it: "Manchester City's
+// 2012 title" against "2011-12 Manchester City F.C. season". Five nodes were
+// refused on this in one writing run and written off as a different subject -
+// Manchester City 2012 and 2023, Manchester United 1999, Oldham 1991, Wigan 2013.
+//
+// An English honour is dated by the year its season ENDS, so the node's year is
+// always the SECOND half of the span. That asymmetry is the whole safety of the
+// rule: a node dated 2012 does not match the 2012-13 season, which also begins in
+// 2012 and is a different season entirely.
+//
+// The label must also name an honour. Without that a club node would swallow a
+// season article, and a club is not a season - which is also why
+// "Bolton Wanderers in the UEFA Cup" stays refused against the plain club
+// article: that title is not a season at all, so no year can be read from it.
+const SEASON = /^(\d{4})[\u2013\u2014-](\d{2,4})\s+(.+?)\s+season$/i;
+const HONOUR = /\b(title|treble|double|promotion|cup|final|championship|relegation|season)\b/i;
+const NOT_THE_CLUB = /\b(title|treble|double|promotion|cup|final|championship|relegation|season|fa|uefa|in|the)\b/gi;
+function clubSeason(label, title, category) {
+  if (category !== "Football") return false;
+  const found = SEASON.exec(fold(title).trim());
+  if (!found) return false;
+  const [, startYear, endPart, club] = found;
+  const endYear = endPart.length === 2 ? `${startYear.slice(0, 2)}${endPart}` : endPart;
+  const year = /\b(\d{4})\b/.exec(label);
+  if (!year || year[1] !== endYear) return false;
+  if (!HONOUR.test(label)) return false;
+  const labelClub = dropClubSuffix(contentTokens(normaliseClub(
+    label.replace(/\b\d{4}\b/g, " ").replace(NOT_THE_CLUB, " "),
+  )));
+  const titleClub = dropClubSuffix(contentTokens(normaliseClub(club)));
+  return labelClub.length > 0 && sameSequence(labelClub, titleClub);
+}
+
 function matchesWithContext(label, title, node) {
   const extract = String(node?.extract ?? "");
   const category = node?.category;
   if (!category || !LOCAL_TIE.test(extract)) return false;
-  return bracketedOccupation(label, title, category, extract)
+  return clubSeason(label, title, category)
+    || bracketedOccupation(label, title, category, extract)
     || fullerPersonName(label, title, extract)
     || declaredPersonName(label, title, extract)
     || declaredAcronym(label, title, extract)
