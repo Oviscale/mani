@@ -96,6 +96,7 @@ let prunedEntries = 0;
 let held = 0;
 let stale = 0;
 let unjudged = 0;
+let unjudgedItems = 0;
 
 for (const entry of prose) {
   if (!entry.body) continue;
@@ -114,7 +115,26 @@ for (const entry of prose) {
     continue;
   }
 
-  const refused = (v.refusedSentences ?? []).filter((r) => r && r.ok === false && r.sentence);
+  // Silence is not a judgement. judge-parse.mjs asks again for an item the judge
+  // did not answer and marks whatever is still unanswered; acting on the rest of
+  // the list would delete a sentence on the strength of a reply the parser could
+  // not read. Both the entry's verdict and the rows themselves are checked: a
+  // "fail" carrying one unanswered row would otherwise pass the string check.
+  const all = v.refusedSentences ?? [];
+  const silent = v.verdict === "incomplete" || Number(v.unanswered) > 0
+    || all.some((r) => r && r.unanswered);
+  if (silent) {
+    unjudgedItems += 1;
+    log.push({
+      slug: entry.slug,
+      verdict: "incomplete, not applied",
+      why: "the judge did not answer for every item",
+      unanswered: Number(v.unanswered) || all.filter((r) => r && r.unanswered).length,
+    });
+    continue;
+  }
+
+  const refused = all.filter((r) => r && r.ok === false && r.sentence);
   entry.judgedBodyHash = readHash;
   entry.judgedBy = v.judgedBy ?? null;
   if (refused.length === 0) continue;
@@ -170,5 +190,5 @@ for (const entry of prose) {
 writeFileSync(OUT, JSON.stringify(prose));
 if (REPORT) writeFileSync(REPORT, JSON.stringify(log, null, 2));
 console.log(`${prunedSentences} sentence(s) removed across ${prunedEntries} entr(ies)`);
-console.log(`${held} held for rewrite, ${stale} stale verdict(s) ignored, ${unjudged} not judged`);
+console.log(`${held} held for rewrite, ${stale} stale verdict(s) ignored, ${unjudgedItems} incomplete, ${unjudged} not judged`);
 console.log(`wrote ${OUT}${REPORT ? ` and ${REPORT}` : ""}`);

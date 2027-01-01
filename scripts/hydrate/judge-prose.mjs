@@ -26,6 +26,7 @@ import path from "node:path";
 import { pathToFileURL, fileURLToPath } from "node:url";
 import { relevantPassages } from "./judge-window.mjs";
 import { batchesFor, layoutFor } from "./judge-batching.mjs";
+import { judgeBatch } from "./judge-parse.mjs";
 
 const here = fileURLToPath(new URL(".", import.meta.url)).replace(/[\\/]$/, "");
 const { sentencesOf, bodyHash, markersIn, stripMarkers } = await import(pathToFileURL(`${here}/validate-prose.mjs`).href);
@@ -137,28 +138,20 @@ for (const [index, entry] of candidates.entries()) {
     // the source they cite, so the passage is sent once. Grouping is BY IDENTICAL
     // SOURCE, never across sources: a claim must never be shown a page it did not
     // cite, or the judge is answering the easier question.
+    // The reply parser and the retry policy live in judge-parse.mjs, which is the
+    // only copy of either. An item the judge did not answer is asked again rather
+    // than recorded as a refusal: since prune-judged.mjs exists, a refusal deletes
+    // the sentence, so an unreadable answer would delete correct prose.
+    let unanswered = 0;
     for (const [b, batch] of batchesFor(items, PER_CALL).entries()) {
-      const { text, provider } = await ask(PROMPT(batch), `${entry.slug}-${b}`, entry.provider?.split(" ")[0]);
-      judgedBy = provider;
-      // [ \t-]*, NOT [\s-]*. \s includes the newline, so after "1: YES" the class
-      // ate the line break and (.*)$ then consumed the WHOLE of the next line as
-      // item 1's reason - which silently deleted every NO that followed a YES and
-      // recorded it as "the judge did not answer for this item". On the first
-      // entry judged that turned 37 real refusals into 64, and the lost answers
-      // were the ones carrying the reason.
-      const lines = new Map([...text.matchAll(/^[ \t]*(\d+)[ \t]*[:.)-][ \t]*(YES|NO)\b[ \t-]*(.*)$/gim)]
-        .map((m) => [Number(m[1]), { ok: m[2].toUpperCase() === "YES", why: m[3].trim().slice(0, 120) }]));
-      batch.forEach((it, i) => {
-        const line = lines.get(i + 1);
-        verdicts.push({
-          sentence: it.sentence.slice(0, 180),
-          markers: it.markers,
-          // An unparseable answer is NOT a pass. A judge that did not answer has
-          // not approved anything.
-          ok: line?.ok ?? false,
-          why: line ? line.why : "the judge did not answer for this item",
-        });
+      let attempt = 0;
+      const result = await judgeBatch(batch, async (askItems) => {
+        attempt += 1;
+        return ask(PROMPT(askItems), `${entry.slug}-${b}-${attempt}`, entry.provider?.split(" ")[0]);
       });
+      judgedBy = result.provider ?? judgedBy;
+      verdicts.push(...result.verdicts);
+      unanswered += result.missing;
     }
     const refused = verdicts.filter((v) => !v.ok);
     results[entry.slug] = {
@@ -176,7 +169,13 @@ for (const [index, entry] of candidates.entries()) {
       // published the other fifty-seven - on 1 January 2027 one entry came
       // back with 62 refusals and this field held 5 of them.
       refusedSentences: refused,
-      verdict: verdicts.length > 0 && refused.length === 0 ? "pass" : "fail",
+      unanswered,
+      // "incomplete" is not a judgement and prune-judged.mjs will not act on it.
+      // An entry carrying an item the judge never answered is neither approved nor
+      // refused, whatever the other items said.
+      verdict: unanswered > 0
+        ? "incomplete"
+        : verdicts.length > 0 && refused.length === 0 ? "pass" : "fail",
     };
   } catch (error) {
     results[entry.slug] = { slug: entry.slug, bodyHash: bodyHash(entry.body), verdict: "error", error: String(error.message).slice(0, 160) };

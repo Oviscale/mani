@@ -107,6 +107,17 @@ beforeAll(() => {
   // refused: pruning it would take distinct cited sources from 12 to 11. Verified
   // against the repository's own grader, not assumed.
   bodies.floor = FLOOR_BODY;
+  // The judge never answered for one item. Acting on the rest would delete a
+  // sentence on the strength of a reply the parser could not read.
+  bodies.incomplete = [S.true1, S.true2, S.true3, S.false1].join(" ");
+  // Nine sentences, two refusals - 22%, under the share guard, so only the
+  // unanswered row can hold it. The first fixture here used four sentences and
+  // passed for the wrong reason: 2 of 4 is over a third and the share guard was
+  // doing the work.
+  bodies.unansweredRow = [
+    ...Array.from({ length: 7 }, (_, i) => `Supported line number ${i + 1} about the subject.[1]`),
+    S.false1, S.false2,
+  ].join(" ");
 
   const prose = Object.entries(bodies).map(([slug, body]) => (slug === "floor"
     ? { ...entry(slug, body), references: FLOOR_REFS }
@@ -134,6 +145,21 @@ beforeAll(() => {
     },
     twoSections: verdict("twoSections", bodies.twoSections, [refusal(S.false3, "that the tower was relocated")], 3),
     floor: verdict("floor", bodies.floor, [refusal(FLOOR_SENTENCE, "that the tower was relocated")], 12),
+    incomplete: {
+      ...verdict("incomplete", bodies.incomplete, [refusal(S.false1, "that Burgess oversaw it")], 4),
+      verdict: "incomplete",
+      unanswered: 1,
+    },
+    unansweredRow: {
+      ...verdict("unansweredRow", bodies.unansweredRow, [refusal(S.false1, "that Burgess oversaw it")], 4),
+      // A "fail" that carries an item the judge never answered. The verdict
+      // string alone would let this through.
+      sentences: 9,
+      refusedSentences: [
+        refusal(S.false1, "that Burgess oversaw it"),
+        { sentence: S.false2, markers: [1], ok: false, why: "the judge did not answer for this item", unanswered: true },
+      ],
+    },
     boundary: verdict("boundary", bodies.boundary, [
       refusal(S.false1, "that Burgess oversaw it"),
       refusal(S.false2, "that the parents feign illness"),
@@ -158,7 +184,8 @@ describe("the script exists and is the real one", () => {
 
   it("wrote a row for every entry it was given", () => {
     expect(Object.keys(out).sort()).toEqual(
-      ["boundary", "clean", "floor", "held", "many", "mixed", "pruned", "section", "stale", "twoSections"],
+      ["boundary", "clean", "floor", "held", "incomplete", "many", "mixed", "pruned",
+        "section", "stale", "twoSections", "unansweredRow"],
     );
   });
 });
@@ -300,5 +327,27 @@ describe("the stage is wired into the batch", () => {
     const afterPrune = batch.slice(batch.indexOf('run("prune-judged.mjs"'));
     expect(afterPrune).toContain('run("validate-prose.mjs"');
     expect(afterPrune.indexOf("const ready =")).toBeGreaterThan(afterPrune.indexOf('run("validate-prose.mjs"'));
+  });
+});
+
+describe("silence from the judge is not a judgement", () => {
+  it('does not act on a verdict of "incomplete"', () => {
+    expect(out.incomplete!.body).toBe(bodies.incomplete);
+  });
+
+  it("says why, naming the unanswered item", () => {
+    const row = report.find((r) => r.slug === "incomplete");
+    expect(row).toBeDefined();
+    expect(String(row!.verdict)).toContain("incomplete");
+  });
+
+  it("does not act on a refusal list carrying an unanswered row, whatever the verdict says", () => {
+    expect(out.unansweredRow!.body).toBe(bodies.unansweredRow);
+  });
+
+  it("CONTROL: the share guard is not what held it - two of nine is under a third", () => {
+    // Proves the guard under test is the unanswered row. bodies.many is the same
+    // shape with no unanswered row and six refusals in twenty-one, and is pruned.
+    expect(out.many!.body).not.toContain("The first invented relation");
   });
 });
