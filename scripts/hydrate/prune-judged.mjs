@@ -136,6 +136,28 @@ for (const entry of prose) {
   }
 
   const refused = all.filter((r) => r && r.ok === false && r.sentence);
+
+  // A verdict of "fail" whose refusals this script cannot read is not a clean
+  // entry, and the empty list must not be read as "nothing to prune". The four
+  // b2-judge-*.json files written before Phase 2.4 carry `refusedExamples`,
+  // capped at five rows, instead of `refusedSentences`: one of them records
+  // "5 of 182 refused" for an entry a second judge refused 53 sentences on.
+  // Reading only `refusedSentences` gave an empty list, which fell through to
+  // the "nothing to prune" path below and stamped the body as judged with every
+  // refused sentence still in it. The capped field is NOT read as a substitute -
+  // five of an unknown number is not the list - the entry is held and re-judged.
+  if (refused.length === 0 && v.verdict !== "pass") {
+    held += 1;
+    log.push({
+      slug: entry.slug,
+      verdict: "held: a failing verdict with no readable refusals",
+      why: Array.isArray(v.refusedExamples)
+        ? "the verdict carries refusedExamples, the pre-2.4 field, which is capped at five rows; re-judge the entry"
+        : `verdict "${v.verdict}" but no refused rows; re-judge the entry`,
+    });
+    continue;
+  }
+
   entry.judgedBodyHash = readHash;
   entry.judgedBy = v.judgedBy ?? null;
   if (refused.length === 0) continue;

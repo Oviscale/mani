@@ -139,6 +139,13 @@ beforeAll(() => {
   // about, so it could not tell them apart.
   bodies.twoLines = `${S.true1} One account runs: "${LONG_FALSE}".`
     + `\n\n${S.true2} ${LONG_FALSE}`;
+  // A verdict of "fail" whose refusals this script cannot read. The four
+  // b2-judge-*.json files written before Phase 2.4 carry `refusedExamples`
+  // capped at five rows instead of `refusedSentences`, and one of them records
+  // "5 of 182 refused" for an entry a second judge refused 53 sentences on.
+  bodies.legacy = [S.true1, S.true2, S.true3, S.false1].join(" ");
+  // The same shape with the right field name but no rows at all.
+  bodies.failNoRows = [S.true1, S.true2, S.true3, S.false1].join(" ");
   // The judge never answered for one item. Acting on the rest would delete a
   // sentence on the strength of a reply the parser could not read.
   bodies.incomplete = [S.true1, S.true2, S.true3, S.false1].join(" ");
@@ -192,6 +199,16 @@ beforeAll(() => {
         { sentence: S.false2, markers: [1], ok: false, why: "the judge did not answer for this item", unanswered: true },
       ],
     },
+    legacy: {
+      slug: "legacy", bodyHash: hash(bodies.legacy), judgedBy: "gemini", writtenBy: "openrouter",
+      sentences: 4, verdict: "fail",
+      // The pre-2.4 field name, and capped: five rows whatever the real count.
+      refusedExamples: [refusal(S.false1, "that Burgess oversaw it")],
+    },
+    failNoRows: {
+      ...verdict("failNoRows", bodies.failNoRows, [], 4),
+      verdict: "fail",
+    },
     clipped: verdict("clipped", bodies.clipped,
       [refusal(CLIPPED_FALSE, "no minute book records the decision")], 4),
     twoLines: verdict("twoLines", bodies.twoLines,
@@ -220,8 +237,9 @@ describe("the script exists and is the real one", () => {
 
   it("wrote a row for every entry it was given", () => {
     expect(Object.keys(out).sort()).toEqual(
-      ["boundary", "clean", "clipped", "floor", "held", "incomplete", "many", "mixed",
-        "pruned", "section", "stale", "twoLines", "twoSections", "unansweredRow"],
+      ["boundary", "clean", "clipped", "failNoRows", "floor", "held", "incomplete",
+        "legacy", "many", "mixed", "pruned", "section", "stale", "twoLines",
+        "twoSections", "unansweredRow"],
     );
   });
 });
@@ -472,5 +490,37 @@ describe("the cut lands on the line holding the whole sentence", () => {
     // Whitespace-bounded on the second.
     expect(paras[1]).toContain(` ${LONG_FALSE}`);
     expect(paras[1]!.endsWith(LONG_FALSE)).toBe(true);
+  });
+});
+
+// A verdict of "fail" whose refusals cannot be read is not a clean entry. The
+// script read only `refusedSentences`, so a pre-2.4 file carrying
+// `refusedExamples` - capped at five rows - produced an empty list, fell through
+// the "nothing to prune" path, and stamped the body as judged with every refused
+// sentence still in it.
+describe("a failing verdict with no readable refusals is held, not passed", () => {
+  it("holds an entry whose refusals are under the capped pre-2.4 field name", () => {
+    expect(out.legacy!.body).toBe(bodies.legacy);
+    expect(out.legacy!.body).toContain(S.false1);
+  });
+
+  it("does not stamp that entry as judged", () => {
+    expect((out.legacy as { judgedBodyHash?: string }).judgedBodyHash).toBeUndefined();
+  });
+
+  it("says why in the report", () => {
+    const row = report.find((r) => r.slug === "legacy");
+    expect(row).toBeTruthy();
+    expect(String(row!.verdict)).toMatch(/refusal|unreadable|not applied|held/i);
+  });
+
+  it("holds a failing verdict that carries no rows at all", () => {
+    expect(out.failNoRows!.body).toBe(bodies.failNoRows);
+    expect((out.failNoRows as { judgedBodyHash?: string }).judgedBodyHash).toBeUndefined();
+  });
+
+  it("CONTROL: a passing verdict with no rows is still passed through and stamped", () => {
+    expect(out.clean!.body).toBe(bodies.clean);
+    expect((out.clean as { judgedBodyHash?: string }).judgedBodyHash).toBeTruthy();
   });
 });

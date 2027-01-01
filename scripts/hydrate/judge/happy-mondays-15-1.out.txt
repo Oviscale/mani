@@ -1,0 +1,6 @@
+1: YES
+2: YES
+3: NO - *remixes* were not mentioned in source B
+4: YES
+5: NO - *rock band* is not stated in source C
+6: YES

@@ -1,0 +1,45 @@
+For each numbered claim, decide whether the source text it names states that claim.
+
+Answer with one line per number and nothing else:
+  <number>: YES
+  <number>: NO - <the part the source does not state, in under 12 words>
+
+Say NO if the source does not mention it, if the source says something different,
+or if the claim joins two things the source does not join. Do not use any knowledge
+of your own. Judge each claim only against the source it names.
+
+=== SOURCE A ===
+Bummed is the second studio album by English rock band Happy Mondays, released on 21 November 1988 on Factory Records. During 1987 and early 1988, the band discovered house music and the rave drug ecstasy. Factory producer Martin Hannett was subsequently enlisted to produce the band's next album. Sessions were held at The Slaughterhouse recording studio in Driffield over three weeks. Hannett moved recording to Strawberry Studios, where extra instrumentation was added. Bummed is a Madchester-style psychedelic funk album, where much of the lyrical content was influenced by the 1970 film Performance, with dialogue from the film sampled throughout.
+Happy Mondays toured the United Kingdom supporting James in late 1988, which coincided with the release of the lead single from Bummed, "Wrote for Luck", on 31 October 1988. Happy Mondays played a series of headlining shows to close out the year; stints in mainland Europe and the UK followed in the first half of 1989. "Lazyitis – One Armed Boxer", an alternative version of the closing track "Lazy Itis", was released as the second single from the album on 6 May 1989. Following this, the band embarked on a North American tour, supporting labelmates Pixies. At the suggestion of their manager, remixes of "Wrote for Luck" – retitled "W.F.L." – were made by Paul Oakenfold and Vince Clarke of Erasure. These versions were released together as part of a reissued "W.F.L." single in September 1989.
+Bummed received generally positive reviews from music critics, many of whom praised Hannett's production work. It peaked at number 59 on the UK Albums Chart, though it was initially seen as a disappointing seller by Factory Records. The original version of "Wrote for Luck" reached number seven on the UK Independent Singles Chart. "Lazyitis – One Armed Boxer" charted at number 46 on the UK Singles Chart, followed by the remixed "W.F.L." at number 68. Bummed appeared on album of the year and best of decade lists by NME, Sounds, and Q. "Wrote for Luck" and Bummed have been viewed as defining releases of the acid house era and the Second Summer of Love.
+
+=== SOURCE B ===
+Madchester Rave On is the second EP by Happy Mondays. It was released in November 1989 on Factory Records. The track "Hallelujah" became the band's breakthrough release, reaching the top twenty in the UK and leading to the group's first Top of the Pops appearance.
+Shortly afterwards, Happy Mondays released Madchester Rave On – The Remixes, a three-track EP of club DJ remixes. In the US, three of the EP tracks and two of the subsequent remixes were compiled into the seven-track American EP Hallelujah.
+
+=== SOURCE C ===
+A rave (from the verb: to rave) is a dance party at a warehouse, club, or other public or private venue, typically featuring performances by DJs playing electronic dance music.
+The music is amplified with a large, powerful sound reinforcement system, typically with large subwoofers to produce a deep bass sound. Occasionally live musicians perform at raves. The music is accompanied by laser light shows, projected coloured images, visual effects and fog machines. Other types of performances may be included, such as go-go dancers and fire dancers.
+While some raves may be small parties held at nightclubs or private homes, some others have grown to immense size, such as the large festivals and events featuring multiple DJs and dance areas (e.g., the Castlemorton Common Festival in 1992).
+Some electronic dance music festivals have features of raves, but on a larger, often commercial scale. Raves may last for a long time, with some events continuing for twenty-four hours, and lasting all through the night.
+Raves are most associated with the early 1990s dance music scene, where DJs played at illegal events. Typical EDM sub-genres included acid house, techno, house, jungle, breakbeat, hardcore, happy hardcore, trance, trap and alternative dance.
+Fuelled by the emerging dance scene, and spearheaded by acid house music and underground bands such as the Prodigy, many of the "acid house" parties were held in squats during the late 1980s. Well known locations such as the "Dole House" (Peckham), the abandoned bus station and the squatted children's home in Camberwell known as Groove Park had crowds of over a thousand. Full Moon parties were organised at Groove Park by Pete Marland (who went on to start the dance scene in Western Ireland in the early 1990s) and multiple events went on for over a year as an Art Collective sanctioned by locals. The Times' first colour supplement carried an article about the dance scene at Groove Park, though some of the organisers did not want to be photographed.
+Law enforcement raids and anti-rave laws have presented a challenge to the rave scene in many countries. This is due to the association of rave culture with illegal drugs such as MDMA (often referred to as a "club drug" or "party drug" along with MDA), amphetamine, LSD, GHB, ketamine, methamphetamine, cocaine, and cannabis. In addition to drugs, raves often make use of non-authorized, secret venues, such as squat parties at unoccupied homes, unused warehouses, or aircraft hangars. These concerns are often attributed to a type of moral panic surrounding rave culture.
+
+--- 1 (source A) ---
+CLAIM: Bummed is a Madchester-style psychedelic funk album, where much of the lyrical content was influenced by the 1970 film Performance, with dialogue from the film sampled throughout .
+
+--- 2 (source B) ---
+CLAIM: Madchester Rave On is the second EP by Happy Mondays .
+
+--- 3 (source B) ---
+CLAIM: It was released in November 1989 on Factory Records .
+
+--- 4 (source B) ---
+CLAIM: The track "Hallelujah" became the band's breakthrough release, reaching the top twenty in the UK and leading to the group's first Top of the Pops appearance .
+
+--- 5 (source C) ---
+CLAIM: A rave (from the verb: to rave) is a dance party at a warehouse, club, or other public or private venue, typically featuring performances by DJs playing electronic dance music .
+
+--- 6 (source C) ---
+CLAIM: The music is amplified with a large, powerful sound reinforcement system, typically with large subwoofers to produce a deep bass sound .

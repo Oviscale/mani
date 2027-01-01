@@ -56,6 +56,12 @@ const MUTANTS = [
   ["GROQ invert the sentinel in the partial finder", (s) => s.replace(
     "&& !lines1(entry.body).some((l) => wholeSentenceAt(l, r.sentence) !== -1));",
     "&& !lines1(entry.body).some((l) => wholeSentenceAt(l, r.sentence) === -1));")],
+  ["let a failing verdict with no readable refusals through", (s) => s.replace(
+    'if (refused.length === 0 && v.verdict !== "pass") {', "if (false) {")],
+  ["read the capped pre-2.4 field as if it were the whole list", (s) => s.replace(
+    "  const all = v.refusedSentences ?? [];", "  const all = v.refusedSentences ?? v.refusedExamples ?? [];")],
+  ["treat any verdict string as a pass for the empty-list test", (s) => s.replace(
+    'if (refused.length === 0 && v.verdict !== "pass") {', 'if (refused.length === 0 && v.verdict === "never") {')],
   // SURVIVES, and is justified as equivalent: wholeSentenceAt returns a number
   // on every path (indexOf's result, or the literal -1), so `!= -1` and
   // `!== -1` cannot differ. No input distinguishes them. Kept in the list so the
