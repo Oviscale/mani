@@ -1,0 +1,58 @@
+For each numbered claim, decide whether the source text it names states that claim.
+
+Answer with one line per number and nothing else:
+  <number>: YES
+  <number>: NO - <the part the source does not state, in under 12 words>
+
+Say NO if the source does not mention it, if the source says something different,
+or if the claim joins two things the source does not join. Do not use any knowledge
+of your own. Judge each claim only against the source it names.
+
+=== SOURCE A ===
+The A-side and B-side are the two sides of vinyl records and cassettes, and the terms have often been printed on the labels of two-sided music recordings, which in purely technical terms of recording and playback do not favor any side over the other. The A-side of a single usually features a recording that its artist, producer, or record company intends to be the initial focus of promotional efforts and radio airplay, with the aim of it becoming a hit record. The B-side (or "flip-side") is a secondary recording that typically receives less attention, although some B-sides have been as successful as, or more so than, their A-sides.
+
+
+
+=== SOURCE B ===
+Steven Patrick Morrissey (; born 22 May 1959), mononymously known as Morrissey, is an English singer and songwriter. He came to prominence as the frontman and lyricist of the rock band the Smiths, who were active from 1982 to 1987. Since then he has pursued a successful solo career. Morrissey's music is characterised by his baritone voice and distinctive lyrics with  anti-establishment stances and recurring themes of emotional isolation, sexual longing, self-deprecation, and dark humour.
+Morrissey was born to working-class Irish immigrants in Old Trafford, Lancashire, England; the family lived in Hulme but moved due to the 1960s demolitions of almost all the Victorian-era houses, known as "slum clearance", and he grew up in nearby Stretford. As a child, he developed a love of literature, kitchen sink realism and 1960s pop music. He began a career in music journalism and wrote several books on music and film in the early 1980s. He formed the Smiths with guitarist Johnny Marr in 1982 and the band soon attracted national recognition for their eponymous debut album. As the band's frontman, Morrissey attracted attention for his trademark quiff and witty and sardonic lyrics. Deliberately
+[…]
+ed a non-album single, "Interlude", a duet with Siouxsie Sioux: the track was a cover of a Timi Yuro song. The record was published under the banner "Morrissey & Siouxsie"; due to record company issues, "Interlude" was only available on import outside Europe.
+In the autumn of 1994 Morrissey recorded five songs at the Olympic Studios in South London. In January 1995 the single "Boxers" was released, reaching number 23 on the singles chart. In February 1995 he embarked on the Boxers tour, supported by the band Marion and featuring a backdrop depiction of the boxer Cornelius Carr. One of these performances was filmed by James O'Brien and released as the VHS Introducing Morrissey. In December 1995 the song "Sunny" was released as a single; a lament for Morrissey's terminated relationship with Walters, the song was the first of Morrissey's singles not to chart. In 1995 the compilation album World of Morrissey was released, containing largely B-sides.
+
+
+=== 1995–2003: Move to Los Angeles ===
+After his contract with EMI expired, Morrissey signed to RCA. On this label he recorded his next album, Southpaw Grammar, at the Miraval Studios in southern France before releasing it in August 1995.
+[…]
+rformances was filmed by James O'Brien and released as the VHS Introducing Morrissey. In December 1995 the song "Sunny" was released as a single; a lament for Morrissey's terminated relationship with Walters, the song was the first of Morrissey's singles not to chart. In 1995 the compilation album World of Morrissey was released, containing largely B-sides.
+
+
+=== 1995–2003: Move to Los Angeles ===
+After his contract with EMI expired, Morrissey signed to RCA. On this label he recorded his next album, Southpaw Grammar, at the Miraval Studios in southern France before releasing it in August 1995. Its cover art featured an image of the boxer Kenny Lane. It reached number 4 in the UK album charts, but made little impact compared to its two predecessors. In September 1995, Morrissey served as the support act for the British leg of Bowie's Outside Tour. Backstage at the Aberdeen gig, Morrissey was taken ill and taken to hospital; he did not return for the rest of the tour. Later referring to the tour critically, he said that when you become involved with Bowie, "you have to worship at the Temple of David".
+In December 1996 a legal case against Morrissey and Marr brought by Smiths' drummer
+---
+The A-side and B-side are the two sides of vinyl records and cassettes, and the terms have often been printed on the labels of two-sided music recordings, which in purely technical terms of recording and playback do not favor any side over the other. The A-side of a single usually features a recording that its artist, producer, or record company intends to be the initial focus of promotional efforts and radio airplay, with the aim of it becoming a hit record. The B-side (or "flip-side") is a secondary recording that typically receives less attention, although some B-sides have been as successful as, or more so than, their A-sides.
+
+
+
+=== SOURCE C ===
+"Bigmouth Strikes Again" is a 1986 song by the English rock band the Smiths from their third album The Queen Is Dead. Written by Johnny Marr and Morrissey, the song features self-deprecating lyrics that reflected Morrissey's frustrations with the music industry at the time. Musically, the song was inspired by the Rolling Stones' "Jumpin' Jack Flash" and centres around a guitar riff that Marr wrote during a 1985 soundcheck.
+"Bigmouth Strikes Again" was released as the lead single from the album, bypassing Rough Trade's preferred choice, "There Is a Light That Never Goes Out". The single reached number 26 in the UK Singles Chart and has since seen critical acclaim along with several versions recorded by other artists.
+
+--- 1 (source A) ---
+CLAIM: The A-side of a single usually features a recording that its artist, producer, or record company intends to be the initial focus of promotional efforts and radio airplay, with the aim of it becoming a hit record .
+
+--- 2 (source A) ---
+CLAIM: The B-side (or "flip-side") is a secondary recording that typically receives less attention, although some B-sides have been as successful as, or more so than, their A-sides .
+
+--- 3 (source B) ---
+CLAIM: Morrissey's single "Boxers" had two B-sides that were later compiled on the World of Morrissey .
+
+--- 4 (source C) ---
+CLAIM: "Bigmouth Strikes Again" is a 1986 song by the English rock band the Smiths from their third album The Queen Is Dead .
+
+--- 5 (source C) ---
+CLAIM: Written by Johnny Marr and Morrissey, the song features self-deprecating lyrics that reflected Morrissey's frustrations with the music industry at the time .
+
+--- 6 (source C) ---
+CLAIM: Musically, the song was inspired by the Rolling Stones' "Jumpin' Jack Flash" and centres around a guitar riff that Marr wrote during a 1985 soundcheck .

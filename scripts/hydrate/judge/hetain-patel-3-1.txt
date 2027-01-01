@@ -82,13 +82,13 @@ CLAIM: TEN was presented at the British Council's Edinburgh Showcase in Edinburg
 CLAIM: Be Like Water was performed at the Royal Opera House in London, UK, in 2013 .
 
 --- 3 (source A) ---
-CLAIM: Let's Talk About Dis was a commission for dance company Candoco in London, UK and national tour in 2014 .
-
---- 4 (source A) ---
 CLAIM: American Boy was presented at the Coda Festival in Oslo, Norway, in 2015 .
 
---- 5 (source A) ---
+--- 4 (source A) ---
 CLAIM: Fiesta Transformer was exhibited at C-Mine, Genk, Belgium, in 2014 .
 
+--- 5 (source A) ---
+CLAIM: At Home was exhibited at Chatterjee & Lal, Mumbai, India, and New Art Exchange, Nottingham, UK, in 2012 and MAC Birmingham, UK, in 2013/14 .
+
 --- 6 (source A) ---
-CLAIM: Lagan was shown at Bolton Museum and Art Gallery, UK, in 2004 .
+CLAIM: Baa's Gold was shown at Copperfield, London, UK, in 2021 .

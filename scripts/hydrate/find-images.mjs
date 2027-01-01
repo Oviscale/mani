@@ -44,6 +44,10 @@ const ONLY = (flag("--only") ?? "").split(",").filter(Boolean);
 // the five anyway, so it can be left out and run again later. A node skipped this
 // way is never recorded as having no image - searchSkipped marks it for a retry.
 const NO_SEARCH = argv.includes("--no-search");
+// The Commons filename-search route suggests; it does not publish. See
+// image-routes.mjs for what was measured. This flag overrides that, for a run
+// whose output an editor is going to read rather than apply.
+const ALLOW_SEARCH_ROUTE = argv.includes("--allow-search-route");
 // Coordinates for subjects with no Wikipedia article, so the geotagged route has
 // somewhere to look. A small community centre has no article and therefore no
 // coordinates, which is exactly the case where a Geograph photograph is the only
@@ -192,6 +196,7 @@ const here = fileURLToPath(new URL(".", import.meta.url)).replace(/[\\/]$/, "");
 // Imported rather than rewritten, so a name that gate treats as equal is treated as
 // equal here too.
 const { contentTokens } = await import(pathToFileURL(`${here}/subject-match.mjs`).href);
+const { publishableRoute } = await import(pathToFileURL(`${here}/image-routes.mjs`).href);
 
 const normalise = (f) => String(f).replace(/^File:/i, "").replace(/_/g, " ").trim();
 const words = (s) => contentTokens(String(s));
@@ -408,6 +413,9 @@ for (const [i, target] of targets.entries()) {
     // Why each candidate was turned away, so "no image exists" can be told apart
     // from "every image was refused by one rule of mine".
     const refused = [];
+    // Candidates a suggest-only route offered: kept so the work is not lost and an
+    // editor can look, never written as the entry's image.
+    const suggested = [];
     for (const c of cands) {
       const m = byFile.get(normalise(c.file));
       if (!m) { refused.push({ file: normalise(c.file), why: "no metadata", route: c.route }); continue; }
@@ -416,6 +424,14 @@ for (const [i, target] of targets.entries()) {
       if (!licence) { refused.push({ file: m.file, why: `licence ${m.licence || m.licenceName || "unknown"}`, route: c.route, depicts: fits }); continue; }
       if (!m.url || (m.width ?? 0) < 400) { refused.push({ file: m.file, why: "too small", route: c.route, depicts: fits }); continue; }
       if (!fits) { refused.push({ file: m.file, why: "not the subject", route: c.route }); continue; }
+      // A filename does not carry identity. See image-routes.mjs for the
+      // measurement: the Commons search route produced about ten wrong subjects
+      // in fifteen matches, so it suggests and an editor decides.
+      if (!publishableRoute(c.route, ALLOW_SEARCH_ROUTE)) {
+        suggested.push({ file: m.file, route: c.route, url: m.url, licenceLabel: licence,
+          description: m.description ?? null, why: "this route suggests, it does not publish" });
+        continue;
+      }
       chosen = { ...m, route: c.route, licenceLabel: licence };
       break;
     }
@@ -426,6 +442,7 @@ for (const [i, target] of targets.entries()) {
     else {
       out[target.slug] = {
         ...target, none: true, tried: cands.length, refused,
+        ...(suggested.length ? { suggested } : {}),
         ...(searchFailed ? { searchFailed } : {}),
         ...(routeFaults.length ? { routeFaults: [...routeFaults] } : {}),
       };

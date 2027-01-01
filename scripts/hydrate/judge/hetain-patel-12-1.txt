@@ -9,14 +9,6 @@ or if the claim joins two things the source does not join. Do not use any knowle
 of your own. Judge each claim only against the source it names.
 
 === SOURCE A ===
-Sculpture is the branch of the visual arts that operates in three dimensions. Sculpture is the three-dimensional artwork which is physically presented in the dimensions of height, width and depth. It is one of the plastic arts. Durable sculptural processes originally used carving (the removal of material) and modelling (the addition of material, as clay), in stone, metal, ceramics, wood and other materials but, since Modernism, there has been almost complete freedom of materials and process. A wide variety of materials may be worked by removal such as carving, assembled by welding or modelling, or moulded or cast.
-Sculpture in stone survives far more frequently than sculpture made from perishable materials (such as wood) and often represents the majority of the surviving works (other than pottery) from ancient cultures, with sculpture from said perishable materials almost never surviving. In addition, most ancient sculpture was painted, of which most has either been lost or is unable to be seen with the naked eye.
-Sculpture has been central in religious devotion in many cultures, and until recent centuries, large sculptures, too expensive for private individuals to create, were usually an expression of religion or politics. Those cultures whose sculptures have survived in quantities include the cultures of the ancient Mediterranean, India and China, as well as many in Central and South America and Africa.
-The Western tradition of sculpture began in ancient Greece, and Greece is widely regarded as producing great masterpieces in the classical period. During the Middle Ages, Gothic sculpture represented the agonies and passions of the Christian faith. The revival of classical models in the Renaissance produced famous sculptures such as Michelangelo's statue of David. Modernist sculpture moved away from traditional processes and the emphasis on the depiction of the human body, with the making of constructed sculpture, and the presentation of found objects as finished artworks.
-
-
-
-=== SOURCE B ===
 Hetain Patel (born 1980) is an English visual artist specializing in performance, sculpture, video, and photography. His work has been exhibited in Norway, India, Belgium, and the United Kingdom.
 
 
@@ -83,27 +75,32 @@ Best International Film awarded by Kino Der Kunst in Munich, Germany, 2020
 
 == References ==
 
-=== SOURCE C ===
+=== SOURCE B ===
 Photography is the art, application, and practice of creating images by recording light, either electronically by means of an image sensor, or chemically by means of a light-sensitive material such as photographic film. It is employed in many fields of science, manufacturing (e.g., photolithography), and business, as well as its more direct uses for art, film and video production, recreational purposes, hobby, and mass communication. A person who operates a camera to capture or take photographs is called a photographer, while the captured image, also known as a photograph, is the result produced by the camera.
 Typically, a lens is used to focus the light reflected or emitted from objects into a real image on the light-sensitive surface inside a camera during a timed exposure. With an electronic image sensor, this produces an electrical charge at each pixel, which is electronically processed and stored in a digital image file for subsequent display or processing. The result with photographic emulsion is an invisible latent image, which is later chemically developed into a visible image, either negative or positive, depending on the purpose of the photographic material and the method of processing. A negative image on film is traditionally used to photographically create a positive image on a paper base, known as a print, either by using an enlarger or by contact printing.
 Before the emergence of digital photography, photographs that utilized film had to be developed to produce negatives or projectable slides, and negatives had to be printed as positive images, usually in enlarged form. This was typically done by photographic laboratories, but many amateur photographers, students, and photographic artists did their own processing.
 
 
 
+=== SOURCE C ===
+Arts Council England is an arm's length non-departmental public body of the Department for Culture, Media and Sport. It is also a registered charity. It was formed in 1994 when the Arts Council of Great Britain was divided into three separate bodies for England, Scotland and Wales. The arts funding system in England underwent considerable reorganisation in 2002 when all of the regional arts boards were subsumed into Arts Council England and became regional offices of the national organisation.
+Arts Council England is a government-funded body dedicated to promoting the performing, visual and literary arts in England. Since 1994, Arts Council England has been responsible for distributing lottery funding. This investment has helped to transform the building stock of arts organisations and to create many additional high-quality arts activities.
+On 1 October 2011 the Museums, Libraries and Archives Council was subsumed into the Arts Council in England and they assumed the responsibilities of the council.
+
 --- 1 (source A) ---
-CLAIM: Sculpture is the branch of the visual arts that operates in three dimensions .
-
---- 2 (source A) ---
-CLAIM: It is the three-dimensional artwork which is physically presented in the dimensions of height, width and depth .
-
---- 3 (source B) ---
-CLAIM: Patel specializes in performance, sculpture, video, and photography .
-
---- 4 (source B) ---
 CLAIM: Patel converted his first car into his first sculpture, Fiesta Transformer .
 
---- 5 (source C) ---
+--- 2 (source B) ---
 CLAIM: Photography is the art, application, and practice of creating images by recording light .
 
---- 6 (source C) ---
+--- 3 (source B) ---
 CLAIM: It is employed in many fields of science, manufacturing, and business, as well as its more direct uses for art, film and video production .
+
+--- 4 (source C) ---
+CLAIM: Arts Council England is an arm's length non-departmental public body of the Department for Culture, Media and Sport .
+
+--- 5 (source C) ---
+CLAIM: It is also a registered charity .
+
+--- 6 (source C) ---
+CLAIM: It was formed in 1994 when the Arts Council of Great Britain was divided into three separate bodies for England, Scotland and Wales .

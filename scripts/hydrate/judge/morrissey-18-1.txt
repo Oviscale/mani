@@ -1,0 +1,36 @@
+For each numbered claim, decide whether the source text it names states that claim.
+
+Answer with one line per number and nothing else:
+  <number>: YES
+  <number>: NO - <the part the source does not state, in under 12 words>
+
+Say NO if the source does not mention it, if the source says something different,
+or if the claim joins two things the source does not join. Do not use any knowledge
+of your own. Judge each claim only against the source it names.
+
+=== SOURCE A ===
+Bona Drag is a compilation album by the English rock singer Morrissey, released on 15 October 1990 by His Master's Voice. The album features an array of Morrissey's most popular songs from his early solo career, most of which had not been released on any previous album. The album name meaning nice outfits is an example of the subculture slang Polari explored further on the album's first track "Piccadilly Palare". The album was certified Gold by the RIAA on 6 December 2000. In 2010, the album was remastered and expanded to include six bonus tracks.
+
+=== SOURCE B ===
+Beethoven Was Deaf is a live album by Morrissey, recorded around the time of the tour for Your Arsenal. It was the final release from His Master's Voice.
+"You're the One for Me, Fatty", "Certain People I Know", "The National Front Disco", "We'll Let You Know", "He Knows I'd Love to See Him", "You're Gonna Need Someone on Your Side" and "Glamorous Glue" were recorded live at the Astoria in London on 20 December 1992, while "November Spawned a Monster", "Seasick, Yet Still Docked", "The Loop", "Sister I'm a Poet", "Jack the Ripper", "Such a Little Thing Makes Such a Big Difference", "I Know it's Gonna Happen Someday", "Suedehead" and "We Hate It When Our Friends Become Successful" were recorded live at Zénith Paris on 22 December. The sleeve notes incorrectly state that all songs are from the Paris concert.
+On 14 December 2010, it was announced that EMI had deleted this album from physical media along with World of Morrissey and Suedehead: The Best of Morrissey from its catalogue. It is still available on streaming platforms.
+Every song from Your Arsenal was included with the exception of "Tomorrow".
+
+--- 1 (source A) ---
+CLAIM: Bona Drag is a compilation album by the English rock singer Morrissey, released on 15 October 1990 by His Master's Voice .
+
+--- 2 (source A) ---
+CLAIM: The album features an array of Morrissey's most popular songs from his early solo career, most of which had not been released on any previous album .
+
+--- 3 (source A) ---
+CLAIM: The album name meaning nice outfits is an example of the subculture slang Polari explored further on the album's first track "Piccadilly Palare" .
+
+--- 4 (source A) ---
+CLAIM: The album was certified Gold by the RIAA on 6 December 2000 .
+
+--- 5 (source A) ---
+CLAIM: In 2010, the album was remastered and expanded to include six bonus tracks .
+
+--- 6 (source B) ---
+CLAIM: Beethoven Was Deaf is a live album by Morrissey, recorded around the time of the tour for Your Arsenal .

@@ -1,6 +1,6 @@
 1: YES
 2: YES
-3: NO - dance company Candoco (source says Condoco)
+3: YES
 4: YES
 5: YES
-6: NO - Bolton Museum and Art Gallery (source says Bolten)
+6: YES

@@ -9,14 +9,6 @@ or if the claim joins two things the source does not join. Do not use any knowle
 of your own. Judge each claim only against the source it names.
 
 === SOURCE A ===
-Transformers is a series of science fiction action films based on the Transformers franchise. Michael Bay directed the first five live action films: Transformers (2007), Revenge of the Fallen (2009), Dark of the Moon (2011), Age of Extinction (2014), and The Last Knight (2017), and has served as a producer for subsequent films. A sixth film, Bumblebee, directed by Travis Knight, was released in 2018; a seventh film, Rise of the Beasts, directed by Steven Caple Jr., was released in 2023.
-The series has been distributed by Paramount Pictures, with DreamWorks Pictures working on the first two films. While the Transformers film series has received  negative to mixed reception, Bumblebee received positive reviews. Despite its critical reception, the Transformers film series has generally been successful at the box office, with Dark of the Moon and Age of Extinction grossing over $1 billion each; the latter was the highest-grossing film of 2014. The film series is 15th-highest-grossing, with $5.42 billion grossed from the seven films to date.
-
-=== SOURCE B ===
-The University of Salford is a public research university located in Salford, Greater Manchester, England, 1 mile (1.6 kilometres) west of Manchester city centre. The Royal Technical Institute, Salford, which opened in 1896, became a College of Advanced Technology in 1956 and gained university status in 1967, following the Robbins Report into higher education.
-It has 26,030 students (2024/25) and is in 160 acres (65 hectares) of parkland on the banks of the River Irwell.
-
-=== SOURCE C ===
 Hetain Patel (born 1980) is an English visual artist specializing in performance, sculpture, video, and photography. His work has been exhibited in Norway, India, Belgium, and the United Kingdom.
 
 
@@ -83,26 +75,34 @@ Best International Film awarded by Kino Der Kunst in Munich, Germany, 2020
 
 == References ==
 
-=== SOURCE D ===
+=== SOURCE B ===
 Nottingham Trent University (NTU) is a public research university located in Nottingham, England, which lies along the River Trent. Its origins date back to the establishment of the Nottingham Government School of Design in 1843, one of the earliest institutions of its kind in the United Kingdom. The university assumed its current status in 1992.
 NTU operates across multiple campuses, including sites in the City Centre, Clifton, and Brackenhurst near Southwell, with an additional campus in London. Its academic activities are organised into seven schools spanning creative, professional, scientific, and environmental disciplines. With a student population exceeding 35,000, Nottingham Trent University is the sixth-largest university in the UK by total enrolment. In recent years, the university has received various awards, including the Times Higher Education University of the Year award in 2017 and The Guardian University of the Year in 2019. It is a member of sector bodies including the European University Association, Association of Commonwealth Universities, Universities UK, Association of MBAs, and Association to Advance Collegiate Schools of Business.
 Additionally, the university owns and operates key cultural assets in Nottingham, including Bonington Gallery, a public contemporary art gallery based within the City campus, Metronome, a specialist venue for music and live events and Nottingham Conference Centre.
 Nottingham Trent University and its predecessor institutions count among their alumni prominent figures in public life, business, the creative industries, academia, and professional sport in the United Kingdom and internationally. As of 2026, academic staff at Nottingham Trent University include fellows of the British Academy, the Academy of Social Sciences, the Royal Society, the Royal Society of Chemistry and the Royal Society of Biology.
 
+=== SOURCE C ===
+TED Conferences, LLC (Technology, Entertainment, Design) is an American-Canadian nonprofit media organization that posts international talks online for free distribution under the slogan "Ideas Change Everything" (previously "Ideas Worth Spreading"). It was founded by Richard Saul Wurman and Harry Marks in February 1984 at a technology conference, in which Mickey Schulhof gave a demo of the compact disc that was invented in October 1982. Its main conference has been held annually since 1990. It covers many topics—from science to literature to business to global issues—in more than 100 languages.
+TED's early emphasis was on technology and design, consistent with its Silicon Valley origins. It later broadened to include scientific, cultural, political, humanitarian, and academic topics. It has been curated by Chris Anderson, a British-American businessman, through the non-profit TED Foundation since July 2019 (originally by the non-profit Sapling Foundation).
+The main TED conference has been held annually in Vancouver, British Columbia, Canada, at the Vancouver Convention Centre since 2014. The first conferences from 1984 (TED1) through 2008 (TED2008) were held at the Monterey Conference Center in Monterey, California. From 2009 to 2014, it was held in Long Beach, California, United States. TED events are also held throughout North America and in Europe, Asia, and Africa, offering live streaming of the talks. TED returned to Monterey in 2021 with TEDMonterey. The talks address a wide range of topics within the research and practice of science and culture, often through storytelling.
+TED conferences are invitation-only events with an admission of $6,000.
+
+Since June 2006, TED Talks had been offered for online streaming. By June 2011, TED Talks' combined viewing figures surpassed 500 million.
+
 --- 1 (source A) ---
-CLAIM: Michael Bay directed the first five live action films .
-
---- 2 (source B) ---
-CLAIM: The University of Salford is a public research university located in Salford, Greater Manchester, England .
-
---- 3 (source B) ---
-CLAIM: The Royal Technical Institute, Salford, which opened in 1896, became a College of Advanced Technology in 1956 and gained university status in 1967 .
-
---- 4 (source C) ---
 CLAIM: Patel received a Diploma Foundation Studies in Art and Design from the University of Salford in 2000 .
 
---- 5 (source D) ---
+--- 2 (source B) ---
 CLAIM: Nottingham Trent University (NTU) is a public research university located in Nottingham, England .
 
---- 6 (source D) ---
+--- 3 (source B) ---
 CLAIM: Its origins date back to the establishment of the Nottingham Government School of Design in 1843 .
+
+--- 4 (source A) ---
+CLAIM: Patel received a BA Hons Fine Art in 2003 from Nottingham Trent University .
+
+--- 5 (source C) ---
+CLAIM: TED Conferences, LLC (Technology, Entertainment, Design) is an American-Canadian nonprofit media organization .
+
+--- 6 (source C) ---
+CLAIM: It posts international talks online for free distribution under the slogan "Ideas Change Everything" .

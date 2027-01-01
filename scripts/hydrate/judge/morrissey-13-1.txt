@@ -1,0 +1,48 @@
+For each numbered claim, decide whether the source text it names states that claim.
+
+Answer with one line per number and nothing else:
+  <number>: YES
+  <number>: NO - <the part the source does not state, in under 12 words>
+
+Say NO if the source does not mention it, if the source says something different,
+or if the claim joins two things the source does not join. Do not use any knowledge
+of your own. Judge each claim only against the source it names.
+
+=== SOURCE A ===
+Steven Patrick Morrissey (; born 22 May 1959), mononymously known as Morrissey, is an English singer and songwriter. He came to prominence as the frontman and lyricist of the rock band the Smiths, who were active from 1982 to 1987. Since then he has pursued a successful solo career. Morrissey's music is characterised by his baritone voice and distinctive lyrics with  anti-establishment stances and recurring themes of emotional isolation, sexual longing, self-deprecation, and dark humour.
+Morrissey was born to working-class Irish immigrants in Old Trafford, Lancashire, England; the family lived in Hulme but moved due to the 1960s demolitions of almost all the Victorian-era houses, known as "slum clearance", and he grew up in nearby Stretford. As a child, he developed a love of literature, kitchen sink realism and 1960s pop music. He began a career in music journalism and wrote several books on music and film in the early 1980s. He formed the Smiths with guitarist Johnny Marr in 1982 and the band soon attracted national recognition for their eponymous debut album. As the band's frontman, Morrissey attracted attention for his trademark quiff and witty and sardonic lyrics. Deliberately
+[…]
+erature, citing examples such as Marjorie Rosen, Molly Haskell and Susan Brownmiller in a 1983 interview with NME. He particularly liked the Irish author Oscar Wilde, whom he came to idolise and reference often in his songs. The young Morrissey was a fan of the television soap opera Coronation Street, which focused on working-class communities in Manchester; he sent proposed scripts and storylines to its production company, Granada Television, although all were rejected. He was also a fan of Shelagh Delaney's A Taste of Honey and its 1961 film adaptation, which was a drama focusing on working-class life in Salford. Many of his later songs directly quoted A Taste of Honey.
+Of his youth, Morrissey has said, "Pop music was all I ever had, and it was completely entwined with the image of the pop star. I remember feeling the person singing was actually with me and understood me and my predicament." He later revealed that the first record he purchased was Marianne Faithfull's 1965 single "Come and Stay With Me". He became a glam rock fan in the 1970s, enjoying the work of English artists like T. Rex, David Bowie and Roxy Music. He was also a fan of American glam rock artists such as Spar
+[…]
+class life in Salford. Many of his later songs directly quoted A Taste of Honey.
+Of his youth, Morrissey has said, "Pop music was all I ever had, and it was completely entwined with the image of the pop star. I remember feeling the person singing was actually with me and understood me and my predicament." He later revealed that the first record he purchased was Marianne Faithfull's 1965 single "Come and Stay With Me". He became a glam rock fan in the 1970s, enjoying the work of English artists like T. Rex, David Bowie and Roxy Music. He was also a fan of American glam rock artists such as Sparks, Jobriath and the New York Dolls. He formed a British fan club for the latter, attracting members through small adverts in the back pages of music magazines. It was through the New York Dolls' interest in female pop singers from the 1960s that Morrissey too developed a fascination for such artists, including Sandie Shaw, Twinkle and Dusty Springfield.
+
+
+=== 1977–1981: Early bands and published books ===
+
+Having left formal education, Morrissey proceeded through a series of jobs, as a clerk for the civil service and then the Inland Revenue, as a salesperson in a record store, and as a hospit
+---
+Blue Rondo à la Turk was an early 1980s British musical ensemble, whose music featured elements of salsa, pop and jazz.  The group placed two songs on the UK Singles Chart (1981's "Me and Mr. Sanchez", and 1982's "Klactoveesedstein"), but is perhaps better known in retrospect for launching the careers of several players who went on to form Matt Bianco.
+
+=== SOURCE B ===
+Andrew Michael Rourke (17 January 1964 – 19 May 2023) was an English musician best known as the bassist of the 1980s indie rock band the Smiths. Regarded as one of the greatest bassists of his generation, he was known for his melodic and funk-inspired approach to bass playing.
+Rourke joined the Smiths after their first gig, having known guitarist Johnny Marr since secondary school, and played on their entire discography. After the group broke up in 1987, he performed on some of lead vocalist Morrissey's early solo releases. Rourke recorded with Sinéad O'Connor and the Pretenders in the early 1990s, and was a member of the supergroup Freebass and the band D.A.R.K., and later Blitz Vega with Kav Sandhu. He organised the Versus Cancer concerts from 2006 to 2009.
+
+--- 1 (source A) ---
+CLAIM: There is no direct connection to Morrissey mentioned in this source .
+
+--- 2 (source B) ---
+CLAIM: Andrew Michael Rourke was an English musician best known as the bassist of the 1980s indie rock band the Smiths .
+
+--- 3 (source B) ---
+CLAIM: Regarded as one of the greatest bassists of his generation, he was known for his melodic and funk-inspired approach to bass playing .
+
+--- 4 (source B) ---
+CLAIM: Rourke joined the Smiths after their first gig, having known guitarist Johnny Marr since secondary school, and played on their entire discography .
+
+--- 5 (source B) ---
+CLAIM: After the group broke up in 1987, he performed on some of lead vocalist Morrissey's early solo releases .
+
+--- 6 (source B) ---
+CLAIM: Rourke recorded with Sinéad O'Connor and the Pretenders in the early 1990s, and was a member of the supergroup Freebass and the band D.A.R.K., and later Blitz Vega with K .
