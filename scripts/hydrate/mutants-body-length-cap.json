@@ -1,0 +1,38 @@
+[
+ {
+  "by": "groq",
+  "why": "Off-by-one: raises the maximum allowed body size, so a body over the database cap passes.",
+  "find": "export const BODY_MAX = 20000;",
+  "replace": "export const BODY_MAX = 20001;"
+ },
+ {
+  "by": "groq",
+  "why": "Flipped comparison: short bodies are flagged and long ones pass.",
+  "find": "bodyTooLong: entry.body.length > BODY_MAX,",
+  "replace": "bodyTooLong: entry.body.length < BODY_MAX,"
+ },
+ {
+  "by": "groq",
+  "why": "Drops the conjunct, so a body over the cap counts as clean.",
+  "find": "    && r.markersOutOfRange === 0 && r.bodyTooLong === false);",
+  "replace": "    && r.markersOutOfRange === 0);"
+ },
+ {
+  "by": "groq",
+  "why": "Inverts the markersOutOfRange check next to it, treating an out-of-range marker as acceptable.",
+  "find": "r.markersOutOfRange === 0 && r.bodyTooLong === false);",
+  "replace": "r.markersOutOfRange !== 0 && r.bodyTooLong === false);"
+ },
+ {
+  "by": "groq",
+  "why": "Negates the flag check, so only a body over the cap counts as clean.",
+  "find": "r.bodyTooLong === false);",
+  "replace": "r.bodyTooLong === true);"
+ },
+ {
+  "by": "groq",
+  "why": "Reads a field that does not exist, so bodyChars is undefined.",
+  "find": "bodyChars: entry.body.length,",
+  "replace": "bodyChars: entry.body.size,"
+ }
+]

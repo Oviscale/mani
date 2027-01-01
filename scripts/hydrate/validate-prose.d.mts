@@ -31,6 +31,9 @@ export function check(entry: Record<string, unknown>): {
   uncitedSentences: number;
   bannedPhrases: string[];
   markersOutOfRange: number;
+  bodyChars: number;
+  bodyTooLong: boolean;
   sentences: number;
   [key: string]: unknown;
 };
+export declare const BODY_MAX: number;

@@ -409,6 +409,13 @@ const BANNED = [
   // validator covers them.
 ];
 
+// entities.summary carries a CHECK at 20,000 characters from migration 005, and
+// scripts/hydrate-text.mjs mirrors it. Without this field a body clears every
+// prose gate, costs a judge call of about ninety seconds, is written into a
+// manifest, and is only then refused by the database - which is what happened to
+// george-padmore at 20,308 characters on 1 January 2027.
+export const BODY_MAX = 20000;
+
 export function check(entry) {
   const refs = entry.references ?? [];
   const grade = gradeHydration({ slug: entry.slug, summary: entry.body, references: refs, images: 0, facts: 0 });
@@ -491,6 +498,8 @@ export function check(entry) {
     uncitedExamples: uncited.slice(0, 3).map((s) => s.slice(0, 140)),
     bannedPhrases: banned,
     markersOutOfRange: overMarker.length,
+    bodyChars: entry.body.length,
+    bodyTooLong: entry.body.length > BODY_MAX,
     sentences: sentences.length,
   };
 }
@@ -501,7 +510,8 @@ if (IS_ENTRY && IN) {
 
   const clean = reports.filter((r) =>
     r.layerIgnoringImages === 1 && r.ungrounded === 0 && r.inventedYears === 0
-    && r.uncitedSentences === 0 && r.bannedPhrases.length === 0 && r.markersOutOfRange === 0);
+    && r.uncitedSentences === 0 && r.bannedPhrases.length === 0
+    && r.markersOutOfRange === 0 && r.bodyTooLong === false);
 
   console.log(`${written.length} bodies checked`);
   console.log(`  pass every lexical check (image floor aside) ${clean.length}`);
@@ -511,6 +521,7 @@ if (IS_ENTRY && IN) {
   console.log(`  with an uncited sentence                     ${reports.filter((r) => r.uncitedSentences > 0).length}`);
   console.log(`  with banned phrasing                         ${reports.filter((r) => r.bannedPhrases.length).length}`);
   console.log(`  with a marker pointing past the list         ${reports.filter((r) => r.markersOutOfRange > 0).length}`);
+  console.log(`  over the ${BODY_MAX} character database cap      ${reports.filter((r) => r.bodyTooLong).length}`);
 
   const median = (xs) => (xs.length ? [...xs].sort((a, b) => a - b)[Math.floor(xs.length / 2)] : 0);
   console.log(`\nmedian words ${median(reports.map((r) => r.words))}, sections ${median(reports.map((r) => r.sections))}, distinct cited sources ${median(reports.map((r) => r.distinctSources))}`);
