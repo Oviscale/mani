@@ -4,6 +4,16 @@
 // the body, so after a prune both hashes refer to text that no longer exists and
 // every pruned entry is dropped without a word. A chain that skips either re-run
 // publishes nothing and looks like it worked.
+//
+// It also prunes TWICE, for two different refusals, and that is the defect this
+// file was extended to catch. prune-judged.mjs acts on the judge's refusals; the
+// grounding, citation and banned-phrase refusals are a separate list, and only
+// prune-unsupported.mjs removes those. Measured on 1 January 2027 against the
+// 24-body web batch: after four rounds of prune-judged the manifest held 0
+// entries, and every one was held on `ungrounded` or `uncitedSentences` counts
+// that prune-judged does not read. One run of prune-unsupported removed 127
+// sentences and took the batch from 0 publishable to 16. A chain with only one
+// of the two prunes is the chain that published nothing.
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
@@ -19,8 +29,34 @@ describe("the publish chain", () => {
   it("runs the stages in the order the pipeline needs", () => {
     expect(steps).toEqual([
       "dedupe-prose", "fix-citations", "validate-prose", "judge-prose",
-      "prune-judged", "validate-prose", "judge-prose", "build-manifests",
+      "prune-judged", "prune-unsupported", "validate-prose", "judge-prose", "build-manifests",
     ]);
+  });
+
+  it("prunes the lexical refusals as well as the judge's", () => {
+    expect(steps).toContain("prune-unsupported");
+    // Both prunes run before the re-validate, so one report and one verdict
+    // cover the body that is finally published.
+    const lexical = steps.indexOf("prune-unsupported");
+    expect(lexical).toBeGreaterThan(steps.indexOf("prune-judged"));
+    expect(steps.slice(lexical).filter((s) => s === "validate-prose")).toHaveLength(1);
+  });
+
+  // The second prune must read what the first one wrote. Chained the other way
+  // round, the lexical prune would work on the unpruned body and its output
+  // would silently put the judge's refusals back.
+  it("feeds the judge-pruned body into the lexical prune", () => {
+    // A stage's arguments run past its own line: PowerShell continues with a
+    // backtick, so the file the judge prune WRITES sits on the line below it.
+    // The block is the invocation up to its exit-code guard.
+    const block = (name: string) => {
+      const at = ran.indexOf(`${name}.mjs`);
+      const end = ran.indexOf("if ($LASTEXITCODE", at);
+      return ran.slice(at, end === -1 ? undefined : end);
+    };
+    expect(block("prune-judged")).toContain("-judgepruned.json");
+    expect(block("prune-unsupported")).toContain("-judgepruned.json");
+    expect(block("prune-unsupported")).toContain("-pruned.json");
   });
 
   it("validates and judges again AFTER pruning, not only before", () => {
@@ -42,6 +78,6 @@ describe("the publish chain", () => {
 
   it("stops on a failed stage rather than carrying on", () => {
     expect(ran).toContain('$ErrorActionPreference = "Stop"');
-    expect((ran.match(/if \(\$LASTEXITCODE -ne 0\) \{ throw/g) ?? []).length).toBeGreaterThanOrEqual(6);
+    expect((ran.match(/if \(\$LASTEXITCODE -ne 0\) \{ throw/g) ?? []).length).toBeGreaterThanOrEqual(7);
   });
 });

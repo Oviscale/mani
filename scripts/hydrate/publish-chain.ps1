@@ -6,7 +6,12 @@
 # where <stem> names $d\<stem>-prose.json and <batch-number> is the manifest
 # number build-manifests.mjs writes.
 #
-# The re-validate and re-judge in steps 5 and 6 are NOT belt-and-braces.
+# Two prunes, for two different refusal lists: prune-judged acts on the judge's
+# refusals, prune-unsupported on the grounding, citation and banned-phrase ones.
+# Running only the first published 0 of 24 bodies on 1 January 2027; adding the
+# second took the same batch to 16.
+#
+# The re-validate and re-judge in steps 7 are NOT belt-and-braces.
 # build-manifests.mjs:155 checks the JUDGE file's own bodyHash against the body
 # it is about to publish, and :151 checks the REPORT's. After pruning, both
 # refer to a body that no longer exists, so every pruned entry is silently
@@ -36,19 +41,24 @@ doppler run --project oviscale-platform --config dev --silent -- `
   node "scripts/hydrate/judge-prose.mjs" "$d\$Stem-fixed.json" "$d\$Stem-report.json" "$d\$Stem-judged.json" --providers xai
 if ($LASTEXITCODE -ne 0) { throw "judge failed $LASTEXITCODE" }
 
-Write-Output "=== 5/7 prune the refusals ==="
+Write-Output "=== 5/8 prune the judge's refusals ==="
 node "scripts/hydrate/prune-judged.mjs" "$d\$Stem-fixed.json" "$d\$Stem-judged.json" `
-  "$d\$Stem-pruned.json" --report "$d\$Stem-prune-report.json"
+  "$d\$Stem-judgepruned.json" --report "$d\$Stem-prune-report.json"
 if ($LASTEXITCODE -ne 0) { throw "prune failed $LASTEXITCODE" }
 
-Write-Output "=== 6/7 re-validate and re-judge the pruned bodies ==="
+Write-Output "=== 6/8 prune the lexical refusals ==="
+node "scripts/hydrate/prune-unsupported.mjs" "$d\$Stem-judgepruned.json" "$d\$Stem-pruned.json" `
+  --report "$d\$Stem-lexprune-report.json"
+if ($LASTEXITCODE -ne 0) { throw "lexical prune failed $LASTEXITCODE" }
+
+Write-Output "=== 7/8 re-validate and re-judge the pruned bodies ==="
 node "scripts/hydrate/validate-prose.mjs" "$d\$Stem-pruned.json" "$d\$Stem-report2.json"
 if ($LASTEXITCODE -ne 0) { throw "re-validate failed $LASTEXITCODE" }
 doppler run --project oviscale-platform --config dev --silent -- `
   node "scripts/hydrate/judge-prose.mjs" "$d\$Stem-pruned.json" "$d\$Stem-report2.json" "$d\$Stem-rejudged.json" --providers xai
 if ($LASTEXITCODE -ne 0) { throw "re-judge failed $LASTEXITCODE" }
 
-Write-Output "=== 7/7 build the text manifest ==="
+Write-Output "=== 8/8 build the text manifest ==="
 node "scripts/hydrate/build-manifests.mjs" --sources "$d\merged-sources.json" --expanded "$d\merged-expanded.json" `
   --lead "$d\found-images-5.json" --batch $Batch `
   --prose "$d\$Stem-pruned.json" --report "$d\$Stem-report2.json" --judge "$d\$Stem-rejudged.json"
