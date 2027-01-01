@@ -23,6 +23,20 @@ function snapToCommonsBucket(width: number): number {
   return COMMONS_THUMB_STEPS.find((s) => s >= t) ?? COMMONS_THUMB_MAX;
 }
 
+/**
+ * The largest bucket that does NOT exceed `cap`, or null when the original is narrower
+ * than every bucket there is. Because `snapToCommonsBucket` rounds UP, a width is only
+ * safe to request if the bucket it lands in still fits inside the original - so the
+ * honest ceiling is a bucket at or below the original's width, never the width itself.
+ */
+function largestBucketWithin(cap: number): number | null {
+  let best: number | null = null;
+  for (const step of COMMONS_THUMB_STEPS) {
+    if (step <= cap) best = step;
+  }
+  return best;
+}
+
 export function commonsThumb(url: string | null | undefined, width: number): string {
   if (!url) return "";
   const w = snapToCommonsBucket(width);
@@ -98,22 +112,32 @@ export function imageFailed(complete: boolean, naturalWidth: number): boolean {
  * of them carry more detail than the 149px original; the larger two are half a
  * megabyte of interpolation that also makes the image look sharper than it is.
  *
- * So a width above the original's own width is dropped, and the original's width is
- * offered as the largest honest request. An unknown intrinsic width (null, zero,
- * NaN) leaves the ladder alone: "not resolved" is not "tiny", and clamping on a
- * guess would shrink a good photograph.
+ * So a width whose bucket would exceed the original is dropped, and the largest bucket
+ * that fits inside the original is offered in its place. The ceiling is a BUCKET, not
+ * the original's own width: because the URL builder rounds up, offering a bare 149
+ * would be served as the 250px bucket and upscale anyway. A 149px original is therefore
+ * served at 120px - slightly smaller than the file, never larger than it.
+ *
+ * An unknown intrinsic width (null, zero, NaN) leaves the ladder alone: "not resolved"
+ * is not "tiny", and clamping on a guess would shrink a good photograph.
  */
 export function clampWidths(widths: number[], intrinsicWidth: number | null | undefined): number[] {
   const known = typeof intrinsicWidth === "number" && Number.isFinite(intrinsicWidth) && intrinsicWidth > 0;
   if (!known) return [...widths];
   const cap = Math.round(intrinsicWidth);
   const usable = widths.filter((w) => w > 0);
-  const kept = usable.filter((w) => w < cap);
-  // The cap is offered only when it actually constrains the ladder. Appending it to
-  // a ladder that already fits would ask for a bucket at the original's full size -
+  // Compare the width Commons will actually serve, not the width asked for. The URL
+  // builder snaps UP to a bucket, so a ladder capped at a bare 149 is still served as
+  // the 250px bucket - 250x507 of interpolation from a 149px original. Keep a width
+  // only when its own bucket fits inside the original.
+  const kept = usable.filter((w) => snapToCommonsBucket(w) <= cap);
+  // The ceiling is offered only when the ladder was actually constrained. Appending it
+  // to a ladder that already fits would ask for a bucket at the original's full size -
   // for a 4000px photograph that is the 3840px bucket, a download nobody asked for.
-  // It is always offered when every requested width was above it, so the ladder is
-  // never empty: an empty ladder drops the srcset and sends every client to `src`.
   if (kept.length === usable.length && usable.length > 0) return [...new Set(usable)];
-  return [...new Set([...kept, cap])];
+  const ceiling = largestBucketWithin(cap);
+  // An original narrower than every bucket (under 20px) has no honest rendition at all.
+  // The empty ladder drops the srcset, and CommonsImage then serves the original itself.
+  if (ceiling === null) return [...new Set(kept)];
+  return [...new Set([...kept, ceiling])];
 }

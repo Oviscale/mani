@@ -47,8 +47,12 @@ export function CommonsImage({
   // The single `src` is clamped for the same reason as the ladder: asking Commons
   // for 960px of a 149px original returns 224 KB of interpolation, and a no-JS or
   // pre-hydration reader gets exactly this URL.
-  const srcWidth = clampWidths([width], intrinsicWidth).at(-1) ?? width;
-  const src = displaySrc(original, srcWidth, failed);
+  // An empty clamped ladder means the original is narrower than every Commons bucket,
+  // so no thumbnail of it is honest: serve the original itself, which is what the
+  // `failed` path already does.
+  const clamped = clampWidths([width], intrinsicWidth);
+  const srcWidth = clamped.at(-1) ?? width;
+  const src = displaySrc(original, srcWidth, failed || clamped.length === 0);
   if (!src) return null;
   // A small/medium/large ladder around the intended width lets a phone fetch a lighter
   // bucket than a desktop. Dropped once the thumbnail has failed — the fallback shows the

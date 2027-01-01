@@ -14,8 +14,12 @@ const ORIG = "https://upload.wikimedia.org/wikipedia/commons/e/e6/Wunmi_Mosaku.j
 // fail when that constant changes.
 
 describe("clampWidths", () => {
-  it("drops every requested width above the original's own width", () => {
-    expect(clampWidths([450, 900, 1800], 149)).toEqual([149]);
+  it("drops every width whose bucket would exceed the original", () => {
+    // 120, not 149. The URL builder rounds a bare 149 UP to the 250px bucket, so the
+    // honest ceiling is the largest bucket that fits inside the original, not the
+    // original's own width. Corrected 1 January 2027 after the first version of this
+    // clamp still shipped a 250px request for a 149px original.
+    expect(clampWidths([450, 900, 1800], 149)).toEqual([120]);
   });
 
   it("keeps the ladder intact when the original is larger than all of it", () => {
@@ -28,9 +32,17 @@ describe("clampWidths", () => {
     expect(clampWidths([450, 900, 1800], 960)).toEqual([450, 900, 960]);
   });
 
-  it("never returns an empty ladder, which would drop the srcset entirely", () => {
-    expect(clampWidths([450, 900, 1800], 10).length).toBeGreaterThan(0);
+  it("returns a ladder for any original at or above the smallest bucket", () => {
+    expect(clampWidths([450, 900, 1800], 20)).toEqual([20]);
     expect(clampWidths([], 500).length).toBeGreaterThan(0);
+  });
+
+  it("returns an EMPTY ladder only for an original narrower than every bucket", () => {
+    // Under 20px no Commons rendition is honest, so the ladder is empty on purpose and
+    // CommonsImage serves the original file instead. No published image is this small
+    // (the narrowest is 149px), so this pins the boundary rather than a live case.
+    expect(clampWidths([450, 900, 1800], 19)).toEqual([]);
+    expect(clampWidths([450, 900, 1800], 20)).not.toEqual([]);
   });
 
   it("passes the ladder through unchanged when the intrinsic width is unknown", () => {
@@ -43,13 +55,15 @@ describe("clampWidths", () => {
   });
 
   it("de-duplicates so a clamped ladder cannot repeat one width", () => {
-    expect(clampWidths([900, 1800, 2400], 900)).toEqual([900]);
+    // 500, not 900: a bare 900 is served as the 960px bucket, which a 900px original
+    // cannot supply, so the ceiling falls to the 500px bucket below it.
+    expect(clampWidths([900, 1800, 2400], 900)).toEqual([500]);
     // The row above does NOT exercise de-duplication: nothing is below the cap, so
     // `kept` is empty and there is no duplicate to remove. A mutant that dropped the
     // Set entirely survived because of that. The caller's own ladder is
     // [width/2, width, width*2], which repeats a width whenever width is small, so
     // this is reachable rather than theoretical.
-    expect(clampWidths([900, 900, 1800], 1000)).toEqual([900, 1000]);
+    expect(clampWidths([900, 900, 1800], 1000)).toEqual([900, 960]);
     // Literal, not derived: an expectation computed the same way as the code under
     // test cannot fail when that code is wrong.
     expect(clampWidths([1, 1, 2], 1500)).toEqual([1, 2]);
@@ -61,7 +75,12 @@ describe("clampWidths", () => {
     const set = commonsSrcSet(ORIG, clampWidths([450, 900, 1800], 149));
     expect(set).not.toContain("1920px-");
     expect(set).not.toContain("960px-");
-    expect(set).toContain("250px-");
+    // 250px- was asserted PRESENT here until 1 January 2027, so this control was
+    // pinning the very upscale it is named after: Commons served 250x507 from the
+    // 149px original. Every width in the set must now sit at or below 149.
+    expect(set).not.toContain("250px-");
+    expect(set).toContain("120px-");
+    for (const [, w] of set.matchAll(/\/(\d+)px-/g)) expect(Number(w)).toBeLessThanOrEqual(149);
   });
 
   it("CONTROL a large original still gets its big buckets", () => {
@@ -80,7 +99,9 @@ describe("the clamp is actually wired into what the page renders", () => {
     // imported but never reaches the URLs is not a clamp.
     expect(comp).toMatch(/commonsSrcSet\(\s*original,\s*clampWidths\(/);
     expect(comp).toMatch(/clampWidths\(\[width\],\s*intrinsicWidth\)/);
-    expect(comp).toMatch(/displaySrc\(original,\s*srcWidth,\s*failed\)/);
+    // The src falls back to the original when the clamped ladder is empty, so the
+    // `failed` argument carries that case too.
+    expect(comp).toMatch(/displaySrc\(original,\s*srcWidth,\s*failed \|\| clamped\.length === 0\)/);
   });
 
   it("the hero passes the entity's own stored width, not a constant", () => {
