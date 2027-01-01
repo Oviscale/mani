@@ -35,8 +35,11 @@ export const TRUSTED_MEDIA_HOSTS = new Set<string>([
   "upload.wikimedia.org",
   "commons.wikimedia.org",
   "en.wikipedia.org",
-  "www.geograph.org.uk",
-  "geograph.org.uk",
+  // geograph.org.uk is deliberately absent. It serves no image: measured on
+  // 2027-01-01, /stamp.php?id=N answers 403 and /photo/N.jpg answers text/html.
+  // Geograph's photographs reach this project through their Wikimedia Commons
+  // mirrors, filenames ending "- geograph.org.uk - <id>.jpg", which are on
+  // upload.wikimedia.org and carry the same photographer and CC BY-SA 2.0 terms.
 ]);
 
 /** Attribution/author placeholders that are not real attribution. */
