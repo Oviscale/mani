@@ -51,6 +51,7 @@ import {
   LICENCE, normalise, creditOf, englishPart, decodeEntities,
   isCatalogueRecord, NON_LATIN, BOILERPLATE, trimTo, cleanUrl,
 } from "./image-gates.mjs";
+import { publishable } from "./publishable.mjs";
 
 // ---- which nodes may be hydrated from their article at all ----
 
@@ -146,14 +147,11 @@ if (PROSE) {
   // could simply arrive carrying judge: "pass".
   const judged = new Map(Object.values(JSON.parse(readFileSync(flag("--judge"), "utf8"))).map((j) => [j.slug, j]));
   const eligibleSlugs = new Set(eligible.map((s) => s.slug));
-  const passed = prose.filter((p) => {
-    const r = reports.get(p.slug);
-    return p.body && eligibleSlugs.has(p.slug) && r && r.bodyHash === hash(p.body)
-      && r.layerIgnoringImages === 1 && r.ungrounded === 0 && r.inventedYears === 0
-      && r.uncitedSentences === 0 && r.bannedPhrases.length === 0 && r.markersOutOfRange === 0
-      && judged.get(p.slug)?.verdict === "pass"
-      && judged.get(p.slug)?.bodyHash === hash(p.body);
-  });
+  // The decision itself lives in publishable.mjs so it can be tested directly
+  // rather than by running this CLI and reading a count. Eligibility stays here:
+  // it is about which slugs this run is allowed to touch, not about the body.
+  const passed = prose.filter((p) => eligibleSlugs.has(p.slug)
+    && publishable(p, reports.get(p.slug), judged.get(p.slug), hash));
   const wiki = passed.map((p) => ({
     slug: p.slug,
     summary: p.body,
