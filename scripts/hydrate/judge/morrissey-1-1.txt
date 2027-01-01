@@ -1,0 +1,58 @@
+For each numbered claim, decide whether the source text it names states that claim.
+
+Answer with one line per number and nothing else:
+  <number>: YES
+  <number>: NO - <the part the source does not state, in under 12 words>
+
+Say NO if the source does not mention it, if the source says something different,
+or if the claim joins two things the source does not join. Do not use any knowledge
+of your own. Judge each claim only against the source it names.
+
+=== SOURCE A ===
+Steven Patrick Morrissey (; born 22 May 1959), mononymously known as Morrissey, is an English singer and songwriter. He came to prominence as the frontman and lyricist of the rock band the Smiths, who were active from 1982 to 1987. Since then he has pursued a successful solo career. Morrissey's music is characterised by his baritone voice and distinctive lyrics with  anti-establishment stances and recurring themes of emotional isolation, sexual longing, self-deprecation, and dark humour.
+Morrissey was born to working-class Irish immigrants in Old Trafford, Lancashire, England; the family lived in Hulme but moved due to the 1960s demolitions of almost all the Victorian-era houses, known as "slum clearance", and he grew up in nearby Stretford. As a child, he developed a love of literature, kitchen sink realism and 1960s pop music. He began a career in music journalism and wrote several books on music and film in the early 1980s. He formed the Smiths with guitarist Johnny Marr in 1982 and the band soon attracted national recognition for their eponymous debut album. As the band's frontman, Morrissey attracted attention for his trademark quiff and witty and sardonic lyrics. Deliberately
+[…]
+rd, Lancashire. His parents, Elizabeth (née Dwyer) and Peter Morrissey, were Irish Catholics who had emigrated to Manchester from Dublin with his only sibling, his elder sister, Jacqueline, a year before his birth. Morrissey claims he was named after American actor Steve Cochran, although he may instead have been named in honour of his father's brother, Patrick Steven Morrissey, who died in infancy. His earliest home was a council house at 17 Harper Street in the Queen's Square area of Hulme, inner Manchester, since demolished. Living in that area as a child, he was deeply affected by the Moors murders, in which a number of local children were killed; the crimes had a lasting impression on him and would inspire the lyrics of the Smiths song "Suffer Little Children". He also became aware of the anti-Irish sentiment in British society against Irish immigrants to Britain, and would often use his heritage in some of his songs with the Smiths. In 1970, after the "slum clearances" of Victorian-era houses in Hulme, the family moved to another council house at 384 King's Road in Stretford.
+
+
+==== Education ====
+Following a primary education at St Wilfred's Primary School, Morrissey failed 
+[…]
+s murders, in which a number of local children were killed; the crimes had a lasting impression on him and would inspire the lyrics of the Smiths song "Suffer Little Children". He also became aware of the anti-Irish sentiment in British society against Irish immigrants to Britain, and would often use his heritage in some of his songs with the Smiths. In 1970, after the "slum clearances" of Victorian-era houses in Hulme, the family moved to another council house at 384 King's Road in Stretford.
+
+
+==== Education ====
+Following a primary education at St Wilfred's Primary School, Morrissey failed his 11-plus exam and proceeded to St Mary's Secondary Modern School, an experience he found unpleasant. He excelled at athletics, though he was an unpopular loner at the school. He left school in 1975, having received no formal qualifications. He continued his education at Stretford Technical College, where he gained three O-Levels in English literature, sociology, and the General Paper.
+In 1985, Morrissey gave a tour of Manchester for the Oxford Road Show and spoke fondly of St Wilfred's, including meeting his former teachers and going through a photo album. Later in the tour, he arrived at S
+
+=== SOURCE B ===
+Steven Patrick Morrissey (; born 22 May 1959), mononymously known as Morrissey, is an English singer and songwriter. He came to prominence as the frontman and lyricist of the rock band the Smiths, who were active from 1982 to 1987. Since then he has pursued a successful solo career. Morrissey's music is characterised by his baritone voice and distinctive lyrics with  anti-establishment stances and recurring themes of emotional isolation, sexual longing, self-deprecation, and dark humour.
+Morrissey was born to working-class Irish immigrants in Old Trafford, Lancashire, England; the family lived in Hulme but moved due to the 1960s demolitions of almost all the Victorian-era houses, known as "slum clearance", and he grew up in nearby Stretford. As a child, he developed a love of literature, kitchen sink realism and 1960s pop music. He began a career in music journalism and wrote several books on music and film in the early 1980s. He formed the Smiths with guitarist Johnny Marr in 1982 and the band soon attracted national recognition for their eponymous debut album. As the band's frontman, Morrissey attracted attention for his trademark quiff and witty and sardonic lyrics. Deliberately
+[…]
+s murders, in which a number of local children were killed; the crimes had a lasting impression on him and would inspire the lyrics of the Smiths song "Suffer Little Children". He also became aware of the anti-Irish sentiment in British society against Irish immigrants to Britain, and would often use his heritage in some of his songs with the Smiths. In 1970, after the "slum clearances" of Victorian-era houses in Hulme, the family moved to another council house at 384 King's Road in Stretford.
+
+
+==== Education ====
+Following a primary education at St Wilfred's Primary School, Morrissey failed his 11-plus exam and proceeded to St Mary's Secondary Modern School, an experience he found unpleasant. He excelled at athletics, though he was an unpopular loner at the school. He left school in 1975, having received no formal qualifications. He continued his education at Stretford Technical College, where he gained three O-Levels in English literature, sociology, and the General Paper.
+In 1985, Morrissey gave a tour of Manchester for the Oxford Road Show and spoke fondly of St Wilfred's, including meeting his former teachers and going through a photo album. Later in the tour, he arrived at S
+[…]
+his 11-plus exam and proceeded to St Mary's Secondary Modern School, an experience he found unpleasant. He excelled at athletics, though he was an unpopular loner at the school. He left school in 1975, having received no formal qualifications. He continued his education at Stretford Technical College, where he gained three O-Levels in English literature, sociology, and the General Paper.
+In 1985, Morrissey gave a tour of Manchester for the Oxford Road Show and spoke fondly of St Wilfred's, including meeting his former teachers and going through a photo album. Later in the tour, he arrived at St Mary's and described it in highly negative terms, wryly closing with "Not to be recommended." He has been critical of his formal education, later stating, "The education I received was so basically evil and brutal. All I learnt was to have no self-esteem and to feel ashamed without knowing why." He has also discussed being subjected to corporal punishment as a pupil, which is the subject of the Smiths' 1985 song "The Headmaster Ritual". Education is a recurring theme in his lyrics, such as "The Teachers Are Afraid of the Pupils" from Southpaw Grammar (1995) and the Years of Refusal bonus tra
+
+--- 1 (source A) ---
+CLAIM: In 1970, after the "slum clearances" of Victorian-era houses in Hulme, the family moved to another council house at 384 King's Road in Stretford .
+
+--- 2 (source B) ---
+CLAIM: Following a primary education at St Wilfred's Primary School, Morrissey failed his 11-plus exam and proceeded to St Mary's Secondary Modern School, an experience he found unpleasant .
+
+--- 3 (source B) ---
+CLAIM: He excelled at athletics, though he was an unpopular loner at the school .
+
+--- 4 (source B) ---
+CLAIM: He left school in 1975, having received no formal qualifications .
+
+--- 5 (source B) ---
+CLAIM: He continued his education at Stretford Technical College, where he gained three O-Levels in English literature, sociology, and the General Paper .
+
+--- 6 (source B) ---
+CLAIM: In 1985, Morrissey gave a tour of Manchester for the Oxford Road Show and spoke fondly of St Wilfred's, including meeting his former teachers and going through a photo album .

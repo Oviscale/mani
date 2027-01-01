@@ -46,7 +46,6 @@ const [MAX_NUM, MAX_DEN] = !shareFlag
   : shareFlag.includes("/")
     ? shareFlag.split("/").map(Number)
     : [Math.round(Number(shareFlag) * 1e6), 1e6];
-const lines1 = (body) => String(body).split("\n");
 const overShare = (refused, total) => refused * MAX_DEN > total * MAX_NUM;
 
 // Resolved from this file, never from the working directory: a caller runs this
@@ -169,27 +168,42 @@ for (const entry of prose) {
     continue;
   }
 
-  // A refusal must name a whole sentence, not a prefix of one. judge-parse.mjs
-  // recorded `sentence` clipped to 180 characters until 1 January 2027, and the
-  // clip falls wherever the 180th character falls - usually mid-word. `includes`
-  // is still true for such a prefix, and `replace` then deleted the first 180
-  // characters and left the tail standing in a body this script had just stamped
-  // as judged. The clip is fixed at source; this is the guard that makes the
-  // class impossible, including for verdict files written before that fix.
+  // The refusal names the sentence as the JUDGE was shown it, which is not the
+  // text in the body: judge-items.mjs strips the citation markers before asking,
+  // so "... in 2004 [1]." is recorded as "... in 2004 .". Matching on that text
+  // never succeeded. Measured on 1 January 2027 against hetain-patel - 3
+  // refusals, 0 applied, every one logged "refusal did not match the body" -
+  // while 49 pins were green, because every fixture wrote its refusal as the raw
+  // body text. The script was a no-op on real data.
   //
-  // The test is the character either side of the match: a whole sentence is
-  // bounded by the start or end of its line or by whitespace. A prefix that ends
-  // mid-word is followed by a letter, and is refused here.
-  const wholeSentenceAt = (line, text) => {
-    const at = line.indexOf(text);
-    if (at === -1) return -1;
-    const before = at === 0 ? " " : line[at - 1];
-    const after = at + text.length >= line.length ? " " : line[at + text.length];
-    return /\s/.test(before) && /\s/.test(after) ? at : -1;
-  };
+  // So the comparison is marker-insensitive and made against whole sentences of
+  // the body, never a substring: the sentence that is cut is the body's own text.
+  const normForMatch = (t) => String(t)
+    .replace(/\[[\d,\s]+\]/g, " ")
+    .replace(/\s+([.,;:!?])/g, "$1")
+    .replace(/\s+/g, " ")
+    .trim()
+    .toLowerCase();
 
-  const partial = refused.find((r) => lines1(entry.body).some((l) => l.includes(r.sentence))
-    && !lines1(entry.body).some((l) => wholeSentenceAt(l, r.sentence) !== -1));
+  let lines = entry.body.split("\n");
+  // Every sentence of the body, with the line it sits on and the exact text to
+  // remove. Headings are not sentences to cut.
+  const bodySentences = [];
+  lines.forEach((line, at) => {
+    if (/^#{1,6}\s/.test(line)) return;
+    for (const raw of sentencesOf(line)) bodySentences.push({ at, raw, norm: normForMatch(raw) });
+  });
+
+  // A refusal that names only part of a sentence is not applied in part. It
+  // arises from a verdict file written before 1 January 2027, when the sentence
+  // was recorded clipped to 180 characters - and the clip falls mid-word, so
+  // deleting the prefix left the tail standing in prose the same run had just
+  // stamped as judged.
+  const partial = refused.find((r) => {
+    const want = normForMatch(r.sentence);
+    return !bodySentences.some((b) => b.norm === want)
+      && bodySentences.some((b) => b.norm.startsWith(want) && b.norm !== want);
+  });
   if (partial) {
     held += 1;
     log.push({
@@ -201,15 +215,15 @@ for (const entry of prose) {
     continue;
   }
 
-  let lines = entry.body.split("\n");
   const removed = [];
   for (const r of refused) {
-    const i = lines.findIndex((l) => wholeSentenceAt(l, r.sentence) !== -1);
-    if (i === -1) {
+    const want = normForMatch(r.sentence);
+    const hit = bodySentences.find((b) => b.norm === want);
+    if (!hit) {
       log.push({ slug: entry.slug, verdict: "refusal did not match the body", sentence: r.sentence.slice(0, 180) });
       continue;
     }
-    lines[i] = lines[i].replace(r.sentence, "").replace(/\s{2,}/g, " ").trim();
+    lines[hit.at] = lines[hit.at].replace(hit.raw, "").replace(/\s{2,}/g, " ").trim();
     removed.push(r);
   }
 

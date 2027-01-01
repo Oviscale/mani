@@ -1,0 +1,34 @@
+For each numbered claim, decide whether the source text it names states that claim.
+
+Answer with one line per number and nothing else:
+  <number>: YES
+  <number>: NO - <the part the source does not state, in under 12 words>
+
+Say NO if the source does not mention it, if the source says something different,
+or if the claim joins two things the source does not join. Do not use any knowledge
+of your own. Judge each claim only against the source it names.
+
+=== SOURCE A ===
+Alain Gordon Whyte (pronounced Alan) (born 3 July 1967) is an English musician, songwriter, composer and singer. He was Morrissey's main songwriting partner and guitarist between 1991 and 2007.
+Prior to 1991, Whyte previously been in the bands Rugcutters, Red Lightning, Motivators, Born Bad and the Memphis Sinners. More recently, he has written for Madonna, Chris Brown, and the Black Eyed Peas, and others. He won an American Society of Composers, Authors and Publishers (ASCAP) pop award in 2013 for his work as a songwriter on Brown's hit single "Don't Wake Me Up". The Alain Whyte Band undertook a tour of Southern California in 2026.
+
+=== SOURCE B ===
+Martin James "Boz" Boorer (born 19 May 1962) is an English guitarist and producer. He founded the new wave rockabilly group the Polecats, and starting in 1991 had a 30-year collaboration with singer Morrissey as co-writer, guitarist and musical director.
+
+--- 1 (source A) ---
+CLAIM: Alain Gordon Whyte is an English musician, songwriter, composer and singer who was Morrissey's main songwriting partner and guitarist between 1991 and 2007 .
+
+--- 2 (source A) ---
+CLAIM: Prior to 1991, Whyte had been in the bands Rugcutters, Red Lightning, Motivators, Born Bad and the Memphis Sinners .
+
+--- 3 (source A) ---
+CLAIM: More recently, he has written for Madonna, Chris Brown, and the Black Eyed Peas, and others .
+
+--- 4 (source A) ---
+CLAIM: He won an American Society of Composers, Authors and Publishers (ASCAP) pop award in 2013 for his work as a songwriter on Brown's hit single "Don't Wake Me Up" .
+
+--- 5 (source A) ---
+CLAIM: The Alain Whyte Band undertook a tour of Southern California in 2026 .
+
+--- 6 (source B) ---
+CLAIM: Martin James "Boz" Boorer is an English guitarist and producer who founded the new wave rockabilly group the Polecats .

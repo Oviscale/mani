@@ -2,5 +2,5 @@
 2: YES
 3: YES
 4: YES
-5: NO - Bolton Museum (the source says Bolten Museum)
+5: NO - *Bolten Museum and Art Gallery, UK (corrected to Bolton Museum and Art Gallery)*
 6: YES

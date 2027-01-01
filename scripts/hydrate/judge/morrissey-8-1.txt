@@ -1,0 +1,34 @@
+For each numbered claim, decide whether the source text it names states that claim.
+
+Answer with one line per number and nothing else:
+  <number>: YES
+  <number>: NO - <the part the source does not state, in under 12 words>
+
+Say NO if the source does not mention it, if the source says something different,
+or if the claim joins two things the source does not join. Do not use any knowledge
+of your own. Judge each claim only against the source it names.
+
+=== SOURCE A ===
+Martin James "Boz" Boorer (born 19 May 1962) is an English guitarist and producer. He founded the new wave rockabilly group the Polecats, and starting in 1991 had a 30-year collaboration with singer Morrissey as co-writer, guitarist and musical director.
+
+=== SOURCE B ===
+California Son is the twelfth solo studio album by English singer Morrissey. Released on 24 May 2019 on the singer's label étienne and licensed on BMG, the album is a collection of cover versions. The single "Wedding Bell Blues", initially written and sung by Laura Nyro in 1966, featured Billie Joe Armstrong of Green Day on backing vocals.
+Recorded in 2018, the album was produced by Joe Chiccarelli, a frequent collaborator of Morrissey. California Son was released to generally mixed or average reviews.
+
+--- 1 (source A) ---
+CLAIM: Starting in 1991 he had a 30-year collaboration with singer Morrissey as co-writer, guitarist and musical director .
+
+--- 2 (source B) ---
+CLAIM: California Son is the twelfth solo studio album by English singer Morrissey, released on 24 May 2019 on the singer's label étienne and licensed on BMG .
+
+--- 3 (source B) ---
+CLAIM: The album is a collection of cover versions .
+
+--- 4 (source B) ---
+CLAIM: The single "Wedding Bell Blues", initially written and sung by Laura Nyro in 1966, featured Billie Joe Armstrong of Green Day on backing vocals .
+
+--- 5 (source B) ---
+CLAIM: Recorded in 2018, the album was produced by Joe Chiccarelli, a frequent collaborator of Morrissey .
+
+--- 6 (source B) ---
+CLAIM: California Son was released to generally mixed or average reviews .

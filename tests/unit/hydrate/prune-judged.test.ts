@@ -16,13 +16,17 @@ import { pathToFileURL } from "node:url";
 const SCRIPT = path.join(process.cwd(), "scripts", "hydrate", "prune-judged.mjs");
 const hash = (text: string) => createHash("sha256").update(text, "utf8").digest("hex").slice(0, 16);
 
+// The marker sits BEFORE the full stop, as every written body in this pipeline
+// writes it: "... on Albert Square [1]." These fixtures used "Albert Square.[1]"
+// until 1 January 2027, which is why nothing here ever exercised the stripped
+// form the judge records - and the script shipped unable to prune a real refusal.
 const S = {
-  true1: "Manchester Town Hall is a Victorian building on Albert Square.[1]",
-  true2: "It was designed by Alfred Waterhouse and opened in 1877.[1]",
-  true3: "The building is Grade I listed.[2]",
-  false1: "The screenplay and production were overseen by Burgess throughout 1971.[1]",
-  false2: "Alex's parents feign illness to avoid school.[1]",
-  false3: "The clock tower was relocated to Salford in 1902.[2]",
+  true1: "Manchester Town Hall is a Victorian building on Albert Square [1].",
+  true2: "It was designed by Alfred Waterhouse and opened in 1877 [1].",
+  true3: "The building is Grade I listed [2].",
+  false1: "The screenplay and production were overseen by Burgess throughout 1971 [1].",
+  false2: "Alex's parents feign illness to avoid school [1].",
+  false3: "The clock tower was relocated to Salford in 1902 [2].",
 };
 
 // A refused sentence longer than the 180 characters judge-parse.mjs records.
@@ -33,7 +37,7 @@ const S = {
 // above misses. 212 characters, counted.
 const LONG_FALSE = "The commissioning committee resolved in the spring of 1902 that the clock tower "
   + "should be dismantled stone by stone and re-erected beside the river at Salford, a decision "
-  + "no surviving minute book records at all.[2]";
+  + "no surviving minute book records at all [2].";
 const CLIPPED_FALSE = LONG_FALSE.slice(0, 180);
 // What a prefix-replace would leave standing in the body.
 const REMAINDER = LONG_FALSE.slice(180);
@@ -59,24 +63,27 @@ const verdict = (slug: string, body: string, refused: Refusal[], sentences: numb
 
 // Six refused sentences, so a five-item sample leaves one behind.
 const MANY_REFUSED = [
-  "The first invented relation was asserted here.[1]",
-  "The second invented relation was asserted here.[1]",
-  "The third invented relation was asserted here.[1]",
-  "The fourth invented relation was asserted here.[1]",
-  "The fifth invented relation was asserted here.[1]",
-  "The sixth invented relation was asserted here.[1]",
+  "The first invented relation was asserted here [1].",
+  "The second invented relation was asserted here [1].",
+  "The third invented relation was asserted here [1].",
+  "The fourth invented relation was asserted here [1].",
+  "The fifth invented relation was asserted here [1].",
+  "The sixth invented relation was asserted here [1].",
 ];
 
 // A body that meets the layer 1 floors, where one sentence carries the only
 // citation of reference 12. The numbers below were read off gradeHydration, the
 // repository's own grader: with the sentence, 12 distinct cited sources and no
 // floor missing; without it, 11 and "citedReferences" missing.
-const FLOOR_SENTENCE = "The clock tower was relocated to Salford in 1902.[12]";
+// Over eight words, so sentencesOf returns it from a heading line as well as
+// from prose - which is exactly the collision the heading skip exists for.
+const HEADING_TEXT = "The clock tower was rebuilt by the corporation in the spring of 1902 [2].";
+const FLOOR_SENTENCE = "The clock tower was relocated to Salford in 1902 [12].";
 const para = (n: number, m: number) =>
   `This is paragraph ${n} of the fixture and it carries enough ordinary words to `
-  + `count toward the word floor without saying anything about the world at all.[${m}]`;
+  + `count toward the word floor without saying anything about the world at all [${m}].`;
 const FLOOR_BODY = [
-  "The subject is a fixture used only to measure the floors.[1]", "",
+  "The subject is a fixture used only to measure the floors [1].", "",
   "## One", "", para(1, 2), "",
   "## Two", "", `${para(2, 3)} ${para(3, 4)}`, "",
   "## Three", "", `${para(4, 5)} ${para(5, 6)}`, "",
@@ -110,7 +117,7 @@ beforeAll(() => {
   // five-item sample. Every refused sentence cites [1], which other sentences
   // also cite, so no floor is lost by removing them.
   bodies.many = [
-    ...Array.from({ length: 15 }, (_, i) => `Supported sentence number ${i + 1} about the subject.[1]`),
+    ...Array.from({ length: 15 }, (_, i) => `Supported sentence number ${i + 1} about the subject [1].`),
     ...MANY_REFUSED,
   ].join(" ");
   // A refusal list that also carries an ok:true row, which must survive.
@@ -139,6 +146,21 @@ beforeAll(() => {
   // about, so it could not tell them apart.
   bodies.twoLines = `${S.true1} One account runs: "${LONG_FALSE}".`
     + `\n\n${S.true2} ${LONG_FALSE}`;
+  // The shape the judge ACTUALLY records. judge-items.mjs strips the citation
+  // markers before putting a claim to the judge - "... in 2004 [1]." becomes
+  // "... in 2004 ." - and judge-parse.mjs recorded that stripped form as the
+  // sentence. The body still has the marker, so the refusal never matched and
+  // every real refusal was logged as "refusal did not match the body". Measured
+  // on 1 January 2027 against hetain-patel: 3 refusals, 0 applied, the script a
+  // no-op on real data while 49 pins were green, because every fixture here used
+  // the raw body text as the refusal.
+  bodies.stripped = `${S.true1} ${S.true2}\n\n## Later\n\n${S.true3} ${S.false1}`;
+  // The refusal as recorded differs from the body only in case.
+  bodies.casing = `${S.true1} ${S.true2}\n\n## Later\n\n${S.true3} ${S.false1}`;
+  // A heading long enough that sentencesOf returns it as a sentence - over eight
+  // words - whose text is also the refused sentence. The heading must survive;
+  // only the sentence in the prose is cut.
+  bodies.heading = `${S.true1}\n\n## ${HEADING_TEXT}\n\n${S.true2} ${HEADING_TEXT} ${S.true3}`;
   // A verdict of "fail" whose refusals this script cannot read. The four
   // b2-judge-*.json files written before Phase 2.4 carry `refusedExamples`
   // capped at five rows instead of `refusedSentences`, and one of them records
@@ -154,7 +176,7 @@ beforeAll(() => {
   // passed for the wrong reason: 2 of 4 is over a third and the share guard was
   // doing the work.
   bodies.unansweredRow = [
-    ...Array.from({ length: 7 }, (_, i) => `Supported line number ${i + 1} about the subject.[1]`),
+    ...Array.from({ length: 7 }, (_, i) => `Supported line number ${i + 1} about the subject [1].`),
     S.false1, S.false2,
   ].join(" ");
 
@@ -209,6 +231,16 @@ beforeAll(() => {
       ...verdict("failNoRows", bodies.failNoRows, [], 4),
       verdict: "fail",
     },
+    casing: verdict("casing", bodies.casing,
+      [refusal(S.false1.toUpperCase(), "that Burgess oversaw it")], 4),
+    heading: verdict("heading", bodies.heading,
+      [refusal(HEADING_TEXT, "that the corporation rebuilt it")], 4),
+    stripped: verdict("stripped", bodies.stripped, [
+      // Exactly what judge-prose writes: the marker gone, the space before the
+      // full stop left behind.
+      { sentence: S.false1.replace(/\[\d+\]/g, "").replace(/\s+\./, " ."), markers: [1], ok: false,
+        why: "that Burgess oversaw it" },
+    ], 4),
     clipped: verdict("clipped", bodies.clipped,
       [refusal(CLIPPED_FALSE, "no minute book records the decision")], 4),
     twoLines: verdict("twoLines", bodies.twoLines,
@@ -237,9 +269,9 @@ describe("the script exists and is the real one", () => {
 
   it("wrote a row for every entry it was given", () => {
     expect(Object.keys(out).sort()).toEqual(
-      ["boundary", "clean", "clipped", "failNoRows", "floor", "held", "incomplete",
-        "legacy", "many", "mixed", "pruned", "section", "stale", "twoLines",
-        "twoSections", "unansweredRow"],
+      ["boundary", "casing", "clean", "clipped", "failNoRows", "floor", "heading",
+        "held", "incomplete", "legacy", "many", "mixed", "pruned", "section",
+        "stale", "stripped", "twoLines", "twoSections", "unansweredRow"],
     );
   });
 });
@@ -324,7 +356,7 @@ describe("every refusal is acted on, not a sample of them", () => {
 
   it("keeps all fifteen supported sentences", () => {
     for (let i = 1; i <= 15; i += 1) {
-      expect(out.many!.body).toContain(`Supported sentence number ${i} about the subject.[1]`);
+      expect(out.many!.body).toContain(`Supported sentence number ${i} about the subject [1].`);
     }
   });
 });
@@ -409,7 +441,7 @@ describe("silence from the judge is not a judgement", () => {
 // A refusal that names only part of a sentence must not be applied in part. The
 // first version of this script matched the clipped prefix with `includes` -
 // which is true, because the prefix IS in the line - and then removed it with
-// `replace`, leaving "no surviving minute book records at all.[2]" standing on
+// `replace`, leaving "no surviving minute book records at all [2]." standing on
 // its own in a body that had just been approved.
 describe("a refusal that names only a prefix of the sentence is not half-applied", () => {
   // The clip falls mid-word - "a decision no surviv" | "ing minute book..." - so
@@ -522,5 +554,63 @@ describe("a failing verdict with no readable refusals is held, not passed", () =
   it("CONTROL: a passing verdict with no rows is still passed through and stamped", () => {
     expect(out.clean!.body).toBe(bodies.clean);
     expect((out.clean as { judgedBodyHash?: string }).judgedBodyHash).toBeTruthy();
+  });
+});
+
+// The refusal as the pipeline really records it: markers stripped. Nothing else
+// in this file used that form, which is why the script shipped unable to prune a
+// single real refusal.
+describe("a refusal recorded without its citation markers still matches the body", () => {
+  const RECORDED = S.false1.replace(/\[\d+\]/g, "").replace(/\s+\./, " .");
+
+  it("CONTROL: the recorded form is not the body's text", () => {
+    expect(RECORDED).not.toBe(S.false1);
+    expect(bodies.stripped).not.toContain(RECORDED);
+    expect(bodies.stripped).toContain(S.false1);
+  });
+
+  it("removes the sentence the judge refused", () => {
+    expect(out.stripped!.body).not.toContain("overseen by Burgess");
+  });
+
+  it("removes the marker with it, leaving no orphan citation", () => {
+    expect(out.stripped!.body).not.toMatch(/\s\[1\]\.\s*$/);
+    expect(out.stripped!.body.trim().endsWith(S.true3)).toBe(true);
+  });
+
+  it("keeps the supported sentences", () => {
+    for (const x of [S.true1, S.true2, S.true3]) expect(out.stripped!.body).toContain(x);
+  });
+
+  it("reports it as removed, not as unmatched", () => {
+    const rows = report.filter((r) => r.slug === "stripped");
+    expect(rows.map((r) => r.verdict)).toContain("removed");
+    expect(rows.map((r) => r.verdict)).not.toContain("refusal did not match the body");
+  });
+});
+
+// Two more the mutation round asked for: dropping the lower-casing and matching
+// a refusal against a heading both left every pin above green.
+describe("matching is case-insensitive, and never cuts a heading", () => {
+  it("removes a sentence the judge reported back in a different case", () => {
+    expect(out.casing!.body).not.toContain("overseen by Burgess");
+    for (const x of [S.true1, S.true2, S.true3]) expect(out.casing!.body).toContain(x);
+  });
+
+  it("CONTROL: the recorded refusal really is in a different case", () => {
+    expect(S.false1.toUpperCase()).not.toBe(S.false1);
+  });
+
+  it("cuts the sentence in the prose and leaves the heading standing", () => {
+    expect(out.heading!.body).toContain(`## ${HEADING_TEXT}`);
+    const prose = out.heading!.body.split("\n").filter((l) => !l.startsWith("#")).join(" ");
+    expect(prose).not.toContain(HEADING_TEXT);
+    expect(prose).toContain(S.true2);
+    expect(prose).toContain(S.true3);
+  });
+
+  it("CONTROL: the heading text is long enough to be read as a sentence", () => {
+    expect(HEADING_TEXT.replace(/\[\d+\]/, "").split(/\s+/).filter(Boolean).length)
+      .toBeGreaterThan(8);
   });
 });

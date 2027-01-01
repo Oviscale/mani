@@ -1,6 +1,6 @@
 1: YES
 2: YES
 3: YES
-4: NO - **does not mention India as a location for exhibitions**
+4: YES
 5: YES
 6: YES

@@ -38,50 +38,50 @@ const MUTANTS = [
   ["GEMINI invert the share ratio", (s) => s.replace("refused * MAX_DEN > total * MAX_NUM", "refused * MAX_NUM > total * MAX_DEN")],
   ["GEMINI count the heading as its own section content", (s) => s.replace("    const rest = lines.slice(i + 1);", "    const rest = lines.slice(i);")],
   ["GEMINI split the body on blank lines instead of lines", (s) => s.replace('let lines = entry.body.split("\\n");', 'let lines = entry.body.split("\\n\\n");')],
+  ["stop ignoring the citation markers when matching a refusal", (s) => s.replace(
+    '    .replace(/\\[[\\d,\\s]+\\]/g, " ")\n', "")],
+  ["compare the refusal case-sensitively", (s) => s.replace("    .toLowerCase();", "    ;")],
+  ["match a refusal against a heading as well as a sentence", (s) => s.replace(
+    "    if (/^#{1,6}\\s/.test(line)) return;", "")],
   // Restated on 1 January 2027: the line this mutant named was replaced by the
   // whole-sentence guard, so as written it no longer applied. A stale mutation
   // scores as a kill it never earned. It now reintroduces the exact defect the
   // guard was added for - a substring match.
-  ["GEMINI treat a substring as a match", (s) => s.replace("const i = lines.findIndex((l) => wholeSentenceAt(l, r.sentence) !== -1);", "const i = lines.findIndex((l) => l.includes(r.sentence));")],
-  ["GEMINI replace the refused sentence with itself", (s) => s.replace('lines[i].replace(r.sentence, "")', "lines[i].replace(r.sentence, r.sentence)")],
+  ["GEMINI treat a substring as a match", (s) => s.replace(
+    "    const hit = bodySentences.find((b) => b.norm === want);",
+    "    const hit = bodySentences.find((b) => b.norm.includes(want));")],
+  ["GEMINI replace the refused sentence with itself", (s) => s.replace(
+    'lines[hit.at].replace(hit.raw, "")', "lines[hit.at].replace(hit.raw, hit.raw)")],
   ["GEMINI write the judged payload instead of the prose", (s) => s.replace("writeFileSync(OUT, JSON.stringify(prose));", "writeFileSync(OUT, JSON.stringify(judged));")],
   // groq (openai/gpt-oss-120b), 1 January 2027, asked for six silent fail-open
-  // mutations against the whole-sentence guard:
-  ["GROQ loosen the partial finder to OR", (s) => s.replace(
-    "&& !lines1(entry.body).some((l) => wholeSentenceAt(l, r.sentence) !== -1));",
-    "|| !lines1(entry.body).some((l) => wholeSentenceAt(l, r.sentence) !== -1));")],
-  ["GROQ drop the negation on the whole-sentence test", (s) => s.replace(
-    "&& !lines1(entry.body).some((l) => wholeSentenceAt(l, r.sentence) !== -1));",
-    "&& lines1(entry.body).some((l) => wholeSentenceAt(l, r.sentence) !== -1));")],
-  ["GROQ invert the sentinel in the partial finder", (s) => s.replace(
-    "&& !lines1(entry.body).some((l) => wholeSentenceAt(l, r.sentence) !== -1));",
-    "&& !lines1(entry.body).some((l) => wholeSentenceAt(l, r.sentence) === -1));")],
+  // mutations against the whole-sentence guard. All six named source that was
+  // replaced on the same day by the marker-insensitive matcher, so they are
+  // restated below against the matcher rather than left naming text that is gone:
+  // a mutant that no longer applies scores as a kill it never earned.
+  ["GROQ drop the partial guard entirely", (s) => s.replace(
+    "  if (partial) {", "  if (false) {")],
+  ["GROQ negate the exact-match test in the partial finder", (s) => s.replace(
+    "    return !bodySentences.some((b) => b.norm === want)",
+    "    return bodySentences.some((b) => b.norm === want)")],
+  // SURVIVES, justified as equivalent: the clause is reached only when no body
+  // sentence matches exactly - `!some(b.norm === want)` guards it - so a
+  // `startsWith` hit whose norm EQUALS want cannot exist at that point. The two
+  // forms cannot differ on any input. Kept so the judgement is visible.
+  ["GROQ let a prefix equal to the whole sentence count as partial", (s) => s.replace(
+    "b.norm.startsWith(want) && b.norm !== want", "b.norm.startsWith(want)")],
+  ["GROQ misname the field the finder reads", (s) => s.replace(
+    "  const partial = refused.find((r) => {\n    const want = normForMatch(r.sentence);",
+    "  const partial = refused.find((r) => {\n    const want = normForMatch(r.sentenc);")],
   ["let a failing verdict with no readable refusals through", (s) => s.replace(
     'if (refused.length === 0 && v.verdict !== "pass") {', "if (false) {")],
   ["read the capped pre-2.4 field as if it were the whole list", (s) => s.replace(
     "  const all = v.refusedSentences ?? [];", "  const all = v.refusedSentences ?? v.refusedExamples ?? [];")],
   ["treat any verdict string as a pass for the empty-list test", (s) => s.replace(
     'if (refused.length === 0 && v.verdict !== "pass") {', 'if (refused.length === 0 && v.verdict === "never") {')],
-  // SURVIVES, and is justified as equivalent: wholeSentenceAt returns a number
-  // on every path (indexOf's result, or the literal -1), so `!= -1` and
-  // `!== -1` cannot differ. No input distinguishes them. Kept in the list so the
-  // judgement is visible rather than quietly dropped.
-  ["GROQ loose-equal the sentinel instead of strict", (s) => s.replace(
-    "&& !lines1(entry.body).some((l) => wholeSentenceAt(l, r.sentence) !== -1));",
-    "&& !lines1(entry.body).some((l) => wholeSentenceAt(l, r.sentence) != -1));")],
-  ["GROQ require every line to contain the refusal", (s) => s.replace(
-    "const partial = refused.find((r) => lines1(entry.body).some((l) => l.includes(r.sentence))",
-    "const partial = refused.find((r) => lines1(entry.body).every((l) => l.includes(r.sentence))")],
-  ["GROQ misname the field the finder reads", (s) => s.replace(
-    "const partial = refused.find((r) => lines1(entry.body).some((l) => l.includes(r.sentence))",
-    "const partial = refused.find((r) => lines1(entry.body).some((l) => l.includes(r.sentenc))")],
-  // This harness's own, on the boundary arithmetic inside wholeSentenceAt:
-  ["stop checking the character after the match", (s) => s.replace(
-    "return /\\s/.test(before) && /\\s/.test(after) ? at : -1;",
-    "return /\\s/.test(before) ? at : -1;")],
-  ["read one character past the end of the line", (s) => s.replace(
-    "const after = at + text.length >= line.length ? \" \" : line[at + text.length];",
-    "const after = at + text.length > line.length ? \" \" : line[at + text.length];")],
+  // This harness's own:
+  ["accept a refusal that is a prefix of a body sentence", (s) => s.replace(
+    "      && bodySentences.some((b) => b.norm.startsWith(want) && b.norm !== want);",
+    "      && false;")],
 ];
 
 // Nothing is scored until the pin passes against the unmutated file.

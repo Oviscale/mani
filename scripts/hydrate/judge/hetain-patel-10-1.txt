@@ -76,29 +76,34 @@ Best International Film awarded by Kino Der Kunst in Munich, Germany, 2020
 == References ==
 
 === SOURCE B ===
-British Sign Language (BSL) is a sign language used in the United Kingdom and is the first or preferred language among the deaf community in the UK. Based on the percentage of people who reported 'using British Sign Language at home' on the 2011 Scottish Census, the British Deaf Association estimates there are 151,000 BSL users in the UK, of whom 87,000 are deaf. People who are not deaf may also use BSL, as hearing relatives of deaf people, sign language interpreters or as a result of other contact with the British Deaf community. The language makes use of space and involves movement of the hands, body, face and head.
+TED Conferences, LLC (Technology, Entertainment, Design) is an American-Canadian nonprofit media organization that posts international talks online for free distribution under the slogan "Ideas Change Everything" (previously "Ideas Worth Spreading"). It was founded by Richard Saul Wurman and Harry Marks in February 1984 at a technology conference, in which Mickey Schulhof gave a demo of the compact disc that was invented in October 1982. Its main conference has been held annually since 1990. It covers many topics—from science to literature to business to global issues—in more than 100 languages.
+TED's early emphasis was on technology and design, consistent with its Silicon Valley origins. It later broadened to include scientific, cultural, political, humanitarian, and academic topics. It has been curated by Chris Anderson, a British-American businessman, through the non-profit TED Foundation since July 2019 (originally by the non-profit Sapling Foundation).
+The main TED conference has been held annually in Vancouver, British Columbia, Canada, at the Vancouver Convention Centre since 2014. The first conferences from 1984 (TED1) through 2008 (TED2008) were held at the Monterey Conference Center in Monterey, California. From 2009 to 2014, it was held in Long Beach, California, United States. TED events are also held throughout North America and in Europe, Asia, and Africa, offering live streaming of the talks. TED returned to Monterey in 2021 with TEDMonterey. The talks address a wide range of topics within the research and practice of science and culture, often through storytelling.
+TED conferences are invitation-only events with an admission of $6,000.
+
+Since June 2006, TED Talks had been offered for online streaming. By June 2011, TED Talks' combined viewing figures surpassed 500 million.
 
 === SOURCE C ===
-Bolton (  BOHL-tən, locally  BOH-tən) is a town in Greater Manchester in England. In the foothills of the West Pennine Moors, Bolton is between Manchester, Blackburn, Wigan, Bury and Salford. It is surrounded by several towns and villages that form the wider borough, of which Bolton is the administrative centre. The town is within the historic county boundaries of Lancashire.
-A former mill town, Bolton has been a centre for textile production since the 14th century when Flemish weavers settled in the area, introducing a wool and cotton-weaving tradition. It was a 19th-century boomtown, development largely coincided with the introduction of textile manufacture during the Industrial Revolution. At its peak in 1929, its 216 cotton mills and 26 bleaching and dyeing works made it one of the largest and most productive centres of cotton spinning in the world. The British cotton industry declined sharply after the First World War and, by the 1980s, cotton manufacture had virtually ceased in the town.
-The town has a population of 184,073, whilst the wider metropolitan borough has a population of 296,169. Bolton originated as a small settlement in the moorland known as Bolton le Moors. In the English Civil War, the town was a Parliamentarian outpost in 1644 in a staunchly Royalist region and, as a result, the Royalist Prince Rupert of the Rhine led the 1644 storming of Bolton of 3,000 Royalist troops, which is also referred to as The Bolton Massacre, with 1,600 residents perished and 700 were taken prisoner.
-Bolton Wanderers football club now play home games at the Toughsheet Community Stadium in Horwich. Cultural interests include the Octagon Theatre and the Bolton Museum and Art Gallery, as well as one of the earliest public libraries established after the Public Libraries Act 1850.
-Bolton is of high strategic importance, being the location of missile production for the Ministry of Defence through the MBDA facility at Over Hulton.
+Edinburgh is the capital city of Scotland and one of its 32 council areas. It is located in southeast Scotland and is bounded to the north by the Firth of Forth and to the south by the Pentland Hills. Edinburgh had a population of
+506,520 in 2020, making it the second-most-populous city in Scotland (behind Glasgow) and the seventh-most-populous in the United Kingdom. The wider metropolitan area had a population of 912,490 in the same year.
+Recognised as the capital of Scotland since at least the 15th century, Edinburgh is the seat of the Scottish Government, the Scottish Parliament, the highest courts in Scotland, and the Palace of Holyroodhouse, the official residence of the British monarch in Scotland. It is also the annual venue of the General Assembly of the Church of Scotland. The city has long been a centre of education, particularly in the fields of medicine, Scottish law, literature, philosophy, the sciences and engineering. The University of Edinburgh was founded in 1582 and is now one of four universities in the city. The financial centre of Scotland, Edinburgh was ranked as the second-largest financial centre in the United Kingdom, the fourth-largest in Europe, and the thirteenth-largest in the world in the Global Financial Centres Index in 2020.
+The city is a cultural centre, and is the home of institutions including the National Museum of Scotland, the National Library of Scotland, and the Scottish National Gallery. The city is also known for the Edinburgh International Festival and the Fringe, the latter being the world's largest annual international arts festival. Historic sites in Edinburgh include Edinburgh Castle, the Palace of Holyroodhouse, St Giles' Cathedral, Greyfriars Kirk, Canongate Kirk and the extensive Georgian New Town built in the 18th and 19th centuries. The Old Town and the New Town are together listed as a World Heritage Site by UNESCO, and the site has been managed by Edinburgh World Heritage since 1999. The city's historical and cultural attractions have made it Britain's second-most-visited tourist destination, attracting 5.3 million visits, including 2.4 million from overseas, in 2023.
+Edinburgh is governed by the City of Edinburgh Council, a unitary authority. The City of Edinburgh council area had an estimated population of 531,370 in 2025, and includes outlying towns and villages. The city is in the Lothian region and was historically part of the shire of Midlothian (also called Edinburghshire).
 
 --- 1 (source A) ---
-CLAIM: Nottingham Creative Business of the Year was awarded in 2008 .
+CLAIM: Patel received a BA Hons Fine Art in 2003 from Nottingham Trent University .
 
 --- 2 (source B) ---
-CLAIM: British Sign Language is a sign language used in the United Kingdom .
+CLAIM: TED Conferences, LLC (Technology, Entertainment, Design) is an American-Canadian nonprofit media organization .
 
---- 3 (source C) ---
-CLAIM: Bolton is a town in Greater Manchester in England .
+--- 3 (source B) ---
+CLAIM: It posts international talks online for free distribution under the slogan "Ideas Change Everything" .
 
---- 4 (source C) ---
-CLAIM: In the foothills of the West Pennine Moors, Bolton is between Manchester, Blackburn, Wigan, Bury and Salford .
+--- 4 (source A) ---
+CLAIM: Patel made his debut at the TED Global conference in Edinburgh in 2013 .
 
---- 5 (source A) ---
-CLAIM: Patel was born and raised in a working class British Gujarati Asian household in Bolton, England .
+--- 5 (source C) ---
+CLAIM: Edinburgh is the capital city of Scotland and one of its 32 council areas .
 
---- 6 (source A) ---
-CLAIM: Lagan was shown at Bolton Museum and Art Gallery, UK, in 2004 .
+--- 6 (source C) ---
+CLAIM: It is located in southeast Scotland .

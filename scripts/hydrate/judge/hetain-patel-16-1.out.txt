@@ -3,4 +3,4 @@
 3: YES
 4: YES
 5: YES
-6: YES
+6: NO - *Source does not state the year of exhibition*

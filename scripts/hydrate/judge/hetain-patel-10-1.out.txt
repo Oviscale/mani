@@ -3,4 +3,4 @@
 3: YES
 4: YES
 5: YES
-6: NO - *Lagan was exhibited in 2004, not shown at the museum in that year*
+6: YES

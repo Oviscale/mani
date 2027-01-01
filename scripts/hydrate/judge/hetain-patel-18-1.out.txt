@@ -3,4 +3,4 @@
 3: YES
 4: YES
 5: YES
-6: YES
+6: NO - *population figure is approximate and not exact*
