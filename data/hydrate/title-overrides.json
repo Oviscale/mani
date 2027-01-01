@@ -1,0 +1,31 @@
+{
+  "_why": "The worklist reads each entity's Wikipedia title from its own source column. Fifteen entities had no title or the wrong one, so they were never fetched or were fetched against an article about something else. Each override below was resolved on 2027-01-01 by fetching the article's intro extract and reading its first sentence, which is quoted as the justification. An override supplies a title; it does not bypass the subject gate, the citation rule, the validator or the judge, all of which still run.",
+  "overrides": [
+    { "slug": "ahmed-iqbal-ullah-race-centre", "title": "Ahmed Iqbal Ullah Race Relations Resource Centre", "because": "The Ahmed Iqbal Ullah Race Relations Resource Centre is \"one of Europe's leading specialist libraries on migration, race and ethnicity\" open to members of the public, students and researchers." },
+    { "slug": "cheetham-hill", "title": "Cheetham, Manchester", "because": "Cheetham is an inner-city area and electoral ward of Manchester, England, which in 2011 had a population of 22,562." },
+    { "slug": "mancunian-words", "title": "Manchester dialect", "because": "Manchester dialect or Manchester English, known informally as Mancunian or Manc, is the English accent and dialect variations native to Manchester and some of the Greater Manchester area of England." },
+    { "slug": "manchester-city-2012-title", "title": "2011-12 Manchester City F.C. season", "because": "The 2011-12 season was Manchester City Football Club's 110th season of competitive football, 83rd season in the top flight of English football and 15th season in the Premier League." },
+    { "slug": "manchester-city-2023-treble", "title": "2022-23 Manchester City F.C. season", "because": "The 2022-23 season was the 128th season in the existence of Manchester City Football Club and their 21st consecutive season in the top flight of English football." },
+    { "slug": "manchester-united-1999-treble", "title": "1998-99 Manchester United F.C. season", "because": "The 1998-99 season was Manchester United Football Club's seventh season in the FA Premier League and their 24th consecutive season in the top division of English football." },
+    { "slug": "oldham-1991-promotion", "title": "1990-91 Oldham Athletic A.F.C. season", "because": "During the 1990-91 English football season, Oldham Athletic A.F.C. competed in the Football League Second Division." },
+    { "slug": "wigan-2013-fa-cup", "title": "2012-13 Wigan Athletic F.C. season", "because": "The 2012-13 season was Wigan Athletic's eighth consecutive season in the Premier League." },
+    { "slug": "rolls-royce", "title": "Rolls-Royce Limited", "because": "Rolls-Royce Limited was a British luxury car and later an aero-engine manufacturing business established in 1904 in Manchester by the partnership of Charles Rolls and Henry Royce." },
+    { "slug": "alan-turing", "title": "Alan Turing", "because": "Alan Mathison Turing (23 June 1912 - 7 June 1954) was an English mathematician and logician widely regarded as the father of theoretical computer science." },
+    { "slug": "factory-records", "title": "Factory Records", "because": "Factory Records was a Manchester-based British independent record label founded in 1978 by Tony Wilson and Alan Erasmus." },
+    { "slug": "joy-division", "title": "Joy Division", "because": "Joy Division were an English rock band formed in Salford in 1976." },
+    { "slug": "new-order", "title": "New Order (band)", "because": "New Order are an English rock band formed in Manchester in 1980 by vocalist, guitarist and keyboardist Bernard Sumner, bassist Peter Hook, and drummer Stephen Morris. \"New Order\" alone is a disambiguation page." },
+    { "slug": "the-baby", "title": "Manchester Baby", "because": "The Manchester Baby, also called the Small-Scale Experimental Machine (SSEM), was the first electronic stored-program computer. Built at the Victoria University of Manchester, it first ran on 21 June 1948." },
+    { "slug": "tony-wilson", "title": "Tony Wilson", "because": "Anthony Howard Wilson (20 February 1950 - 10 August 2007) was a British record label owner, radio and television presenter, nightclub manager and impresario, and a journalist for Granada Television, the BBC and Channel 4." }
+  ],
+  "_held": [
+    { "slug": "ancoats-mills", "offered": "Ancoats", "why_held": "The article is about the district, not its mills. No article is about the mills themselves; Brunswick Mill and Royal Mill are single buildings." },
+    { "slug": "bolton-uefa-cup-2005", "offered": "2004-05 Bolton Wanderers F.C. season", "why_held": "The right container for a UEFA Cup run, but the fetched intro does not mention the UEFA Cup and the body was not read." },
+    { "slug": "fifth-pan-african-congress", "offered": "Pan-African Congress", "why_held": "The article covers the whole congress series; its intro does not mention Manchester or 1945. A parent article, not this subject." }
+  ],
+  "_none": [
+    "abasindi-co-operative", "ada-phillips", "arawak-walton-housing-association", "art-and-letters",
+    "engineering", "greater-manchester-bangladesh-association", "kath-locke-centre", "locita-brandy",
+    "manchester-black-women-s-co-operative", "new-international-club", "niamos-centre", "owt",
+    "red-commemorative-plaque-1945-congress", "roots-festival", "toad-lane", "windrush-millennium-centre"
+  ]
+}
