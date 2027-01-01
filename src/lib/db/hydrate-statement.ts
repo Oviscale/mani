@@ -38,6 +38,8 @@ export function buildHydrateStatement(write: HydrateWrite): HydrateStatement {
     { column: "gallery", value: JSON.stringify(write.gallery), cast: "jsonb" },
   ];
 
+  let unresolvedSize = false;
+
   const lead = write.lead;
   if (lead) {
     assignments.push(
@@ -50,8 +52,7 @@ export function buildHydrateStatement(write: HydrateWrite): HydrateStatement {
     );
     // The intrinsic size decides whether the hero crops the image or shows it
     // whole (src/lib/media/hero-fit.ts). Both columns are written or neither is:
-    // a width with no height cannot produce an upscale factor, and naming a column
-    // with null would erase a size a backfill had already resolved. Non-positive
+    // a width with no height cannot produce an upscale factor. Non-positive
     // values are dropped because entities_media_dims_chk would reject the whole
     // transaction.
     const usableDim = (n: unknown): n is number => typeof n === "number" && Number.isFinite(n) && n > 0;
@@ -60,6 +61,14 @@ export function buildHydrateStatement(write: HydrateWrite): HydrateStatement {
         { column: "media_width", value: lead.width },
         { column: "media_height", value: lead.height },
       );
+    } else {
+      // The size did not resolve. Leaving the columns unnamed kept whatever was
+      // there, which is right for the same image - a backfill may already have
+      // resolved it - and wrong for a replacement, where the PREVIOUS image's size
+      // stayed standing behind a new media_url and heroFit scaled against an image
+      // that is no longer on the page. So null them if and only if the url moves.
+      // entities.<col> on the right of SET reads the row's old value.
+      unresolvedSize = true;
     }
   }
 
@@ -75,6 +84,15 @@ export function buildHydrateStatement(write: HydrateWrite): HydrateStatement {
     params.push(a.value);
     return `${a.column} = $${params.length}${a.cast ? `::${a.cast}` : ""}`;
   });
+  // Each guard carries its own parameter rather than reusing media_url's, so the
+  // invariant the controls check - one parameter per placeholder, each used once -
+  // still holds and no index has to be reasoned about.
+  if (lead && unresolvedSize) {
+    for (const column of ["media_width", "media_height"] as const) {
+      params.push(lead.url);
+      sets.push(`${column} = case when entities.media_url is distinct from $${params.length} then null else entities.${column} end`);
+    }
+  }
   sets.push("hydrated_at = now()");
   if (lead) sets.push("media_state = 'approved'");
 

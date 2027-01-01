@@ -170,13 +170,22 @@ describe("a lead image's intrinsic size survives the gallery review", () => {
     expect(pairs.media_height).toBe(960);
   });
 
-  it("CONTROL a gallery with no size still publishes, naming neither column", () => {
+  it("CONTROL a gallery with no size still publishes, writing no size of its own", () => {
     // The control that matters: the size is an addition, not a new requirement.
     // If this row ever fails, the change has started rejecting good images.
     const built = buildWriteFor(withGallery([image]));
     expect(built.hasImage).toBe(true);
     expect(built.statement.sql).toContain("media_url");
-    expect(built.statement.sql).not.toMatch(/media_width/);
-    expect(built.statement.sql).not.toMatch(/media_height/);
+    // Both columns are named, but only to clear a size belonging to a DIFFERENT
+    // image; no dimension value is written and the same image keeps whatever a
+    // backfill resolved. See hydrate-statement.test.ts for the guard itself.
+    expect(built.statement.sql).toContain("else entities.media_width end");
+    expect(built.statement.sql).toContain("else entities.media_height end");
+    const pairs: Record<string, unknown> = {};
+    for (const m of built.statement.sql.matchAll(/(\w+)\s*=\s*\$(\d+)/g)) {
+      pairs[m[1]!] = built.statement.params[Number(m[2]) - 1];
+    }
+    expect(pairs.media_width).toBeUndefined();
+    expect(pairs.media_height).toBeUndefined();
   });
 });

@@ -37,11 +37,22 @@ function placeholders(sql: string): number[] {
 
 describe("buildHydrateStatement", () => {
   it("with a lead image and facts, writes eleven parameters with facts last", () => {
+    // LEAD carries no intrinsic size, so two more parameters follow the eleven:
+    // one for each url guard that clears a stale media_width/media_height.
     const { sql, params } = buildHydrateStatement(write());
-    expect(params).toHaveLength(11);
-    expect(placeholders(sql)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]);
+    expect(params).toHaveLength(13);
+    expect(placeholders(sql)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]);
     expect(sql).toMatch(/facts = \$11::jsonb/);
     expect(sql).toContain("media_state = 'approved'");
+  });
+
+  it("with a lead image whose size resolved, the eleven parameters stand alone", () => {
+    // The same write with a resolved size takes no guard, so media_width and
+    // media_height are the twelfth and thirteenth VALUES rather than two guards.
+    const { sql, params } = buildHydrateStatement(write({ lead: { ...LEAD, width: 1280, height: 960 } }));
+    expect(params).toHaveLength(13);
+    expect(placeholders(sql)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]);
+    expect(columnParams(sql, params).media_width).toBe(1280);
   });
 
   it("without a lead image, facts take the fifth parameter and no media column is touched", () => {
@@ -55,7 +66,7 @@ describe("buildHydrateStatement", () => {
   it("with the facts column gated off, never names the column, with or without a lead", () => {
     const withLead = buildHydrateStatement(write({ factsColumnAvailable: false }));
     expect(withLead.sql).not.toContain("facts");
-    expect(withLead.params).toHaveLength(10);
+    expect(withLead.params).toHaveLength(12);
     const bare = buildHydrateStatement(write({ factsColumnAvailable: false, lead: null }));
     expect(bare.sql).not.toContain("facts");
     expect(bare.params).toHaveLength(4);
@@ -64,7 +75,7 @@ describe("buildHydrateStatement", () => {
   it("leaves the facts column alone when the entry has no facts, rather than writing an empty list over it", () => {
     const { sql, params } = buildHydrateStatement(write({ facts: [] }));
     expect(sql).not.toContain("facts");
-    expect(params).toHaveLength(10);
+    expect(params).toHaveLength(12);
   });
 
   it("CONTROL every named column lines up with the parameter that carries its value", () => {
@@ -135,12 +146,35 @@ describe("the lead image's intrinsic size reaches the database", () => {
     expect(cols.media_height).toBe(960);
   });
 
-  it("omits both columns when the lead has no size, rather than writing null over a known one", () => {
+  it("writes no guard at all when the size did resolve", () => {
+    const { sql } = buildHydrateStatement(write({ lead: { ...LEAD, width: 1280, height: 960 } }));
+    expect(sql).not.toContain("case when");
+  });
+
+  it("clears a stale size when the lead image is replaced by one whose size did not resolve", () => {
+    // The defect this pins: the previous image's media_width/media_height stayed
+    // standing behind a NEW media_url, so heroFit computed an upscale factor for
+    // an image that is no longer on the page - a confident wrong answer where the
+    // honest one is "unknown". Both columns are nulled if and only if the stored
+    // url differs from the one being written.
+    const { sql, params } = buildHydrateStatement(write({ lead: LEAD }));
+    for (const col of ["media_width", "media_height"] as const) {
+      const m = sql.match(
+        new RegExp(`${col} = case when entities\\.media_url is distinct from \\$(\\d+) then null else entities\\.${col} end`),
+      );
+      expect(m, `${col} is not guarded on a url change`).not.toBeNull();
+      // The guard must compare against the url this statement writes, not some
+      // other parameter that happens to sit at that index.
+      expect(params[Number(m![1]) - 1]).toBe(LEAD.url);
+    }
+  });
+
+  it("keeps a resolved size for the same image, because the guard falls through to the stored value", () => {
+    // A backfilled row already holds a correct size for this exact url. The else
+    // arm is what stops the same statement erasing it.
     const { sql } = buildHydrateStatement(write({ lead: LEAD }));
-    // A backfilled row already holds a correct size. An UPDATE naming the column
-    // with null would erase it, so the column must not appear at all.
-    expect(sql).not.toMatch(/media_width/);
-    expect(sql).not.toMatch(/media_height/);
+    expect(sql).toContain("else entities.media_width end");
+    expect(sql).toContain("else entities.media_height end");
   });
 
   it("omits both columns when there is no lead image at all", () => {
@@ -149,21 +183,33 @@ describe("the lead image's intrinsic size reaches the database", () => {
     expect(sql).not.toMatch(/media_height/);
   });
 
-  it("writes neither column when only one dimension is known", () => {
+  it("writes neither column's value when only one dimension is known", () => {
     // A width with no height cannot produce an upscale factor, so storing half a
-    // pair buys nothing and a partial row reads as if the size were resolved.
-    const onlyWidth = buildHydrateStatement(write({ lead: { ...LEAD, width: 1280 } }));
-    expect(onlyWidth.sql).not.toMatch(/media_width/);
-    const onlyHeight = buildHydrateStatement(write({ lead: { ...LEAD, height: 960 } }));
-    expect(onlyHeight.sql).not.toMatch(/media_height/);
+    // pair buys nothing and a partial row reads as if the size were resolved. The
+    // pair is unresolved, so both columns take the url guard instead of a value.
+    for (const half of [{ width: 1280 }, { height: 960 }]) {
+      const { sql, params } = buildHydrateStatement(write({ lead: { ...LEAD, ...half } }));
+      const cols = columnParams(sql, params);
+      expect(cols.media_width).toBeUndefined();
+      expect(cols.media_height).toBeUndefined();
+      expect(sql).toContain("else entities.media_width end");
+      expect(params).not.toContain(1280);
+      expect(params).not.toContain(960);
+    }
   });
 
   it("refuses a zero or negative dimension rather than storing it", () => {
     // entities_media_dims_chk (migration 009) rejects these at the database, which
-    // would fail the whole hydrate transaction. Drop them here instead.
-    const zero = buildHydrateStatement(write({ lead: { ...LEAD, width: 0, height: 960 } }));
-    expect(zero.sql).not.toMatch(/media_width/);
-    const negative = buildHydrateStatement(write({ lead: { ...LEAD, width: 1280, height: -5 } }));
-    expect(negative.sql).not.toMatch(/media_height/);
+    // would fail the whole hydrate transaction. Drop them here instead - and since
+    // that leaves the size unresolved, the url guard applies.
+    for (const bad of [{ width: 0, height: 960 }, { width: 1280, height: -5 }]) {
+      const { sql, params } = buildHydrateStatement(write({ lead: { ...LEAD, ...bad } }));
+      const cols = columnParams(sql, params);
+      expect(cols.media_width).toBeUndefined();
+      expect(cols.media_height).toBeUndefined();
+      expect(params).not.toContain(0);
+      expect(params).not.toContain(-5);
+      expect(sql).toContain("else entities.media_height end");
+    }
   });
 });
