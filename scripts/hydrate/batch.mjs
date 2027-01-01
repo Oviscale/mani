@@ -10,6 +10,8 @@
 //   5. rewrite what STILL fails, telling the model exactly what (repair-prose)
 //   6. correct and prune the rewrite, because it can reintroduce the same slips
 //   7. validate again, and list what clears
+//   8. with --judged <file>, delete the sentences the judge refused
+//      (prune-judged) and validate once more
 //
 // Step 5 is the only one that calls a model, and after steps 2 and 3 it is needed
 // for a minority of entries: on the first 34 bodies the deterministic steps alone
@@ -17,7 +19,13 @@
 // one moves a marker onto the page that demonstrably carries the claim, the other
 // deletes a sentence outright rather than rewriting it.
 //
+// Step 8 is off unless a judged file is named. The judge itself is a separate
+// command (judge-prose.mjs) because it calls a model; batch.mjs only acts on a
+// verdict that already exists, and prune-judged refuses a verdict whose body hash
+// does not match the body it is handed.
+//
 //   doppler run ... -- node batch.mjs <batch-name> [--no-repair] [--limit N]
+//                                     [--judged <judged.json>]
 import { fileURLToPath } from "node:url";
 import { execFileSync } from "node:child_process";
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
@@ -75,6 +83,15 @@ if (!NO_REPAIR && report.some((r) => !clears(r))) {
   // ---- 7. validate again ----
   console.log(run("validate-prose.mjs", [at(`${NAME}-fixed.json`), at(`${NAME}-report.json`)]).trim());
   report = JSON.parse(readFileSync(at(`${NAME}-report.json`), "utf8"));
+}
+
+// ---- 8. act on the judge's refusals ----
+const JUDGED = flag("--judged");
+if (JUDGED) {
+  console.log(run("prune-judged.mjs", [at(`${NAME}-fixed.json`), JUDGED, at(`${NAME}-fixed.json`), "--report", at(`${NAME}-judge-pruned.json`)]).trim());
+  console.log(run("validate-prose.mjs", [at(`${NAME}-fixed.json`), at(`${NAME}-report.json`)]).trim());
+  report = JSON.parse(readFileSync(at(`${NAME}-report.json`), "utf8"));
+  console.log(`after the judge's refusals: ${report.filter(clears).length} of ${report.length} clear every lexical check`);
 }
 
 const ready = report.filter(clears).map((r) => r.slug);

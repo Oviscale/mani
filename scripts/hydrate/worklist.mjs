@@ -1,8 +1,7 @@
 // READ ONLY. Builds the hydration worklist from production: every published node,
 // its deficiencies, and the Wikipedia title it already cites.
 import { writeFileSync } from "node:fs";
-import { pathToFileURL } from "node:url";
-const { neon } = await import(pathToFileURL(process.cwd() + "/node_modules/@neondatabase/serverless/index.mjs").href);
+const { neon } = await import("@neondatabase/serverless");
 const sql = neon(process.env.DATABASE_URL);
 const OUT = process.argv[2];
 

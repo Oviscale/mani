@@ -24,9 +24,15 @@
 //   node validate-prose.mjs <prose.json> <report.json>
 import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync } from "node:fs";
-import { pathToFileURL } from "node:url";
+import { pathToFileURL, fileURLToPath } from "node:url";
 
-const { gradeHydration } = await import(pathToFileURL(process.cwd() + "/src/lib/content/hydration-grade.ts").href);
+// Resolved from this file, not from the working directory. A caller runs these
+// scripts from wherever its data sits, and process.cwd() then points at a
+// directory with no src/ in it; fileURLToPath is used because
+// new URL(...).pathname leaves "Apps 2" percent-encoded on Windows.
+const { gradeHydration } = await import(
+  pathToFileURL(fileURLToPath(new URL("../../src/lib/content/hydration-grade.ts", import.meta.url))).href,
+);
 
 // Run the main block ONLY when this file is the entry point. It used to run
 // whenever the importing process happened to have a first argument, so

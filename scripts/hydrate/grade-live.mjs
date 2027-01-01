@@ -2,9 +2,12 @@
 // baseline is the documented standard (HYDRATION-PLAN-GROKIPEDIA-PARITY.md 6.1)
 // and not a number invented for this run.
 import { writeFileSync } from "node:fs";
-import { pathToFileURL } from "node:url";
-const { neon } = await import(pathToFileURL(process.cwd() + "/node_modules/@neondatabase/serverless/index.mjs").href);
-const { gradeHydration } = await import(pathToFileURL(process.cwd() + "/src/lib/content/hydration-grade.ts").href);
+import { pathToFileURL, fileURLToPath } from "node:url";
+// Resolved from this file, not the working directory - see validate-prose.mjs.
+const { neon } = await import("@neondatabase/serverless");
+const { gradeHydration } = await import(
+  pathToFileURL(fileURLToPath(new URL("../../src/lib/content/hydration-grade.ts", import.meta.url))).href,
+);
 
 const sql = neon(process.env.DATABASE_URL);
 const rows = await sql`

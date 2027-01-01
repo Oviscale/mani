@@ -1,7 +1,7 @@
 // Mutation testing for the judge's passage selection. A kill requires the
 // control's own FAIL line and its summary line, not merely a non-zero exit, and
 // the live file is compared by BYTES before and after.
-import { readFileSync, writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync, rmSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
@@ -79,6 +79,8 @@ for (const [why, apply] of MUTANTS) {
   } else { console.log(`SURVIVED     ${why}`); survived++; }
 }
 const after = sha(readFileSync(P));
+// The sidecar is only insurance for a run that is killed; a clean run removes it.
+if (before === after) rmSync(SIDECAR, { force: true });
 console.log(`\nlive file sha256 ${before.slice(0,16)} -> ${after.slice(0,16)} ${before === after ? "(restored, byte for byte)" : "(CHANGED)"}`);
 const equivalents = MUTANTS.filter(([why]) => why.startsWith("EQUIVALENT ")).length;
 console.log(`${MUTANTS.length} mutants, ${MUTANTS.length - survived - equivalents} killed, `

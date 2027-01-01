@@ -26,7 +26,7 @@ for (const file of files) {
   for (const v of Object.values(verdicts)) {
     const entry = prose.get(v.slug);
     if (!entry) continue;
-    for (const r of v.refusedExamples ?? []) {
+    for (const r of (v.refusedSentences ?? v.refusedExamples ?? []).slice(0, 5)) {
       // The judge saw the windowed passage, not the whole article. Show exactly
       // that, or the label is made against evidence the judge never had.
       const shown = (r.markers ?? [])

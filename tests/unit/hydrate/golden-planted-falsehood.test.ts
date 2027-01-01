@@ -81,7 +81,7 @@ function buildWith(judgeVerdictForFalseBody: "pass" | "fail") {
     [planted.slug]: {
       slug: planted.slug, bodyHash: hash(FALSE_BODY), verdict: judgeVerdictForFalseBody,
       refused: judgeVerdictForFalseBody === "fail" ? 1 : 0, sentences: 2,
-      refusedExamples: judgeVerdictForFalseBody === "fail"
+      refusedSentences: judgeVerdictForFalseBody === "fail"
         ? [{ sentence: FALSE_SENTENCE, ok: false, why: "no source says Burgess oversaw the production" }]
         : [],
     },

@@ -171,7 +171,11 @@ for (const [index, entry] of candidates.entries()) {
       writtenBy: entry.provider ?? null,
       sentences: verdicts.length,
       refused: refused.length,
-      refusedExamples: refused.slice(0, 5),
+      // Every refusal, not a sample. prune-judged.mjs deletes the refused
+      // sentences and keeps the entry, so a list of five would have silently
+      // published the other fifty-seven - on 1 January 2027 one entry came
+      // back with 62 refusals and this field held 5 of them.
+      refusedSentences: refused,
       verdict: verdicts.length > 0 && refused.length === 0 ? "pass" : "fail",
     };
   } catch (error) {
