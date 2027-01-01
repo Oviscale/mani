@@ -14,9 +14,9 @@
  },
  {
   "by": "gemini",
-  "why": "Includes excluded markers in the set pool instead of excluding them.",
-  "find": "for (let i = 1; i <= n; i += 1) if (!exclude.includes(i)) pool.push(i);",
-  "replace": "for (let i = 1; i <= n; i += 1) if (exclude.includes(i)) pool.push(i);"
+  "why": "Offers the refused set back, instead of skipping it (restated after the rule changed).",
+  "find": "      if (!same(set, refused)) tier.push(set);",
+  "replace": "      tier.push(set);"
  },
  {
   "by": "gemini",
@@ -72,5 +72,35 @@
   "why": "Truncates logged sentence snippets in the output log at 100 characters instead of 180.",
   "find": "claim.slice(0, 180)",
   "replace": "claim.slice(0, 100)"
+ },
+ {
+  "by": "gemini",
+  "why": "(new sets) Invert array length equality check in same function so arrays of equal length are considered not equal.",
+  "find": "a.length === b.length",
+  "replace": "a.length !== b.length"
+ },
+ {
+  "by": "gemini",
+  "why": "(new sets) Change loop bound from i <= n to i < n, excluding the last page from the pool.",
+  "find": "let i = 1; i <= n; i += 1",
+  "replace": "let i = 1; i < n; i += 1"
+ },
+ {
+  "by": "gemini",
+  "why": "(new sets) Invert check that excludes refused set, keeping only the refused set instead of skipping it.",
+  "find": "if (!same(set, refused)) tier.push(set);",
+  "replace": "if (same(set, refused)) tier.push(set);"
+ },
+ {
+  "by": "gemini",
+  "why": "(new sets) Reorder clean and reuse candidate sets, prioritizing sets with refused pages first.",
+  "find": "out.push(...clean, ...reuse);",
+  "replace": "out.push(...reuse, ...clean);"
+ },
+ {
+  "by": "gemini",
+  "why": "(new sets) Invert clean filter predicate so it requires elements to be in refused rather than avoiding refused pages.",
+  "find": "set.every((i) => !refused.includes(i))",
+  "replace": "set.every((i) => refused.includes(i))"
  }
 ]

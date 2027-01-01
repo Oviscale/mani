@@ -73,12 +73,80 @@ describe("re-attributing a refused sentence", () => {
     expect(out.body).toContain("Castlefield is in Manchester [1].");
   });
 
-  it("never re-attributes to a page the judge has already refused", async () => {
+  // The repaired marker must never be the set that was just refused, or the
+  // entry goes back to the judge carrying the same citation and the loop never
+  // terminates.
+  it("never hands back the set the judge just refused", async () => {
     const { reattribute } = await load<Mod>("reattribute.mjs");
     const out = reattribute(entry(), refusal, await deps());
     const line = out.body.split("\n").find((l) => l.includes("Lock 92"))!;
     const V = await load<Deps>("validate-prose.mjs");
-    expect(V.markersIn(line.slice(line.indexOf("The Rochdale")))).not.toContain(1);
+    expect(V.markersIn(line.slice(line.indexOf("The Rochdale")))).not.toEqual([1]);
+  });
+
+  // A page the judge refused may still state PART of a claim that spans two
+  // pages, so it is allowed into a larger set. Measured on 1 January 2027: of
+  // the 201 refusals no set could repair while the refused page was excluded
+  // outright, 194 are grounded by a different pair that includes it, and only
+  // 7 by nothing at all. Excluding it stranded 39 per cent of the work.
+  it("lets the refused page join a larger set when it carries part of the claim", async () => {
+    const { reattribute } = await load<Mod>("reattribute.mjs");
+    const sources = [
+      "The Rochdale Canal met the Bridgewater Canal at Castlefield in 1805.",
+      "Lock 92 is a lock in Manchester.",
+    ];
+    const e = {
+      body: "The Rochdale Canal met the Bridgewater Canal at Castlefield beside Lock 92 in 1805 [1].",
+      sourceText: sources,
+    };
+    const out = reattribute(
+      e,
+      [{ sentence: "The Rochdale Canal met the Bridgewater Canal at Castlefield beside Lock 92 in 1805 ." }],
+      await deps(),
+    );
+    expect(out.changed).toBe(1);
+    expect(out.unresolved).toBe(0);
+    expect(out.body).toContain("in 1805 [1, 2].");
+  });
+
+  // The guard itself, isolated: with ONE source, the refused set is the only
+  // set there is, so the entry must come back unresolved rather than carrying
+  // the citation the judge has already rejected.
+  it("leaves a claim unresolved rather than offering the refused set again", async () => {
+    const { reattribute } = await load<Mod>("reattribute.mjs");
+    const e = {
+      body: "Gamma and Delta stood in Salford [1].",
+      sourceText: ["Gamma and Delta stood in Salford beside the river."],
+    };
+    const out = reattribute(e, [{ sentence: "Gamma and Delta stood in Salford ." }], await deps());
+    expect(out.changed).toBe(0);
+    expect(out.unresolved).toBe(1);
+    expect(out.body).toBe("Gamma and Delta stood in Salford [1].");
+  });
+
+  // ORDER at size two, where it can actually differ: both a clean pair and a
+  // pair reusing the refused page ground the claim, and the clean one wins.
+  it("picks the pair that avoids the refused page over one that reuses it", async () => {
+    const { reattribute } = await load<Mod>("reattribute.mjs");
+    const e = {
+      body: "Alpha met Beta in Stockport [1].",
+      sourceText: [
+        "Alpha was a works in Stockport.",
+        "Beta was a works in Stockport.",
+        "Alpha is recorded in the Stockport register.",
+      ],
+    };
+    const out = reattribute(e, [{ sentence: "Alpha met Beta in Stockport ." }], await deps());
+    expect(out.changed).toBe(1);
+    expect(out.body).toContain("[2, 3].");
+  });
+
+  // ORDER: a page the judge has not refused is preferred, so the refused one is
+  // only brought back when nothing else grounds the claim on its own.
+  it("prefers a page the judge has not refused over one it has", async () => {
+    const { reattribute } = await load<Mod>("reattribute.mjs");
+    const out = reattribute(entry(), refusal, await deps());
+    expect(out.body).toContain("in 1805 [3].");
   });
 
   // NEGATIVE CONTROL: a claim no page states must be left alone, not given a

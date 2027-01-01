@@ -17,8 +17,14 @@
 //
 // Three limits keep it from laundering a claim:
 //
-//   - a marker the judge has just refused is never reused, so the repair cannot
-//     resolve to the page that was already rejected;
+//   - the repaired set is never the set the judge just refused, so the entry
+//     cannot go back carrying the same citation and the loop terminates; a page
+//     that was refused may still join a LARGER set, because it often states
+//     part of a claim that spans two pages. Excluding it outright stranded 201
+//     of 514 refusals, of which 194 are grounded by a different pair that
+//     includes it and only 7 by nothing at all;
+//   - a page the judge has not refused is preferred, and the refused one is
+//     brought back only when nothing else grounds the claim on its own;
 //   - at most MAX_SET pages, so support cannot be assembled by sweeping the
 //     whole prompt;
 //   - a sentence no set grounds is left exactly as it was and counted
@@ -38,21 +44,31 @@ const norm = (t) => String(t)
   .trim()
   .toLowerCase();
 
-const sets = (n, exclude, cap) => {
+const same = (a, b) => a.length === b.length && a.every((x, i) => x === b[i]);
+
+// Every candidate set up to `cap` pages, smallest first, and within a size the
+// sets that avoid the refused pages before those that use one. The set the
+// judge refused is never offered back.
+const sets = (n, refused, cap) => {
   const pool = [];
-  for (let i = 1; i <= n; i += 1) if (!exclude.includes(i)) pool.push(i);
+  for (let i = 1; i <= n; i += 1) pool.push(i);
   const out = [];
   for (let k = 1; k <= cap; k += 1) {
-    const idx = Array.from({ length: k }, (_, i) => i);
     if (k > pool.length) break;
+    const tier = [];
+    const idx = Array.from({ length: k }, (_, i) => i);
     for (;;) {
-      out.push(idx.map((i) => pool[i]));
+      const set = idx.map((i) => pool[i]);
+      if (!same(set, refused)) tier.push(set);
       let p = k - 1;
       while (p >= 0 && idx[p] === pool.length - k + p) p -= 1;
       if (p < 0) break;
       idx[p] += 1;
       for (let q = p + 1; q < k; q += 1) idx[q] = idx[q - 1] + 1;
     }
+    const clean = tier.filter((set) => set.every((i) => !refused.includes(i)));
+    const reuse = tier.filter((set) => set.some((i) => refused.includes(i)));
+    out.push(...clean, ...reuse);
   }
   return out;
 };
