@@ -26,6 +26,7 @@ import path from "node:path";
 import { pathToFileURL, fileURLToPath } from "node:url";
 import { relevantPassages } from "./judge-window.mjs";
 import { batchesFor, layoutFor } from "./judge-batching.mjs";
+import { itemsFor } from "./judge-items.mjs";
 import { judgeBatch } from "./judge-parse.mjs";
 
 const here = fileURLToPath(new URL(".", import.meta.url)).replace(/[\\/]$/, "");
@@ -111,22 +112,15 @@ const candidates = prose
 console.log(`${candidates.length} entries to judge (${Object.keys(results).length} already judged)`);
 
 for (const [index, entry] of candidates.entries()) {
-  const sentences = sentencesOf(entry.body);
-  const items = [];
-  for (const sentence of sentences) {
-    const markers = markersIn(sentence);
-    if (markers.length === 0) continue; // the lexical check already refuses these
-    // Only the pages this sentence cites, trimmed, because a judge given every
-    // source is answering a different and easier question.
-    // NOT slice(0, 2200). That showed the judge the first seven per cent of a
-    // 29k-character article and it refused 44 of 101 sentences on one entry for
-    // facts the article states further down. relevantPassages picks the windows
-    // that actually bear on this sentence. See judge-window.mjs.
-    const source = markers
-      .map((i) => relevantPassages(entry.sourceText?.[i - 1] ?? "", sentence))
-      .filter(Boolean).join("\n---\n");
-    if (!source) continue;
-    items.push({ sentence: stripMarkers(sentence).replace(/\s{2,}/g, " ").trim(), source, markers });
+  // Only the pages a sentence cites, trimmed, because a judge given every source
+  // is answering a different and easier question. NOT slice(0, 2200): that showed
+  // the judge the first seven per cent of a 29k-character article and it refused
+  // 44 of 101 sentences on one entry for facts the article states further down.
+  // relevantPassages picks the windows that bear on the sentence. See
+  // judge-window.mjs. Selection itself lives in judge-items.mjs.
+  const { items, skipped } = itemsFor(entry, { sentencesOf, markersIn, stripMarkers }, relevantPassages);
+  if (skipped.noClaim > 0) {
+    console.log(`  ${entry.slug}: ${skipped.noClaim} line(s) carried a marker but no claim, not sent`);
   }
 
   const verdicts = [];

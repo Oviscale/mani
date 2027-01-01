@@ -1,0 +1,6 @@
+1: YES
+2: YES
+3: YES
+4: YES
+5: NO - Ryder is not described as a songwriter in source D
+6: YES

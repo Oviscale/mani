@@ -1,0 +1,6 @@
+1: YES
+2: YES
+3: NO - Source does not mention a bootleg album titled *Baby Big Head*
+4: YES
+5: NO - Source B states Rowetta joined in 1990, not that *Yes Please!* was released
+6: YES

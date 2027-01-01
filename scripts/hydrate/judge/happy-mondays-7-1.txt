@@ -1,0 +1,90 @@
+For each numbered claim, decide whether the source text it names states that claim.
+
+Answer with one line per number and nothing else:
+  <number>: YES
+  <number>: NO - <the part the source does not state, in under 12 words>
+
+Say NO if the source does not mention it, if the source says something different,
+or if the claim joins two things the source does not join. Do not use any knowledge
+of your own. Judge each claim only against the source it names.
+
+=== SOURCE A ===
+Happy Mondays are an English alternative dance band formed in Salford in 1980 by brothers Shaun Ryder (vocals) and Paul Ryder (bass), with Gaz Whelan (drums), Paul Davis (keyboard), and Mark Day (guitar). Mark "Bez" Berry later joined the band onstage as a dancer and maracas player. Rowetta joined the band as a vocalist in 1990, initially credited as a guest vocalist, and performed with them until 1993 and again from 2012 until December 2024. They were originally signed to Tony Wilson's Factory Records label.
+The group's work bridged the Manchester alternative dance music of the 1980s and the emerging UK rave scene, drawing influence from funk, house, and psychedelia to pioneer the Madchester sound. They experienced their commercial peak with the releases Bummed (1988), Madchester Rave On (1989), and Pills 'n' Thrills and Bellyaches (1990), with the latter going platinum in the UK. Happy Mondays disbanded in 1993. They reformed several times and released the reunion album Uncle Dysfunktional (2007).
+
+
+== History ==
+
+
+=== First incarnation ===
+The band were signed to Factory Records after passing a demo tape to Phil Saxe, a trader at Manchester Arndale who was on friendly terms with
+[…]
+ Mike Pickering, a DJ at the Haçienda nightclub. Saxe became the band's manager.
+Their first release was the "Forty Five EP", often called the "Delightful EP" after its first track. It was released on Factory Records in September 1985. Their first album, Squirrel and G-Man Twenty Four Hour Party People Plastic Face Carnt Smile (White Out), was released in 1987 and was produced by John Cale. This was followed by two further albums: Bummed, in 1988, produced by Martin Hannett, and Pills 'n' Thrills and Bellyaches, in 1990, produced by Paul Oakenfold and Steve Osborne. The latter, recorded at Capitol Studios in Los Angeles, went platinum in the UK, selling more than 350,000 copies. Singles "Step On" and "Kinky Afro" from the album both reached number 5 on the UK singles chart.
+By the late 1980s, Happy Mondays were an important part of the Manchester music scene and personified rave culture. The line-up of the band during this first and most important ten-year phase never changed, and the six original members Shaun Ryder, Paul Ryder, Gaz Whelan, Paul Davis, Mark Day, and Bez remained a tight unit until the first incarnation came to an end in 1993. Rowetta sang on "Step On" and on Pills
+[…]
+itol Studios in Los Angeles, went platinum in the UK, selling more than 350,000 copies. Singles "Step On" and "Kinky Afro" from the album both reached number 5 on the UK singles chart.
+By the late 1980s, Happy Mondays were an important part of the Manchester music scene and personified rave culture. The line-up of the band during this first and most important ten-year phase never changed, and the six original members Shaun Ryder, Paul Ryder, Gaz Whelan, Paul Davis, Mark Day, and Bez remained a tight unit until the first incarnation came to an end in 1993. Rowetta sang on "Step On" and on Pills 'n' Thrills and Bellyaches tracks including "Kinky Afro" and "Bob's Yer Uncle"; Radio X has described her soulful vocals as an integral part of the band's sound, and Bez said the group was transformed by her arrival: "Overnight, we couldn't imagine ourselves without her." Rowetta shared an agent with the band and had spent months pressing its management to take her on; having recorded "Step On", she was brought on stage for the band's two G-Mex shows in Manchester in March 1990, having met Shaun Ryder only the day before, and later said she had expected to be joining a much smaller band and h
+
+=== SOURCE B ===
+Happy Mondays are an English alternative dance band formed in Salford in 1980 by brothers Shaun Ryder (vocals) and Paul Ryder (bass), with Gaz Whelan (drums), Paul Davis (keyboard), and Mark Day (guitar). Mark "Bez" Berry later joined the band onstage as a dancer and maracas player. Rowetta joined the band as a vocalist in 1990, initially credited as a guest vocalist, and performed with them until 1993 and again from 2012 until December 2024. They were originally signed to Tony Wilson's Factory Records label.
+The group's work bridged the Manchester alternative dance music of the 1980s and the emerging UK rave scene, drawing influence from funk, house, and psychedelia to pioneer the Madchester sound. They experienced their commercial peak with the releases Bummed (1988), Madchester Rave On (1989), and Pills 'n' Thrills and Bellyaches (1990), with the latter going platinum in the UK. Happy Mondays disbanded in 1993. They reformed several times and released the reunion album Uncle Dysfunktional (2007).
+
+
+== History ==
+
+
+=== First incarnation ===
+The band were signed to Factory Records after passing a demo tape to Phil Saxe, a trader at Manchester Arndale who was on friendly terms with
+[…]
+ut Paul Davis and Mark Day. In the place of Day and Davis were Wags and a number of other session musicians including Ben Leach who had once been a member of The Farm, percussionist Lea Mullen, and rapper "Nuts". Also appearing with the new line-up was soul singer Rowetta Satchell (who sang back-up on Pills, Thrills, and Bellyaches, as well as Yes Please!). The band toured extensively in the UK and internationally, selling out the 20,000 capacity Manchester Arena and two nights at Brixton Academy, and released a new single, a cover version of the Thin Lizzy hit "The Boys Are Back in Town". The single reached number 24 in the UK Singles Chart. In 2000, they provided support for Oasis on their Standing on the Shoulder of Giants Tour, played at the Fuji Rock Festival in Japan, at numerous European festivals including T in the Park, and also toured Australia. The band once more ceased their activity in 2001 following the departure of bass player and founding member Paul Ryder.
+A fictionalised depiction of Happy Mondays is featured in the 2002 film 24 Hour Party People, with Danny Cunningham as Shaun Ryder and Paul Popplewell as Paul Ryder. Paul Ryder himself had a cameo role in the fil
+[…]
+ single reached number 24 in the UK Singles Chart. In 2000, they provided support for Oasis on their Standing on the Shoulder of Giants Tour, played at the Fuji Rock Festival in Japan, at numerous European festivals including T in the Park, and also toured Australia. The band once more ceased their activity in 2001 following the departure of bass player and founding member Paul Ryder.
+A fictionalised depiction of Happy Mondays is featured in the 2002 film 24 Hour Party People, with Danny Cunningham as Shaun Ryder and Paul Popplewell as Paul Ryder. Paul Ryder himself had a cameo role in the film as a gangster and Rowetta appeared in the film as herself.
+
+
+=== Third incarnation ===
+2004 saw another re-formation, comprising original members Bez, Gaz and Shaun Ryder along with another group of musicians. Shaun Ryder recruited Kav Sandhu to join on guitar and bring in a new group of musicians. Sandhu brought on-board bassist Mikey Shine, keyboard player Dave Parkinson and guitarist Jonn Dunn. Dave Parkinson was later replaced by Dan Broad. Reviewers continued to treat the reformed group as centring on the three returning original members; reviewing Uncle Dysfunktional, Uncut described t
+
+=== SOURCE C ===
+Happy Mondays are an English alternative dance band formed in Salford in 1980 by brothers Shaun Ryder (vocals) and Paul Ryder (bass), with Gaz Whelan (drums), Paul Davis (keyboard), and Mark Day (guitar). Mark "Bez" Berry later joined the band onstage as a dancer and maracas player. Rowetta joined the band as a vocalist in 1990, initially credited as a guest vocalist, and performed with them until 1993 and again from 2012 until December 2024. They were originally signed to Tony Wilson's Factory Records label.
+The group's work bridged the Manchester alternative dance music of the 1980s and the emerging UK rave scene, drawing influence from funk, house, and psychedelia to pioneer the Madchester sound. They experienced their commercial peak with the releases Bummed (1988), Madchester Rave On (1989), and Pills 'n' Thrills and Bellyaches (1990), with the latter going platinum in the UK. Happy Mondays disbanded in 1993. They reformed several times and released the reunion album Uncle Dysfunktional (2007).
+
+
+== History ==
+
+
+=== First incarnation ===
+The band were signed to Factory Records after passing a demo tape to Phil Saxe, a trader at Manchester Arndale who was on friendly terms with
+[…]
+ single reached number 24 in the UK Singles Chart. In 2000, they provided support for Oasis on their Standing on the Shoulder of Giants Tour, played at the Fuji Rock Festival in Japan, at numerous European festivals including T in the Park, and also toured Australia. The band once more ceased their activity in 2001 following the departure of bass player and founding member Paul Ryder.
+A fictionalised depiction of Happy Mondays is featured in the 2002 film 24 Hour Party People, with Danny Cunningham as Shaun Ryder and Paul Popplewell as Paul Ryder. Paul Ryder himself had a cameo role in the film as a gangster and Rowetta appeared in the film as herself.
+
+
+=== Third incarnation ===
+2004 saw another re-formation, comprising original members Bez, Gaz and Shaun Ryder along with another group of musicians. Shaun Ryder recruited Kav Sandhu to join on guitar and bring in a new group of musicians. Sandhu brought on-board bassist Mikey Shine, keyboard player Dave Parkinson and guitarist Jonn Dunn. Dave Parkinson was later replaced by Dan Broad. Reviewers continued to treat the reformed group as centring on the three returning original members; reviewing Uncle Dysfunktional, Uncut described t
+[…]
+m as a gangster and Rowetta appeared in the film as herself.
+
+
+=== Third incarnation ===
+2004 saw another re-formation, comprising original members Bez, Gaz and Shaun Ryder along with another group of musicians. Shaun Ryder recruited Kav Sandhu to join on guitar and bring in a new group of musicians. Sandhu brought on-board bassist Mikey Shine, keyboard player Dave Parkinson and guitarist Jonn Dunn. Dave Parkinson was later replaced by Dan Broad. Reviewers continued to treat the reformed group as centring on the three returning original members; reviewing Uncle Dysfunktional, Uncut described the band as "a three-piece comprising Shaun, Bez and Gaz". Sandhu, who spent four years touring with the band, left in 2007 to pursue a solo career. Backing singers on the first tour were Angie Brown and Ron Carroll. from 2004 to 2006 the band were managed by Danny Newman, MD at London Club Turnmills brother of London Club DJ Tall Paul. Rowetta was replaced by Julie E. Gordon who toured with the band until 2010. Paul Ryder was not present, having sworn to never perform with his brother again following the 2000 break-up, and formed his own band Big Arm. That year, the Happy Mondays released a li
+
+--- 1 (source A) ---
+CLAIM: The single reached number 24 in the UK Singles Chart .
+
+--- 2 (source B) ---
+CLAIM: In 2000, they provided support for Oasis on their Standing on the Shoulder of Giants Tour, played at the Fuji Rock Festival in Japan, at numerous European festivals including T in the Park, and also toured Australia .
+
+--- 3 (source B) ---
+CLAIM: The band once more ceased their activity in 2001 following the departure of bass player and founding member Paul Ryder .
+
+--- 4 (source B) ---
+CLAIM: A fictionalised depiction of Happy Mondays is featured in the 2002 film 24 Hour Party People, with Danny Cunningham as Shaun Ryder and Paul Popplewell as Paul Ryder .
+
+--- 5 (source B) ---
+CLAIM: Paul Ryder himself had a cameo role in the film as a gangster and Rowetta appeared in the film as herself .
+
+--- 6 (source C) ---
+CLAIM: 2004 saw another re-formation, comprising original members Bez, Gaz and Shaun Ryder along with another group of musicians .

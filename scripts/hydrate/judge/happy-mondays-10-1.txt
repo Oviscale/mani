@@ -1,0 +1,37 @@
+For each numbered claim, decide whether the source text it names states that claim.
+
+Answer with one line per number and nothing else:
+  <number>: YES
+  <number>: NO - <the part the source does not state, in under 12 words>
+
+Say NO if the source does not mention it, if the source says something different,
+or if the claim joins two things the source does not join. Do not use any knowledge
+of your own. Judge each claim only against the source it names.
+
+=== SOURCE A ===
+Shaun William George Ryder (born 23 August 1962) is an English singer, songwriter, and television personality. As the lead vocalist of the rock band Happy Mondays, he was a leading figure in the Madchester cultural scene during the late 1980s and early 1990s. In 1993, he formed Black Grape with former Happy Mondays dancer Bez. He was the runner-up on the tenth series of I'm a Celebrity...Get Me Out of Here!. In 2005, Ryder collaborated with Gorillaz on "Dare", which peaked at number one on the UK singles chart in September 2005, becoming the band's only UK number one single. Ryder is known for his distinctive sprechgesang and lyricism.
+
+=== SOURCE B ===
+Paul Anthony Ryder (24 April 1964 – 15 July 2022) was an English musician. He was a bass player and a founding member of the Manchester band Happy Mondays with his brother Shaun Ryder. His bass playing was credited with bringing funk to the band's mixture of indie rock, Northern soul and house music, and with underpinning the Madchester sound of the late 1980s.
+
+=== SOURCE C ===
+Happy Mondays are an English alternative dance band formed in Salford in 1980 by brothers Shaun Ryder (vocals) and Paul Ryder (bass), with Gaz Whelan (drums), Paul Davis (keyboard), and Mark Day (guitar). Mark "Bez" Berry later joined the band onstage as a dancer and maracas player. Rowetta joined the band as a vocalist in 1990, initially credited as a guest vocalist, and performed with them until 1993 and again from 2012 until December 2024. They were originally signed to Tony Wilson's Factory Records label.
+The group's work bridged the Manchester alternative dance music of the 1980s and the emerging UK rave scene, drawing influence from funk, house, and psychedelia to pioneer the Madchester sound. They experienced their commercial peak with the releases Bummed (1988), Madchester Rave On (1989), and Pills 'n' Thrills and Bellyaches (1990), with the latter going platinum in the UK. Happy Mondays disbanded in 1993. They reformed several times and released the reunion album Uncle Dysfunktional (2007).
+
+--- 1 (source A) ---
+CLAIM: In 1993, he formed Black Grape with former Happy Mondays dancer Bez .
+
+--- 2 (source B) ---
+CLAIM: Paul Anthony Ryder (24 April 1964 – 15 July 2022) was an English musician .
+
+--- 3 (source B) ---
+CLAIM: He was a bass player and a founding member of the Manchester band Happy Mondays with his brother Shaun Ryder .
+
+--- 4 (source B) ---
+CLAIM: His bass playing was credited with bringing funk to the band's mixture of indie rock, Northern soul and house music, and with underpinning the Madchester sound of the late 1980s .
+
+--- 5 (source C) ---
+CLAIM: Happy Mondays are an English alternative dance band formed in Salford in 1980 by brothers Shaun Ryder (vocals) and Paul Ryder (bass), with Gaz Whelan (drums), Paul Davis (keyboard), and Mark Day (guitar) .
+
+--- 6 (source C) ---
+CLAIM: Mark "Bez" Berry later joined the band onstage as a dancer and maracas player .
