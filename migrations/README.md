@@ -51,7 +51,17 @@ and only if the stored url differs from the one being written:
 media_width = case when entities.media_url is distinct from $n then null else entities.media_width end
 ```
 
-Verified against the live database inside a rolled-back transaction: same url
-keeps 750×540, a changed url clears both to null, a resolved size still writes its
-own values. Pinned in `tests/unit/hydrate-statement.test.ts`, mutation round
-`scripts/mutate-hydrate-statement.mjs` (10 mutants from groq, 10 killed).
+**Both writers do this**, which was not true when the rule was first written. An
+adversarial review on the same day found `IMAGE_SQL` in
+`src/lib/content/hydrate-write.ts` — the statement `scripts/hydrate-image.ts
+--apply --replace` runs — carried the identical defect: it replaced `media_url`
+and never named either dimension column. `ImageRow` has no size at all, so on that
+path the size is always unresolved and the guard always applies.
+
+Verified against the live database inside a rolled-back transaction, 6 of 6 across
+both statements: same url keeps 750×540, a changed url clears both to null, a
+resolved size still writes its own values. Re-runnable at
+`scripts/control-media-dims-wire.mjs` (needs the database; deliberately not in
+`npm test`, which is pinned offline). Pinned in
+`tests/unit/hydrate-statement.test.ts` and `tests/unit/hydrate-write.test.ts`;
+mutation round `scripts/mutate-hydrate-statement.mjs`, 11 mutants, 11 killed.

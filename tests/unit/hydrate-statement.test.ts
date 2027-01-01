@@ -36,7 +36,7 @@ function placeholders(sql: string): number[] {
 }
 
 describe("buildHydrateStatement", () => {
-  it("with a lead image and facts, writes eleven parameters with facts last", () => {
+  it("with a lead image and facts, writes thirteen parameters with facts eleventh", () => {
     // LEAD carries no intrinsic size, so two more parameters follow the eleven:
     // one for each url guard that clears a stale media_width/media_height.
     const { sql, params } = buildHydrateStatement(write());
@@ -46,7 +46,7 @@ describe("buildHydrateStatement", () => {
     expect(sql).toContain("media_state = 'approved'");
   });
 
-  it("with a lead image whose size resolved, the eleven parameters stand alone", () => {
+  it("with a lead image whose size resolved, the two size columns carry values not guards", () => {
     // The same write with a resolved size takes no guard, so media_width and
     // media_height are the twelfth and thirteenth VALUES rather than two guards.
     const { sql, params } = buildHydrateStatement(write({ lead: { ...LEAD, width: 1280, height: 960 } }));
@@ -195,6 +195,22 @@ describe("the lead image's intrinsic size reaches the database", () => {
       expect(sql).toContain("else entities.media_width end");
       expect(params).not.toContain(1280);
       expect(params).not.toContain(960);
+    }
+  });
+
+  it("refuses a non-finite dimension rather than storing it", () => {
+    // The mutation round's ten mutants all died, but an ELEVENTH that nobody had
+    // written survives: delete `Number.isFinite(n) && ` from usableDim and every
+    // pin stays green, because no fixture ever supplied Infinity or NaN. A
+    // non-finite width reaches entities_media_dims_chk as a value Postgres cannot
+    // store in an int column and fails the whole hydrate transaction.
+    for (const bad of [{ width: Infinity, height: 960 }, { width: 1280, height: NaN }, { width: -Infinity, height: 960 }]) {
+      const { sql, params } = buildHydrateStatement(write({ lead: { ...LEAD, ...bad } }));
+      const cols = columnParams(sql, params);
+      expect(cols.media_width).toBeUndefined();
+      expect(cols.media_height).toBeUndefined();
+      expect(params.some((p) => typeof p === "number" && !Number.isFinite(p))).toBe(false);
+      expect(sql).toContain("else entities.media_width end");
     }
   });
 

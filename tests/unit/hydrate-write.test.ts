@@ -158,6 +158,36 @@ describe("writeImageRow", () => {
     expect(out.outcome).toBe("updated");
     expect(String(f.ledger()[0]?.params[1])).toContain("image REPLACED on --replace (already holds an approved image");
   });
+
+  it("--replace clears the previous image's intrinsic size instead of leaving it behind", async () => {
+    // Found by adversarial review on 1 January 2027, AFTER the same defect was
+    // fixed in buildHydrateStatement: this is the OTHER writer. `hydrate-image.ts
+    // --apply --replace` puts a new media_url on a row whose media_width and
+    // media_height were backfilled for the image that just went away, so heroFit
+    // and CommonsImage size the new photograph from the old one's pixels.
+    //
+    // ImageRow carries no dimensions at all, so on this path the size is ALWAYS
+    // unresolved and the only honest value behind a changed url is null.
+    const f = fake({ media_url: "https://upload.wikimedia.org/held.jpg", media_state: "approved", gallery: [] });
+    await writeImageRow(f.client, IMAGE, { replace: true });
+    const sql = String(f.updates()[0]?.sql);
+    for (const col of ["media_width", "media_height"] as const) {
+      expect(sql, `${col} is not cleared when the url changes`).toContain(
+        `${col} = case when entities.media_url is distinct from $2 then null else entities.${col} end`,
+      );
+    }
+    // $2 is the url this statement writes, so the same image keeps whatever the
+    // backfill resolved - the reason the columns were left unnamed originally.
+    expect(f.updates()[0]?.params[1]).toBe(IMAGE.url);
+  });
+
+  it("CONTROL the same guard is on the ordinary add, not only on --replace", async () => {
+    // One SQL constant serves both, so a guard that only appeared under --replace
+    // would mean two statements and a path left unfixed.
+    const f = fake({ media_url: null, media_state: null, gallery: null });
+    await writeImageRow(f.client, IMAGE);
+    expect(String(f.updates()[0]?.sql)).toContain("else entities.media_width end");
+  });
 });
 
 describe("control: a guard that cannot refuse is not a guard", () => {

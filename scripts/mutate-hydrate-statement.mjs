@@ -7,10 +7,15 @@
 // Every mutant below was written by groq (openai/gpt-oss-120b) on 1 January 2027
 // from the changed source alone, not by the author of the pins - per
 // ~/.claude/rules/deterministic-testing.md, a mutant you wrote yourself is a
-// mutant you already had in mind. Two of the ten are deliberately type errors;
-// those are killed by `tsc --noEmit` rather than by vitest, because the vitest
-// runner strips types and would not notice. Which gate killed each one is printed.
-import { readFileSync, writeFileSync, rmSync } from "node:fs";
+// mutant you already had in mind. The honest qualifier, added after an
+// adversarial review on the same day: the prompt NAMED the operators to attack,
+// so groq typed these ten but the pin author chose the targets, and six of them
+// edit the single guard template line that one pin matches in full, so those six
+// die by construction. `tsc --noEmit` is run as a second gate because the vitest
+// runner strips types and would not notice a type error; in the recorded round
+// every mutant was killed by a pin and none needed it. Which gate killed each one
+// is printed, so that stays visible rather than assumed.
+import { readFileSync, writeFileSync, rmSync, existsSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
@@ -27,7 +32,15 @@ const text = original.toString("utf8");
 const sha = (b) => createHash("sha256").update(b).digest("hex");
 const before = sha(original);
 // On disk BEFORE the first mutation: a harness killed mid-run restores nothing
-// from memory.
+// from memory. A sidecar left behind means the PREVIOUS run was killed mid-mutation
+// and the live file may be a mutant, so overwriting it here would destroy the only
+// good copy. Refuse instead, and say how to recover.
+if (existsSync(SIDECAR)) {
+  console.error(`A sidecar already exists at ${SIDECAR}.`);
+  console.error("That means an earlier run did not finish. The live file may be a mutant.");
+  console.error("Restore it (copy the sidecar over the source, or `git checkout` the source), delete the sidecar, then run again. Nothing was scored.");
+  process.exit(1);
+}
 writeFileSync(SIDECAR, original);
 
 /** groq's ten, verbatim. */
@@ -42,6 +55,12 @@ const MUTANTS = [
   ["8 the guard writes zero, not null", 'then null', 'then 0'],
   ["9 half a pair is written", 'if (usableDim(lead.width) && usableDim(lead.height)) {', 'if (usableDim(lead.width) || usableDim(lead.height)) {'],
   ["10 usableDim tests for a string", 'typeof n === "number" && Number.isFinite(n) && n > 0;', 'typeof n === "string" && Number.isFinite(n) && n > 0;'],
+  // An ELEVENTH, written by the adversarial review rather than by groq or by the
+  // pin author, and it SURVIVED the first round: no fixture supplied Infinity or
+  // NaN, so dropping the finiteness check changed nothing any pin could see. The
+  // "refuses a non-finite dimension" pin exists to kill it, and this row is how
+  // that pin was ever observed to fail.
+  ["11 usableDim drops the finiteness check", "&& Number.isFinite(n) && n > 0;", "&& n > 0;"],
 ];
 
 // A `find` that appears more than once would mutate only its first occurrence and

@@ -32,10 +32,21 @@ export const LEDGER_ACTOR = "mani:hydrate";
 
 export const TEXT_SQL = `update entities set summary = $2, references_json = $3::jsonb, hydrated_at = now()
            where slug = $1 and superseded_at is null and status = 'published'`;
+// ImageRow carries no intrinsic size, so on this path the size is ALWAYS
+// unresolved. Leaving media_width/media_height unnamed kept the PREVIOUS image's
+// pixels behind the new media_url, and `hydrate-image.ts --apply --replace` is
+// exactly the command that changes the url on a row whose size was backfilled for
+// the image that just went away. heroFit and CommonsImage then size the new
+// photograph from the old one's dimensions. Both columns are therefore nulled if
+// and only if the stored url differs from $2; the same image keeps whatever the
+// backfill resolved. `entities.<col>` on the right of SET reads the old value.
+// The same rule, for the same reason, is in src/lib/db/hydrate-statement.ts.
 export const IMAGE_SQL = `update entities set
              media_url = $2, media_caption = $3, media_alt = $4, media_attribution = $5,
              media_license = $6, media_rights = $7, media_state = 'approved',
-             gallery = $8::jsonb
+             gallery = $8::jsonb,
+             media_width = case when entities.media_url is distinct from $2 then null else entities.media_width end,
+             media_height = case when entities.media_url is distinct from $2 then null else entities.media_height end
            where slug = $1 and superseded_at is null and status = 'published'`;
 
 /** What happened to one row. "left-alone" is a success, not a failure. */
