@@ -1,0 +1,6 @@
+1: YES
+2: YES
+3: NO - *Canada-based Ferranti Electric*
+4: NO - *Launched the Ferranti Mark 1 in 1951*
+5: NO
+6: YES

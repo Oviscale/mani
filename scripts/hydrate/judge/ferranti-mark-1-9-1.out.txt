@@ -1,0 +1,6 @@
+1: YES
+2: YES
+3: NO - *source does not mention St. Lawrence Seaway calculations*
+4: YES
+5: NO - *source does not state any claim*
+6: YES
