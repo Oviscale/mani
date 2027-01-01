@@ -19,9 +19,23 @@ const BUDGET = 3600;
 
 // Words worth matching on. Short words and the commonest function words appear in
 // every window and would make every window score the same.
+//
+// The second group below was added after calibration row 0. "Ludovico Technique
+// is in the cited article but not in the window shown": the sentence's key words
+// included "where" and "through", which the article says in 4 and 2 windows out
+// of 49, so those windows outscored the windows naming the Ludovico Technique and
+// the judge refused a correctly cited sentence. Weighting the remaining words by
+// rarity was tried first and did not fix it - these two words were the defect.
+// Every word here identifies no passage in any article, so none of them is
+// evidence for anything.
 const STOP = new Set(("the a an of and or in on at to for with from by as is was were are be been "
   + "its their his her it this that these those which who whom while after before during "
-  + "also such than then there here into over under about more most other some any").split(" "));
+  + "also such than then there here into over under about more most other some any "
+  + "where when what how why though although however therefore thus because between "
+  + "among against around across along behind beyond toward towards since until upon "
+  + "within without have has had having will would could should shall must might may "
+  + "can cannot they them she you not but all both each very just only same own too "
+  + "made make makes said says like well much many one two").split(" "));
 const keyWords = (sentence) => [...new Set(
   (String(sentence).toLowerCase().match(/[a-z0-9][a-z0-9'’-]{3,}/g) ?? []).filter((w) => !STOP.has(w)),
 )];

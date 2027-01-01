@@ -370,6 +370,37 @@ const BANNED = [
   // names no subject, and it reached a probe entry as "**Sources used: 1, 3, 4...
   // (Count: 14)**".
   /sources?\s+used\s*:/i, /\bcount\s*:\s*\d+\s*\)/i,
+  // Editorial filler (added 2027-01-01, Phase 2.1). Six of 17 correct judge
+  // refusals in the calibration were this one defect: a sentence asserting an
+  // interpretation that no cited source states. Every name and date in them is on
+  // the page, so no grounding check fires; what is invented is the significance.
+  //
+  // Each pattern is deliberately narrow and bound to the construction, not to a
+  // word. "reputation" alone would refuse a source that reports a reputation;
+  // "maintaining its ... reputation" is the writer claiming continuity the source
+  // does not. Five control sentences of real prose from the same articles are
+  // pinned in tests/unit/hydrate/editorial-filler.test.ts and must stay clean.
+  // Only constructions that are interpretation BY SHAPE. "X reflects Y" and "a
+  // commitment to Y" assert a significance no source can state as such, whatever
+  // fills X and Y.
+  /\bafter\s+completing\s+(his|her|their|the)\b[^.]{0,24}\beducation\b/i,
+  /\b(journey|career|story|history|evolution)\s+reflects?\b/i,
+  /\breflects?\s+a\s+blend\s+of\b/i,
+  /\bmaintaining\s+(its|his|her|their)\b[^.]{0,40}\breputation\b/i,
+  /\breflects?\s+(the|its|his|her|their)\b[^.]{0,30}\bcommitment\s+to\b/i,
+  // NOT banned, and deliberately so: "explores themes of" and "career began
+  // with". The calibration grouped two sentences using them under editorial
+  // filler, but its own notes say otherwise - row 2 is wrong because "the source
+  // states no themes", and row 19 because "the source says she is KNOWN FOR the
+  // role, not that her career began with it". Both are inverted relations, which
+  // a regular expression can only catch by accident.
+  //
+  // Banning them caught accurate prose across the corpus: "Tom Brady's rugby
+  // career began with Sale Sharks" and an Adele album that does explore the
+  // themes named, both supported by their cited pages. Those two sentences are
+  // the judge's work, and they are pinned as control rows in
+  // tests/unit/hydrate/editorial-filler.test.ts so nobody later assumes the
+  // validator covers them.
 ];
 
 export function check(entry) {
