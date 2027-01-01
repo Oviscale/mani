@@ -1,0 +1,6 @@
+1: YES
+2: YES
+3: NO - Patel did not play Spider-Man in his grandmother's house
+4: YES
+5: YES
+6: NO - Michael Bay directed only the first four films, not five

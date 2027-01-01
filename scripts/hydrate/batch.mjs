@@ -6,7 +6,7 @@
 //   1. merge the workers' files, newest body wins, duplicates by slug dropped
 //   2. correct citation markers deterministically (fix-citations)
 //   3. delete the sentences no fetched page supports (prune-unsupported)
-//   4. validate
+//   4. remove a sentence the writer said twice (dedupe-prose), then validate
 //   5. rewrite what STILL fails, telling the model exactly what (repair-prose)
 //   6. correct and prune the rewrite, because it can reintroduce the same slips
 //   7. validate again, and list what clears
@@ -64,6 +64,10 @@ console.log(run("fix-citations.mjs", [at(`${NAME}-merged.json`), at(`${NAME}-mar
 
 // ---- 3. delete what no page supports ----
 console.log(run("prune-unsupported.mjs", [at(`${NAME}-marked.json`), at(`${NAME}-fixed.json`), "--report", at(`${NAME}-pruned.json`)]).trim());
+// Before validation and before the judge: 23 of 145 written bodies repeated whole
+// sentences verbatim, and the judge is charged once per occurrence, so one entry's
+// six refusals were two distinct sentences asked three and four times over.
+console.log(run("dedupe-prose.mjs", [at(`${NAME}-fixed.json`), at(`${NAME}-fixed.json`), "--report", at(`${NAME}-deduped.json`)]).trim());
 
 // ---- 4. validate ----
 console.log(run("validate-prose.mjs", [at(`${NAME}-fixed.json`), at(`${NAME}-report.json`)]).trim());

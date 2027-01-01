@@ -1,0 +1,112 @@
+For each numbered claim, decide whether the source text it names states that claim.
+
+Answer with one line per number and nothing else:
+  <number>: YES
+  <number>: NO - <the part the source does not state, in under 12 words>
+
+Say NO if the source does not mention it, if the source says something different,
+or if the claim joins two things the source does not join. Do not use any knowledge
+of your own. Judge each claim only against the source it names.
+
+=== SOURCE A ===
+Hetain Patel (born 1980) is an English visual artist specializing in performance, sculpture, video, and photography. His work has been exhibited in Norway, India, Belgium, and the United Kingdom.
+
+
+== Early life and education ==
+Patel was born and raised in a working class British Gujarati Asian household in Bolton, England. He was subjected to racial abuse, stating, "just walking from the house to the car was difficult." As a child, Patel developed an interest in superhero movies, playing as Spider-Man in his grandmother's house.
+In addition to sci-fi and mainstream-influenced works (including work associated with pop-culture superheroes such as Spider-Man), Patel experiments with addressing problems of multiculturalism and self-acceptance. As Patel became older, his father, who worked at a day job converting cars, inspired him to create his first sculpture. Patel converted his first car, which was gifted by his father in 1997, into his first sculpture, Fiesta Transformer. Patel's interest in movies such as Transformers led to its title, the Fiesta Transformer.
+He received a Diploma Foundation Studies in Art and Design from the University of Salford in 2000 and a BA Hons Fine Art in 2003 from Nottingham Trent University.
+
+
+== Work ==
+Sacred Bodies (2004/5) is a collection of self-portraits. To create each piece, he covered his upper body in patterns using henna (a pigment used for mehndi) and a red pigment, Kanku, used for markings of cultural importance in Hindu communities.
+In 2013, he made his debut at the TED Global conference in Edinburgh. In 2014, a UK-based dance company, Candoco, assigned Hetain Patel to create a choreographic art piece. Hetain uses minimal spoken word as parts of the performance through the usage of three languages: English, French, and British Sign Language.
+Oh Man (2018) was a collaborative project between Contact Youth Company and Hetain Patel that is about the positive qualities of masculinity and the problems caused by toxic masculinity.
+
+
+== Selected exhibitions ==
+
+
+=== Performance ===
+Reflected Identity, Wolverhampton Art Gallery, UK, 2005
+TEN, British Council's Edinburgh Showcase in Edinburgh, UK, 2011
+Be Like Water, Royal Opera House in London, UK, 2013
+Let’s Talk About Dis, commission for dance company Condoco in London, UK and national tour, 2014
+American Boy, Coda Festival in Oslo, Norway, 2015
+
+
+=== Films and video ===
+Musselm (2006)
+Kankin Raga (2007)
+Its Growing on Me (2008)
+To Dance like your Dad (2009)
+The First Dance (2012)
+Mama (2012)
+Being Chongquing (2012)
+Maestro (2014)
+Heaven & Earth (2014)
+God is a DJ (2014)
+The Jump (2015)
+The Other Suit (2015)
+Don’t look at the Finger (2017)
+
+
+=== Sculpture ===
+Fiesta Transformer, C-Mine, Genk, Belgium, 2014
+
+
+=== Photography ===
+Lagan, Bolten Museum and Art Gallery, UK, 2004
+At Home, Chatterjee & Lal, Mumbai, India, and New Art Exchange, Nottingham, UK, 2012 and MAC Birmingham, UK, 2013/14
+
+
+=== Other exhibitions ===
+Baa's Gold, Copperfield, London, UK, 2021
+
+
+== Selected awards ==
+Decibel Award awarded by Arts Council England, 2004
+Nottingham Creative Business of the Year, 2008
+Satyajit Ray Short Film Award, 2009
+Jerwood Choreographic Research Project, 2017
+Film London Jarman Award, 2019
+Best International Film awarded by Kino Der Kunst in Munich, Germany, 2020
+
+
+== References ==
+
+=== SOURCE B ===
+India, officially the Republic of India, is a country in South Asia.  It is the world's seventh-largest country by area and its most populous. Bounded by the Indian Ocean on the south, the Arabian Sea on the southwest, and the Bay of Bengal on the southeast, it shares land borders with Pakistan to the west, China, Nepal, and Bhutan to the north, and Bangladesh and Myanmar to the east. In the Indian Ocean, India is near Sri Lanka and the Maldives.
+Modern humans arrived on the Indian subcontinent from Africa by 55,000 years ago. Settled life emerged in the western margins of the Indus river basin 9,000 years ago, evolving into the Indus Valley Civilisation of the third millennium BCE. By 1200 BCE, an archaic form of Sanskrit, an Indo-European language, diffused into India from the northwest, its earliest hymns containing elements of what would become Hinduism. The pre-existing Dravidian and other languages were gradually superseded in India's northern plains. Across the central stretch of these plains, rapid urbanisation took place, and after 500 BCE a caste-based, hereditary form of social stratification began to solidify as Hinduism took fuller shape. During this period, Buddhism a
+[…]
+n 9,000 years ago, evolving into the Indus Valley Civilisation of the third millennium BCE. By 1200 BCE, an archaic form of Sanskrit, an Indo-European language, diffused into India from the northwest, its earliest hymns containing elements of what would become Hinduism. The pre-existing Dravidian and other languages were gradually superseded in India's northern plains. Across the central stretch of these plains, rapid urbanisation took place, and after 500 BCE a caste-based, hereditary form of social stratification began to solidify as Hinduism took fuller shape. During this period, Buddhism and Jainism arose, proclaiming social orders unlinked to heredity. The subsequent emergence of the loose-knit Maurya and Gupta Empires gave rise to wide-ranging cultural and scientific creativity. However, these eras saw a steady decline in women's status, alongside the eventual institutionalisation of untouchability. In South India, across the first millennium CE, the Middle kingdoms transmitted Dravidian language scripts and cultural traditions to Southeast Asia. Well before the millennium's end, Judaism, Christianity, Islam, and Zoroastrianism had become established on India's southern and w
+[…]
+nd Jainism arose, proclaiming social orders unlinked to heredity. The subsequent emergence of the loose-knit Maurya and Gupta Empires gave rise to wide-ranging cultural and scientific creativity. However, these eras saw a steady decline in women's status, alongside the eventual institutionalisation of untouchability. In South India, across the first millennium CE, the Middle kingdoms transmitted Dravidian language scripts and cultural traditions to Southeast Asia. Well before the millennium's end, Judaism, Christianity, Islam, and Zoroastrianism had become established on India's southern and western coasts.
+Early in the 2nd millennium, Muslim armies from Central Asia intermittently overran India's northern plains, eventually establishing the Delhi Sultanate and drawing India into the cosmopolitan networks of medieval Islam. The Vijayanagara Empire built a powerful military-fiscal state that fostered a flourishing, distinctively South Indian Hindu culture. During this era, Sikhism emerged in the Punjab, promoting an egalitarian devotion that transcended traditional Hindu and Muslim boundaries. The Mughal Empire ushered in two centuries of economic expansion and relative peace, leavi
+
+=== SOURCE C ===
+India, officially the Republic of India, is a country in South Asia.  It is the world's seventh-largest country by area and its most populous. Bounded by the Indian Ocean on the south, the Arabian Sea on the southwest, and the Bay of Bengal on the southeast, it shares land borders with Pakistan to the west, China, Nepal, and Bhutan to the north, and Bangladesh and Myanmar to the east. In the Indian Ocean, India is near Sri Lanka and the Maldives.
+Modern humans arrived on the Indian subcontinent from Africa by 55,000 years ago. Settled life emerged in the western margins of the Indus river basin 9,000 years ago, evolving into the Indus Valley Civilisation of the third millennium BCE. By 1200 BCE, an archaic form of Sanskrit, an Indo-European language, diffused into India from the northwest, its earliest hymns containing elements of what would become Hinduism. The pre-existing Dravidian and other languages were gradually superseded in India's northern plains. Across the central stretch of these plains, rapid urbanisation took place, and after 500 BCE a caste-based, hereditary form of social stratification began to solidify as Hinduism took fuller shape. During this period, Buddhism a
+[…]
+ Noted for nonviolent resistance after 1920, it was a major factor in ending British rule. In 1947, the British Indian Empire was partitioned into the independent dominions of a Hindu-majority India and a Muslim-majority Pakistan. The partition brought large-scale loss of life and unprecedented migration.
+The Constitution of India was adopted in 1950 and declared India to be  a federal republic governed through a democratic parliamentary system; it guarantees freedom of speech, freedom of press, and religious pluralism. Amendments enacted from 1951 onwards strengthened affirmative action programmes to reduce caste inequality.  The reorganisation of states in 1956 along linguistic lines institutionalised regional language pride and led to the growth of regional literature and cinema.  During the 1970s, India reversed agricultural stagnation through the Green Revolution, achieving national food security. The country also altered the regional power balance through support for Bangladesh and enacted constitutional reform to end princely privileges. India's population grew from 361 million in 1951 to approximately 1.464 billion in 2025. Economic reforms of the 1990s integrated India's e
+[…]
+ammes to reduce caste inequality.  The reorganisation of states in 1956 along linguistic lines institutionalised regional language pride and led to the growth of regional literature and cinema.  During the 1970s, India reversed agricultural stagnation through the Green Revolution, achieving national food security. The country also altered the regional power balance through support for Bangladesh and enacted constitutional reform to end princely privileges. India's population grew from 361 million in 1951 to approximately 1.464 billion in 2025. Economic reforms of the 1990s integrated India's economy with the world's.  By the 2010s, the Indian economy had a stably high rate of growth.  A large middle class and a communications boom gained momentum. However, challenges remain, including widening income gaps, gender inequality and environmental degradation. In recent years, India has seen a political shift toward majoritarianism.  A nuclear-weapon state with high military expenditure, India is among the world's largest economies and a founding member of the United Nations, while its cultural legacy encompasses 45 UNESCO World Heritage Sites. India's megadiverse land features four biod
+
+--- 1 (source A) ---
+CLAIM: American Boy was presented at the Coda Festival in Oslo, Norway, in 2015 .
+
+--- 2 (source B) ---
+CLAIM: India, officially the Republic of India, is a country in South Asia .
+
+--- 3 (source C) ---
+CLAIM: It is the world's seventh-largest country by area and its most populous .
+
+--- 4 (source A) ---
+CLAIM: Patel's work has been exhibited in India .
+
+--- 5 (source A) ---
+CLAIM: At Home was exhibited at Chatterjee & Lal, Mumbai, India, in 2012 .
+
+--- 6 (source A) ---
+CLAIM: Kanku is a red pigment used for markings of cultural importance in Hindu communities .

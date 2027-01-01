@@ -1,0 +1,6 @@
+1: YES
+2: NO - *He did not produce Happy Mondays' first album*
+3: YES
+4: NO - *Source B omits Happy Mondays*
+5: YES
+6: YES
