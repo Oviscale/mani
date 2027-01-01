@@ -1,6 +1,0 @@
-1: YES
-2: NO - that Martin Knudsen became his successor
-3: NO - the Bohr–Van Leeuwen theorem
-4: YES
-5: YES
-6: YES

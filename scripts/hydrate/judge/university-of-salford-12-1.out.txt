@@ -1,5 +1,0 @@
-1: YES
-2: NO - does not mention a connection to the University of Salford
-3: YES
-4: NO - between 2015 and 2022
-5: NO - is a British journalist and broadcaster

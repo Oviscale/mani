@@ -1,6 +1,0 @@
-1: NO - emergen .
-2: YES
-3: YES
-4: YES
-5: NO - partly through the .
-6: YES

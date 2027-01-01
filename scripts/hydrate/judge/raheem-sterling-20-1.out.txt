@@ -1,6 +1,0 @@
-1: YES
-2: YES
-3: NO - reserve mana
-4: NO - Dublin is the capital and largest city of Ireland
-5: YES
-6: YES

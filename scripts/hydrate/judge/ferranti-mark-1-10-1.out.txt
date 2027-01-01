@@ -1,6 +1,0 @@
-1: YES
-2: YES
-3: NO - electr.
-4: NO - was based
-5: NO - usually referred to as simply the University of Manchester
-6: YES

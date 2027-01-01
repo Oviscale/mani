@@ -1,6 +1,0 @@
-1: YES
-2: YES
-3: YES
-4: NO - by proposing that electrons orbit the nucleus in discrete energy levels
-5: NO - that the Bohr model is an obsolete model
-6: YES

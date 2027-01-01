@@ -60,3 +60,8 @@ scripts/hydrate/control-marker.json
 scripts/hydrate/repairs/
 scripts/hydrate/*.pre-mutation
 *.pre-mutation
+
+# Judge scratch: prompts and raw responses a judge run writes per item.
+# judge-prose.mjs calls this directory TMP; the verdicts live in the judge JSON
+# and nothing reads these back. 984 of them were tracked by accident.
+scripts/hydrate/judge/

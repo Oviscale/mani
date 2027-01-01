@@ -1,6 +1,0 @@
-1: YES
-2: NO - although the.
-3: YES
-4: YES
-5: YES
-6: NO - and Mark 1*

@@ -1,6 +1,0 @@
-1: NO - inside (source states inside the vacuum tube)
-2: YES
-3: NO - Source C does not mention this
-4: YES
-5: YES
-6: YES

@@ -1,6 +1,0 @@
-1: YES
-2: NO - missing "almost all alphabetic scripts"
-3: YES
-4: YES
-5: NO - missing "series"
-6: NO - incomplete sentence fragment

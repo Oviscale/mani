@@ -1,6 +1,0 @@
-1: YES
-2: YES
-3: YES
-4: NO - Source C does not state this about the BAFTA Awards
-5: YES
-6: YES

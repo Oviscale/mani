@@ -1,6 +1,0 @@
-1: NO - the Williams tube is an early form of computer memory
-2: YES
-3: YES
-4: YES
-5: YES
-6: YES

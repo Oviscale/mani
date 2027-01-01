@@ -1,4 +1,0 @@
-1: YES
-2: NO - one of the oldest schools in .
-3: YES
-4: YES

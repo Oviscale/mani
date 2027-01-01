@@ -1,6 +1,0 @@
-1: YES
-2: YES
-3: NO - that it was the first UNIVAC I
-4: YES
-5: NO - an electr.
-6: NO - that it was based on the Manchester Mark 1

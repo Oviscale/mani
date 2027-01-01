@@ -1,6 +1,0 @@
-1: YES
-2: YES
-3: NO - that a redbrick university refers to nine civic universities
-4: YES
-5: YES
-6: YES

@@ -1,6 +1,0 @@
-1: YES
-2: NO - that England is a country part of the United Kingdom
-3: YES
-4: NO - that Manchester city centre is the central business district
-5: YES
-6: YES

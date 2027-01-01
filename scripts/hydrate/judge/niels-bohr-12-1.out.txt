@@ -1,6 +1,0 @@
-1: YES
-2: NO - source B does not state this
-3: YES
-4: YES
-5: YES
-6: YES

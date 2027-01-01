@@ -1,6 +1,0 @@
-1: NO - produced the Ferranti Mark 1
-2: YES
-3: YES
-4: NO - consumer pro.
-5: YES
-6: YES

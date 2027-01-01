@@ -1,6 +1,0 @@
-1: NO - usin
-2: YES
-3: YES
-4: NO - bid f
-5: YES
-6: YES
