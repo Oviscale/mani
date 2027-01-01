@@ -56,3 +56,5 @@ playwright-report/
 data/manifests/proposed-edges-*.json
 data/manifests/dropped-links-*.json
 .ovi-gate-passed
+scripts/hydrate/control-marker.json
+scripts/hydrate/repairs/
