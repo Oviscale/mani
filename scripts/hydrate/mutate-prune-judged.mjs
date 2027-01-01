@@ -9,6 +9,7 @@ import { readFileSync, writeFileSync, rmSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
+import { assertGreenBaseline } from "./../mutation-baseline.mjs";
 
 const P = fileURLToPath(new URL("./prune-judged.mjs", import.meta.url));
 const SIDECAR = `${P}.pre-mutation`;
@@ -37,10 +38,48 @@ const MUTANTS = [
   ["GEMINI invert the share ratio", (s) => s.replace("refused * MAX_DEN > total * MAX_NUM", "refused * MAX_NUM > total * MAX_DEN")],
   ["GEMINI count the heading as its own section content", (s) => s.replace("    const rest = lines.slice(i + 1);", "    const rest = lines.slice(i);")],
   ["GEMINI split the body on blank lines instead of lines", (s) => s.replace('let lines = entry.body.split("\\n");', 'let lines = entry.body.split("\\n\\n");')],
-  ["GEMINI treat indexOf's -1 as a match", (s) => s.replace("const i = lines.findIndex((l) => l.includes(r.sentence));", "const i = lines.findIndex((l) => l.indexOf(r.sentence));")],
+  // Restated on 1 January 2027: the line this mutant named was replaced by the
+  // whole-sentence guard, so as written it no longer applied. A stale mutation
+  // scores as a kill it never earned. It now reintroduces the exact defect the
+  // guard was added for - a substring match.
+  ["GEMINI treat a substring as a match", (s) => s.replace("const i = lines.findIndex((l) => wholeSentenceAt(l, r.sentence) !== -1);", "const i = lines.findIndex((l) => l.includes(r.sentence));")],
   ["GEMINI replace the refused sentence with itself", (s) => s.replace('lines[i].replace(r.sentence, "")', "lines[i].replace(r.sentence, r.sentence)")],
   ["GEMINI write the judged payload instead of the prose", (s) => s.replace("writeFileSync(OUT, JSON.stringify(prose));", "writeFileSync(OUT, JSON.stringify(judged));")],
+  // groq (openai/gpt-oss-120b), 1 January 2027, asked for six silent fail-open
+  // mutations against the whole-sentence guard:
+  ["GROQ loosen the partial finder to OR", (s) => s.replace(
+    "&& !lines1(entry.body).some((l) => wholeSentenceAt(l, r.sentence) !== -1));",
+    "|| !lines1(entry.body).some((l) => wholeSentenceAt(l, r.sentence) !== -1));")],
+  ["GROQ drop the negation on the whole-sentence test", (s) => s.replace(
+    "&& !lines1(entry.body).some((l) => wholeSentenceAt(l, r.sentence) !== -1));",
+    "&& lines1(entry.body).some((l) => wholeSentenceAt(l, r.sentence) !== -1));")],
+  ["GROQ invert the sentinel in the partial finder", (s) => s.replace(
+    "&& !lines1(entry.body).some((l) => wholeSentenceAt(l, r.sentence) !== -1));",
+    "&& !lines1(entry.body).some((l) => wholeSentenceAt(l, r.sentence) === -1));")],
+  // SURVIVES, and is justified as equivalent: wholeSentenceAt returns a number
+  // on every path (indexOf's result, or the literal -1), so `!= -1` and
+  // `!== -1` cannot differ. No input distinguishes them. Kept in the list so the
+  // judgement is visible rather than quietly dropped.
+  ["GROQ loose-equal the sentinel instead of strict", (s) => s.replace(
+    "&& !lines1(entry.body).some((l) => wholeSentenceAt(l, r.sentence) !== -1));",
+    "&& !lines1(entry.body).some((l) => wholeSentenceAt(l, r.sentence) != -1));")],
+  ["GROQ require every line to contain the refusal", (s) => s.replace(
+    "const partial = refused.find((r) => lines1(entry.body).some((l) => l.includes(r.sentence))",
+    "const partial = refused.find((r) => lines1(entry.body).every((l) => l.includes(r.sentence))")],
+  ["GROQ misname the field the finder reads", (s) => s.replace(
+    "const partial = refused.find((r) => lines1(entry.body).some((l) => l.includes(r.sentence))",
+    "const partial = refused.find((r) => lines1(entry.body).some((l) => l.includes(r.sentenc))")],
+  // This harness's own, on the boundary arithmetic inside wholeSentenceAt:
+  ["stop checking the character after the match", (s) => s.replace(
+    "return /\\s/.test(before) && /\\s/.test(after) ? at : -1;",
+    "return /\\s/.test(before) ? at : -1;")],
+  ["read one character past the end of the line", (s) => s.replace(
+    "const after = at + text.length >= line.length ? \" \" : line[at + text.length];",
+    "const after = at + text.length > line.length ? \" \" : line[at + text.length];")],
 ];
+
+// Nothing is scored until the pin passes against the unmutated file.
+assertGreenBaseline({ repo: REPO, pins: PIN.split(/\s+/).filter(Boolean) });
 
 let survived = 0;
 for (const [why, apply] of MUTANTS) {

@@ -14,7 +14,10 @@
 import { readFileSync, writeFileSync, readdirSync } from "node:fs";
 import { relevantPassages } from "./judge-window.mjs";
 
-const [PROSE, OUT, ...given] = process.argv.slice(2);
+const argv = process.argv.slice(2);
+const flagAt = argv.indexOf("--per-entry");
+const PER_ENTRY = flagAt >= 0 ? Number(argv[flagAt + 1]) : 5;
+const [PROSE, OUT, ...given] = argv.filter((a, i) => i !== flagAt && i !== flagAt + 1);
 const prose = new Map(JSON.parse(readFileSync(PROSE, "utf8")).map((e) => [e.slug, e]));
 
 const files = given.length ? given : readdirSync(".").filter((f) => /^b2-judge-\d+\.json$/.test(f));
@@ -26,7 +29,14 @@ for (const file of files) {
   for (const v of Object.values(verdicts)) {
     const entry = prose.get(v.slug);
     if (!entry) continue;
-    for (const r of (v.refusedSentences ?? v.refusedExamples ?? []).slice(0, 5)) {
+    // Up to --per-entry refusals, default 5. The cap exists so one entry with 62
+    // refusals does not become the whole calibration set; raise it to label more
+    // from fewer entries. `refusedExamples` is the pre-2.4 field name, kept so the
+    // four verdict files written before the rename still build.
+    for (const r of (v.refusedSentences ?? v.refusedExamples ?? []).slice(0, PER_ENTRY)) {
+      // An item the judge never answered is not a judgement and must not be
+      // labelled as one: it would score as a refusal the judge never made.
+      if (r.unanswered) continue;
       // The judge saw the windowed passage, not the whole article. Show exactly
       // that, or the label is made against evidence the judge never had.
       const shown = (r.markers ?? [])

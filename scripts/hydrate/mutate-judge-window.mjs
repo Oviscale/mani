@@ -5,6 +5,7 @@ import { readFileSync, writeFileSync, rmSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
+import { assertGreenBaseline } from "./../mutation-baseline.mjs";
 
 const P = fileURLToPath(new URL("./judge-window.mjs", import.meta.url));
 const DIR = fileURLToPath(new URL(".", import.meta.url));
@@ -49,6 +50,9 @@ const MUTANTS = [
   // them and `break` stops at them; either way none is added.
   ["EQUIVALENT keep scanning past the zero-score windows (all remaining score zero)", (s) => s.replace("if (w.score === 0) break;", "if (w.score === 0) continue;")],
 ];
+
+// Nothing is scored until the pin passes against the unmutated file.
+assertGreenBaseline({ repo: REPO, pins: PIN.split(/\s+/).filter(Boolean) });
 
 let survived = 0;
 for (const [why, apply] of MUTANTS) {

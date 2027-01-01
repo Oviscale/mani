@@ -1,0 +1,6 @@
+1: YES
+2: YES
+3: NO - *"St. Lawrence Ri."*
+4: NO - *Source B does not mention the St. Lawrence Seaway*
+5: NO - *No claim provided*
+6: YES

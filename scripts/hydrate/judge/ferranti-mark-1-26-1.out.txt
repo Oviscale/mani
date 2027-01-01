@@ -1,0 +1,6 @@
+1: YES
+2: YES
+3: YES
+4: NO - *claims Turing contributed to cryptanalysis and biological theory but does not mention programming manual*
+5: YES
+6: NO - *source C states 2022 figures, not 2026*

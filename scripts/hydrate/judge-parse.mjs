@@ -32,6 +32,12 @@ export const UNANSWERED = "the judge did not answer for this item";
 
 // The verdicts for one batch, in the batch's own order, plus the 1-based
 // positions the reply did not cover.
+// The sentence is recorded WHOLE, never clipped. It was clipped to 180
+// characters until 1 January 2027, to keep the verdict file small, and
+// prune-judged.mjs acts on this field by deleting it from the body: a clipped
+// value matched the line, deleted its first 180 characters and left the tail
+// standing in prose the same run had just stamped as judged. A field another
+// stage edits text with cannot be a truncated copy of that text.
 export function verdictsFor(text, batch) {
   const lines = parseAnswer(text);
   const missing = [];
@@ -39,7 +45,7 @@ export function verdictsFor(text, batch) {
     const line = lines.get(i + 1);
     if (!line) missing.push(i + 1);
     return {
-      sentence: String(it.sentence).slice(0, 180),
+      sentence: String(it.sentence),
       markers: it.markers,
       ok: line?.ok ?? false,
       why: line ? line.why : UNANSWERED,
@@ -77,7 +83,7 @@ export async function judgeBatch(batch, askFor, { attemptsAllowed = ATTEMPTS } =
   }
 
   const verdicts = final.map((v, i) => v ?? {
-    sentence: String(batch[i].sentence).slice(0, 180),
+    sentence: String(batch[i].sentence),
     markers: batch[i].markers,
     ok: false,
     why: UNANSWERED,

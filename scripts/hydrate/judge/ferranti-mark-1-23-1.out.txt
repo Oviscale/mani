@@ -1,0 +1,6 @@
+1: YES
+2: YES
+3: YES
+4: YES
+5: NO - *purchased the first (not second) Mark 1*
+6: NO - *does not mention Nobel laureates, Turing Award winners, or Fields Medalists*

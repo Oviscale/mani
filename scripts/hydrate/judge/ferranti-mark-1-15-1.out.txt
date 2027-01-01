@@ -1,0 +1,6 @@
+1: YES
+2: YES
+3: YES
+4: YES
+5: NO - Source does not state it was *only* known as "the UNIVAC"
+6: YES

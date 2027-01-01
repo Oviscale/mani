@@ -1,0 +1,177 @@
+For each numbered claim, decide whether the source text it names states that claim.
+
+Answer with one line per number and nothing else:
+  <number>: YES
+  <number>: NO - <the part the source does not state, in under 12 words>
+
+Say NO if the source does not mention it, if the source says something different,
+or if the claim joins two things the source does not join. Do not use any knowledge
+of your own. Judge each claim only against the source it names.
+
+=== SOURCE A ===
+Happy Mondays are an English alternative dance band formed in Salford in 1980 by brothers Shaun Ryder (vocals) and Paul Ryder (bass), with Gaz Whelan (drums), Paul Davis (keyboard), and Mark Day (guitar). Mark "Bez" Berry later joined the band onstage as a dancer and maracas player. Rowetta joined the band as a vocalist in 1990, initially credited as a guest vocalist, and performed with them until 1993 and again from 2012 until December 2024. They were originally signed to Tony Wilson's Factory Records label.
+The group's work bridged the Manchester alternative dance music of the 1980s and the emerging UK rave scene, drawing influence from funk, house, and psychedelia to pioneer the Madchester sound. They experienced their commercial peak with the releases Bummed (1988), Madchester Rave On (1989), and Pills 'n' Thrills and Bellyaches (1990), with the latter going platinum in the UK. Happy Mondays disbanded in 1993. They reformed several times and released the reunion album Uncle Dysfunktional (2007).
+
+
+== History ==
+
+
+=== First incarnation ===
+The band were signed to Factory Records after passing a demo tape to Phil Saxe, a trader at Manchester Arndale who was on friendly terms with
+[…]
+th the Psychedelic Furs in late 2009 with Paul Ryder's son and Shaun Ryder's nephew Jake Ryder filling in for Gaz Whelan on drums.
+Happy Mondays appeared at the Wizard Festival in northeast Scotland in August 2010.
+This version of the band continued until 2010. Members Mikey Shine, Jonn Dunn & Dan Broad continued to back Shaun Ryder for his solo tour until 2011, surrounding the release of his autobiography.
+
+
+=== Fourth incarnation ===
+On 29 January 2012, Shaun Ryder announced on radio station Xfm that the band would return with the original and definitive lineup of himself, his brother Paul on bass, Whelan on drums, Rowetta on vocals, Day on guitar, Davis on keyboards and dancer Mark Berry. They appeared on ITV's This Morning and were interviewed by Phillip Schofield. Shaun Ryder pronounced that amends had been made, friendships reinstated and that it was just like the old days, but without the madness. They did a 13-date UK tour in May 2012, most of which were sold out, and an extra date was added at London's Brixton Academy due to the demand for tickets. The tour included other shows at the Manchester Arena, plus other dates in Bournemouth, Glasgow, Dublin, Leeds, Sheffield and 
+[…]
+special guests; the line-up was Shaun Ryder, Bez, Rowetta, Mark Day, Gary Whelan and Dan Broad. Prior to the tour, frontman Shaun Ryder stated that the band would be on hiatus for a few years following the tour.
+On 23 December 2024, Happy Mondays and Rowetta issued a joint statement announcing that she would no longer be performing with the band, ending an association of 34 years; the band thanked her "for her services".
+In September 2025, the band announced a UK & Ireland tour for March and April 2026 to celebrate 35 years since the release of Pills 'n' Thrills and Bellyaches, with The Farm and Northside as support acts.
+
+
+== Awards and nominations ==
+
+
+== Members ==
+Current members
+
+Shaun Ryder – lead vocals, tambourine (1980–1993, 1999–2001, 2004–2010, 2012–present)
+Mark "Bez" Berry – dancer, maracas (1985–1993, 1999–2001, 2004–2010, 2012–present)
+Gary "Gaz" Whelan – drums (1980–1993, 1999–2001, 2006–2008, 2012–present)
+Mark "Cow" Day – guitar (1980–1993, 2012–present)
+Dan Broad – keyboards, samples, programming, musical director (2006–2010, 2016–present)
+Former members
+
+Paul Ryder – bass, keyboards (1980–1993, 1999–2001, 2012–2022; his death)
+Paul Davis – keyboards, samples, pr
+
+=== SOURCE B ===
+Happy Mondays are an English alternative dance band formed in Salford in 1980 by brothers Shaun Ryder (vocals) and Paul Ryder (bass), with Gaz Whelan (drums), Paul Davis (keyboard), and Mark Day (guitar). Mark "Bez" Berry later joined the band onstage as a dancer and maracas player. Rowetta joined the band as a vocalist in 1990, initially credited as a guest vocalist, and performed with them until 1993 and again from 2012 until December 2024. They were originally signed to Tony Wilson's Factory Records label.
+The group's work bridged the Manchester alternative dance music of the 1980s and the emerging UK rave scene, drawing influence from funk, house, and psychedelia to pioneer the Madchester sound. They experienced their commercial peak with the releases Bummed (1988), Madchester Rave On (1989), and Pills 'n' Thrills and Bellyaches (1990), with the latter going platinum in the UK. Happy Mondays disbanded in 1993. They reformed several times and released the reunion album Uncle Dysfunktional (2007).
+
+
+== History ==
+
+
+=== First incarnation ===
+The band were signed to Factory Records after passing a demo tape to Phil Saxe, a trader at Manchester Arndale who was on friendly terms with
+[…]
+emerging UK rave scene, drawing influence from funk, house, and psychedelia to pioneer the Madchester sound. They experienced their commercial peak with the releases Bummed (1988), Madchester Rave On (1989), and Pills 'n' Thrills and Bellyaches (1990), with the latter going platinum in the UK. Happy Mondays disbanded in 1993. They reformed several times and released the reunion album Uncle Dysfunktional (2007).
+
+
+== History ==
+
+
+=== First incarnation ===
+The band were signed to Factory Records after passing a demo tape to Phil Saxe, a trader at Manchester Arndale who was on friendly terms with Mike Pickering, a DJ at the Haçienda nightclub. Saxe became the band's manager.
+Their first release was the "Forty Five EP", often called the "Delightful EP" after its first track. It was released on Factory Records in September 1985. Their first album, Squirrel and G-Man Twenty Four Hour Party People Plastic Face Carnt Smile (White Out), was released in 1987 and was produced by John Cale. This was followed by two further albums: Bummed, in 1988, produced by Martin Hannett, and Pills 'n' Thrills and Bellyaches, in 1990, produced by Paul Oakenfold and Steve Osborne. The latter, recorded at Cap
+[…]
+itol Studios in Los Angeles, went platinum in the UK, selling more than 350,000 copies. Singles "Step On" and "Kinky Afro" from the album both reached number 5 on the UK singles chart.
+By the late 1980s, Happy Mondays were an important part of the Manchester music scene and personified rave culture. The line-up of the band during this first and most important ten-year phase never changed, and the six original members Shaun Ryder, Paul Ryder, Gaz Whelan, Paul Davis, Mark Day, and Bez remained a tight unit until the first incarnation came to an end in 1993. Rowetta sang on "Step On" and on Pills 'n' Thrills and Bellyaches tracks including "Kinky Afro" and "Bob's Yer Uncle"; Radio X has described her soulful vocals as an integral part of the band's sound, and Bez said the group was transformed by her arrival: "Overnight, we couldn't imagine ourselves without her." Rowetta shared an agent with the band and had spent months pressing its management to take her on; having recorded "Step On", she was brought on stage for the band's two G-Mex shows in Manchester in March 1990, having met Shaun Ryder only the day before, and later said she had expected to be joining a much smaller band and h
+
+=== SOURCE C ===
+Happy Mondays are an English alternative dance band formed in Salford in 1980 by brothers Shaun Ryder (vocals) and Paul Ryder (bass), with Gaz Whelan (drums), Paul Davis (keyboard), and Mark Day (guitar). Mark "Bez" Berry later joined the band onstage as a dancer and maracas player. Rowetta joined the band as a vocalist in 1990, initially credited as a guest vocalist, and performed with them until 1993 and again from 2012 until December 2024. They were originally signed to Tony Wilson's Factory Records label.
+The group's work bridged the Manchester alternative dance music of the 1980s and the emerging UK rave scene, drawing influence from funk, house, and psychedelia to pioneer the Madchester sound. They experienced their commercial peak with the releases Bummed (1988), Madchester Rave On (1989), and Pills 'n' Thrills and Bellyaches (1990), with the latter going platinum in the UK. Happy Mondays disbanded in 1993. They reformed several times and released the reunion album Uncle Dysfunktional (2007).
+
+
+== History ==
+
+
+=== First incarnation ===
+The band were signed to Factory Records after passing a demo tape to Phil Saxe, a trader at Manchester Arndale who was on friendly terms with
+[…]
+emerging UK rave scene, drawing influence from funk, house, and psychedelia to pioneer the Madchester sound. They experienced their commercial peak with the releases Bummed (1988), Madchester Rave On (1989), and Pills 'n' Thrills and Bellyaches (1990), with the latter going platinum in the UK. Happy Mondays disbanded in 1993. They reformed several times and released the reunion album Uncle Dysfunktional (2007).
+
+
+== History ==
+
+
+=== First incarnation ===
+The band were signed to Factory Records after passing a demo tape to Phil Saxe, a trader at Manchester Arndale who was on friendly terms with Mike Pickering, a DJ at the Haçienda nightclub. Saxe became the band's manager.
+Their first release was the "Forty Five EP", often called the "Delightful EP" after its first track. It was released on Factory Records in September 1985. Their first album, Squirrel and G-Man Twenty Four Hour Party People Plastic Face Carnt Smile (White Out), was released in 1987 and was produced by John Cale. This was followed by two further albums: Bummed, in 1988, produced by Martin Hannett, and Pills 'n' Thrills and Bellyaches, in 1990, produced by Paul Oakenfold and Steve Osborne. The latter, recorded at Cap
+[…]
+ Mike Pickering, a DJ at the Haçienda nightclub. Saxe became the band's manager.
+Their first release was the "Forty Five EP", often called the "Delightful EP" after its first track. It was released on Factory Records in September 1985. Their first album, Squirrel and G-Man Twenty Four Hour Party People Plastic Face Carnt Smile (White Out), was released in 1987 and was produced by John Cale. This was followed by two further albums: Bummed, in 1988, produced by Martin Hannett, and Pills 'n' Thrills and Bellyaches, in 1990, produced by Paul Oakenfold and Steve Osborne. The latter, recorded at Capitol Studios in Los Angeles, went platinum in the UK, selling more than 350,000 copies. Singles "Step On" and "Kinky Afro" from the album both reached number 5 on the UK singles chart.
+By the late 1980s, Happy Mondays were an important part of the Manchester music scene and personified rave culture. The line-up of the band during this first and most important ten-year phase never changed, and the six original members Shaun Ryder, Paul Ryder, Gaz Whelan, Paul Davis, Mark Day, and Bez remained a tight unit until the first incarnation came to an end in 1993. Rowetta sang on "Step On" and on Pills
+
+=== SOURCE D ===
+Happy Mondays are an English alternative dance band formed in Salford in 1980 by brothers Shaun Ryder (vocals) and Paul Ryder (bass), with Gaz Whelan (drums), Paul Davis (keyboard), and Mark Day (guitar). Mark "Bez" Berry later joined the band onstage as a dancer and maracas player. Rowetta joined the band as a vocalist in 1990, initially credited as a guest vocalist, and performed with them until 1993 and again from 2012 until December 2024. They were originally signed to Tony Wilson's Factory Records label.
+The group's work bridged the Manchester alternative dance music of the 1980s and the emerging UK rave scene, drawing influence from funk, house, and psychedelia to pioneer the Madchester sound. They experienced their commercial peak with the releases Bummed (1988), Madchester Rave On (1989), and Pills 'n' Thrills and Bellyaches (1990), with the latter going platinum in the UK. Happy Mondays disbanded in 1993. They reformed several times and released the reunion album Uncle Dysfunktional (2007).
+
+
+== History ==
+
+
+=== First incarnation ===
+The band were signed to Factory Records after passing a demo tape to Phil Saxe, a trader at Manchester Arndale who was on friendly terms with
+[…]
+he band as "a three-piece comprising Shaun, Bez and Gaz". Sandhu, who spent four years touring with the band, left in 2007 to pursue a solo career. Backing singers on the first tour were Angie Brown and Ron Carroll. from 2004 to 2006 the band were managed by Danny Newman, MD at London Club Turnmills brother of London Club DJ Tall Paul. Rowetta was replaced by Julie E. Gordon who toured with the band until 2010. Paul Ryder was not present, having sworn to never perform with his brother again following the 2000 break-up, and formed his own band Big Arm. That year, the Happy Mondays released a live DVD of a show in Barcelona. They played a variety of festival dates in 2005 (including Global Gathering), capping it off with a concert at the Manchester Arena.
+In June 2006, Happy Mondays performed in Liverpool, and on 30 July 2006 they were special guests at the Fuji Rock Festival. In August 2006, the band announced that they had completed their first album in fourteen years, with producers Sunny Levine and Howie B, and had signed to Sanctuary Records. A single "Playground Superstar", from the soundtrack for the football film Goal!, was released a few months prior to completion of the new
+[…]
+special guests; the line-up was Shaun Ryder, Bez, Rowetta, Mark Day, Gary Whelan and Dan Broad. Prior to the tour, frontman Shaun Ryder stated that the band would be on hiatus for a few years following the tour.
+On 23 December 2024, Happy Mondays and Rowetta issued a joint statement announcing that she would no longer be performing with the band, ending an association of 34 years; the band thanked her "for her services".
+In September 2025, the band announced a UK & Ireland tour for March and April 2026 to celebrate 35 years since the release of Pills 'n' Thrills and Bellyaches, with The Farm and Northside as support acts.
+
+
+== Awards and nominations ==
+
+
+== Members ==
+Current members
+
+Shaun Ryder – lead vocals, tambourine (1980–1993, 1999–2001, 2004–2010, 2012–present)
+Mark "Bez" Berry – dancer, maracas (1985–1993, 1999–2001, 2004–2010, 2012–present)
+Gary "Gaz" Whelan – drums (1980–1993, 1999–2001, 2006–2008, 2012–present)
+Mark "Cow" Day – guitar (1980–1993, 2012–present)
+Dan Broad – keyboards, samples, programming, musical director (2006–2010, 2016–present)
+Former members
+
+Paul Ryder – bass, keyboards (1980–1993, 1999–2001, 2012–2022; his death)
+Paul Davis – keyboards, samples, pr
+
+=== SOURCE E ===
+Happy Mondays are an English alternative dance band formed in Salford in 1980 by brothers Shaun Ryder (vocals) and Paul Ryder (bass), with Gaz Whelan (drums), Paul Davis (keyboard), and Mark Day (guitar). Mark "Bez" Berry later joined the band onstage as a dancer and maracas player. Rowetta joined the band as a vocalist in 1990, initially credited as a guest vocalist, and performed with them until 1993 and again from 2012 until December 2024. They were originally signed to Tony Wilson's Factory Records label.
+The group's work bridged the Manchester alternative dance music of the 1980s and the emerging UK rave scene, drawing influence from funk, house, and psychedelia to pioneer the Madchester sound. They experienced their commercial peak with the releases Bummed (1988), Madchester Rave On (1989), and Pills 'n' Thrills and Bellyaches (1990), with the latter going platinum in the UK. Happy Mondays disbanded in 1993. They reformed several times and released the reunion album Uncle Dysfunktional (2007).
+
+
+== History ==
+
+
+=== First incarnation ===
+The band were signed to Factory Records after passing a demo tape to Phil Saxe, a trader at Manchester Arndale who was on friendly terms with
+[…]
+emerging UK rave scene, drawing influence from funk, house, and psychedelia to pioneer the Madchester sound. They experienced their commercial peak with the releases Bummed (1988), Madchester Rave On (1989), and Pills 'n' Thrills and Bellyaches (1990), with the latter going platinum in the UK. Happy Mondays disbanded in 1993. They reformed several times and released the reunion album Uncle Dysfunktional (2007).
+
+
+== History ==
+
+
+=== First incarnation ===
+The band were signed to Factory Records after passing a demo tape to Phil Saxe, a trader at Manchester Arndale who was on friendly terms with Mike Pickering, a DJ at the Haçienda nightclub. Saxe became the band's manager.
+Their first release was the "Forty Five EP", often called the "Delightful EP" after its first track. It was released on Factory Records in September 1985. Their first album, Squirrel and G-Man Twenty Four Hour Party People Plastic Face Carnt Smile (White Out), was released in 1987 and was produced by John Cale. This was followed by two further albums: Bummed, in 1988, produced by Martin Hannett, and Pills 'n' Thrills and Bellyaches, in 1990, produced by Paul Oakenfold and Steve Osborne. The latter, recorded at Cap
+[…]
+ve DVD of a show in Barcelona. They played a variety of festival dates in 2005 (including Global Gathering), capping it off with a concert at the Manchester Arena.
+In June 2006, Happy Mondays performed in Liverpool, and on 30 July 2006 they were special guests at the Fuji Rock Festival. In August 2006, the band announced that they had completed their first album in fourteen years, with producers Sunny Levine and Howie B, and had signed to Sanctuary Records. A single "Playground Superstar", from the soundtrack for the football film Goal!, was released a few months prior to completion of the new album, Uncle Dysfunktional released in mid-2007. on Noel Gallagher's label Big Brother Records.
+Happy Mondays performed before another re-formed act, Rage Against the Machine, at the 2007 Coachella Music Festival in Indio, California. They were introduced by Tony Wilson. Bez missed the show because he could not get into the US due to "passport issues". The band then toured throughout the summer of 2007 including a trip to the Numusic Festival in Norway. They played Splendour in the Grass in Australia in July 2009, and the UK V Festival in August 2009.
+Happy Mondays toured the US and Canada wi
+
+--- 1 (source A) ---
+CLAIM: Happy Mondays are an English alternative dance band formed in Salford in 1980 by brothers Shaun Ryder (vocals) and Paul Ryder (bass), with Gaz Whelan (drums), Paul Davis (keyboard), and Mark Day (guitar) .
+
+--- 2 (source B) ---
+CLAIM: The group's work bridged the Manchester alternative dance music of the 1980s and the emerging UK rave scene, drawing influence from funk, house, and psychedelia to pioneer the Madchester sound .
+
+--- 3 (source C) ---
+CLAIM: They experienced their commercial peak with the releases Bummed (1988), Madchester Rave On (1989), and Pills 'n' Thrills and Bellyaches (1990), with the latter going platinum in the UK .
+
+--- 4 (source A) ---
+CLAIM: Mark "Bez" Berry later joined the band onstage as a dancer and maracas player .
+
+--- 5 (source D) ---
+CLAIM: Rowetta joined the band as a vocalist in 1990, initially credited as a guest vocalist, and performed with them until 1993 and again from 2012 until December 2024 .
+
+--- 6 (source E) ---
+CLAIM: They were originally signed to Tony Wilson's Factory Records label .

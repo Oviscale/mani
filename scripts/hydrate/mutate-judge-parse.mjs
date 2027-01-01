@@ -9,6 +9,7 @@ import { readFileSync, writeFileSync, rmSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
+import { assertGreenBaseline } from "./../mutation-baseline.mjs";
 
 const P = fileURLToPath(new URL("./judge-parse.mjs", import.meta.url));
 const SIDECAR = `${P}.pre-mutation`;
@@ -42,6 +43,9 @@ const MUTANTS = [
   // is being iterated, so verdicts[i] exists for every i in range.
   ["MISTRAL EQUIVALENT default a verdict that cannot be missing", (s) => s.replace("      const v = verdicts[i];", '      const v = verdicts[i] ?? { ok: true, why: "" };')],
 ];
+
+// Nothing is scored until the pin passes against the unmutated file.
+assertGreenBaseline({ repo: REPO, pins: PIN.split(/\s+/).filter(Boolean) });
 
 let survived = 0;
 for (const [why, apply] of MUTANTS) {

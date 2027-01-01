@@ -1,0 +1,6 @@
+1: YES
+2: YES
+3: NO - Ferranti Mark 1 used Williams tubes for *secondary* storage, not main memory
+4: NO - Source A does not state this claim
+5: NO - Source C does not mention storage technology
+6: NO - Source D defines storage as persistent, not core function in Von Neumann context

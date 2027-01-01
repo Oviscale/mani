@@ -46,6 +46,7 @@ const [MAX_NUM, MAX_DEN] = !shareFlag
   : shareFlag.includes("/")
     ? shareFlag.split("/").map(Number)
     : [Math.round(Number(shareFlag) * 1e6), 1e6];
+const lines1 = (body) => String(body).split("\n");
 const overShare = (refused, total) => refused * MAX_DEN > total * MAX_NUM;
 
 // Resolved from this file, never from the working directory: a caller runs this
@@ -146,10 +147,42 @@ for (const entry of prose) {
     continue;
   }
 
+  // A refusal must name a whole sentence, not a prefix of one. judge-parse.mjs
+  // recorded `sentence` clipped to 180 characters until 1 January 2027, and the
+  // clip falls wherever the 180th character falls - usually mid-word. `includes`
+  // is still true for such a prefix, and `replace` then deleted the first 180
+  // characters and left the tail standing in a body this script had just stamped
+  // as judged. The clip is fixed at source; this is the guard that makes the
+  // class impossible, including for verdict files written before that fix.
+  //
+  // The test is the character either side of the match: a whole sentence is
+  // bounded by the start or end of its line or by whitespace. A prefix that ends
+  // mid-word is followed by a letter, and is refused here.
+  const wholeSentenceAt = (line, text) => {
+    const at = line.indexOf(text);
+    if (at === -1) return -1;
+    const before = at === 0 ? " " : line[at - 1];
+    const after = at + text.length >= line.length ? " " : line[at + text.length];
+    return /\s/.test(before) && /\s/.test(after) ? at : -1;
+  };
+
+  const partial = refused.find((r) => lines1(entry.body).some((l) => l.includes(r.sentence))
+    && !lines1(entry.body).some((l) => wholeSentenceAt(l, r.sentence) !== -1));
+  if (partial) {
+    held += 1;
+    log.push({
+      slug: entry.slug,
+      verdict: "held: a refusal did not name a whole sentence",
+      why: "the verdict names only part of a sentence in the body, so applying it would leave a fragment",
+      sentence: partial.sentence.slice(0, 180),
+    });
+    continue;
+  }
+
   let lines = entry.body.split("\n");
   const removed = [];
   for (const r of refused) {
-    const i = lines.findIndex((l) => l.includes(r.sentence));
+    const i = lines.findIndex((l) => wholeSentenceAt(l, r.sentence) !== -1);
     if (i === -1) {
       log.push({ slug: entry.slug, verdict: "refusal did not match the body", sentence: r.sentence.slice(0, 180) });
       continue;

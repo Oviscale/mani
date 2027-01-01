@@ -10,6 +10,7 @@ import { readFileSync, writeFileSync, rmSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
+import { assertGreenBaseline } from "./mutation-baseline.mjs";
 
 const P = fileURLToPath(new URL("../src/lib/db/correction-repo.ts", import.meta.url));
 const SIDECAR = `${P}.pre-mutation`;
@@ -44,6 +45,9 @@ const MUTANTS = [
   ["leak the client", (s) => s.replace("    client?.release?.();\n", "")],
   ["leak the pool", (s) => s.replace("    await pool.end().catch(() => undefined);\n", "")],
 ];
+
+// Nothing is scored until the pin passes against the unmutated file.
+assertGreenBaseline({ repo: REPO, pins: PIN.split(/\s+/).filter(Boolean) });
 
 let survived = 0;
 for (const [why, apply] of MUTANTS) {

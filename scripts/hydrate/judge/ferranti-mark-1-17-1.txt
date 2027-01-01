@@ -1,0 +1,42 @@
+For each numbered claim, decide whether the source text it names states that claim.
+
+Answer with one line per number and nothing else:
+  <number>: YES
+  <number>: NO - <the part the source does not state, in under 12 words>
+
+Say NO if the source does not mention it, if the source says something different,
+or if the claim joins two things the source does not join. Do not use any knowledge
+of your own. Judge each claim only against the source it names.
+
+=== SOURCE A ===
+The United States Census Bureau, officially the Bureau of the Census, is a federal statistical agency responsible for producing data about the American people and economy, under the United States Department of Commerce. The bureau's director is appointed by the president of the United States. 
+The Census Bureau's primary mission is conducting the United States census every ten years, which allocates the seats of the United States House of Representatives to the states based on their population. The bureau's various censuses and surveys help allocate over $675 billion in federal funds every year and it assists states, local communities, and businesses in making informed decisions. The information provided by the census informs decisions on where to build and maintain schools, hospitals, transportation infrastructure, and police and fire departments.
+In addition to the decennial census, the Census Bureau continually conducts over 130 surveys and programs a year, including the American Community Survey, the United States Economic Census, and the Current Population Survey. The United States Economic Census occurs every five years and reports on American business and the American economy in order to plan business decisions. Furthermore, economic and foreign trade indicators released by the federal government typically contain data produced by the Census Bureau.
+As of September 19, 2025, George Cook is the acting director of the Census Bureau.
+
+
+
+=== SOURCE B ===
+The Manchester Mark 1 was one of the earliest stored-program computers, developed at the Victoria University of Manchester, England from the Manchester Baby (operational in June 1948). Work began in August 1948, and the first version was operational by April 1949; a program written to search for Mersenne primes ran error-free for nine hours on the night of 16/17 June 1949.
+The machine's successful operation was widely reported in the British press, which used the phrase "electronic brain" in describing it to their readers. That description provoked a reaction from the head of the University of Manchester's Department of Neurosurgery, the start of a long-running debate as to whether an electronic computer could ever be truly creative.
+The Mark 1 was to provide a computing resource within the university, to allow researchers to gain experience in the practical use of computers, but it very quickly also became a prototype on which the design of Ferranti's commercial version could be based. Development ceased at the end of 1949, and the machine was scrapped towards the end of 1950, replaced in February 1951 by a Ferranti Mark 1, the world's first commercially available general-purpose electronic computer.
+The computer is especially historically significant because of its pioneering inclusion of index registers, an innovation which made it easier for a program to read sequentially through an array of words in memory. Thirty-four patents resulted from the machine's development, and many of the ideas behind its design were incorporated in subsequent commercial products such as the IBM 701 and 702 as well as the Ferranti Mark 1. The chief designers, Frederic C. Williams and Tom Kilburn, concluded from their experiences with the Mark 1 that computers would be used more in scientific roles than in pure mathematics. In 1951, they started development work on Meg, the Mark 1's successor, which would include a floating-point unit.
+It was also called the Manchester Automatic Digital Machine, or MADM.
+
+--- 1 (source A) ---
+CLAIM: 
+
+--- 2 (source B) ---
+CLAIM: The Manchester Mark 1 was one of the earliest stored-program computers, developed at the Victoria University of Manchester, England from the Manchester Baby (operational in June 1948) .
+
+--- 3 (source B) ---
+CLAIM: The machine's successful operation was widely reported in the British press, which used the phrase "electronic brain" in describing it to their readers.
+
+--- 4 (source B) ---
+CLAIM: That description provoked a reaction from the head of the University of Manchester's Department of Neurosurgery, the start of a long-running debate as to whether an electr.
+
+--- 5 (source B) ---
+CLAIM: The Ferranti Mark 1 was based on the Manchester Mark 1.
+
+--- 6 (source B) ---
+CLAIM: 

@@ -11,6 +11,7 @@ import { mkdtempSync, writeFileSync, readFileSync, existsSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { tmpdir } from "node:os";
 import path from "node:path";
+import { pathToFileURL } from "node:url";
 
 const SCRIPT = path.join(process.cwd(), "scripts", "hydrate", "prune-judged.mjs");
 const hash = (text: string) => createHash("sha256").update(text, "utf8").digest("hex").slice(0, 16);
@@ -23,6 +24,19 @@ const S = {
   false2: "Alex's parents feign illness to avoid school.[1]",
   false3: "The clock tower was relocated to Salford in 1902.[2]",
 };
+
+// A refused sentence longer than the 180 characters judge-parse.mjs records.
+// judge-parse's verdictsFor clips `sentence` to 180, so the verdict file names
+// only a prefix of what the judge was actually asked about. `String.replace`
+// with that prefix deletes the first 180 characters and leaves the tail in the
+// published body as a fragment - a silent half-edit that every short fixture
+// above misses. 212 characters, counted.
+const LONG_FALSE = "The commissioning committee resolved in the spring of 1902 that the clock tower "
+  + "should be dismantled stone by stone and re-erected beside the river at Salford, a decision "
+  + "no surviving minute book records at all.[2]";
+const CLIPPED_FALSE = LONG_FALSE.slice(0, 180);
+// What a prefix-replace would leave standing in the body.
+const REMAINDER = LONG_FALSE.slice(180);
 
 type Refusal = { sentence: string; markers: number[]; ok: false; why: string };
 const refusal = (sentence: string, why: string): Refusal =>
@@ -107,6 +121,24 @@ beforeAll(() => {
   // refused: pruning it would take distinct cited sources from 12 to 11. Verified
   // against the repository's own grader, not assumed.
   bodies.floor = FLOOR_BODY;
+  // One refusal in four, but the refusal names only the first 180 characters of
+  // a 212-character sentence, exactly as judge-parse.mjs records it.
+  // Multi-paragraph on purpose: with the refusal on its own line, a guard that
+  // asked whether EVERY line contains it would read false on the blank line and
+  // never fire. One line would have made `some` and `every` the same thing.
+  bodies.clipped = `${S.true1} ${S.true2}\n\n${S.true3} ${LONG_FALSE}`;
+  // The clipped prefix appears as a SUBSTRING on the first line and as a whole
+  // sentence on the third. The partial guard therefore does not fire, and the
+  // line the cut lands on is decided by the match test: a substring match edits
+  // the wrong line and leaves a fragment, a whole-sentence match edits the
+  // right one.
+  // The first paragraph quotes the sentence, so the text is present but bounded
+  // by quotation marks rather than whitespace: a substring match, not a whole
+  // sentence. The second paragraph asserts it. The first fixture here put only
+  // the opening 120 characters on the first line, which both match tests agreed
+  // about, so it could not tell them apart.
+  bodies.twoLines = `${S.true1} One account runs: "${LONG_FALSE}".`
+    + `\n\n${S.true2} ${LONG_FALSE}`;
   // The judge never answered for one item. Acting on the rest would delete a
   // sentence on the strength of a reply the parser could not read.
   bodies.incomplete = [S.true1, S.true2, S.true3, S.false1].join(" ");
@@ -160,6 +192,10 @@ beforeAll(() => {
         { sentence: S.false2, markers: [1], ok: false, why: "the judge did not answer for this item", unanswered: true },
       ],
     },
+    clipped: verdict("clipped", bodies.clipped,
+      [refusal(CLIPPED_FALSE, "no minute book records the decision")], 4),
+    twoLines: verdict("twoLines", bodies.twoLines,
+      [refusal(LONG_FALSE, "no minute book records the decision")], 4),
     boundary: verdict("boundary", bodies.boundary, [
       refusal(S.false1, "that Burgess oversaw it"),
       refusal(S.false2, "that the parents feign illness"),
@@ -184,8 +220,8 @@ describe("the script exists and is the real one", () => {
 
   it("wrote a row for every entry it was given", () => {
     expect(Object.keys(out).sort()).toEqual(
-      ["boundary", "clean", "floor", "held", "incomplete", "many", "mixed", "pruned",
-        "section", "stale", "twoSections", "unansweredRow"],
+      ["boundary", "clean", "clipped", "floor", "held", "incomplete", "many", "mixed",
+        "pruned", "section", "stale", "twoLines", "twoSections", "unansweredRow"],
     );
   });
 });
@@ -349,5 +385,92 @@ describe("silence from the judge is not a judgement", () => {
     // Proves the guard under test is the unanswered row. bodies.many is the same
     // shape with no unanswered row and six refusals in twenty-one, and is pruned.
     expect(out.many!.body).not.toContain("The first invented relation");
+  });
+});
+
+// A refusal that names only part of a sentence must not be applied in part. The
+// first version of this script matched the clipped prefix with `includes` -
+// which is true, because the prefix IS in the line - and then removed it with
+// `replace`, leaving "no surviving minute book records at all.[2]" standing on
+// its own in a body that had just been approved.
+describe("a refusal that names only a prefix of the sentence is not half-applied", () => {
+  // The clip falls mid-word - "a decision no surviv" | "ing minute book..." - so
+  // the remainder is computed from the constant, never typed out. The first
+  // version of these two pins guessed at a word boundary and therefore passed
+  // against the broken script: neither the prefix nor the guessed tail was in
+  // the half-edited body.
+  it("leaves no fragment: the sentence is wholly there or wholly gone", () => {
+    const body = out.clipped!.body;
+    expect(body.includes(CLIPPED_FALSE)).toBe(body.includes(REMAINDER));
+  });
+
+  // Held, so the body is untouched: the full sentence is still there, tail and
+  // all. The defect was a body carrying the tail WITHOUT its head, which the pin
+  // above rules out either way.
+  it("holds the entry whole rather than editing it on a partial match", () => {
+    expect(out.clipped!.body).toContain(LONG_FALSE);
+    expect(out.clipped!.body).toBe(bodies.clipped);
+  });
+
+  it("keeps the three supported sentences whichever way it resolves", () => {
+    for (const s of [S.true1, S.true2, S.true3]) expect(out.clipped!.body).toContain(s);
+  });
+
+  it("says in the report that the refusal did not name a whole sentence", () => {
+    const row = report.find((r) => r.slug === "clipped");
+    expect(row).toBeTruthy();
+    expect(String(row!.verdict)).toMatch(/whole sentence/);
+  });
+
+  it("the fixture really is longer than the clip, or this proves nothing", () => {
+    expect(LONG_FALSE.length).toBeGreaterThan(180);
+    expect(CLIPPED_FALSE.length).toBe(180);
+    expect(LONG_FALSE.startsWith(CLIPPED_FALSE)).toBe(true);
+    expect(REMAINDER.length).toBeGreaterThan(20);
+    expect(CLIPPED_FALSE + REMAINDER).toBe(LONG_FALSE);
+  });
+});
+
+// The clip is the cause, not the symptom: judge-parse.mjs records what the
+// downstream stage will act on, so it must record the sentence the judge was
+// asked about, whole.
+describe("judge-parse records the full sentence it judged", () => {
+  it("does not clip the sentence it writes into the verdict", async () => {
+    const { verdictsFor } = await import(
+      pathToFileURL(path.join(process.cwd(), "scripts", "hydrate", "judge-parse.mjs")).href
+    ) as { verdictsFor: (text: string, batch: Array<{ sentence: string; markers: number[] }>) =>
+      { verdicts: Array<{ sentence: string }> } };
+    const { verdicts } = verdictsFor("1: NO - invented", [{ sentence: LONG_FALSE, markers: [2] }]);
+    expect(verdicts[0]!.sentence).toBe(LONG_FALSE);
+  });
+});
+
+// The cut must land on the line that holds the whole sentence, not on the first
+// line that merely contains its text. Both lines contain the refusal's opening
+// 120 characters; only the second ends it.
+describe("the cut lands on the line holding the whole sentence", () => {
+  // The quotation on the first line stays: it is not the assertion the judge
+  // refused, and this script never rewrites, it only removes the sentence the
+  // verdict names. So the pin is per paragraph, not over the whole body.
+  it("removed the sentence from the second paragraph", () => {
+    const paras = out.twoLines!.body.split("\n\n");
+    expect(paras[paras.length - 1]).not.toContain(LONG_FALSE);
+    expect(paras[paras.length - 1]).toContain(S.true2);
+  });
+
+  it("left the first paragraph exactly as it was", () => {
+    const first = bodies.twoLines!.split("\n\n")[0]!;
+    expect(out.twoLines!.body.split("\n\n")[0]).toBe(first);
+  });
+
+  it("CONTROL: both paragraphs contain the sentence, only the second as a sentence", () => {
+    const paras = bodies.twoLines!.split("\n\n");
+    expect(paras).toHaveLength(2);
+    for (const para of paras) expect(para).toContain(LONG_FALSE);
+    // Quoted on the first line: the character before it is a quotation mark.
+    expect(paras[0]).toContain(`"${LONG_FALSE}"`);
+    // Whitespace-bounded on the second.
+    expect(paras[1]).toContain(` ${LONG_FALSE}`);
+    expect(paras[1]!.endsWith(LONG_FALSE)).toBe(true);
   });
 });
