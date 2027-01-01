@@ -1,7 +1,9 @@
 // Resolve the intrinsic pixel size of every published lead image and store it.
 //
-// The hero crops to fill roughly 1440x560 CSS pixels and Commons never upscales a
-// thumbnail, so an original smaller than that box is stretched by the browser.
+// The hero crops to fill roughly 1440x560 CSS pixels. Commons UPSCALES a thumbnail
+// on request rather than refusing - a 149x302 original comes back as a real
+// 1920x3892 JPEG of 587,103 bytes - so an original smaller than that box is served
+// as half a megabyte of interpolation.
 // src/lib/media/hero-fit.ts shows such an image whole instead, but it can only do
 // that if the size is known - hence these two columns (migration 009).
 //

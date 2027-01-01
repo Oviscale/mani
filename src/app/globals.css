@@ -1784,7 +1784,9 @@ button.gw-card:hover {
    of being cropped at the centre. */
 .nd-hero img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; display: block; }
 /* An original too small to fill the hero is shown WHOLE instead of stretched.
-   Commons never upscales a thumbnail, so `cover` asks the browser to do it:
+   Commons UPSCALES on request (checked at the wire 1 Jan 2027: a 149x302
+   original served as a real 1920x3892 JPEG of 587,103 bytes), so the blur is
+   baked in before the browser sees it:
    measured over the 203 approved images whose intrinsic size resolved, 59 are
    scaled more than 2x and wunmi-mosaku (149x302) by 9.66x, which is visibly
    blocky. src/lib/media/hero-fit.ts decides; this only presents the result.

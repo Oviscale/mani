@@ -87,3 +87,33 @@ export function displaySrc(original: string | null | undefined, width: number, f
 export function imageFailed(complete: boolean, naturalWidth: number): boolean {
   return complete && naturalWidth === 0;
 }
+
+/**
+ * The widths it is honest to request for an original of a known intrinsic width.
+ *
+ * Commons UPSCALES a thumbnail rather than refusing one. Measured at the wire on
+ * 1 January 2027 against `File:Wunmi Mosaku.jpg`, whose original is 149x302:
+ * requesting 500px returned 500x1013 (94,629 bytes), 960px returned 960x1946
+ * (224,297 bytes) and 1920px returned a real 1920x3892 JPEG of 587,103 bytes. None
+ * of them carry more detail than the 149px original; the larger two are half a
+ * megabyte of interpolation that also makes the image look sharper than it is.
+ *
+ * So a width above the original's own width is dropped, and the original's width is
+ * offered as the largest honest request. An unknown intrinsic width (null, zero,
+ * NaN) leaves the ladder alone: "not resolved" is not "tiny", and clamping on a
+ * guess would shrink a good photograph.
+ */
+export function clampWidths(widths: number[], intrinsicWidth: number | null | undefined): number[] {
+  const known = typeof intrinsicWidth === "number" && Number.isFinite(intrinsicWidth) && intrinsicWidth > 0;
+  if (!known) return [...widths];
+  const cap = Math.round(intrinsicWidth);
+  const usable = widths.filter((w) => w > 0);
+  const kept = usable.filter((w) => w < cap);
+  // The cap is offered only when it actually constrains the ladder. Appending it to
+  // a ladder that already fits would ask for a bucket at the original's full size -
+  // for a 4000px photograph that is the 3840px bucket, a download nobody asked for.
+  // It is always offered when every requested width was above it, so the ladder is
+  // never empty: an empty ladder drops the srcset and sends every client to `src`.
+  if (kept.length === usable.length && usable.length > 0) return [...new Set(usable)];
+  return [...new Set([...kept, cap])];
+}

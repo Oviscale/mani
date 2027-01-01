@@ -134,7 +134,7 @@ export default async function NodePage({ params }: Props) {
         <header className="nd-stage">
           {hasImage ? (
             <figure className={`nd-hero ${heroFit(entity.media_width, entity.media_height) === "contain" ? "nd-hero--contain" : ""}`.trimEnd()}>
-              <CommonsImage original={entity.media_url ?? null} width={900} alt={entity.media_alt || entity.media_caption || entity.label} eager sizes="100vw" />
+              <CommonsImage original={entity.media_url ?? null} width={900} intrinsicWidth={entity.media_width} alt={entity.media_alt || entity.media_caption || entity.label} eager sizes="100vw" />
               {entity.media_caption && (
                 <figcaption>
                   {entity.media_caption}
@@ -274,7 +274,7 @@ export default async function NodePage({ params }: Props) {
                       return (
                         <li key={i}>
                           <figure>
-                            <CommonsImage original={g.url ?? null} width={500} alt={g.alt || g.caption || entity.label} sizes="(max-width: 640px) 45vw, 300px" />
+                            <CommonsImage original={g.url ?? null} width={500} intrinsicWidth={g.width} alt={g.alt || g.caption || entity.label} sizes="(max-width: 640px) 45vw, 300px" />
                             {(g.caption || g.attribution || sourcePage) && (
                               <figcaption>
                                 {g.caption}

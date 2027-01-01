@@ -2,7 +2,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { commonsSrcSet, displaySrc, imageFailed } from "@/lib/media/thumb";
+import { clampWidths, commonsSrcSet, displaySrc, imageFailed } from "@/lib/media/thumb";
 
 /**
  * A Commons image that renders a right-sized thumbnail but falls back to the full
@@ -19,6 +19,7 @@ export function CommonsImage({
   eager = false,
   className,
   sizes,
+  intrinsicWidth,
 }: {
   original: string | null;
   width: number;
@@ -27,6 +28,12 @@ export function CommonsImage({
   className?: string;
   /** CSS `sizes` hint pairing with the responsive srcset, e.g. "(max-width:640px) 45vw, 250px". */
   sizes?: string;
+  /**
+   * The original's own pixel width, when it is known. Commons upscales a thumbnail
+   * rather than refusing one - a 149px original returns a real 1920x3892 JPEG of
+   * 587 KB - so the ladder is clamped to widths the original can actually supply.
+   */
+  intrinsicWidth?: number | null;
 }) {
   const [failed, setFailed] = useState(false);
   const ref = useRef<HTMLImageElement>(null);
@@ -37,12 +44,18 @@ export function CommonsImage({
     const img = ref.current;
     if (img && imageFailed(img.complete, img.naturalWidth)) setFailed(true);
   }, []);
-  const src = displaySrc(original, width, failed);
+  // The single `src` is clamped for the same reason as the ladder: asking Commons
+  // for 960px of a 149px original returns 224 KB of interpolation, and a no-JS or
+  // pre-hydration reader gets exactly this URL.
+  const srcWidth = clampWidths([width], intrinsicWidth).at(-1) ?? width;
+  const src = displaySrc(original, srcWidth, failed);
   if (!src) return null;
   // A small/medium/large ladder around the intended width lets a phone fetch a lighter
   // bucket than a desktop. Dropped once the thumbnail has failed — the fallback shows the
   // single original, with no srcset pointing back at the thumbnail that just 404'd.
-  const srcSet = failed ? undefined : commonsSrcSet(original, [Math.round(width / 2), width, width * 2]) || undefined;
+  const srcSet = failed
+    ? undefined
+    : commonsSrcSet(original, clampWidths([Math.round(width / 2), width, width * 2], intrinsicWidth)) || undefined;
   return (
     <img
       ref={ref}

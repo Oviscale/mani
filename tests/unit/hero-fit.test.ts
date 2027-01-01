@@ -4,8 +4,9 @@ import { heroFit, heroUpscale, HERO_BOX, HERO_MAX_UPSCALE } from "@/lib/media/he
 
 // The hero crops its image to fill a box that is, at the widest desktop layout,
 // about 1440x560 CSS pixels (globals.css: `height: min(62vh, 560px)`). Commons
-// never upscales a thumbnail, so an original smaller than that box is stretched by
-// the browser. Measured on the 203 approved images whose intrinsic size resolved:
+// UPSCALES a thumbnail on request rather than refusing, so an original smaller than
+// that box is served as interpolated pixels (measured: 149x302 -> 1920x3892,
+// 587,103 bytes). Measured on the 203 approved images whose intrinsic size resolved:
 // 101 are scaled up at all, 59 by more than 2x, 17 by more than 3x and 7 by more
 // than 5x. wunmi-mosaku at 149x302 is scaled 9.66x and is visibly blocky on the
 // live page.

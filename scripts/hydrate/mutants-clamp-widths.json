@@ -1,0 +1,39 @@
+[
+ {
+  "by": "mistral",
+  "why": "Returns empty array if intrinsicWidth is falsy or non-positive, otherwise preserves original widths",
+  "find": "const known = typeof intrinsicWidth === \"number\" && Number.isFinite(intrinsicWidth) && intrinsicWidth > 0;",
+  "replace": "const known = typeof intrinsicWidth === \"number\" && Number.isFinite(intrinsicWidth);"
+ },
+ {
+  "by": "mistral",
+  "why": "Ignores all widths smaller than intrinsicWidth, even if they're positive",
+  "find": "const usable = widths.filter((w) => w > 0);",
+  "replace": "const usable = widths.filter((w) => w >= intrinsicWidth || w > 0);",
+  "justified": "SEMANTIC NO-OP, not a test gap. The replacement is `w >= intrinsicWidth || w > 0`. For any w > 0 the right operand is true, and for w <= 0 the left operand is false because the `known` guard above already proved intrinsicWidth > 0. The predicate is therefore identical for every input, so no test can distinguish it. Kept in the file as evidence rather than deleted."
+ },
+ {
+  "by": "mistral",
+  "why": "Returns original widths if intrinsicWidth is null/undefined, otherwise always applies clamping",
+  "find": "if (!known) return [...widths];",
+  "replace": "if (intrinsicWidth === null || intrinsicWidth === undefined) return [...widths];"
+ },
+ {
+  "by": "mistral",
+  "why": "Removes the cap from the result if it's already included in usable widths",
+  "find": "if (kept.length === usable.length && usable.length > 0) return [...new Set(usable)];",
+  "replace": "if (kept.length === usable.length) return [...new Set(usable)];"
+ },
+ {
+  "by": "mistral",
+  "why": "Always returns the cap even if it doesn't constrain any widths",
+  "find": "if (kept.length === usable.length && usable.length > 0) return [...new Set(usable)];",
+  "replace": "return [...new Set([...kept, cap])];"
+ },
+ {
+  "by": "mistral",
+  "why": "Drops the Set deduplication entirely, allowing duplicate widths in the result",
+  "find": "return [...new Set([...kept, cap])];",
+  "replace": "return [...kept, cap];"
+ }
+]

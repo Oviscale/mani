@@ -4,8 +4,16 @@
  *
  * The hero fills a box that is about 1440x560 CSS pixels at the widest desktop
  * layout (`globals.css`: `.nd-hero { height: min(62vh, 560px) }`) and crops to it
- * with `object-fit: cover`. Commons will not upscale a thumbnail, so when the
- * original is smaller than that box the browser stretches it.
+ * with `object-fit: cover`.
+ *
+ * Commons UPSCALES on request, which is the opposite of what this comment said
+ * until it was checked at the wire on 1 January 2027. Asking the thumbnail service
+ * for `1920px-Wunmi_Mosaku.jpg`, whose original is 149x302, returns a real
+ * 1920x3892 JPEG of 587,103 bytes: a 12.9x interpolation, not a refusal. So the
+ * blur is baked in by Commons rather than applied by the browser, and the page was
+ * downloading half a megabyte to show 149 pixels of detail. Both facts point the
+ * same way, which is why the wrong reason went unnoticed: the image still looks
+ * stretched and is still the wrong thing to crop to a 1440x560 fill.
  *
  * Measured on 1 January 2027 over the 203 approved images whose intrinsic size the
  * Commons API returned: 101 are scaled up at all, 59 by more than 2x, 17 by more
