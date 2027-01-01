@@ -1,0 +1,35 @@
+[
+ {
+  "slug": "freddie-williams",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/c/cd/Kilburn_Williams_Plaque_cropped.jpg",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Kilburn_Williams_Plaque_cropped.jpg",
+  "alt": "A University of Manchester blue plaque on a brick wall reading Sir Frederic Williams and Tom Kilburn, creators of the first stored-program computer.",
+  "caption": "The University of Manchester plaque to Sir Frederic Williams and Tom Kilburn. No freely licensed photograph of Williams exists; this is the memorial, not a portrait.",
+  "license": "pd",
+  "sha1": "7476be479471f6875b12e0c03083092b6fe85d0f",
+  "attribution": "Glaukon",
+  "retrieval_date": "2027-01-01"
+ },
+ {
+  "slug": "tom-kilburn",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/8/8a/Manchester_Kilburn_Building.jpg",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Manchester_Kilburn_Building.jpg",
+  "alt": "The Kilburn Building on Oxford Road, Manchester, a brown-clad building with vertical fins and a sign reading Kilburn Building, with people passing outside.",
+  "caption": "The Kilburn Building at the University of Manchester, named after Tom Kilburn. No freely licensed photograph of Kilburn exists; this is the building, not a portrait.",
+  "license": "cc-by-sa-3.0",
+  "sha1": "69fb11b351497d4be301967036571a903028770b",
+  "attribution": "M2Ys4U",
+  "retrieval_date": "2027-01-01"
+ },
+ {
+  "slug": "ahmed-iqbal-ullah",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/d/d1/Ahmed_Iqbal_Ullah_Centre_Library.jpg",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Ahmed_Iqbal_Ullah_Centre_Library.jpg",
+  "alt": "A reader in a red top reaching for a book from a shelf labelled Race Relations: History, inside a library.",
+  "caption": "The library of the Ahmed Iqbal Ullah Race Relations Resource Centre, named after him. The photograph shows the library, not Ahmed Iqbal Ullah.",
+  "license": "cc-by-sa-4.0",
+  "sha1": "5b503be58fcb98f22b2d58f996cb2292c0430db8",
+  "attribution": "Drewellery28",
+  "retrieval_date": "2027-01-01"
+ }
+]
