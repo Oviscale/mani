@@ -34,12 +34,20 @@ const MAX_SHARE = Number(flag("--max-share") ?? 0.33);
 
 const here = fileURLToPath(new URL(".", import.meta.url)).replace(/[\\/]$/, "");
 const V = await import(pathToFileURL(`${here}/validate-prose.mjs`).href);
-const { sentencesOf, groundSentence, markersIn, clausesOf } = V;
+const { sentencesOf, groundSentence, markersIn, clausesOf, BANNED } = V;
 
 const prose = JSON.parse(readFileSync(IN, "utf8"));
 
 const unsupported = (sentence, texts) => {
   const g = groundSentence(sentence, texts);
+  // Banned phrasing is checked FIRST and against the sentence, because
+  // validate-prose.mjs tests each pattern against the whole BODY and reports one
+  // refusal for the entry. That made a per-sentence defect look like a per-entry
+  // one, and nothing removed the sentence. Measured 1 January 2027 on the 24-body
+  // web batch after both prunes: 5 entries held, each on exactly one banned
+  // phrase, in otherwise publishable prose of 500 to 1,100 words.
+  const banned = BANNED.find((re) => re.test(sentence));
+  if (banned) return `banned phrasing: ${banned}`;
   if (markersIn(sentence).length === 0) return "no citation";
   if (g.missing.length > 0) return `not in the cited pages: ${g.missing.slice(0, 3).join(", ")}`;
   if ((g.missingYears ?? []).length > 0) return `year not in the cited pages: ${g.missingYears.join(", ")}`;

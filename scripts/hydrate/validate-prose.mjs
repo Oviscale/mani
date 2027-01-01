@@ -368,7 +368,7 @@ const OPENER_WORDS = new Set(("today yesterday tomorrow currently recently histo
   + "originally eventually additionally furthermore moreover nevertheless nonetheless consequently "
   + "by in on at to for with from as of and or but not no nor so if then than").split(" "));
 
-const BANNED = [
+export const BANNED = [
   /according to the sources?/i, /\bthis article\b/i, /\bthe sources? (say|state|show)\b/i,
   /little is known/i, /\bWikipedia\b/i, /as an AI/i, /\bI (do not|don't|cannot)\b/i,
   /\bno information\b/i, /^here is\b/im, /\bthe provided (sources|text)\b/i,
