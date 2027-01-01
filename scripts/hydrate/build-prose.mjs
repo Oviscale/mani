@@ -71,6 +71,7 @@ import { writtenSlugs, upsertResult } from "./resume-set.mjs";
 // Sourcing widened beyond Wikipedia on 1 January 2027, so the publisher is no
 // longer a constant. See prose-sources.mjs.
 import { buildSources } from "./prose-sources.mjs";
+import { wordTarget } from "./word-target.mjs";
 
 const PROMPT = (node, refs) => `You are writing an encyclopaedia entry for a Manchester knowledge graph.
 
@@ -103,7 +104,9 @@ RULES
   form "## Heading", drawn from source [1].
 - A heading carries no marker, so a heading must contain no name that is not in
   the sources, and a heading is a short label, never a sentence.
-- At least 1000 words in total.
+- At least ${wordTarget(refs.length)} words in total. That figure scales with the
+  number of sources: a thin subject is written short rather than padded, because
+  padding is what the judge refuses.
 - Never join two facts the source does not join. If one source says she competed
   at a games and another says she won a medal elsewhere, do not write that she won
   a medal at those games.
