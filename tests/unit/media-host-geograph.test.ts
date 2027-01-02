@@ -35,10 +35,16 @@ describe("the trusted media hosts", () => {
       "https://www.geograph.org.uk/photo/2461111.jpg",
       "https://geograph.org.uk/photo/2461111.jpg",
     ]) {
+      // Quarantined rather than invalid since 2 January 2027: the host rule is now
+      // decided per licence in approvalReasons, not in the URL shape. This record
+      // declares a FREE licence, so the trusted-host rule is the one that applies
+      // and it still refuses. Were it declared as "attributed" instead, it would
+      // be refused by the other rule, because the image host would not match the
+      // cited source page.
       const out = validateManifest([record(url)]);
       expect(out.approved).toHaveLength(0);
-      expect(out.invalid).toHaveLength(1);
-      expect(JSON.stringify(out.invalid[0]?.errors)).toContain("trusted media host");
+      expect(out.quarantined).toHaveLength(1);
+      expect(out.quarantined.flatMap((q) => q.reasons).join(" ")).toContain("trusted media host");
     }
   });
 

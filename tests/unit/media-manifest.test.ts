@@ -114,10 +114,17 @@ describe("media manifest validator", () => {
     expect(r.invalid).toHaveLength(1);
   });
 
-  it("rejects a url on an untrusted host as invalid", () => {
+  // The host rule moved from the URL shape to the approval rules on 2 January
+  // 2027, because it is now decided per licence: a free-licence image must still
+  // come from a trusted media host, while one used with attribution must come
+  // from the page it cites. The refusal is therefore a QUARANTINE with a reason
+  // rather than a parse error, and what matters is unchanged - it does not
+  // publish, and the reason says why.
+  it("refuses a free-licence url on an untrusted host", () => {
     const r = validateManifest([good({ image_url: "https://evil.example.com/fake.jpg" })]);
-    expect(r.invalid).toHaveLength(1);
-    expect(errors(r)).toMatch(/trusted media host/i);
+    expect(r.approved).toHaveLength(0);
+    expect(r.quarantined).toHaveLength(1);
+    expect(r.quarantined.flatMap((q) => q.reasons).join(" ")).toMatch(/trusted media host/i);
   });
 
   it("rejects a url carrying a tracking query string as invalid (non-canonical)", () => {

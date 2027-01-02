@@ -24,6 +24,22 @@ export const FREE_LICENCES = {
   "cc-by-sa-3.0": { label: "CC BY-SA 3.0", url: "https://creativecommons.org/licenses/by-sa/3.0/", needsAttribution: true },
   "cc-by-sa-3.0-de": { label: "CC BY-SA 3.0 DE", url: "https://creativecommons.org/licenses/by-sa/3.0/de/", needsAttribution: true },
   "cc-by-sa-4.0": { label: "CC BY-SA 4.0", url: "https://creativecommons.org/licenses/by-sa/4.0/", needsAttribution: true },
+  // Not a free licence, and deliberately in this table anyway: an image Mani may
+  // publish WITH a credit and a citation to the page it came from, which is how
+  // Wikipedia handles material it cannot obtain freely. Added 2 January 2027,
+  // because 50 of 270 entities had no image at all and the builder's own reasons
+  // were "the article has no free lead image" for 87 of them and "licence is not
+  // one the validator accepts" for 17. A Manchester community organisation no
+  // Commons contributor has ever photographed could otherwise never have a
+  // picture, however well credited. It carries TWO extra requirements, both in
+  // approvalReasons: a real credit, and an image that comes from the page it
+  // cites.
+  "attributed": {
+    label: "Used with attribution",
+    url: "https://en.wikipedia.org/wiki/Wikipedia:Non-free_content_criteria",
+    needsAttribution: true,
+    fromCitedSource: true,
+  },
 } as const;
 
 export type LicenceId = keyof typeof FREE_LICENCES;
@@ -60,12 +76,29 @@ const canonicalUrl = z
   .refine((u) => {
     try {
       const parsed = new URL(u);
-      if (parsed.username || parsed.password) return false;
-      return TRUSTED_MEDIA_HOSTS.has(parsed.hostname);
+      return !parsed.username && !parsed.password;
     } catch {
       return false;
     }
-  }, { message: "url host must be a trusted media host" });
+  }, { message: "url must be a well-formed https URL with no credentials" });
+
+// Which host an image may sit on is decided per LICENCE, in approvalReasons, not
+// in the URL shape. Held here, the whitelist also applied to source_url, so the
+// only page that could ever be cited for an image was a Wikimedia one - which
+// made an attributed image from a council, charity or university impossible
+// before the licence was even read.
+const hostOf = (u: string): string => {
+  try {
+    // A leading "www." is dropped so that the page at www.example.org and the
+    // image at media.example.org read as one site. Without it, neither host is a
+    // subdomain of the other and a council's own photograph on its own media
+    // subdomain is refused - which is exactly how this was first written.
+    return new URL(u).hostname.toLowerCase().replace(/^www\./, "");
+  } catch { return ""; }
+};
+/** Same host, or one a subdomain of the other: media.example.org serves example.org. */
+const sameSite = (a: string, b: string): boolean =>
+  a.length > 0 && b.length > 0 && (a === b || a.endsWith(`.${b}`) || b.endsWith(`.${a}`));
 
 const CHECKSUM_LEN: Record<string, number> = { sha1: 40, sha256: 64 };
 const hexChecksum = z
@@ -137,7 +170,17 @@ function approvalReasons(r: MediaRecord): string[] {
     reasons.push(`licence "${r.licence}" is not a recognised free/open licence`);
     return reasons;
   }
-  const lic = FREE_LICENCES[r.licence];
+  const lic: { label: string; needsAttribution: boolean; fromCitedSource?: boolean } = FREE_LICENCES[r.licence];
+  if (lic.fromCitedSource) {
+    // The citation IS the control. A model that invents an image URL will not
+    // also place it on the host of the page it cites, and that page is rendered
+    // beside the image, so a reader can check it.
+    if (!sameSite(hostOf(r.image_url), hostOf(r.source_url))) {
+      reasons.push("an image used with attribution must come from the page it cites: its host does not match source_url's host");
+    }
+  } else if (!TRUSTED_MEDIA_HOSTS.has(hostOf(r.image_url))) {
+    reasons.push("url host must be a trusted media host");
+  }
   if (!nonBlank(r.alt) || r.alt.trim().length < 6) reasons.push("alt text is required (min 6 chars) before publication");
   if (!r.checksum) reasons.push("checksum is required so the file can be verified");
   if (!r.retrieval_date) reasons.push("retrieval_date is required for provenance");
