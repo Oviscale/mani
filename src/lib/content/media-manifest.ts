@@ -195,14 +195,20 @@ function approvalReasons(r: MediaRecord): string[] {
     return reasons;
   }
   const lic: { label: string; needsAttribution: boolean; fromCitedSource?: boolean } = FREE_LICENCES[r.licence];
+  const onTrustedHost = TRUSTED_MEDIA_HOSTS.has(hostOf(r.image_url));
   if (lic.fromCitedSource) {
-    // The citation IS the control. A model that invents an image URL will not
-    // also place it on the host of the page it cites, and that page is rendered
-    // beside the image, so a reader can check it.
-    if (!sameSite(hostOf(r.image_url), hostOf(r.source_url))) {
+    // The citation IS the control, and it SUBSTITUTES for the host whitelist
+    // rather than stacking on top of it. A model that invents an image URL will
+    // not also place it on the host of the page it cites, and that page is
+    // rendered beside the image, so a reader can check it. A host this project
+    // already trusts has answered the same question another way: Commons
+    // publishes a bare "Attribution" licence that maps to no CC id held here, and
+    // its bytes sit on upload.wikimedia.org while the file-description page sits
+    // on commons.wikimedia.org - sibling hosts, neither a subdomain of the other.
+    if (!onTrustedHost && !sameSite(hostOf(r.image_url), hostOf(r.source_url))) {
       reasons.push("an image used with attribution must come from the page it cites: its host does not match source_url's host");
     }
-  } else if (!TRUSTED_MEDIA_HOSTS.has(hostOf(r.image_url))) {
+  } else if (!onTrustedHost) {
     reasons.push("url host must be a trusted media host");
   }
   if (!nonBlank(r.alt) || r.alt.trim().length < 6) reasons.push("alt text is required (min 6 chars) before publication");

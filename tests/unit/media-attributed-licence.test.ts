@@ -134,3 +134,46 @@ describe("the attributed licence class", () => {
     }
   });
 });
+
+// Commons publishes a bare "Attribution" licence with no version, which maps to
+// no CC id this project holds - so "attributed" is the honest id for it. But the
+// bytes live on upload.wikimedia.org and the file-description page on
+// commons.wikimedia.org, and neither is a subdomain of the other, so the
+// same-site test refused an image sitting on a host this project already trusts.
+//
+// The same-site test is the SUBSTITUTE for the host whitelist, not a second
+// requirement on top of it: it exists so an image from an untrusted host cannot
+// be paired with a page it does not come from. A trusted media host has already
+// answered that question.
+describe("an attributed image already on a trusted media host", () => {
+  const wm = {
+    id: "james-chadwick-hero",
+    subject: "James Chadwick",
+    category: "People",
+    image_url: "https://upload.wikimedia.org/wikipedia/commons/b/b8/James_Chadwick.jpg",
+    source_url: "https://commons.wikimedia.org/wiki/File:James_Chadwick.jpg",
+    licence: "attributed",
+    attribution: "Los Alamos National Laboratory",
+    caption: "James Chadwick, British physicist.",
+    alt: "Black and white portrait photograph of the physicist James Chadwick.",
+    checksum: { algorithm: "sha1" as const, value: "b".repeat(40) },
+    retrieval_date: "2027-01-02",
+  };
+
+  it("is approved even though the file page sits on a sibling Wikimedia host", () => {
+    const r = validateManifest([wm]);
+    expect(r.invalid).toEqual([]);
+    expect(r.quarantined).toEqual([]);
+    expect(r.approved).toHaveLength(1);
+  });
+
+  // The control: OFF a trusted host, the same-site test still has to bite, or the
+  // rule that stops an invented pairing is gone.
+  it("still refuses an attributed image whose host does not match the page it cites", () => {
+    const r = validateManifest([
+      { ...wm, image_url: "https://images.example.net/chadwick.jpg", source_url: "https://library.example.org/chadwick" },
+    ]);
+    expect(r.approved).toEqual([]);
+    expect(r.quarantined[0]?.reasons.join(" ")).toMatch(/comes? from the page it cites/);
+  });
+});
