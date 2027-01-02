@@ -72,6 +72,7 @@ import { writtenSlugs, upsertResult } from "./resume-set.mjs";
 // longer a constant. See prose-sources.mjs.
 import { buildSources } from "./prose-sources.mjs";
 import { wordTarget } from "./word-target.mjs";
+import { enoughSources } from "./source-floor.mjs";
 
 const PROMPT = (node, refs) => `You are writing an encyclopaedia entry for a Manchester knowledge graph.
 
@@ -196,7 +197,7 @@ for (const [index, node] of candidates.entries()) {
     continue;
   }
   const refs = buildSources(node, expanded, today);
-  if (refs.length < 6) {
+  if (!enoughSources(refs.length)) {
     upsertResult(results, { slug: node.slug, skipped: `only ${refs.length} readable sources`, resolvedTitle: node.resolvedTitle });
     rejected += 1;
     continue;
