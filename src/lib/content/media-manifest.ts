@@ -36,7 +36,7 @@ export const FREE_LICENCES = {
   // cites.
   "attributed": {
     label: "Used with attribution",
-    url: "https://en.wikipedia.org/wiki/Wikipedia:Non-free_content_criteria",
+    url: "https://en.wikipedia.org/wiki/Wikipedia:Image_use_policy",
     needsAttribution: true,
     fromCitedSource: true,
   },
@@ -66,12 +66,15 @@ const hasHtml = (s: string) => /[<>]/.test(s);
 const isRealAttribution = (s: string | undefined): s is string =>
   nonBlank(s) && !PLACEHOLDER_AUTHORS.has(s.trim().toLowerCase()) && !hasHtml(s);
 
-/** https, canonical (no query/fragment/credentials), HTML-safe, on a trusted host. */
-const canonicalUrl = z
+/**
+ * Shared shape for any https URL this project stores: HTML-safe, no credentials.
+ * Whether a query string is allowed is decided per FIELD below, because an image
+ * and the page that cites it are different kinds of address.
+ */
+const safeHttpsUrl = z
   .string()
   .trim()
   .refine((u) => /^https:\/\//i.test(u), { message: "url must be https" })
-  .refine((u) => !/[?#]/.test(u), { message: "url must be canonical (no query string or fragment)" })
   .refine((u) => !/[<>"'\s\\]/.test(u), { message: "url must not contain HTML-unsafe or whitespace characters" })
   .refine((u) => {
     try {
@@ -81,6 +84,27 @@ const canonicalUrl = z
       return false;
     }
   }, { message: "url must be a well-formed https URL with no credentials" });
+
+/**
+ * The image itself: one canonical address, no query string and no fragment. A
+ * query on an image selects a DIFFERENT derivative - "?itok=", "?width=500" -
+ * so the checksum stored beside it would describe bytes that the stored URL no
+ * longer returns, and the verification this manifest exists for would be void.
+ */
+const assetUrl = safeHttpsUrl.refine((u) => !/[?#]/.test(u), {
+  message: "url must be canonical (no query string or fragment)",
+});
+
+/**
+ * The page cited as the image's source: a query string and a fragment are both
+ * allowed, because they are how a great many sites address their own articles
+ * ("?p=7146" is an ordinary WordPress permalink) and how a reader is pointed at
+ * a section. Banning them banned the SOURCE, never the image: on 2 January 2027
+ * three images verified by hand - racearchive.org.uk, mmu.ac.uk and
+ * library.chethams.com - were each held back for this reason alone, with nothing
+ * wrong with the file, its licence or its credit.
+ */
+const pageUrl = safeHttpsUrl;
 
 // Which host an image may sit on is decided per LICENCE, in approvalReasons, not
 // in the URL shape. Held here, the whitelist also applied to source_url, so the
@@ -130,8 +154,8 @@ export const MediaRecord = z.object({
   id: z.string().min(1),
   subject: plainText(200),
   category: z.string().min(1),
-  image_url: canonicalUrl,
-  source_url: canonicalUrl,
+  image_url: assetUrl,
+  source_url: pageUrl,
   checksum: hexChecksum.optional(),
   mime: z.string().regex(/^image\/[a-z0-9.+-]+$/i).optional(),
   width: z.number().int().positive().optional(),
