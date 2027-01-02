@@ -1,0 +1,747 @@
+[
+  {
+    "name": "Alan Mathison Turing",
+    "institution": "University of Manchester",
+    "department": "Department not confirmed on the pages read",
+    "discipline": "Computer science and AI",
+    "status": "historical",
+    "affiliation_evidence": "https://api.crossref.org/works/10.1098/rstb.1952.0012",
+    "works": [
+      {
+        "title": "COMPUTING MACHINERY AND INTELLIGENCE",
+        "year": 1950,
+        "venue": "Mind",
+        "doi_or_url": "https://doi.org/10.1093/mind/lix.236.433",
+        "established": "Asked whether machines can think and proposed the imitation game, now called the Turing test.",
+        "proof_quote": "\"title\":[\"I.—COMPUTING MACHINERY AND INTELLIGENCE\"]",
+        "proof_url": "https://api.crossref.org/works/10.1093/mind/LIX.236.433"
+      },
+      {
+        "title": "The chemical basis of morphogenesis",
+        "year": 1952,
+        "venue": "Philosophical Transactions of the Royal Society of London. Series B, Biological Sciences",
+        "doi_or_url": "https://doi.org/10.1098/rstb.1952.0012",
+        "established": "Showed how reacting and diffusing chemicals could produce patterns in living things.",
+        "proof_quote": "\"title\":[\"The chemical basis of morphogenesis\"]",
+        "proof_url": "https://api.crossref.org/works/10.1098/rstb.1952.0012"
+      }
+    ]
+  },
+  {
+    "name": "Tom Kilburn",
+    "institution": "University of Manchester",
+    "department": "Department not confirmed on the pages read",
+    "discipline": "Engineering (computing)",
+    "status": "historical",
+    "affiliation_evidence": "https://www.nature.com/articles/35059201",
+    "works": [
+      {
+        "title": "Electronic Digital Computers",
+        "year": 1948,
+        "venue": "Nature",
+        "doi_or_url": "https://doi.org/10.1038/162487a0",
+        "established": "Reported the Manchester 'Baby', the first demonstration of a working stored-program computer.",
+        "proof_quote": "\"title\":[\"Electronic Digital Computers\"]",
+        "proof_url": "https://api.crossref.org/works/10.1038/162487a0"
+      },
+      {
+        "title": "A storage system for use with binary-digital computing machines",
+        "year": 1949,
+        "venue": "Proceedings of the IEE - Part II: Power Engineering",
+        "doi_or_url": "https://doi.org/10.1049/pi-2.1949.0078",
+        "established": "Described the Williams-Kilburn tube, an early electronic random-access memory.",
+        "proof_quote": "\"title\":[\"A storage system for use with binary-digital computing machines\"]",
+        "proof_url": "https://api.crossref.org/works/10.1049/pi-2.1949.0078"
+      }
+    ]
+  },
+  {
+    "name": "Steve Furber",
+    "institution": "University of Manchester",
+    "department": "Department of Computer Science",
+    "discipline": "Computer science and AI",
+    "status": "current",
+    "affiliation_evidence": "https://www.manchester.ac.uk/about/magazine/features/the-man-who-is-building-a-brain/",
+    "works": [
+      {
+        "title": "The SpiNNaker Project",
+        "year": 2014,
+        "venue": "Proceedings of the IEEE",
+        "doi_or_url": "https://doi.org/10.1109/jproc.2014.2304638",
+        "established": "Set out SpiNNaker, a massively parallel computer for simulating networks of brain cells in real time.",
+        "proof_quote": "\"title\":[\"The SpiNNaker Project\"]",
+        "proof_url": "https://api.crossref.org/works/10.1109/JPROC.2014.2304638"
+      }
+    ]
+  },
+  {
+    "name": "Andre Geim",
+    "institution": "University of Manchester",
+    "department": "Department of Physics",
+    "discipline": "Materials science",
+    "status": "current",
+    "affiliation_evidence": "https://api.crossref.org/works/10.1126/science.1102896",
+    "works": [
+      {
+        "title": "Electric Field Effect in Atomically Thin Carbon Films",
+        "year": 2004,
+        "venue": "Science",
+        "doi_or_url": "https://doi.org/10.1126/science.1102896",
+        "established": "Isolated and measured one-atom-thick carbon films, the work that launched graphene research.",
+        "proof_quote": "\"title\":[\"Electric Field Effect in Atomically Thin Carbon Films\"]",
+        "proof_url": "https://api.crossref.org/works/10.1126/science.1102896"
+      }
+    ]
+  },
+  {
+    "name": "Kostya Novoselov",
+    "institution": "University of Manchester",
+    "department": "Department of Physics",
+    "discipline": "Materials science",
+    "status": "historical",
+    "affiliation_evidence": "https://api.crossref.org/works/10.1126/science.1102896",
+    "works": [
+      {
+        "title": "Electric Field Effect in Atomically Thin Carbon Films",
+        "year": 2004,
+        "venue": "Science",
+        "doi_or_url": "https://doi.org/10.1126/science.1102896",
+        "established": "Isolated and measured one-atom-thick carbon films, the work that launched graphene research.",
+        "proof_quote": "\"title\":[\"Electric Field Effect in Atomically Thin Carbon Films\"]",
+        "proof_url": "https://api.crossref.org/works/10.1126/science.1102896"
+      }
+    ]
+  },
+  {
+    "name": "Rahul R. Nair",
+    "institution": "University of Manchester",
+    "department": "School of Physics and Astronomy",
+    "discipline": "Materials science",
+    "status": "current",
+    "affiliation_evidence": "https://api.crossref.org/works/10.1126/science.1211694",
+    "works": [
+      {
+        "title": "Unimpeded Permeation of Water Through Helium-Leak–Tight Graphene-Based Membranes",
+        "year": 2012,
+        "venue": "Science",
+        "doi_or_url": "https://doi.org/10.1126/science.1211694",
+        "established": "Showed that graphene-oxide membranes let water through while blocking helium.",
+        "proof_quote": "\"title\":[\"Unimpeded Permeation of Water Through Helium-Leak–Tight Graphene-Based Membranes\"]",
+        "proof_url": "https://api.crossref.org/works/10.1126/science.1211694"
+      }
+    ]
+  },
+  {
+    "name": "W. Arthur Lewis",
+    "institution": "University of Manchester",
+    "department": "Department not confirmed on the pages read",
+    "discipline": "Economics",
+    "status": "historical",
+    "affiliation_evidence": "https://www.nobelprize.org/prizes/economic-sciences/1979/lewis/biographical/",
+    "works": [
+      {
+        "title": "Economic Development with Unlimited Supplies of Labour",
+        "year": 1954,
+        "venue": "The Manchester School",
+        "doi_or_url": "https://doi.org/10.1111/j.1467-9957.1954.tb00021.x",
+        "established": "Proposed the two-sector model of how developing economies grow by drawing surplus labour into industry.",
+        "proof_quote": "\"title\":[\"Economic Development with Unlimited Supplies of Labour\"]",
+        "proof_url": "https://api.crossref.org/works/10.1111/j.1467-9957.1954.tb00021.x"
+      },
+      {
+        "title": "The theory of economic growth",
+        "year": 1955,
+        "venue": "Allen & Unwin",
+        "doi_or_url": "https://openlibrary.org/works/OL1156708W",
+        "established": "A broad account of what causes economies to grow.",
+        "proof_quote": "\"first_publish_year\":1955,\"key\":\"/works/OL1156708W\"",
+        "proof_url": "https://openlibrary.org/works/OL1156708W"
+      }
+    ]
+  },
+  {
+    "name": "Mike Savage",
+    "institution": "University of Manchester",
+    "department": "Department not confirmed on the pages read",
+    "discipline": "Sociology",
+    "status": "historical",
+    "affiliation_evidence": "https://api.crossref.org/works/10.1177/0038038507080443",
+    "works": [
+      {
+        "title": "The Coming Crisis of Empirical Sociology",
+        "year": 2007,
+        "venue": "Sociology",
+        "doi_or_url": "https://doi.org/10.1177/0038038507080443",
+        "established": "Argued that commercial transactional data was challenging sociology's claim to expertise in social research.",
+        "proof_quote": "\"title\":[\"The Coming Crisis of Empirical Sociology\"]",
+        "proof_url": "https://api.crossref.org/works/10.1177/0038038507080443"
+      }
+    ]
+  },
+  {
+    "name": "James Reason",
+    "institution": "University of Manchester",
+    "department": "Psychology",
+    "discipline": "Psychology",
+    "status": "historical",
+    "affiliation_evidence": "https://www.bps.org.uk/psychologist/professor-james-t-reason-cbe-1938-2025",
+    "works": [
+      {
+        "title": "Human error: models and management",
+        "year": 2000,
+        "venue": "BMJ",
+        "doi_or_url": "https://doi.org/10.1136/bmj.320.7237.768",
+        "established": "Explained, with the 'Swiss cheese' model, that accidents come from weaknesses in systems more than from individual blame.",
+        "proof_quote": "\"title\":[\"Human error: models and management\"]",
+        "proof_url": "https://api.crossref.org/works/10.1136/bmj.320.7237.768"
+      }
+    ]
+  },
+  {
+    "name": "David W. Denning",
+    "institution": "University of Manchester",
+    "department": "Manchester Fungal Infection Group, Faculty of Biology, Medicine and Health",
+    "discipline": "Medicine and health",
+    "status": "current",
+    "affiliation_evidence": "https://api.crossref.org/works/10.1128/9781555815523.ch25",
+    "works": [
+      {
+        "title": "Hidden Killers: Human Fungal Infections",
+        "year": 2012,
+        "venue": "Science Translational Medicine",
+        "doi_or_url": "https://doi.org/10.1126/scitranslmed.3004404",
+        "established": "Drew attention to how many people serious fungal infections kill.",
+        "proof_quote": "\"title\":[\"Hidden Killers: Human Fungal Infections\"]",
+        "proof_url": "https://api.crossref.org/works/10.1126/scitranslmed.3004404"
+      },
+      {
+        "title": "Global burden of chronic pulmonary aspergillosis as a sequel to pulmonary tuberculosis",
+        "year": 2011,
+        "venue": "Bulletin of the World Health Organization",
+        "doi_or_url": "https://doi.org/10.2471/blt.11.089441",
+        "established": "Estimated the worldwide burden of chronic lung aspergillosis following tuberculosis.",
+        "proof_quote": "\"title\":[\"Global burden of chronic pulmonary aspergillosis as a sequel to pulmonary tuberculosis\"]",
+        "proof_url": "https://api.crossref.org/works/10.2471/blt.11.089441"
+      }
+    ]
+  },
+  {
+    "name": "Mel Ainscow",
+    "institution": "University of Manchester",
+    "department": "Centre for Equity in Education",
+    "discipline": "Education",
+    "status": "current",
+    "affiliation_evidence": "https://theconversation.com/profiles/mel-ainscow-405808",
+    "works": [
+      {
+        "title": "Developing inclusive education systems: what are the levers for change?",
+        "year": 2005,
+        "venue": "Journal of Educational Change",
+        "doi_or_url": "https://doi.org/10.1007/s10833-005-1298-4",
+        "established": "Identified the factors that move schools towards including all pupils.",
+        "proof_quote": "\"title\":[\"Developing inclusive education systems: what are the levers for change?\"]",
+        "proof_url": "https://api.crossref.org/works/10.1007/s10833-005-1298-4"
+      }
+    ]
+  },
+  {
+    "name": "Margaret Brazier",
+    "institution": "University of Manchester",
+    "department": "School of Law",
+    "discipline": "Law",
+    "status": "current",
+    "affiliation_evidence": "https://api.crossref.org/works/10.1177/002580247901900108",
+    "works": [
+      {
+        "title": "Medicine, patients and the law",
+        "year": 2023,
+        "venue": "Manchester University Press",
+        "doi_or_url": "https://doi.org/10.7765/9781526157188",
+        "established": "A standard text on how English law deals with medical practice and patients' rights (this is a later edition).",
+        "proof_quote": "\"title\":[\"Medicine, patients and the law\"]",
+        "proof_url": "https://api.crossref.org/works/10.7765/9781526157188"
+      },
+      {
+        "title": "Patient autonomy and consent to treatment: the role of the law?",
+        "year": 1987,
+        "venue": "Legal Studies",
+        "doi_or_url": "https://doi.org/10.1111/j.1748-121x.1987.tb00359.x",
+        "established": "Examined how far the law protects patients' right to decide about treatment.",
+        "proof_quote": "\"title\":[\"Patient autonomy and consent to treatment: the role of the law?\"]",
+        "proof_url": "https://api.crossref.org/works/10.1111/j.1748-121x.1987.tb00359.x"
+      }
+    ]
+  },
+  {
+    "name": "Albena Yaneva",
+    "institution": "University of Manchester",
+    "department": "Department not confirmed on the pages read",
+    "discipline": "Architecture and the built environment",
+    "status": "current",
+    "affiliation_evidence": "https://api.crossref.org/works/10.64628/ab.w5j9cqe93",
+    "works": [
+      {
+        "title": "Mapping Controversies in Architecture",
+        "year": 2016,
+        "venue": "Routledge",
+        "doi_or_url": "https://doi.org/10.4324/9781315593807",
+        "established": "Set out how to study public disputes about buildings by mapping who and what is involved.",
+        "proof_quote": "\"title\":[\"Mapping Controversies in Architecture\"]",
+        "proof_url": "https://api.crossref.org/works/10.4324/9781315593807"
+      },
+      {
+        "title": "Five Ways to Make Architecture Political",
+        "year": 2017,
+        "venue": "Bloomsbury Publishing Plc",
+        "doi_or_url": "https://doi.org/10.5040/9781474252386",
+        "established": "Argued for ways in which architectural practice is political.",
+        "proof_quote": "\"title\":[\"Five Ways to Make Architecture Political\"]",
+        "proof_url": "https://api.crossref.org/works/10.5040/9781474252386"
+      }
+    ]
+  },
+  {
+    "name": "Kevin Anderson",
+    "institution": "University of Manchester",
+    "department": "Tyndall Centre for Climate Change Research, School of Mechanical, Aerospace and Civil Engineering",
+    "discipline": "Environmental science",
+    "status": "current",
+    "affiliation_evidence": "https://api.crossref.org/works/10.1098/rsta.2010.0290",
+    "works": [
+      {
+        "title": "Beyond ‘dangerous’ climate change: emission scenarios for a new world",
+        "year": 2011,
+        "venue": "Philosophical Transactions of the Royal Society A: Mathematical, Physical and Engineering Sciences",
+        "doi_or_url": "https://doi.org/10.1098/rsta.2010.0290",
+        "established": "Argued that emission cuts then planned were far too small to avoid dangerous warming.",
+        "proof_quote": "\"title\":[\"Beyond ‘dangerous’ climate change: emission scenarios for a new world\"]",
+        "proof_url": "https://api.crossref.org/works/10.1098/rsta.2010.0290"
+      }
+    ]
+  },
+  {
+    "name": "David Olusoga",
+    "institution": "University of Manchester",
+    "department": "School of Arts, Languages and Cultures",
+    "discipline": "History",
+    "status": "current",
+    "affiliation_evidence": "https://www.manchester.ac.uk/about/news/david-olusoga-obe/",
+    "works": [
+      {
+        "title": "Black and British: A Forgotten History",
+        "year": 2016,
+        "venue": "Pan Macmillan",
+        "doi_or_url": "https://openlibrary.org/works/OL20190353W",
+        "established": "Traces the long history of Black people in Britain.",
+        "proof_quote": "\"first_publish_year\":2016,\"key\":\"/works/OL20190353W\"",
+        "proof_url": "https://openlibrary.org/search.json?q=Black+and+British+a+forgotten+history+Olusoga&fields=title,first_publish_year,publisher,key,author_name&limit=3"
+      }
+    ]
+  },
+  {
+    "name": "Jeanette Winterson",
+    "institution": "University of Manchester",
+    "department": "Centre for New Writing",
+    "discipline": "English and creative writing",
+    "status": "current",
+    "affiliation_evidence": "https://www.alc.manchester.ac.uk/centrefornewwriting/about/our-people/jeanette-winterson",
+    "works": [
+      {
+        "title": "Oranges Are Not the Only Fruit",
+        "year": 1985,
+        "venue": "Novel; publisher of first edition not confirmed (current editions include Vintage)",
+        "doi_or_url": "https://openlibrary.org/works/OL1918804W",
+        "established": "Her first novel, a coming-of-age story set in a strict religious household (written before her Manchester post).",
+        "proof_quote": "After reading English at Oxford University she wrote her first novel, Oranges Are Not The Only Fruit , when she was 23. It was published a year later in 1985.",
+        "proof_url": "https://www.alc.manchester.ac.uk/centrefornewwriting/about/our-people/jeanette-winterson"
+      }
+    ]
+  },
+  {
+    "name": "Carol Ann Duffy",
+    "institution": "Manchester Metropolitan University",
+    "department": "Manchester Writing School",
+    "discipline": "English and creative writing",
+    "status": "current",
+    "affiliation_evidence": "https://www.mmu.ac.uk/staff/profile/professor-carol-ann-duffy-dbe",
+    "works": [
+      {
+        "title": "Rapture",
+        "year": 2005,
+        "venue": "Picador",
+        "doi_or_url": "https://openlibrary.org/works/OL549153W",
+        "established": "A sequence of love poems that won the T. S. Eliot Prize.",
+        "proof_quote": "T. S. Eliot Prize (for Rapture), 2005",
+        "proof_url": "https://www.mmu.ac.uk/staff/profile/professor-carol-ann-duffy-dbe"
+      },
+      {
+        "title": "The World's Wife",
+        "year": 1999,
+        "venue": "Picador",
+        "doi_or_url": "https://openlibrary.org/works/OL549157W",
+        "established": "Poems retelling history and myth through the voices of wives and other women.",
+        "proof_quote": "\"first_publish_year\":1999,\"key\":\"/works/OL549157W\"",
+        "proof_url": "https://openlibrary.org/works/OL549157W"
+      }
+    ]
+  },
+  {
+    "name": "Andrew McMillan",
+    "institution": "Manchester Metropolitan University",
+    "department": "Manchester Writing School",
+    "discipline": "English and creative writing",
+    "status": "current",
+    "affiliation_evidence": "https://www.mmu.ac.uk/staff/profile/professor-andrew-mcmillan",
+    "works": [
+      {
+        "title": "physical",
+        "year": 2015,
+        "venue": "Jonathan Cape",
+        "doi_or_url": "https://www.mmu.ac.uk/staff/profile/professor-andrew-mcmillan",
+        "established": "The first poetry collection to win the Guardian First Book Award.",
+        "proof_quote": "McMillan’s first collection,_physical_(Jonathan Cape, 2015), was the first poetry collection to",
+        "proof_url": "https://www.mmu.ac.uk/staff/profile/professor-andrew-mcmillan"
+      }
+    ]
+  },
+  {
+    "name": "Craig E. Banks",
+    "institution": "Manchester Metropolitan University",
+    "department": "Chemistry",
+    "discipline": "Materials science",
+    "status": "current",
+    "affiliation_evidence": "https://www.mmu.ac.uk/staff/profile/professor-craig-e-banks",
+    "works": [
+      {
+        "title": "An overview of graphene in energy production and storage applications",
+        "year": 2011,
+        "venue": "Journal of Power Sources",
+        "doi_or_url": "https://doi.org/10.1016/j.jpowsour.2011.02.022",
+        "established": "Reviewed how graphene can be used in producing and storing energy.",
+        "proof_quote": "\"title\":[\"An overview of graphene in energy production and storage applications\"]",
+        "proof_url": "https://api.crossref.org/works/10.1016/j.jpowsour.2011.02.022"
+      },
+      {
+        "title": "Understanding Voltammetry",
+        "year": 2007,
+        "venue": "Book, with R. G. Compton (publisher not stated on the profile)",
+        "doi_or_url": "https://www.mmu.ac.uk/staff/profile/professor-craig-e-banks",
+        "established": "A widely used textbook on an electrochemical measurement method.",
+        "proof_quote": "Understanding Voltammetry, (2007)",
+        "proof_url": "https://www.mmu.ac.uk/staff/profile/professor-craig-e-banks"
+      }
+    ]
+  },
+  {
+    "name": "David Simon Lee",
+    "institution": "Manchester Metropolitan University",
+    "department": "Atmospheric science",
+    "discipline": "Environmental science",
+    "status": "current",
+    "affiliation_evidence": "https://www.mmu.ac.uk/staff/profile/professor-david-simon-lee",
+    "works": [
+      {
+        "title": "The contribution of global aviation to anthropogenic climate forcing for 2000 to 2018",
+        "year": 2021,
+        "venue": "Atmospheric Environment",
+        "doi_or_url": "https://doi.org/10.1016/j.atmosenv.2020.117834",
+        "established": "Quantified aviation's contribution to human-caused climate warming from 2000 to 2018.",
+        "proof_quote": "\"title\":[\"The contribution of global aviation to anthropogenic climate forcing for 2000 to 2018\"]",
+        "proof_url": "https://api.crossref.org/works/10.1016/j.atmosenv.2020.117834"
+      }
+    ]
+  },
+  {
+    "name": "Maggie MacLure",
+    "institution": "Manchester Metropolitan University",
+    "department": "Education",
+    "discipline": "Education",
+    "status": "historical",
+    "affiliation_evidence": "https://www.mmu.ac.uk/staff/profile/professor-maggie-maclure",
+    "works": [
+      {
+        "title": "Researching without representation? Language and materiality in post-qualitative methodology",
+        "year": 2013,
+        "venue": "International Journal of Qualitative Studies in Education",
+        "doi_or_url": "https://doi.org/10.1080/09518398.2013.788755",
+        "established": "Questioned the idea that research language simply represents the world, and proposed a materialist alternative.",
+        "proof_quote": "\"title\":[\"Researching without representation? Language and materiality in post-qualitative methodology\"]",
+        "proof_url": "https://api.crossref.org/works/10.1080/09518398.2013.788755"
+      }
+    ]
+  },
+  {
+    "name": "Cathy Urquhart",
+    "institution": "Manchester Metropolitan University",
+    "department": "Business School",
+    "discipline": "Business and management",
+    "status": "historical",
+    "affiliation_evidence": "https://www.mmu.ac.uk/staff/profile/professor-cathy-urquhart",
+    "works": [
+      {
+        "title": "Putting the ‘theory’ back into grounded theory: guidelines for grounded theory studies in information systems",
+        "year": 2010,
+        "venue": "Information Systems Journal",
+        "doi_or_url": "https://doi.org/10.1111/j.1365-2575.2009.00328.x",
+        "established": "Gave guidelines for building theory with grounded theory in information systems research.",
+        "proof_quote": "\"title\":[\"Putting the ‘theory’ back into grounded theory: guidelines for grounded theory studies in information systems\"]",
+        "proof_url": "https://api.crossref.org/works/10.1111/j.1365-2575.2009.00328.x"
+      }
+    ]
+  },
+  {
+    "name": "Keeley Crockett",
+    "institution": "Manchester Metropolitan University",
+    "department": "Computational intelligence",
+    "discipline": "Computer science and AI",
+    "status": "current",
+    "affiliation_evidence": "https://www.mmu.ac.uk/staff/profile/professor-keeley-crockett",
+    "works": [
+      {
+        "title": "On constructing a fuzzy inference framework using crisp decision trees",
+        "year": 2006,
+        "venue": "Fuzzy Sets and Systems",
+        "doi_or_url": "https://doi.org/10.1016/j.fss.2006.06.002",
+        "established": "Presented a way of building fuzzy reasoning systems from ordinary decision trees.",
+        "proof_quote": "\"title\":[\"On constructing a fuzzy inference framework using crisp decision trees\"]",
+        "proof_url": "https://api.crossref.org/works/10.1016/j.fss.2006.06.002"
+      }
+    ]
+  },
+  {
+    "name": "Trevor Cox",
+    "institution": "University of Salford",
+    "department": "School of Science, Engineering & Environment",
+    "discipline": "Engineering (acoustics)",
+    "status": "current",
+    "affiliation_evidence": "https://www.salford.ac.uk/our-staff/trevor-cox",
+    "works": [
+      {
+        "title": "Acoustic Absorbers and Diffusers",
+        "year": 2016,
+        "venue": "CRC Press",
+        "doi_or_url": "https://doi.org/10.1201/9781315369211",
+        "established": "The standard reference on designing surfaces that absorb and scatter sound (co-written with Peter D'Antonio).",
+        "proof_quote": "\"title\":[\"Acoustic Absorbers and Diffusers\"]",
+        "proof_url": "https://api.crossref.org/works/10.1201/9781315369211"
+      },
+      {
+        "title": "Sonic Wonderland",
+        "year": 2014,
+        "venue": "Bodley Head",
+        "doi_or_url": "https://openlibrary.org/works/OL21084790W",
+        "established": "A popular science book about the most remarkable sounds in the world, which won an ASA Science Writing Award.",
+        "proof_quote": "\"first_publish_year\":2014,\"key\":\"/works/OL21084790W\"",
+        "proof_url": "https://openlibrary.org/works/OL21084790W"
+      }
+    ]
+  },
+  {
+    "name": "Apostolos Antonacopoulos",
+    "institution": "University of Salford",
+    "department": "School of Science, Engineering & Environment",
+    "discipline": "Computer science and AI",
+    "status": "current",
+    "affiliation_evidence": "https://www.salford.ac.uk/our-staff/apostolos-antonacopoulos",
+    "works": [
+      {
+        "title": "ICDAR 2013 Competition on Historical Book Recognition (HBR 2013)",
+        "year": 2013,
+        "venue": "2013 12th International Conference on Document Analysis and Recognition",
+        "doi_or_url": "https://doi.org/10.1109/icdar.2013.294",
+        "established": "Set a shared benchmark for software that reads pages of historical books.",
+        "proof_quote": "\"title\":[\"ICDAR 2013 Competition on Historical Book Recognition (HBR 2013)\"]",
+        "proof_url": "https://api.crossref.org/works/10.1109/icdar.2013.294"
+      }
+    ]
+  },
+  {
+    "name": "Sunil Vadera",
+    "institution": "University of Salford",
+    "department": "School of Science, Engineering & Environment",
+    "discipline": "Computer science and AI",
+    "status": "current",
+    "affiliation_evidence": "https://api.crossref.org/works/10.1145/1754428.1754429",
+    "works": [
+      {
+        "title": "CSNL",
+        "year": 2010,
+        "venue": "ACM Transactions on Knowledge Discovery from Data",
+        "doi_or_url": "https://doi.org/10.1145/1754428.1754429",
+        "established": "Introduced CSNL, a decision-tree method that takes the cost of different mistakes into account.",
+        "proof_quote": "\"title\":[\"CSNL\"]",
+        "proof_url": "https://api.crossref.org/works/10.1145/1754428.1754429"
+      }
+    ]
+  },
+  {
+    "name": "Brian Longhurst",
+    "institution": "University of Salford",
+    "department": "Sociology",
+    "discipline": "Sociology",
+    "status": "historical",
+    "affiliation_evidence": "https://api.crossref.org/works?query.affiliation=Salford&query.author=Longhurst&rows=5",
+    "works": [
+      {
+        "title": "Audiences: A Sociological Theory of Performance and Imagination",
+        "year": 1998,
+        "venue": "SAGE Publications Ltd",
+        "doi_or_url": "https://doi.org/10.4135/9781446222331",
+        "established": "Proposed a new account of media audiences, centred on performance and imagination (with Nicholas Abercrombie).",
+        "proof_quote": "\"title\":[\"Audiences: A Sociological Theory of Performance and Imagination\"]",
+        "proof_url": "https://api.crossref.org/works/10.4135/9781446222331"
+      },
+      {
+        "title": "Globalization and Belonging",
+        "year": 2005,
+        "venue": "SAGE Publications Ltd",
+        "doi_or_url": "https://doi.org/10.4135/9781446216880",
+        "established": "Developed the idea of 'elective belonging' to explain how people attach to places (with Mike Savage and Gaynor Bagnall).",
+        "proof_quote": "\"title\":[\"Globalization and Belonging\"]",
+        "proof_url": "https://api.crossref.org/works/10.4135/9781446216880"
+      }
+    ]
+  },
+  {
+    "name": "Richard Horrocks",
+    "institution": "University of Greater Manchester (formerly University of Bolton)",
+    "department": "School of Engineering",
+    "discipline": "Materials science",
+    "status": "current",
+    "affiliation_evidence": "https://www.bolton.ac.uk/our-staff/prof-richard-horrocks",
+    "works": [
+      {
+        "title": "Flame retardant challenges for textiles and fibres: New chemistry versus innovatory solutions",
+        "year": 2011,
+        "venue": "Polymer Degradation and Stability",
+        "doi_or_url": "https://doi.org/10.1016/j.polymdegradstab.2010.03.036",
+        "established": "Weighed new flame-retardant chemistry against other approaches for textiles and fibres.",
+        "proof_quote": "\"title\":[\"Flame retardant challenges for textiles and fibres: New chemistry versus innovatory solutions\"]",
+        "proof_url": "https://api.crossref.org/works/10.1016/j.polymdegradstab.2010.03.036"
+      }
+    ]
+  },
+  {
+    "name": "Baljinder Kandola",
+    "institution": "University of Greater Manchester (formerly University of Bolton)",
+    "department": "Institute for Materials Research & Innovation",
+    "discipline": "Materials science",
+    "status": "current",
+    "affiliation_evidence": "https://www.bolton.ac.uk/our-staff/prof-baljinder-kandola",
+    "works": [
+      {
+        "title": "Evidence of interaction in flame-retardant fibre-intumescent combinations by thermal analytical techniques",
+        "year": 1997,
+        "venue": "Thermochimica Acta",
+        "doi_or_url": "https://doi.org/10.1016/s0040-6031(96)03151-6",
+        "established": "Showed by thermal analysis that flame-retardant fibres and swelling (intumescent) additives interact.",
+        "proof_quote": "\"title\":[\"Evidence of interaction in flame-retardant fibre-intumescent combinations by thermal analytical techniques\"]",
+        "proof_url": "https://api.crossref.org/works/10.1016/s0040-6031(96)03151-6"
+      }
+    ]
+  },
+  {
+    "name": "Jerome Carson",
+    "institution": "University of Greater Manchester (formerly University of Bolton)",
+    "department": "School of Education & Psychology",
+    "discipline": "Psychology",
+    "status": "current",
+    "affiliation_evidence": "https://www.bolton.ac.uk/our-staff/prof-jerome-carson",
+    "works": [
+      {
+        "title": "Stories of Mental Health, Resilience and Recovery",
+        "year": 2025,
+        "venue": "Emerald Publishing Limited",
+        "doi_or_url": "https://doi.org/10.1108/978-1-83708-978-9",
+        "established": "Presents first-hand stories of mental health recovery (with Amanda Costello).",
+        "proof_quote": "\"title\":[\"Stories of Mental Health, Resilience and Recovery\"]",
+        "proof_url": "https://api.crossref.org/works/10.1108/978-1-83708-978-9"
+      }
+    ]
+  },
+  {
+    "name": "Barbara L. Kelly",
+    "institution": "Royal Northern College of Music",
+    "department": "Research",
+    "discipline": "Music",
+    "status": "historical",
+    "affiliation_evidence": "https://www.rncm.ac.uk/news/rncm-welcomes-new-director-research/",
+    "works": [
+      {
+        "title": "Music and Ultra-Modernism in France: A Fragile Consensus, 1913-1939",
+        "year": 2013,
+        "venue": "Boydell and Brewer",
+        "doi_or_url": "https://doi.org/10.1515/9781782041689",
+        "established": "Examined the divisions within French musical modernism between 1913 and 1939.",
+        "proof_quote": "\"title\":[\"Music and Ultra-Modernism in France: A Fragile Consensus, 1913-1939\"]",
+        "proof_url": "https://api.crossref.org/works/10.1515/9781782041689"
+      }
+    ]
+  },
+  {
+    "name": "Jane Ginsborg",
+    "institution": "Royal Northern College of Music",
+    "department": "Music psychology",
+    "discipline": "Music",
+    "status": "current",
+    "affiliation_evidence": "https://www.rncm.ac.uk/people/jane-ginsborg/",
+    "works": [
+      {
+        "title": "Preparation and spontaneity in performance: A singer's thoughts while singing Schoenberg.",
+        "year": 2011,
+        "venue": "Psychomusicology: Music, Mind and Brain",
+        "doi_or_url": "https://doi.org/10.1037/h0094009",
+        "established": "Traced what a singer thinks about while performing Schoenberg from memory.",
+        "proof_quote": "\"title\":[\"Preparation and spontaneity in performance: A singer's thoughts while singing Schoenberg.\"]",
+        "proof_url": "https://api.crossref.org/works/10.1037/h0094009"
+      },
+      {
+        "title": "Shared performance cues in singing and conducting: a content analysis of talk during practice",
+        "year": 2006,
+        "venue": "Psychology of Music",
+        "doi_or_url": "https://doi.org/10.1177/0305735606061851",
+        "established": "Showed how performers share the cues that keep them together, from their talk in rehearsal.",
+        "proof_quote": "\"title\":[\"Shared performance cues in singing and conducting: a content analysis of talk during practice\"]",
+        "proof_url": "https://api.crossref.org/works/10.1177/0305735606061851"
+      }
+    ]
+  },
+  {
+    "name": "Emily Howard",
+    "institution": "Royal Northern College of Music",
+    "department": "School of Composition and PRiSM",
+    "discipline": "Music",
+    "status": "current",
+    "affiliation_evidence": "https://www.rncm.ac.uk/people/emily-howard/",
+    "works": [
+      {
+        "title": "Antisphere : exploring non-Euclidean musical spaces",
+        "year": 2024,
+        "venue": "Journal of Mathematics and Music",
+        "doi_or_url": "https://doi.org/10.1080/17459737.2024.2341223",
+        "established": "Explained how ideas from non-Euclidean geometry shaped her orchestral work Antisphere.",
+        "proof_quote": "\"title\":[\" Antisphere \\n : exploring non-Euclidean musical spaces\"]",
+        "proof_url": "https://api.crossref.org/works/10.1080/17459737.2024.2341223"
+      }
+    ]
+  },
+  {
+    "name": "Adam Gorb",
+    "institution": "Royal Northern College of Music",
+    "department": "School of Composition",
+    "discipline": "Music",
+    "status": "current",
+    "affiliation_evidence": "https://www.rncm.ac.uk/people/adam-gorb/",
+    "works": [
+      {
+        "title": "Anya 17",
+        "year": 2012,
+        "venue": "Opera",
+        "doi_or_url": "https://www.rncm.ac.uk/people/adam-gorb/",
+        "established": "An opera by Gorb, performed in Europe and the USA.",
+        "proof_quote": "His operas Anya 17 (2012) and The Path to Heaven (2018) have been performed in Europe and the USA.",
+        "proof_url": "https://www.rncm.ac.uk/people/adam-gorb/"
+      }
+    ]
+  }
+]

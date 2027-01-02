@@ -36,10 +36,36 @@ const testFiles = walk(UNIT).filter((f) => f !== SELF);
 const LIVE_CALL = [
   { name: "the LLM gate CLI", re: /sandbox-llm-gate|call\.mjs/ },
   { name: "a doppler-wrapped command", re: /doppler run/ },
-  { name: "a provider host", re: /https:\/\/(api|generativelanguage|openrouter|integrate)\./ },
+  // Named hosts, not a bare "api." prefix. The prefix form matched
+  // api.crossref.org - a bibliographic catalogue whose records are this project's
+  // EVIDENCE that a paper exists, quoted in a fixture and never fetched. A
+  // detector that fires on the word "api" does not detect a model call; it
+  // detects a URL. The positive control below fires this pattern on purpose.
+  { name: "a provider host", re: /https:\/\/(api\.(groq|openai|anthropic|mistral|cerebras|x|deepseek|together)\.|generativelanguage\.|openrouter\.|integrate\.)/ },
+];
+
+/** Must match: a sweep that finds nothing proves nothing until it has found something. */
+const PROVIDER_SAMPLES = [
+  "https://api.groq.com/openai/v1/chat/completions",
+  "https://api.mistral.ai/v1/chat/completions",
+  "https://generativelanguage.googleapis.com/v1beta/models",
+  "https://openrouter.ai/api/v1/chat/completions",
+];
+/** Must NOT match: catalogues and archives this project cites as evidence. */
+const EVIDENCE_SAMPLES = [
+  "https://api.crossref.org/works/10.1093/mind/LIX.236.433",
+  "https://openlibrary.org/search.json?q=x",
+  "https://api.racearchive.org.uk/records/1",
 ];
 
 describe("the unit suite is offline", () => {
+  it("fires on a real provider host and not on a catalogue api", () => {
+    const provider = LIVE_CALL.find((c) => c.name === "a provider host");
+    expect(provider).toBeDefined();
+    for (const u of PROVIDER_SAMPLES) expect(u).toMatch(provider?.re ?? /$^/);
+    for (const u of EVIDENCE_SAMPLES) expect(u).not.toMatch(provider?.re ?? /$^/);
+  });
+
   it("finds test files, so an empty sweep cannot pass", () => {
     expect(testFiles.length).toBeGreaterThanOrEqual(80);
     // The exclusion is one file and no more.
