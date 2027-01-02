@@ -23,7 +23,7 @@ const ran = chain
   .split("\n")
   .filter((l) => !l.trimStart().startsWith("#"))
   .join("\n");
-const steps = [...ran.matchAll(/scripts\/hydrate\/([a-z-]+)\.mjs/g)].map((m) => m[1]);
+const steps = [...ran.matchAll(/scripts\/hydrate\/([a-z-]+)\.mjs/g)].map((m) => m[1] ?? "");
 
 describe("the publish chain", () => {
   it("runs the stages in the order the pipeline needs", () => {
@@ -84,7 +84,7 @@ describe("the publish chain", () => {
   // about 3 minutes an entry against about a second for groq - which is what made
   // the judge the throughput bottleneck for the whole corpus.
   it("gives the judge more than one provider, so the producer can be dropped", () => {
-    const lists = [...ran.matchAll(/--providers\s+([a-z0-9,]+)/g)].map((m) => m[1]);
+    const lists = [...ran.matchAll(/--providers\s+([a-z0-9,]+)/g)].map((m) => m[1] ?? "");
     expect(lists.length).toBeGreaterThan(0);
     for (const list of lists) {
       expect(list.split(",").filter(Boolean).length).toBeGreaterThanOrEqual(2);
