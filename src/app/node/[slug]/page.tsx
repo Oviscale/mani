@@ -6,6 +6,7 @@ import { fetchEntityRelations, fetchPublishedEntity, relationArrow } from "@/lib
 import { entityJsonLd, jsonLdScript } from "@/lib/graph/jsonld";
 import { slugifySegment } from "@/lib/content/routes";
 import { parseNodeBody, citationStats, type BodyParagraph } from "@/lib/content/node-body";
+import { heroCredit } from "@/lib/media/hero-credit";
 import { parseFacts } from "@/lib/content/node-facts";
 import { countDistinctSources, firstLinkableReference } from "@/lib/content/reference-quality";
 import { CommonsImage } from "@/app/_components/CommonsImage";
@@ -98,6 +99,10 @@ export default async function NodePage({ params }: Props) {
   const gallery = (Array.isArray(entity.gallery) ? entity.gallery : [])
     .filter((g): g is GalleryImage => !!g && typeof g.url === "string");
   const extraImages = gallery.filter((g) => g.url !== entity.media_url && safeSource(g.url));
+  // The hero's own gallery entry is the one `extraImages` drops, and it is the only
+  // record carrying the hero's source page. An image under the "attributed" licence
+  // is publishable because it cites that page, so the hero has to render the link.
+  const heroSource = safeSource(heroCredit(entity.media_url, entity.gallery).sourceUrl);
 
   // An entry is evidenced if it has a provenance source OR at least one distinct,
   // well-formed reference: a non-empty title and a working http(s) link (plan
@@ -135,10 +140,18 @@ export default async function NodePage({ params }: Props) {
           {hasImage ? (
             <figure className={`nd-hero ${heroFit(entity.media_width, entity.media_height) === "contain" ? "nd-hero--contain" : ""}`.trimEnd()}>
               <CommonsImage original={entity.media_url ?? null} width={900} intrinsicWidth={entity.media_width} alt={entity.media_alt || entity.media_caption || entity.label} eager sizes="100vw" />
-              {entity.media_caption && (
+              {(entity.media_caption || entity.media_attribution || heroSource) && (
                 <figcaption>
                   {entity.media_caption}
                   {entity.media_attribution ? ` · ${entity.media_attribution}` : mediaLicence ? ` · ${mediaLicence}` : ""}
+                  {heroSource && (
+                    <>
+                      {" · "}
+                      <a href={heroSource.href} target="_blank" rel="noreferrer">
+                        source<span className="sr-only"> page for this image (opens in a new tab)</span>
+                      </a>
+                    </>
+                  )}
                 </figcaption>
               )}
             </figure>
