@@ -38,7 +38,7 @@ if ($LASTEXITCODE -ne 0) { throw "validate failed $LASTEXITCODE" }
 
 Write-Output "=== 4/7 judge ==="
 doppler run --project oviscale-platform --config dev --silent -- `
-  node "scripts/hydrate/judge-prose.mjs" "$d\$Stem-fixed.json" "$d\$Stem-report.json" "$d\$Stem-judged.json" --providers xai
+  node "scripts/hydrate/judge-prose.mjs" "$d\$Stem-fixed.json" "$d\$Stem-report.json" "$d\$Stem-judged.json" --providers groq,openrouter,mistral,xai
 if ($LASTEXITCODE -ne 0) { throw "judge failed $LASTEXITCODE" }
 
 Write-Output "=== 5/8 prune the judge's refusals ==="
@@ -55,7 +55,7 @@ Write-Output "=== 7/8 re-validate and re-judge the pruned bodies ==="
 node "scripts/hydrate/validate-prose.mjs" "$d\$Stem-pruned.json" "$d\$Stem-report2.json"
 if ($LASTEXITCODE -ne 0) { throw "re-validate failed $LASTEXITCODE" }
 doppler run --project oviscale-platform --config dev --silent -- `
-  node "scripts/hydrate/judge-prose.mjs" "$d\$Stem-pruned.json" "$d\$Stem-report2.json" "$d\$Stem-rejudged.json" --providers xai
+  node "scripts/hydrate/judge-prose.mjs" "$d\$Stem-pruned.json" "$d\$Stem-report2.json" "$d\$Stem-rejudged.json" --providers groq,openrouter,mistral,xai
 if ($LASTEXITCODE -ne 0) { throw "re-judge failed $LASTEXITCODE" }
 
 Write-Output "=== 8/8 build the text manifest ==="

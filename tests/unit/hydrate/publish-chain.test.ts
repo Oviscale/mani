@@ -76,6 +76,21 @@ describe("the publish chain", () => {
     expect(tail).toContain("--judge");
   });
 
+  // judge-prose.mjs removes the entry's OWN writer from the provider list, so a
+  // reviewer is never the tool that produced the work. With one provider pinned
+  // that subtraction can empty the list: an entry written by the pinned provider
+  // has nothing left to judge it and the call fails with "no provider tried".
+  // Pinning xai alone also forced the slowest route - measured 1 January 2027 at
+  // about 3 minutes an entry against about a second for groq - which is what made
+  // the judge the throughput bottleneck for the whole corpus.
+  it("gives the judge more than one provider, so the producer can be dropped", () => {
+    const lists = [...ran.matchAll(/--providers\s+([a-z0-9,]+)/g)].map((m) => m[1]);
+    expect(lists.length).toBeGreaterThan(0);
+    for (const list of lists) {
+      expect(list.split(",").filter(Boolean).length).toBeGreaterThanOrEqual(2);
+    }
+  });
+
   it("stops on a failed stage rather than carrying on", () => {
     expect(ran).toContain('$ErrorActionPreference = "Stop"');
     expect((ran.match(/if \(\$LASTEXITCODE -ne 0\) \{ throw/g) ?? []).length).toBeGreaterThanOrEqual(7);
